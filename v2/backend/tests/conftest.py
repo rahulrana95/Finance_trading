@@ -10,7 +10,15 @@ from pydantic import SecretStr
 
 from steady.config import Settings
 from steady.main import Sources, create_app
-from tests.support import FakeFundamentals, FakeIndices, FakeLogos, FakePrices, closes, results
+from tests.support import (
+    FakeFundamentals,
+    FakeIndices,
+    FakeLogos,
+    FakeOptionDays,
+    FakePrices,
+    closes,
+    results,
+)
 
 FIXED_NOW = datetime(2026, 11, 17, 10, 0, tzinfo=UTC)
 TEST_VERSION = "1.2.3"
@@ -44,12 +52,15 @@ def make_client() -> Iterator[ClientFactory]:
         fundamentals: FakeFundamentals | None = None,
         indices: FakeIndices | None = None,
         logos: FakeLogos | None = None,
+        options: FakeOptionDays | None = None,
+        admin_token: str | None = None,
     ) -> TestClient:
         settings = Settings(
             static_dir=static,
             version=TEST_VERSION,
             scheduler=scheduler,
             database_url=SecretStr(database_url) if database_url else None,
+            admin_token=SecretStr(admin_token) if admin_token else None,
         )
         source = prices or FakePrices(default=SLIDE)
         clients.append(
@@ -62,6 +73,7 @@ def make_client() -> Iterator[ClientFactory]:
                         fundamentals=fundamentals or FakeFundamentals(default=results()),
                         indices=indices or FakeIndices(),
                         logos=logos or FakeLogos(),
+                        options=options or FakeOptionDays(),
                     ),
                 )
             )

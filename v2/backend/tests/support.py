@@ -1,10 +1,18 @@
 """Fakes and builders shared by tests."""
 
-from datetime import date, timedelta
+from collections.abc import Callable
+from datetime import UTC, date, datetime, timedelta
+from typing import Any
 
 from steady.core.quality import Financials
-from steady.domain import Close, IndexMember
-from steady.ports import FundamentalsError, IndexSourceError, LogoSourceError, PriceSourceError
+from steady.domain import Close, IndexMember, OptionDay
+from steady.ports import (
+    FundamentalsError,
+    IndexSourceError,
+    LogoSourceError,
+    OptionDataError,
+    PriceSourceError,
+)
 
 
 def closes(prices: list[float], end: date = date(2026, 11, 17)) -> list[Close]:
@@ -107,3 +115,24 @@ class FakeLogos:
         if "iconfail" in website:
             raise LogoSourceError("icon source is down")
         return None if "noicon" in website else (PNG, "image/png")
+
+
+class FakeOptionDays:
+    """Option days by date: a list of bars, "holiday", or "down" (the source fails).
+    Days not listed are holidays."""
+
+    def __init__(
+        self, data: dict[date, Any] | None = None, clock: Callable[[], datetime] | None = None
+    ) -> None:
+        self.calls: list[date] = []
+        self._data = data or {}
+        self._clock = clock or (lambda: datetime(2026, 12, 7, tzinfo=UTC))
+
+    def option_day(self, day: date) -> OptionDay:
+        self.calls.append(day)
+        found = self._data.get(day, "holiday")
+        if found == "down":
+            raise OptionDataError(f"No NSE F&O file for {day}: down")
+        if found == "holiday":
+            return OptionDay(day, (), True, self._clock())
+        return OptionDay(day, tuple(found), False, self._clock())

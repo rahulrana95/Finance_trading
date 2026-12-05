@@ -14,18 +14,21 @@ from steady.db.engine import make_engine
 from steady.db.models import Base, FundamentalsRecord, PriceHistory, ScreenRecord
 from steady.db.store import SqlStore
 from steady.domain import (
+    AgentEvent,
     Close,
     Evidence,
     IndexList,
     IndexMember,
     Logo,
     MarketPoint,
+    OptionDay,
     Screen,
     ScreenRow,
     Signal,
     StoredPrices,
 )
 from steady.ports import Store
+from tests.chain import chain
 from tests.support import results
 
 NOW = datetime(2026, 11, 17, 10, 0, tzinfo=UTC)
@@ -189,3 +192,29 @@ def test_members_saved_before_lot_sizes_load_with_no_lot():
     assert to_index("Nifty IT", "Sector", NOW, [["INFY", "Infosys", "IT", "INE0"]]) == IndexList(
         "Nifty IT", "Sector", (IndexMember("INFY", "Infosys", "IT", "INE0", None),), NOW
     )
+
+
+def test_option_days_are_saved_replaced_and_kept_in_order(make):
+    store: Store = make()
+    assert store.stored_option_days() == []
+    later, earlier = date(2026, 12, 8), date(2026, 12, 7)
+    bars = tuple(chain(earlier, date(2026, 12, 15), width=100))
+    store.save_option_day(OptionDay(later, (), True, NOW))
+    store.save_option_day(OptionDay(earlier, (), True, NOW))
+    store.save_option_day(OptionDay(earlier, bars, False, NOW))
+    found = store.stored_option_days()
+    assert [d.day for d in found] == [earlier, later]
+    assert found[0] == OptionDay(earlier, bars, False, NOW)
+    assert found[1].holiday
+
+
+def test_agent_events_are_appended_and_read_by_kind(make):
+    store: Store = make()
+    assert store.agent_events("run") == []
+    first = AgentEvent(NOW, "run", {"n": 1, "nested": {"a": [1, "x"]}})
+    switch = AgentEvent(NOW + timedelta(minutes=1), "kill_switch", {"on": True})
+    second = AgentEvent(NOW + timedelta(minutes=2), "run", {"n": 2})
+    for event in (first, switch, second):
+        store.append_agent_event(event)
+    assert store.agent_events("run") == [first, second]
+    assert store.agent_events("kill_switch") == [switch]

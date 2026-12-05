@@ -48,7 +48,7 @@ for y in years:
     t = np.datetime64(f"{y}-01-01")
     vals = {}
     for n, (d, c, v, raw) in stocks.items():
-        m = (d < t) & (d >= t - 365)
+        m = (d < t) & (d >= t - np.timedelta64(365, "D"))
         if m.sum() > 150: vals[n] = float(np.median(raw[m] * v[m]))
     order = sorted(vals, key=lambda k: -vals[k])
     rank_by_year[y] = {k: i + 1 for i, k in enumerate(order)}
@@ -88,7 +88,7 @@ for n, (d, c, v, raw) in stocks.items():
             name=n, failed=n.startswith("X_"), day=day, year=day.year, fall=below[i], market=nbelow[day],
             rank=rank_by_year.get(day.year, {}).get(n, 999), hit20=bool(len(hit20)), ret=ret,
             higher12=path[-1] > buy, more20=dd_before <= -0.20, full=full,
-            new_low=c[i] <= two_year_low, near_support=near, above_200w=None if ma200w is None else c[i] >= ma200w,
+            new_low=bool(c[i] <= two_year_low), near_support=near, above_200w=None if ma200w is None else bool(c[i] >= ma200w),
         ))
 
 # "Always recovered": every earlier fall of the stock was back at its old high BEFORE this day.

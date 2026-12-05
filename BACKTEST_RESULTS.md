@@ -824,3 +824,60 @@ Portfolio, Rs 50 L, a fixed slice per buy, sell at +20% or after 12 months, 0.25
 | Nifty, last 5 years | 10% | 13.2% (Nifty alone 9.8%) | -17% | 5 of 5 |
 
 Selling at +30% instead of +20% raised the cash version from 4.5% to 5.5% a year.
+
+---
+
+## 2026-12-05 · Conviction study: survivorship, 5-10 buys a year, support levels, "always recovers" (V2.24)
+
+**Verdict: no rule is both "cannot fail" and frequent. Adding collapsed companies back barely
+moves the deep-fall rule (87-96% rose 20% within a year) but brings in a -64% loss. A wider rule
+(the 100 most-traded stocks, down 30%+, Nifty 10%+ down) gave about 9 buys a year in 8 of 13 years
+with 80-93% rising 20% within a year, but its worst buy lost 69%. Support levels (earlier swing
+lows, the 2-year low, the 200-week average) and "every earlier fall came back" did not raise the
+odds in both halves.**
+
+Research only, no orders. Code: `research/2026-12-conviction/study.py`, `tiers.py`. Prices
+2012-2026 with dividends (Yahoo). Universe: today's Nifty 500 plus 23 collapsed or delisted
+companies that still have prices (RCom, Jet Airways, Future group, Yes Bank-era names, Reliance
+Infra and others; 30 of the 53 names on the hand-made list have no data left, so survivorship
+is still understated). Event: first close X% below the 1-year high, at most one per stock per 6
+months. Buy at the next close; sell at +20% or after 12 months; 0.25% costs. Size = rank by
+rupees traded in the year before (point in time). No business check (results at the time are
+not available for these years).
+
+Survivorship (fell 25%+, +20% within 12 months, 2013-19 / 2020-26):
+
+| Case | Today's members | With collapsed names | Worst trade with them |
+|---|---|---|---|
+| Nifty 15%+ down | 88% / 97% | 87% / 96% | -64% (Future Lifestyle, 2020) |
+| Nifty 10%+ down | 78% / 88% | 78% / 84% | -91% |
+| Any market | 65% / 76% | 64% / 73% | -95% |
+
+The 23 collapsed names alone: 561 falls, 60% rose 20%, average trade -1%, worst -95%.
+
+Frequency, collapsed names included (+20% within 12 months, 2013-19 / 2020-26):
+
+| Rule | Buys a year | Years with a buy (2013-2025) | +20% in 12m | Fell 20% more first | Worst trade |
+|---|---|---|---|---|---|
+| A: Nifty 15%+ down, fell 25%+ (today's rule, no business check) | 12 / 23 | 5 of 13 | 87% / 96% | 17% / 22% | -64% |
+| B: top 100, Nifty 10%+ down, fell 30%+ | 8 / 9 | 8 of 13 | 85% / 93% | 22% / 17% | -69% (Vodafone Idea 2018) |
+| C: top 100, Nifty 10%+ down, fell 25%+ | 12 / 11 | 8 of 13 | 80% / 91% | 27% / 17% | -69% |
+| D: top 100, Nifty 5%+ down, fell 30%+ | 19 / 18 | 12 of 13 | 74% / 86% | 32% / 23% | -93% (Reliance Infra 2018) |
+| Top 100, any market, fell 25%+ | 51 / 34 | 13 of 13 | 63% / 77% | 46% / 30% | -93% |
+
+Buys cluster: even rule B buys in only about 2 months a year, many stocks at once. Rule D's
+weak years were 2018 (41% rose 20%, average trade -13%) and 2022 (62%).
+
+Support at the moment of the fall (fell 25%+, +20% within 12 months, 2013-19 / 2020-26):
+
+| Case | Yes | No |
+|---|---|---|
+| Within 5% above an earlier 2-year swing low | 58% / 68% | 70% / 77% |
+| Making a new 2-year low | 78% / 67% | 63% / 73% |
+| Above the 200-week average | 51% / 69% | 63% / 74% |
+| Inside market falls: new 2-year low | 100% / 62% (21 / 21 buys) | 76% / 85% |
+
+Sitting just above an old low was slightly worse, not better; the other splits flip between
+halves. "Every earlier fall got back to its old high" (2+ earlier falls, point in time): 68% /
+84% against 61% / 75% for the rest in any market, and 70-89% against 77-88% inside market falls
+on small samples (10-33 buys): no reliable edge.

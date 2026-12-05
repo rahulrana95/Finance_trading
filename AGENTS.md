@@ -126,3 +126,13 @@ If a limit is hit, the only allowed actions are **closing positions** and **logg
 - Always state the risk next to the return (e.g. "+0.6% this week, worst open position −0.3%").
 - Critical alerts (stop hit, limit breach, ledger mismatch, kill switch) go to the owner
   immediately.
+
+## 10. Steady v2 stock app 🔒
+
+- v2 may track and **paper trade** NSE shares (cash, delivery only) from the Nifty 500.
+  No F&O, no short selling, no intraday. Section 1 limits apply to the options strategy only.
+- Paper trades: limit price or last close, all costs included, logged append-only.
+- Live trades: the app only **records** trades the owner placed at the broker (a journal).
+  It sends no orders. Connecting a broker for orders needs a later owner decision after
+  at least 8 weeks of paper results.
+- Paper limits: ₹20 L paper capital, at most 5% per stock, at most 2 stocks per industry.

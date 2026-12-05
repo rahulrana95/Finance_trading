@@ -160,6 +160,16 @@ describe('drawdown reversion', () => {
     await openSignedIn('/algos/drawdown-reversion?tab=how')
     expect(await screen.findByRole('heading', { name: 'How it works' })).toBeInTheDocument()
   })
+  it('offers the Index filter once the lists load, and leaves it out if they fail', async () => {
+    await openSignedIn('/algos/drawdown-reversion')
+    expect(await screen.findByLabelText('Index')).toBeInTheDocument()
+  })
+  it('works without the index lists', async () => {
+    vi.spyOn(api, 'getIndices').mockRejectedValue(new Error('NSE is down'))
+    await openSignedIn('/algos/drawdown-reversion')
+    expect(await screen.findByLabelText('Verdict')).toBeInTheDocument()
+    expect(screen.queryByLabelText('Index')).toBeNull()
+  })
   it('scans again on demand', async () => {
     const user = await openSignedIn('/algos/drawdown-reversion')
     const start = vi.spyOn(api, 'startScreen')

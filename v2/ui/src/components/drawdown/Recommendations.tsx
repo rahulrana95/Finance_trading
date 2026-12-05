@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import type { Screen, Size } from '../../api/types'
+import type { IndexList, Screen, Size } from '../../api/types'
 import { FALL_CEILING, FALL_FLOOR, FALL_PRESETS, FIRST_ROWS, SCORE_NOTE, SIZE_LABEL, VERDICT_LABEL, type Verdict } from '../../constants'
 import { crores, price, rupees, shares } from '../../lib/format'
 import { demergerNote } from '../../lib/screen'
@@ -24,7 +24,7 @@ const COLUMNS: [SortKey | null, string][] = [
 const ARROW = { asc: '▲', desc: '▼' } as const
 const START_SORT: SortRule[] = [{ key: 'best', dir: 'desc' }, { key: 'score', dir: 'desc' }, { key: 'below', dir: 'desc' }]
 
-function Row({ screen, item, open, onToggle }: { screen: Screen; item: Ranked; open: boolean; onToggle: () => void }) {
+function Row({ screen, item, open, onToggle, indexNames }: { screen: Screen; item: Ranked; open: boolean; onToggle: () => void; indexNames: string[] }) {
   const { row, verdict, score } = item
   const note = demergerNote(row)
   return (
@@ -40,21 +40,27 @@ function Row({ screen, item, open, onToggle }: { screen: Screen; item: Ranked; o
         <span className="small">{reasonsOf(screen, row).join(' · ')}{note && <span className="loss block">{note}</span>}</span>
         <span className="chev" aria-hidden="true">{open ? '⌄' : '›'}</span>
       </button>
-      {open && <StockPanel screen={screen} row={row} verdict={verdict} score={score} />}
+      {open && <StockPanel screen={screen} row={row} verdict={verdict} score={score} indexNames={indexNames} />}
     </li>
   )
 }
 
-const START: Filters = { verdict: 'all', minFall: FALL_FLOOR, maxFall: FALL_CEILING, steadyOnly: false, industry: '', size: '', search: '' }
+const START: Filters = { index: '', verdict: 'all', minFall: FALL_FLOOR, maxFall: FALL_CEILING, steadyOnly: false, industry: '', size: '', search: '' }
 
 /** Every fallen stock with a verdict, a score and the reasons; press a row to open it. */
-export function Recommendations({ screen }: { screen: Screen }) {
+export function Recommendations({ screen, indices = [] }: { screen: Screen; indices?: IndexList[] }) {
   const [filters, setFilters] = useState<Filters>(START)
   const [rules, setRules] = useState<SortRule[]>(START_SORT)
   const [openSymbol, setOpenSymbol] = useState<string>()
   const [showAll, setShowAll] = useState(false)
   const ranked = useMemo(() => rank(screen), [screen])
-  const shown = useMemo(() => sortByRules(filterRanked(ranked, filters), rules), [ranked, filters, rules])
+  const members = useMemo(() => new Set(indices.find((i) => i.name === filters.index)?.members.map((m) => m.symbol)), [indices, filters.index])
+  const inIndex = useMemo(() => {
+    const by = new Map<string, string[]>()
+    for (const i of indices) for (const m of i.members) by.set(m.symbol, [...(by.get(m.symbol) ?? []), i.name])
+    return by
+  }, [indices])
+  const shown = useMemo(() => sortByRules(filterRanked(ranked, filters, members), rules), [ranked, filters, members, rules])
   const industries = useMemo(() => [...new Set(screen.rows.map((r) => r.industry))].sort(), [screen.rows])
   const set = (patch: Partial<Filters>) => setFilters((f) => ({ ...f, ...patch }))
   const flip = (r: SortRule): SortRule => ({ key: r.key, dir: r.dir === 'asc' ? 'desc' : 'asc' })
@@ -101,6 +107,18 @@ export function Recommendations({ screen }: { screen: Screen }) {
             {SIZES.map((z) => <option key={z} value={z}>{SIZE_LABEL[z]} cap</option>)}
           </select>
         </label>
+        {indices.length > 0 && (
+          <label>Index
+            <select value={filters.index} onChange={(e) => set({ index: e.target.value })}>
+              <option value="">All indices</option>
+              {[...new Set(indices.map((i) => i.group))].map((g) => (
+                <optgroup key={g} label={g}>
+                  {indices.filter((i) => i.group === g).map((i) => <option key={i.name} value={i.name}>{i.name} ({i.members.length})</option>)}
+                </optgroup>
+              ))}
+            </select>
+          </label>
+        )}
         <label>Industry
           <select value={filters.industry} onChange={(e) => set({ industry: e.target.value })}>
             <option value="">All industries</option>
@@ -161,7 +179,7 @@ export function Recommendations({ screen }: { screen: Screen }) {
           </div>
           <ul className="rec-list" aria-label="Recommendations">
             {page.map((item) => (
-              <Row key={item.row.symbol} screen={screen} item={item} open={openSymbol === item.row.symbol} onToggle={() => setOpenSymbol(openSymbol === item.row.symbol ? undefined : item.row.symbol)} />
+              <Row key={item.row.symbol} screen={screen} item={item} indexNames={inIndex.get(item.row.symbol) ?? []} open={openSymbol === item.row.symbol} onToggle={() => setOpenSymbol(openSymbol === item.row.symbol ? undefined : item.row.symbol)} />
             ))}
           </ul>
           {shown.length > FIRST_ROWS && (

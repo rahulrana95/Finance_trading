@@ -100,3 +100,21 @@ class Screen:
 class StoredPrices:
     closes: tuple[Close, ...]
     fetched_at: datetime
+
+
+@dataclass(frozen=True)
+class IndexMember:
+    symbol: str
+    company: str
+    industry: str
+    isin: str
+
+
+@dataclass(frozen=True)
+class IndexList:
+    """One NSE index and its members, as published on `fetched_at`."""
+
+    name: str
+    group: str
+    members: tuple[IndexMember, ...]
+    fetched_at: datetime

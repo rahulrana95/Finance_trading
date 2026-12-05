@@ -1,7 +1,7 @@
 // Sample answers so the interface works without the server (local development and tests).
 import { ApiError, type Api, type Session } from '../types'
 import { MOCK_DELAY_MS } from '../../constants'
-import { DEMO_EMAIL, DEMO_PASSWORD, MOCK_DAILY_NIFTY, MOCK_DAILY_STOCK, MOCK_NOW, MOCK_SCREEN } from './data'
+import { DEMO_EMAIL, DEMO_PASSWORD, MOCK_DAILY_NIFTY, MOCK_DAILY_STOCK, MOCK_INDICES, MOCK_NOW, MOCK_SCREEN } from './data'
 
 const clone = <T>(x: T): T => structuredClone(x)
 const MAX_SIGN_IN_TRIES = 5
@@ -40,5 +40,6 @@ export function createMockApi({ delayMs = MOCK_DELAY_MS, now = () => new Date(MO
       const closes = symbol === '^NSEI' ? MOCK_DAILY_NIFTY : MOCK_DAILY_STOCK
       return wait(closes.filter((p) => (!start || p.day >= start) && (!end || p.day <= end)))
     },
+    getIndices: () => wait(MOCK_INDICES),
   }
 }

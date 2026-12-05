@@ -10,6 +10,7 @@ describe('composeApi', () => {
     const api = composeApi(mock, true)
     expect(api.getScreen).toBe(liveScreen.getScreen)
     expect(api.startScreen).toBe(liveScreen.startScreen)
+    expect(api.getIndices).toBe(liveScreen.getIndices)
     expect(api.getPrices).toBe(liveScreen.getPrices)
     expect(api.signIn).toBe(mock.signIn)
   })

@@ -106,10 +106,13 @@ export interface Filters {
   steadyOnly: boolean
   industry: string
   size: Size
+  /** Only members of this NSE index; '' for any. */
+  index: string
   search: string
 }
 
-export function filterRanked(items: Ranked[], f: Filters): Ranked[] {
+/** `members` is the member list of the chosen index (empty when none is chosen or it is unknown). */
+export function filterRanked(items: Ranked[], f: Filters, members: ReadonlySet<string> = new Set()): Ranked[] {
   const words = f.search.trim().toLowerCase()
   return items.filter(
     ({ row, verdict }) =>
@@ -119,6 +122,7 @@ export function filterRanked(items: Ranked[], f: Filters): Ranked[] {
       (!f.steadyOnly || row.quality.passes) &&
       (!f.industry || row.industry === f.industry) &&
       (!f.size || row.size === f.size) &&
+      (!f.index || members.has(row.symbol)) &&
       (!words || `${row.name} ${row.symbol}`.toLowerCase().includes(words)),
   )
 }

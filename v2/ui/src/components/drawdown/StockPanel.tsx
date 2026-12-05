@@ -18,7 +18,7 @@ const MARKET_WORDS = { deep: 'in a deep market fall', down: 'while the market wa
 const pctOf = (value: number | undefined): string => (value === undefined ? '–' : `${value.toFixed(0)}%`)
 
 /** Everything about one stock, opened below its row: chart, odds, plan, evidence and history. */
-export function StockPanel({ screen, row, verdict, score }: { screen: Screen; row: ScreenRow; verdict: Verdict; score: Score }) {
+export function StockPanel({ screen, row, verdict, score, indexNames = [] }: { screen: Screen; row: ScreenRow; verdict: Verdict; score: Score; indexNames?: string[] }) {
   const prices = useAsync(() => Promise.all([api.getPrices(row.symbol), api.getPrices(MARKET_SYMBOL)]), [row.symbol])
   const odds = rowOdds(screen, row)
   const [stock, nifty] = prices.data ?? [[], []]
@@ -26,6 +26,9 @@ export function StockPanel({ screen, row, verdict, score }: { screen: Screen; ro
   const group = row.quality.passes ? 'steady businesses' : 'all stocks'
   return (
     <div className="panel" aria-label={`Details for ${row.name}`}>
+      <p className="index-tags small" aria-label="NSE indices">
+        {indexNames.length ? indexNames.map((n) => <span key={n} className="tag">{n}</span>) : <span className="muted">Not in any of the NSE indices tracked</span>}
+      </p>
       <State loading={prices.loading} error={prices.error}>
         <StockChart name={row.name} stock={stock} nifty={nifty} levels={levels} />
         <BounceBox row={row} odds={odds} levels={levels} turn={turnOf(stock)} />

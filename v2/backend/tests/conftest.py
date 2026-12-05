@@ -10,7 +10,7 @@ from pydantic import SecretStr
 
 from steady.config import Settings
 from steady.main import create_app
-from tests.support import FakeFundamentals, FakePrices, closes, results
+from tests.support import FakeFundamentals, FakeIndices, FakePrices, closes, results
 
 FIXED_NOW = datetime(2026, 11, 17, 10, 0, tzinfo=UTC)
 TEST_VERSION = "1.2.3"
@@ -36,12 +36,13 @@ def static_dir(tmp_path: Path) -> Path:
 def make_client() -> Iterator[ClientFactory]:
     clients: list[TestClient] = []
 
-    def make(
+    def make(  # noqa: PLR0913, PLR0917 - one switch per fake
         static: Path | None,
         prices: FakePrices | None = None,
         scheduler: bool = False,
         database_url: str | None = None,
         fundamentals: FakeFundamentals | None = None,
+        indices: FakeIndices | None = None,
     ) -> TestClient:
         settings = Settings(
             static_dir=static,
@@ -57,6 +58,7 @@ def make_client() -> Iterator[ClientFactory]:
                     clock=lambda: FIXED_NOW,
                     prices=source,
                     fundamentals=fundamentals or FakeFundamentals(default=results()),
+                    indices=indices or FakeIndices(),
                 )
             )
         )

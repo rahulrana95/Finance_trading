@@ -6,6 +6,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 
 from steady.adapters.memory import MemoryStore
+from steady.adapters.nse_indices import NseIndices
 from steady.adapters.seed import load_universe
 from steady.adapters.yahoo import YahooPriceSource, new_client
 from steady.adapters.yahoo_fundamentals import YahooFundamentals
@@ -17,9 +18,10 @@ from steady.db.engine import make_engine
 from steady.db.migrate import upgrade
 from steady.db.store import SqlStore
 from steady.middleware import add_middleware
-from steady.ports import FundamentalsSource, PriceSource, Store
+from steady.ports import FundamentalsSource, IndexSource, PriceSource, Store
 from steady.scheduler import build_scheduler
 from steady.services.cache import CachedFundamentals, CachedPrices
+from steady.services.indices import IndexService
 from steady.services.screener import ScreenerService, ScreenInputs
 from steady.web.spa import mount_interface
 
@@ -37,6 +39,7 @@ def create_app(
     clock: Clock = utc_now,
     prices: PriceSource | None = None,
     fundamentals: FundamentalsSource | None = None,
+    indices: IndexSource | None = None,
 ) -> FastAPI:
     source = prices or YahooPriceSource(new_client(), clock)
     store = make_store(settings)
@@ -47,6 +50,7 @@ def create_app(
         CachedFundamentals(results, store, clock),
     )
     screener = ScreenerService(inputs, store, clock)
+    index_service = IndexService(indices or NseIndices(new_client()), store, clock)
 
     @asynccontextmanager
     async def lifespan(_: FastAPI) -> AsyncIterator[None]:
@@ -68,7 +72,7 @@ def create_app(
     )
     app.state.store, app.state.screener = store, screener
     add_middleware(app)
-    app.include_router(api_router(settings, clock, screener))
+    app.include_router(api_router(settings, clock, screener, index_service))
     mount_interface(app, settings.static_dir)  # last: it answers every remaining address
     return app
 

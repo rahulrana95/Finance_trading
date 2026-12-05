@@ -249,3 +249,17 @@ class ScreenStateOut(CamelModel):
     running: bool
     error: str | None
     screen: ScreenOut | None
+
+
+class MemberOut(CamelModel):
+    symbol: str
+    company: str
+    industry: str
+    isin: str
+
+
+class IndexOut(CamelModel):
+    name: str
+    group: str
+    fetched_at: datetime
+    members: list[MemberOut]

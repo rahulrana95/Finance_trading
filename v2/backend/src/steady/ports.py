@@ -4,7 +4,7 @@ from datetime import date, datetime
 from typing import Protocol
 
 from steady.core.quality import Financials
-from steady.domain import Close, Screen, StoredPrices
+from steady.domain import Close, IndexList, IndexMember, Screen, StoredPrices
 
 
 class PriceSourceError(Exception):
@@ -33,6 +33,16 @@ class FundamentalsSource(Protocol):
         ...
 
 
+class IndexSourceError(Exception):
+    """The source could not give the member list of an index."""
+
+
+class IndexSource(Protocol):
+    def members(self, key: str) -> list[IndexMember]:
+        """The current members of one index (by its file key). Raises IndexSourceError."""
+        ...
+
+
 class Store(Protocol):
     """Where screens, saved prices and annual results are kept."""
 
@@ -44,4 +54,6 @@ class Store(Protocol):
     def save_financials(
         self, symbol: str, financials: Financials, fetched_at: datetime
     ) -> None: ...
+    def stored_indices(self) -> list[IndexList]: ...
+    def save_index(self, index: IndexList) -> None: ...
     def close(self) -> None: ...

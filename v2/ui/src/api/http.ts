@@ -1,6 +1,6 @@
-import { DEFAULT_ERROR, POLL_MS, PRICES_URL, SCREEN_POLL_TRIES, SCAN_URL } from '../constants'
+import { DEFAULT_ERROR, INDICES_URL, POLL_MS, PRICES_URL, SCREEN_POLL_TRIES, SCAN_URL } from '../constants'
 import { sleep as realSleep, type Sleep } from '../lib/sleep'
-import { ApiError, type Api, type DayClose, type ScreenState } from './types'
+import { ApiError, type Api, type DayClose, type IndexList, type ScreenState } from './types'
 
 /** Send a request and read the JSON answer; failures become ApiError with the server's reason. */
 async function request<T>(url: string, init: RequestInit): Promise<T> {
@@ -43,7 +43,8 @@ export function datesQuery(start?: string, end?: string): string {
   return query ? `?${query}` : ''
 }
 
-export const liveScreen: Pick<Api, 'getScreen' | 'startScreen' | 'getPrices'> = {
+export const liveScreen: Pick<Api, 'getScreen' | 'startScreen' | 'getPrices' | 'getIndices'> = {
+  getIndices: () => getJson<IndexList[]>(INDICES_URL),
   getScreen: latestScreen,
   getPrices: (symbol, start, end) => getJson<DayClose[]>(`${PRICES_URL}/${encodeURIComponent(symbol)}${datesQuery(start, end)}`),
   startScreen: async () => {

@@ -253,3 +253,7 @@ select { appearance: none; -webkit-appearance: none; padding-right: 36px; max-wi
 .dist { color: var(--ink-2); font-variant-numeric: tabular-nums; }
 .level-support { stroke: #2f8f5b; stroke-width: 1.2; stroke-dasharray: 6 4; } .level-resist { stroke: #c0502a; stroke-width: 1.2; stroke-dasharray: 6 4; }
 .sw-support { background: #2f8f5b; height: 2px; } .sw-resist { background: #c0502a; height: 2px; }
+
+/* NSE index tags on a stock */
+.index-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; }
+.tag { padding: 2px 9px; border-radius: 999px; background: var(--bg); border: 1px solid var(--border); color: var(--ink-2); font-size: 12px; }

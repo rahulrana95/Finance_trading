@@ -105,6 +105,7 @@ def test_only_these_routes_are_published(make_client: ClientFactory):
         "/api/algos/drawdown-reversion/latest",
         "/api/algos/drawdown-reversion",
         "/api/prices/{symbol}",
+        "/api/indices",
     ]
 
 
@@ -129,3 +130,21 @@ def test_with_the_scheduler_on_a_scan_runs_at_start(make_client: ClientFactory):
 def test_without_the_scheduler_nothing_runs_by_itself(make_client: ClientFactory):
     with make_client(None) as client:
         assert client.get("/api/algos/drawdown-reversion/latest").json()["screen"] is None
+
+
+def test_index_lists_with_members(make_client: ClientFactory):
+    body = make_client(None).get("/api/indices").json()
+    assert [i["name"] for i in body][:2] == ["Nifty 50", "Nifty Next 50"]
+    assert body[0] == {
+        "name": "Nifty 50",
+        "group": "Broad",
+        "fetchedAt": "2026-11-17T10:00:00Z",
+        "members": [
+            {
+                "symbol": "TITAN",
+                "company": "Titan Company Ltd.",
+                "industry": "Consumer Durables",
+                "isin": "INE280A01028",
+            }
+        ],
+    }

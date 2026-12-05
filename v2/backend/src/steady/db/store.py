@@ -10,13 +10,15 @@ from steady.core.quality import Financials
 from steady.db.codec import (
     closes_values,
     financials_values,
+    members_values,
     screen_values,
     to_financials,
+    to_index,
     to_prices,
     to_screen,
 )
-from steady.db.models import FundamentalsRecord, PriceHistory, ScreenRecord
-from steady.domain import Screen, StoredPrices
+from steady.db.models import FundamentalsRecord, IndexRecord, PriceHistory, ScreenRecord
+from steady.domain import IndexList, Screen, StoredPrices
 
 
 class SqlStore:
@@ -60,6 +62,22 @@ class SqlStore:
             session.merge(
                 FundamentalsRecord(
                     symbol=symbol, fetched_at=fetched_at, body=financials_values(financials)
+                )
+            )
+
+    def stored_indices(self) -> list[IndexList]:
+        with Session(self._engine) as session:
+            rows = session.scalars(select(IndexRecord)).all()
+            return [to_index(r.name, r.group_name, r.fetched_at, r.members) for r in rows]
+
+    def save_index(self, index: IndexList) -> None:
+        with Session(self._engine) as session, session.begin():
+            session.merge(
+                IndexRecord(
+                    name=index.name,
+                    group_name=index.group,
+                    fetched_at=index.fetched_at,
+                    members=members_values(index),
                 )
             )
 

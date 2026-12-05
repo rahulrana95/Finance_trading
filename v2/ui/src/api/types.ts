@@ -152,6 +152,20 @@ export interface Session {
   email: string
 }
 
+/** One NSE index and its members (official list from the NSE archive). */
+export interface IndexMember {
+  symbol: string
+  company: string
+  industry: string
+  isin: string
+}
+export interface IndexList {
+  name: string
+  group: string
+  fetchedAt: string
+  members: IndexMember[]
+}
+
 export class ApiError extends Error {
   constructor(
     message: string,
@@ -166,4 +180,5 @@ export interface Api {
   getScreen(): Promise<ScreenState>
   startScreen(): Promise<ScreenState>
   getPrices(symbol: string, start?: string, end?: string): Promise<DayClose[]>
+  getIndices(): Promise<IndexList[]>
 }

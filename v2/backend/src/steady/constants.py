@@ -137,3 +137,38 @@ CAUSE_SECTOR, CAUSE_EARNINGS, CAUSE_SHOCK, CAUSE_VALUATION = (
     "shock",
     "valuation",
 )
+
+# NSE index member lists (official files on the NSE archive, refreshed weekly)
+NSE_INDEX_URL = "https://nsearchives.nseindia.com/content/indices/ind_{}list.csv"
+INDEX_MAX_AGE_DAYS = 7
+INDEXES_PATH = "/indices"
+INDEX_FILES: tuple[tuple[str, str, str], ...] = (  # name, file key, group
+    ("Nifty 50", "nifty50", "Broad"),
+    ("Nifty Next 50", "niftynext50", "Broad"),
+    ("Nifty 100", "nifty100", "Broad"),
+    ("Nifty 200", "nifty200", "Broad"),
+    ("Nifty 500", "nifty500", "Broad"),
+    ("Nifty Midcap 100", "niftymidcap100", "Size"),
+    ("Nifty Midcap 150", "niftymidcap150", "Size"),
+    ("Nifty Smallcap 100", "niftysmallcap100", "Size"),
+    ("Nifty Smallcap 250", "niftysmallcap250", "Size"),
+    ("Nifty Bank", "niftybank", "Sector"),
+    ("Nifty Financial Services", "niftyfinance", "Sector"),
+    ("Nifty IT", "niftyit", "Sector"),
+    ("Nifty Pharma", "niftypharma", "Sector"),
+    ("Nifty Healthcare", "niftyhealthcare", "Sector"),
+    ("Nifty Auto", "niftyauto", "Sector"),
+    ("Nifty FMCG", "niftyfmcg", "Sector"),
+    ("Nifty Metal", "niftymetal", "Sector"),
+    ("Nifty Realty", "niftyrealty", "Sector"),
+    ("Nifty Energy", "niftyenergy", "Sector"),
+    ("Nifty Oil & Gas", "niftyoilgas", "Sector"),
+    ("Nifty Media", "niftymedia", "Sector"),
+    ("Nifty Consumer Durables", "niftyconsumerdurables", "Sector"),
+    ("Nifty PSU Bank", "niftypsubank", "Theme"),
+    ("Nifty PSE", "niftypse", "Theme"),
+    ("Nifty CPSE", "niftycpse", "Theme"),
+    ("Nifty Infrastructure", "niftyinfra", "Theme"),
+    ("Nifty Commodities", "niftycommodities", "Theme"),
+    ("Nifty MNC", "niftymnc", "Theme"),
+)

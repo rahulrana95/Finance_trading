@@ -1,5 +1,5 @@
 // Sample data for the interface when it runs without the server.
-import type { Cause, Evidence, FallWhy, MarketPoint, MarketState, Odds, Quality, Recovery, Screen, Signal } from '../types'
+import type { Cause, Evidence, FallWhy, IndexList, MarketPoint, MarketState, Odds, Quality, Recovery, Screen, Signal } from '../types'
 
 export const DEMO_EMAIL = 'demo@steady.app'
 export const DEMO_PASSWORD = 'paper-trading'
@@ -85,3 +85,18 @@ export const MOCK_DAILY_STOCK = MOCK_MARKET.map((p, i) => ({
   close: Math.round((100 + (p.close / 100 - 100) * 1.5 + 6 * Math.sin(i / 3)) * (i >= 150 ? 0.7 : 1) * 100) / 100,
   volume: 1e6 * (1 + (i % 7) / 10) * (i >= 155 ? 2 : 1),
 }))
+
+const member = (symbol: string, company: string, industry: string) => ({ symbol, company, industry, isin: `INE${symbol.slice(0, 6).padEnd(6, '0')}01` })
+const KPIT = member('KPITTECH', 'KPIT Technologies Ltd.', 'Information Technology')
+const PI = member('PIIND', 'PI Industries Ltd.', 'Chemicals')
+const VEDANTA = member('VEDL', 'Vedanta Ltd.', 'Metals & Mining')
+const NESTLE = member('NESTLEIND', 'Nestle India Ltd.', 'Fast Moving Consumer Goods')
+const SWIG = member('SWIGGY', 'Swiggy Ltd.', 'Consumer Services')
+/** Sample NSE index lists. */
+export const MOCK_INDICES: IndexList[] = [
+  { name: 'Nifty 50', group: 'Broad', fetchedAt: MOCK_NOW, members: [NESTLE] },
+  { name: 'Nifty 100', group: 'Broad', fetchedAt: MOCK_NOW, members: [NESTLE, VEDANTA, SWIG] },
+  { name: 'Nifty Midcap 150', group: 'Size', fetchedAt: MOCK_NOW, members: [KPIT, PI] },
+  { name: 'Nifty IT', group: 'Sector', fetchedAt: MOCK_NOW, members: [KPIT] },
+  { name: 'Nifty Metal', group: 'Sector', fetchedAt: MOCK_NOW, members: [VEDANTA] },
+]

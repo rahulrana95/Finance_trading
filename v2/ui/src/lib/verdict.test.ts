@@ -47,9 +47,12 @@ describe('sorting and filtering', () => {
     expect(sortByRules(tied, [{ key: 'score', dir: 'asc' }]).map((i) => i.row.symbol)).toEqual(['A', 'B', 'D', 'C'])
   })
   it('filters by symbol words as well as names', () => {
-    expect(filterRanked(rank(MOCK_SCREEN), { verdict: 'all', minFall: 20, maxFall: 100, steadyOnly: false, industry: '', size: '', search: 'vedl' })).toHaveLength(1)
-    expect(filterRanked(rank(MOCK_SCREEN), { verdict: 'all', minFall: 20, maxFall: 100, steadyOnly: false, industry: '', size: 'mid', search: '' }).map((i) => i.row.symbol)).toEqual(['KPITTECH', 'PIIND'])
-    expect(filterRanked(rank(MOCK_SCREEN), { verdict: 'all', minFall: 56, maxFall: 59, steadyOnly: false, industry: '', size: '', search: '' }).map((i) => i.row.symbol)).toEqual(['KPITTECH', 'SWIGGY'])
+    expect(filterRanked(rank(MOCK_SCREEN), { verdict: 'all', minFall: 20, maxFall: 100, steadyOnly: false, industry: '', size: '', index: '', search: 'vedl' })).toHaveLength(1)
+    expect(filterRanked(rank(MOCK_SCREEN), { verdict: 'all', minFall: 20, maxFall: 100, steadyOnly: false, industry: '', size: 'mid', index: '', search: '' }).map((i) => i.row.symbol)).toEqual(['KPITTECH', 'PIIND'])
+    const all = { verdict: 'all' as const, minFall: 20, maxFall: 100, steadyOnly: false, industry: '', size: '' as const, search: '' }
+    expect(filterRanked(rank(MOCK_SCREEN), { ...all, index: 'Nifty IT' }, new Set(['KPITTECH'])).map((i) => i.row.symbol)).toEqual(['KPITTECH'])
+    expect(filterRanked(rank(MOCK_SCREEN), { ...all, index: 'Nifty IT' })).toEqual([])
+    expect(filterRanked(rank(MOCK_SCREEN), { verdict: 'all', minFall: 56, maxFall: 59, steadyOnly: false, industry: '', size: '', index: '', search: '' }).map((i) => i.row.symbol)).toEqual(['KPITTECH', 'SWIGGY'])
   })
   it('builds a basket of at most ten Buys, two per industry', () => {
     const many = Array.from({ length: 14 }, (_, i) => item({ symbol: `S${i}`, industry: `I${Math.floor(i / 3)}` }, 99 - i))

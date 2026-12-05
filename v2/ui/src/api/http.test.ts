@@ -88,6 +88,12 @@ describe('prices for charts', () => {
     await liveScreen.getPrices('M&M', '2020-01-01', '2020-02-01')
     expect(fetchMock.mock.calls[0]![0]).toBe('/api/prices/M%26M?start=2020-01-01&end=2020-02-01')
   })
+  it('asks the server for the NSE index lists', async () => {
+    const fetchMock = reply(true, 200, [])
+    vi.stubGlobal('fetch', fetchMock)
+    expect(await liveScreen.getIndices()).toEqual([])
+    expect(fetchMock.mock.calls[0]![0]).toBe('/api/indices')
+  })
 })
 
 describe('waitUntil with a pause', () => {

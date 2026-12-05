@@ -15,6 +15,8 @@ from steady.db.store import SqlStore
 from steady.domain import (
     Close,
     Evidence,
+    IndexList,
+    IndexMember,
     MarketPoint,
     Screen,
     ScreenRow,
@@ -145,3 +147,19 @@ def test_prices_and_results_saved_by_an_older_version_are_fetched_again():
     assert store.stored_prices("OLD") is None
     assert store.stored_financials("OLD") is None
     store.close()
+
+
+def test_index_lists_are_saved_and_replaced(make):
+    store = make()
+    assert store.stored_indices() == []
+    first = IndexList(
+        "Nifty IT", "Sector", (IndexMember("INFY", "Infosys Ltd.", "IT", "INE009A01021"),), NOW
+    )
+    store.save_index(first)
+    later = IndexList("Nifty IT", "Sector", (), NOW + timedelta(days=7))
+    store.save_index(later)
+    store.save_index(IndexList("Nifty 50", "Broad", first.members, NOW))
+    assert sorted(store.stored_indices(), key=lambda i: i.name) == [
+        IndexList("Nifty 50", "Broad", first.members, NOW),
+        later,
+    ]

@@ -3,8 +3,8 @@
 from datetime import date, timedelta
 
 from steady.core.quality import Financials
-from steady.domain import Close
-from steady.ports import FundamentalsError, PriceSourceError
+from steady.domain import Close, IndexMember
+from steady.ports import FundamentalsError, IndexSourceError, PriceSourceError
 
 
 def closes(prices: list[float], end: date = date(2026, 11, 17)) -> list[Close]:
@@ -66,3 +66,20 @@ def results(
     """Four years of steady growth unless told otherwise."""
     years = tuple(str(2023 + i) for i in range(len(revenue)))
     return Financials(years, revenue, profit, cash_flow, debt, equity)
+
+
+class FakeIndices:
+    """Fixed index members by file key. A key mapped to None fails; others get a single member."""
+
+    def __init__(self, data: dict[str, list[IndexMember] | None] | None = None) -> None:
+        self.calls: list[str] = []
+        self._data = data or {}
+
+    def members(self, key: str) -> list[IndexMember]:
+        self.calls.append(key)
+        answer = self._data.get(
+            key, [IndexMember("TITAN", "Titan Company Ltd.", "Consumer Durables", "INE280A01028")]
+        )
+        if answer is None:
+            raise IndexSourceError(f"no list for {key}")
+        return answer

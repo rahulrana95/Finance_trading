@@ -2,7 +2,7 @@ import { fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { api, resetMockApi } from '../../api'
-import { MOCK_DAILY_NIFTY, MOCK_DAILY_STOCK, MOCK_SCREEN, recovery } from '../../api/mock/data'
+import { MOCK_DAILY_NIFTY, MOCK_DAILY_STOCK, MOCK_INDICES, MOCK_SCREEN, recovery } from '../../api/mock/data'
 import type { DayClose, ScreenRow } from '../../api/types'
 import { addDays } from '../../lib/signals'
 import { NiftyMove } from './NiftyMove'
@@ -150,6 +150,28 @@ describe('WhyBox', () => {
     expect(box).toHaveTextContent('Nifty over the same days: not known.')
     expect(box).toHaveTextContent('No quarterly results available.')
     expect(box).not.toHaveTextContent('Biggest one-day drops')
+  })
+})
+
+describe('Recommendations by NSE index', () => {
+  it('filters by index, groups the choices, and shows a stock\'s indices when opened', async () => {
+    const user = userEvent.setup()
+    render(<Recommendations screen={MOCK_SCREEN} indices={MOCK_INDICES} />)
+    const pick = screen.getByLabelText('Index')
+    expect(within(pick).getByRole('group', { name: 'Sector' })).toBeInTheDocument()
+    expect(within(pick).getByRole('option', { name: 'Nifty Midcap 150 (2)' })).toBeInTheDocument()
+    await user.selectOptions(pick, 'Nifty Midcap 150')
+    const list = screen.getByRole('list', { name: 'Recommendations' })
+    expect(within(list).getAllByRole('button').map((b) => b.getAttribute('aria-label')?.split(',')[0])).toEqual(['KPIT Technologies', 'PI Industries'])
+    await user.click(within(list).getByRole('button', { name: /^KPIT Technologies/ }))
+    expect(screen.getByLabelText('NSE indices')).toHaveTextContent('Nifty Midcap 150Nifty IT')
+  })
+  it('hides the Index filter without lists, and says when a stock is in none', async () => {
+    const user = userEvent.setup()
+    render(<Recommendations screen={MOCK_SCREEN} />)
+    expect(screen.queryByLabelText('Index')).toBeNull()
+    await user.click(screen.getByRole('button', { name: /^Swiggy/ }))
+    expect(screen.getByLabelText('NSE indices')).toHaveTextContent('Not in any of the NSE indices tracked')
   })
 })
 

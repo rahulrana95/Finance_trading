@@ -53,3 +53,14 @@ class FundamentalsRecord(Base):
     symbol: Mapped[str] = mapped_column(String(32), primary_key=True)
     fetched_at: Mapped[datetime] = mapped_column(UtcDateTime)
     body: Mapped[dict[str, Any]] = mapped_column(JSON)
+
+
+class IndexRecord(Base):
+    """One NSE index and its member list."""
+
+    __tablename__ = "index_lists"
+
+    name: Mapped[str] = mapped_column(String(64), primary_key=True)
+    group_name: Mapped[str] = mapped_column(String(32))
+    fetched_at: Mapped[datetime] = mapped_column(UtcDateTime)
+    members: Mapped[list[list[str]]] = mapped_column(JSON)  # [[symbol, company, industry, isin]]

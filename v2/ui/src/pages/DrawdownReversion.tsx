@@ -35,6 +35,8 @@ function Tabs({ screen, tab, onTab }: { screen: Screen; tab: TabId; onTab: (t: T
 
 export function DrawdownReversion() {
   const { data, error, loading, reload } = useAsync(() => api.getScreen(), [])
+  // Index lists are extra: if they fail to load, the list simply has no Index filter.
+  const indexLists = useAsync(() => api.getIndices(), [])
   const [busy, setBusy] = useState(false)
   const [failure, setFailure] = useState<string>()
   const [params, setParams] = useSearchParams()
@@ -78,7 +80,7 @@ export function DrawdownReversion() {
             <TodayCall screen={screen} />
             <TrackRecord signals={screen.signals} />
             <Tabs screen={screen} tab={tab} onTab={(t) => setParams(t === 'recommendations' ? {} : { tab: t })} />
-            {tab === 'recommendations' && <Recommendations screen={screen} />}
+            {tab === 'recommendations' && <Recommendations screen={screen} indices={indexLists.data ?? []} />}
             {tab === 'basket' && <Basket screen={screen} />}
             {tab === 'chances' && <RecoveryOdds screen={screen} />}
             {tab === 'signals' && <PastSignals screen={screen} />}

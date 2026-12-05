@@ -12,6 +12,8 @@ from steady.db.models import ScreenRecord
 from steady.domain import (
     Close,
     Evidence,
+    IndexList,
+    IndexMember,
     MarketPoint,
     Screen,
     ScreenRow,
@@ -87,3 +89,11 @@ def to_financials(body: dict[str, Any]) -> Financials | None:
         return None
     tuples = {k: tuple(v) for k, v in body.items() if isinstance(v, list)}
     return Financials(**{**body, **tuples})
+
+
+def members_values(index: IndexList) -> list[list[str]]:
+    return [[m.symbol, m.company, m.industry, m.isin] for m in index.members]
+
+
+def to_index(name: str, group: str, fetched_at: datetime, members: list[list[str]]) -> IndexList:
+    return IndexList(name, group, tuple(IndexMember(*m) for m in members), fetched_at)

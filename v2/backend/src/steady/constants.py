@@ -191,3 +191,26 @@ LOGO_MAX_AGE_DAYS = 30
 LOGO_RETRY_DAYS = 7  # after a miss (no website or no icon), try again a week later
 LOGOS_PATH = "/logos"
 LOGO_CACHE_SECONDS = 7 * 24 * 3600
+
+# Options paper agent. AGENTS.md section 1 applies in full; the v1 engine (fintrade) enforces it.
+AGENT_PATH = "/agent"
+AGENT_START_DAY = "2026-12-07"  # first trading day the paper agent trades (ISO date)
+AGENT_CAPITAL_RUPEES = 100_000  # paper capital chosen by the owner; every limit is a % of it
+AGENT_HORIZON_DAYS = 45  # expiries kept per day: next week's is all the agent may trade
+AGENT_RUN_HOURS = "19,21,23"  # IST, weekdays: NSE posts the day's F&O file in the evening
+AGENT_RUN_MINUTE = 15
+AGENT_START_JOB_ID = "agent-start"
+AGENT_JOB_ID = "agent-daily"
+FILE_READY_HOUR = 18  # IST: before this, today's F&O file is not expected yet
+FILE_READY_MINUTE = 30
+AGENT_TARGET_DELTAS = ("0.08", "0.10", "0.12")
+AGENT_WIDTHS = ("50", "100")  # hedge distance in points
+AGENT_MIN_CONTRACTS = 1_000  # per leg, that day: thinner legs are not traded
+MIN_CONVICTION = 50  # placeholder until 8+ weeks of paper results calibrate it
+EXPOSURE_MARGIN_PCT = 2  # margin estimate: % of short legs' notional, plus the max loss
+RUN_EVENT = "run"
+KILL_SWITCH_EVENT = "kill_switch"
+KILL_SWITCH_PATH = "/kill-switch"
+OWNER_HEADER = "X-Steady-Admin"
+MSG_ADMIN_ONLY = "Only the owner can turn the kill switch off"
+DAILY_TIME_EXIT = "time exit: last daily run before the day before expiry"

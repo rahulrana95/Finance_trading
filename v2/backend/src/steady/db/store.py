@@ -3,22 +3,33 @@ in-memory store."""
 
 from datetime import datetime
 
+from fintrade.core.limits import HARD_LIMITS
 from sqlalchemy import Engine, select
 from sqlalchemy.orm import Session
 
 from steady.core.quality import Financials
 from steady.db.codec import (
+    bar_values,
     closes_values,
     financials_values,
     members_values,
     screen_values,
+    to_bar,
     to_financials,
     to_index,
     to_prices,
     to_screen,
 )
-from steady.db.models import FundamentalsRecord, IndexRecord, LogoRecord, PriceHistory, ScreenRecord
-from steady.domain import IndexList, Logo, Screen, StoredPrices
+from steady.db.models import (
+    AgentEventRecord,
+    FundamentalsRecord,
+    IndexRecord,
+    LogoRecord,
+    OptionDayRecord,
+    PriceHistory,
+    ScreenRecord,
+)
+from steady.domain import AgentEvent, IndexList, Logo, OptionDay, Screen, StoredPrices
 
 
 class SqlStore:
@@ -97,6 +108,40 @@ class SqlStore:
                     fetched_at=logo.fetched_at,
                 )
             )
+
+    def stored_option_days(self) -> list[OptionDay]:
+        with Session(self._engine) as session:
+            rows = session.scalars(select(OptionDayRecord).order_by(OptionDayRecord.day)).all()
+            return [
+                OptionDay(
+                    r.day,
+                    tuple(to_bar(r.day, HARD_LIMITS.underlying, v) for v in r.bars),
+                    r.holiday,
+                    r.fetched_at,
+                )
+                for r in rows
+            ]
+
+    def save_option_day(self, option_day: OptionDay) -> None:
+        with Session(self._engine) as session, session.begin():
+            session.merge(
+                OptionDayRecord(
+                    day=option_day.day,
+                    holiday=option_day.holiday,
+                    fetched_at=option_day.fetched_at,
+                    bars=[bar_values(b) for b in option_day.bars],
+                )
+            )
+
+    def agent_events(self, kind: str) -> list[AgentEvent]:
+        query = select(AgentEventRecord).where(AgentEventRecord.kind == kind)
+        with Session(self._engine) as session:
+            rows = session.scalars(query.order_by(AgentEventRecord.seq)).all()
+            return [AgentEvent(r.at, r.kind, r.body) for r in rows]
+
+    def append_agent_event(self, event: AgentEvent) -> None:
+        with Session(self._engine) as session, session.begin():
+            session.add(AgentEventRecord(at=event.at, kind=event.kind, body=event.body))
 
     def close(self) -> None:
         self._engine.dispose()

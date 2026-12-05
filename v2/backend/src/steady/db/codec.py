@@ -2,7 +2,10 @@
 
 from dataclasses import asdict
 from datetime import date, datetime
+from decimal import Decimal
 from typing import Any
+
+from fintrade.core.bars import ContractKind, DailyContractBar, OptionType
 
 from steady.constants import STORED_CLOSE_FIELDS
 from steady.core.quality import Financials, Quality
@@ -98,3 +101,43 @@ def members_values(index: IndexList) -> list[list[str | int | None]]:
 def to_index(name: str, group: str, fetched_at: datetime, members: list[list[Any]]) -> IndexList:
     """Lists saved before lot sizes existed have four fields; the lot is then None."""
     return IndexList(name, group, tuple(IndexMember(*m) for m in members), fetched_at)
+
+
+def bar_values(bar: DailyContractBar) -> list[Any]:
+    """One option bar as a short list; prices kept as text so no rupee is rounded."""
+    return [
+        bar.expiry.isoformat(),
+        str(bar.strike),
+        str(bar.option_type),
+        *(str(v) for v in (bar.open, bar.high, bar.low, bar.close, bar.settle)),
+        None if bar.last is None else str(bar.last),
+        bar.contracts_traded,
+        str(bar.turnover_rupees),
+        bar.open_interest,
+        bar.change_in_oi,
+        None if bar.underlying is None else str(bar.underlying),
+        bar.lot_size,
+    ]
+
+
+def to_bar(day: date, symbol: str, v: list[Any]) -> DailyContractBar:
+    return DailyContractBar(
+        trade_date=day,
+        symbol=symbol,
+        kind=ContractKind.OPTION,
+        expiry=date.fromisoformat(v[0]),
+        strike=Decimal(v[1]),
+        option_type=OptionType(v[2]),
+        open=Decimal(v[3]),
+        high=Decimal(v[4]),
+        low=Decimal(v[5]),
+        close=Decimal(v[6]),
+        settle=Decimal(v[7]),
+        last=None if v[8] is None else Decimal(v[8]),
+        contracts_traded=v[9],
+        turnover_rupees=Decimal(v[10]),
+        open_interest=v[11],
+        change_in_oi=v[12],
+        underlying=None if v[13] is None else Decimal(v[13]),
+        lot_size=v[14],
+    )

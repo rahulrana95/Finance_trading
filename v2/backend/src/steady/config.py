@@ -1,11 +1,19 @@
 """Service settings, read from STEADY_* environment variables."""
 
+from datetime import date
+from decimal import Decimal
 from pathlib import Path
 
 from pydantic import SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
-from steady.constants import DEFAULT_VERSION, ENV_PREFIX, INDEX_FILE
+from steady.constants import (
+    AGENT_CAPITAL_RUPEES,
+    AGENT_START_DAY,
+    DEFAULT_VERSION,
+    ENV_PREFIX,
+    INDEX_FILE,
+)
 
 
 class Settings(BaseSettings):
@@ -17,6 +25,9 @@ class Settings(BaseSettings):
     version: str = DEFAULT_VERSION
     scheduler: bool = False  # run the algo by itself during market hours
     database_url: SecretStr | None = None  # without it, runs and ideas live in memory
+    agent_capital: Decimal = Decimal(AGENT_CAPITAL_RUPEES)  # the options agent's paper capital
+    agent_start: date = date.fromisoformat(AGENT_START_DAY)
+    admin_token: SecretStr | None = None  # needed to turn the agent's kill switch off
 
     @field_validator("static_dir")
     @classmethod

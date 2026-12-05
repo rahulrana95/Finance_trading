@@ -1,9 +1,9 @@
 """In-memory store, used when no database is set. Lost on restart."""
 
-from datetime import datetime
+from datetime import date, datetime
 
 from steady.core.quality import Financials
-from steady.domain import IndexList, Logo, Screen, StoredPrices
+from steady.domain import AgentEvent, IndexList, Logo, OptionDay, Screen, StoredPrices
 
 
 class MemoryStore:
@@ -13,6 +13,8 @@ class MemoryStore:
         self._financials: dict[str, tuple[Financials, datetime]] = {}
         self._indices: dict[str, IndexList] = {}
         self._logos: dict[str, Logo] = {}
+        self._option_days: dict[date, OptionDay] = {}
+        self._events: list[AgentEvent] = []
 
     def save_screen(self, screen: Screen) -> None:
         self._screen = screen
@@ -43,6 +45,18 @@ class MemoryStore:
 
     def save_logo(self, symbol: str, logo: Logo) -> None:
         self._logos[symbol] = logo
+
+    def stored_option_days(self) -> list[OptionDay]:
+        return [self._option_days[d] for d in sorted(self._option_days)]
+
+    def save_option_day(self, option_day: OptionDay) -> None:
+        self._option_days[option_day.day] = option_day
+
+    def agent_events(self, kind: str) -> list[AgentEvent]:
+        return [e for e in self._events if e.kind == kind]
+
+    def append_agent_event(self, event: AgentEvent) -> None:
+        self._events.append(event)
 
     def close(self) -> None:
         """Nothing to release."""

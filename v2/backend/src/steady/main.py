@@ -8,11 +8,12 @@ from fastapi import FastAPI
 
 from steady.adapters.memory import MemoryStore
 from steady.adapters.nse_indices import NseIndices
+from steady.adapters.nse_options import NseOptionDays, new_nse_client
 from steady.adapters.seed import load_universe
 from steady.adapters.yahoo import YahooPriceSource, new_client
 from steady.adapters.yahoo_fundamentals import YahooFundamentals
 from steady.adapters.yahoo_logos import YahooLogos
-from steady.api import api_router
+from steady.api import Services, api_router
 from steady.clock import Clock, utc_now
 from steady.config import Settings
 from steady.constants import DOCS_PATH, OPENAPI_PATH, SERVICE_NAME
@@ -20,8 +21,16 @@ from steady.db.engine import make_engine
 from steady.db.migrate import upgrade
 from steady.db.store import SqlStore
 from steady.middleware import add_middleware
-from steady.ports import FundamentalsSource, IndexSource, LogoSource, PriceSource, Store
+from steady.ports import (
+    FundamentalsSource,
+    IndexSource,
+    LogoSource,
+    OptionDataSource,
+    PriceSource,
+    Store,
+)
 from steady.scheduler import build_scheduler
+from steady.services.agent import AgentService
 from steady.services.cache import CachedFundamentals, CachedPrices
 from steady.services.indices import IndexService
 from steady.services.logos import LogoService
@@ -45,6 +54,7 @@ class Sources:
     fundamentals: FundamentalsSource | None = None
     indices: IndexSource | None = None
     logos: LogoSource | None = None
+    options: OptionDataSource | None = None
 
 
 def create_app(settings: Settings, clock: Clock = utc_now, sources: Sources = Sources()) -> FastAPI:
@@ -59,10 +69,17 @@ def create_app(settings: Settings, clock: Clock = utc_now, sources: Sources = So
     screener = ScreenerService(inputs, store, clock)
     index_service = IndexService(sources.indices or NseIndices(new_client()), store, clock)
     logo_service = LogoService(sources.logos or YahooLogos(new_client()), store, clock)
+    agent = AgentService(
+        sources.options or NseOptionDays(new_nse_client(), clock),
+        store,
+        clock,
+        settings.agent_capital,
+        settings.agent_start,
+    )
 
     @asynccontextmanager
     async def lifespan(_: FastAPI) -> AsyncIterator[None]:
-        scheduler = build_scheduler(screener) if settings.scheduler else None
+        scheduler = build_scheduler(screener, agent) if settings.scheduler else None
         if scheduler:
             scheduler.start()
         yield
@@ -78,9 +95,11 @@ def create_app(settings: Settings, clock: Clock = utc_now, sources: Sources = So
         redoc_url=None,
         lifespan=lifespan,
     )
-    app.state.store, app.state.screener = store, screener
+    app.state.store, app.state.screener, app.state.agent = store, screener, agent
     add_middleware(app)
-    app.include_router(api_router(settings, clock, screener, index_service, logo_service))
+    app.include_router(
+        api_router(settings, clock, Services(screener, index_service, logo_service, agent))
+    )
     mount_interface(app, settings.static_dir)  # last: it answers every remaining address
     return app
 

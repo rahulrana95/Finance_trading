@@ -2,6 +2,9 @@
 
 from dataclasses import dataclass
 from datetime import date, datetime
+from typing import Any
+
+from fintrade.core.bars import DailyContractBar
 
 from steady.core.quality import Quality
 from steady.core.screen import Odds, Recovery
@@ -129,3 +132,22 @@ class Logo:
     image: bytes | None
     content_type: str
     fetched_at: datetime
+
+
+@dataclass(frozen=True)
+class OptionDay:
+    """One trading day of Nifty option prices from NSE's F&O file; empty on a holiday."""
+
+    day: date
+    bars: tuple[DailyContractBar, ...]
+    holiday: bool
+    fetched_at: datetime
+
+
+@dataclass(frozen=True)
+class AgentEvent:
+    """One append-only journal entry of the options agent: a run's snapshot or a switch change."""
+
+    at: datetime
+    kind: str
+    body: dict[str, Any]

@@ -4,7 +4,16 @@ from datetime import date, datetime
 from typing import Protocol
 
 from steady.core.quality import Financials
-from steady.domain import Close, IndexList, IndexMember, Logo, Screen, StoredPrices
+from steady.domain import (
+    AgentEvent,
+    Close,
+    IndexList,
+    IndexMember,
+    Logo,
+    OptionDay,
+    Screen,
+    StoredPrices,
+)
 
 
 class PriceSourceError(Exception):
@@ -43,6 +52,17 @@ class IndexSource(Protocol):
         ...
 
 
+class OptionDataError(Exception):
+    """NSE's F&O file could not be fetched or read."""
+
+
+class OptionDataSource(Protocol):
+    def option_day(self, day: date) -> OptionDay:
+        """Nifty option bars for `day` (holiday=True when NSE has no file). Raises
+        OptionDataError."""
+        ...
+
+
 class LogoSourceError(Exception):
     """The website or icon source could not be reached."""
 
@@ -72,4 +92,8 @@ class Store(Protocol):
     def save_index(self, index: IndexList) -> None: ...
     def stored_logo(self, symbol: str) -> Logo | None: ...
     def save_logo(self, symbol: str, logo: Logo) -> None: ...
+    def stored_option_days(self) -> list[OptionDay]: ...
+    def save_option_day(self, option_day: OptionDay) -> None: ...
+    def agent_events(self, kind: str) -> list[AgentEvent]: ...
+    def append_agent_event(self, event: AgentEvent) -> None: ...
     def close(self) -> None: ...

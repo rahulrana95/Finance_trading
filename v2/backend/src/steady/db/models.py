@@ -3,10 +3,10 @@
 The runs and ideas tables from migration 0001 are no longer used; they are left in place
 so no stored data is deleted."""
 
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from typing import Any
 
-from sqlalchemy import JSON, DateTime, Integer, LargeBinary, String
+from sqlalchemy import JSON, Boolean, Date, DateTime, Integer, LargeBinary, String
 from sqlalchemy.engine import Dialect
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 from sqlalchemy.types import TypeDecorator
@@ -76,3 +76,25 @@ class LogoRecord(Base):
     image: Mapped[bytes | None] = mapped_column(LargeBinary, nullable=True)
     content_type: Mapped[str] = mapped_column(String(64))
     fetched_at: Mapped[datetime] = mapped_column(UtcDateTime)
+
+
+class OptionDayRecord(Base):
+    """Nifty option bars for one trading day from NSE's F&O file; none on a holiday."""
+
+    __tablename__ = "option_days"
+
+    day: Mapped[date] = mapped_column(Date, primary_key=True)
+    holiday: Mapped[bool] = mapped_column(Boolean)
+    fetched_at: Mapped[datetime] = mapped_column(UtcDateTime)
+    bars: Mapped[list[list[Any]]] = mapped_column(JSON)  # codec.bar_values per contract
+
+
+class AgentEventRecord(Base):
+    """The options agent's journal. Append-only: rows are never changed or deleted."""
+
+    __tablename__ = "agent_events"
+
+    seq: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    at: Mapped[datetime] = mapped_column(UtcDateTime)
+    kind: Mapped[str] = mapped_column(String(32), index=True)
+    body: Mapped[dict[str, Any]] = mapped_column(JSON)

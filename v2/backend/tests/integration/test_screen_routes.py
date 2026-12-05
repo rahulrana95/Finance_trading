@@ -108,6 +108,8 @@ def test_only_these_routes_are_published(make_client: ClientFactory):
         "/api/prices/{symbol}",
         "/api/indices",
         "/api/logos/{symbol}",
+        "/api/agent",
+        "/api/agent/kill-switch",
     ]
 
 

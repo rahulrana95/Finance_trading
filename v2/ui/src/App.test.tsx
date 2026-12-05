@@ -110,7 +110,7 @@ describe('drawdown reversion', () => {
     await user.click(screen.getByRole('button', { name: 'Watch 1' }))
     expect(within(list).getAllByRole('button')).toHaveLength(1)
     await user.click(screen.getByRole('button', { name: 'Watch 1' }))
-    await user.selectOptions(screen.getByLabelText('Fell at least'), '40')
+    await user.click(screen.getByRole('button', { name: '40%+' }))
     await user.selectOptions(screen.getByLabelText('Business'), 'steady')
     await user.selectOptions(screen.getByLabelText('Industry'), 'Information Technology')
     expect(within(list).getAllByRole('button')).toHaveLength(1)

@@ -41,6 +41,10 @@ export const MARKET_ROW_LABEL: Record<MarketState, string> = { deep: 'Deep fall 
 export const MARKET_KIND = { deep: 'good', down: 'accent', fine: 'neutral' } as const
 export const PRICES_NOT_LIVE = 'Prices are daily closing prices from a public source, not real time.'
 export const LEVELS = [20, 25, 30, 35, 40, 50] as const
+/** The scan lists stocks down this much or more; the fall filter runs from here to 100%. */
+export const FALL_FLOOR = 20
+export const FALL_CEILING = 100
+export const FALL_PRESETS: [number, number][] = [[20, 100], [25, 100], [30, 50], [40, 100], [50, 100]]
 export const TARGETS = [5, 10, 20, 30, 40] as const
 export const HORIZONS = [1, 3, 6, 12] as const
 export const DEEP_FALL_PCT = 15

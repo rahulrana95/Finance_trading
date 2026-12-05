@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import type { Screen, Size } from '../../api/types'
-import { FIRST_ROWS, LEVELS, SCORE_NOTE, SIZE_LABEL, VERDICT_LABEL, type Verdict } from '../../constants'
+import { FALL_CEILING, FALL_FLOOR, FALL_PRESETS, FIRST_ROWS, SCORE_NOTE, SIZE_LABEL, VERDICT_LABEL, type Verdict } from '../../constants'
 import { crores, price, rupees, shares } from '../../lib/format'
 import { demergerNote } from '../../lib/screen'
 import { filterRanked, firstDir, rank, reasonsOf, sortByRules, type Filters, type Ranked, type SortKey, type SortRule } from '../../lib/verdict'
@@ -45,7 +45,7 @@ function Row({ screen, item, open, onToggle }: { screen: Screen; item: Ranked; o
   )
 }
 
-const START: Filters = { verdict: 'all', minLevel: 20, steadyOnly: false, industry: '', size: '', search: '' }
+const START: Filters = { verdict: 'all', minFall: FALL_FLOOR, maxFall: FALL_CEILING, steadyOnly: false, industry: '', size: '', search: '' }
 
 /** Every fallen stock with a verdict, a score and the reasons; press a row to open it. */
 export function Recommendations({ screen }: { screen: Screen }) {
@@ -76,11 +76,20 @@ export function Recommendations({ screen }: { screen: Screen }) {
             {VERDICTS.map((v) => <option key={v} value={v}>{VERDICT_LABEL[v]}</option>)}
           </select>
         </label>
-        <label>Fell at least
-          <select value={filters.minLevel} onChange={(e) => set({ minLevel: Number(e.target.value) })}>
-            {LEVELS.map((l) => <option key={l} value={l}>{l}%</option>)}
-          </select>
-        </label>
+        <fieldset className="fall-range">
+          <legend>Fell from 1-year high: <b>{filters.minFall}% to {filters.maxFall}%</b></legend>
+          <div className="fall-sliders">
+            <input type="range" aria-label="Fell at least (%)" min={FALL_FLOOR} max={FALL_CEILING} step={1} value={filters.minFall} onChange={(e) => set({ minFall: Math.min(Number(e.target.value), filters.maxFall) })} />
+            <input type="range" aria-label="Fell at most (%)" min={FALL_FLOOR} max={FALL_CEILING} step={1} value={filters.maxFall} onChange={(e) => set({ maxFall: Math.max(Number(e.target.value), filters.minFall) })} />
+          </div>
+          <div className="fall-presets">
+            {FALL_PRESETS.map(([lo, hi]) => (
+              <button key={`${lo}-${hi}`} type="button" className={filters.minFall === lo && filters.maxFall === hi ? 'preset on' : 'preset'} onClick={() => set({ minFall: lo, maxFall: hi })}>
+                {hi === FALL_CEILING ? `${lo}%+` : `${lo}–${hi}%`}
+              </button>
+            ))}
+          </div>
+        </fieldset>
         <label>Business
           <select value={filters.steadyOnly ? 'steady' : 'all'} onChange={(e) => set({ steadyOnly: e.target.value === 'steady' })}>
             <option value="all">All businesses</option><option value="steady">Steady, growing only</option>

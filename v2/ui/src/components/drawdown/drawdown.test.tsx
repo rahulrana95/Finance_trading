@@ -92,6 +92,29 @@ describe('WhyBox', () => {
   })
 })
 
+describe('Recommendations fall range', () => {
+  it('keeps stocks within the chosen fall, from sliders or presets, and never lets the ends cross', async () => {
+    const user = userEvent.setup()
+    render(<Recommendations screen={MOCK_SCREEN} />)
+    const names = () => within(screen.getByRole('list', { name: 'Recommendations' })).getAllByRole('button').map((b) => b.getAttribute('aria-label')?.split(',')[0])
+    const low = screen.getByLabelText('Fell at least (%)')
+    const high = screen.getByLabelText('Fell at most (%)')
+    fireEvent.change(low, { target: { value: '56' } })
+    fireEvent.change(high, { target: { value: '60' } })
+    expect(names()).toEqual(['KPIT Technologies', 'Swiggy'])
+    expect(screen.getByRole('group', { name: /Fell from 1-year high/ })).toHaveTextContent('56% to 60%')
+    fireEvent.change(low, { target: { value: '80' } })
+    expect(low).toHaveValue('60')
+    fireEvent.change(high, { target: { value: '30' } })
+    expect(high).toHaveValue('60')
+    await user.click(screen.getByRole('button', { name: '30–50%' }))
+    expect(screen.getByRole('button', { name: '30–50%' })).toHaveClass('on')
+    expect(screen.getByText('No stock matches.')).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: '20%+' }))
+    expect(names()).toHaveLength(5)
+  })
+})
+
 describe('Recommendations sorting', () => {
   const names = () => within(screen.getByRole('list', { name: 'Recommendations' })).getAllByRole('button').map((b) => b.getAttribute('aria-label')?.split(',')[0])
   it('sorts by a heading alone, reverses on a second press, and filters by size', async () => {

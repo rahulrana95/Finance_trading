@@ -100,7 +100,9 @@ export const sortRanked = (items: Ranked[], key: SortKey, dir: SortDir = firstDi
 
 export interface Filters {
   verdict: Verdict | 'all'
-  minLevel: number
+  /** Keep stocks whose fall from the 1-year high is within this range, in %. */
+  minFall: number
+  maxFall: number
   steadyOnly: boolean
   industry: string
   size: Size
@@ -112,7 +114,8 @@ export function filterRanked(items: Ranked[], f: Filters): Ranked[] {
   return items.filter(
     ({ row, verdict }) =>
       (f.verdict === 'all' || verdict === f.verdict) &&
-      row.level >= f.minLevel &&
+      row.belowPct >= f.minFall &&
+      row.belowPct <= f.maxFall &&
       (!f.steadyOnly || row.quality.passes) &&
       (!f.industry || row.industry === f.industry) &&
       (!f.size || row.size === f.size) &&

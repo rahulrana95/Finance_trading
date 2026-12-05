@@ -3,8 +3,10 @@ import { Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../auth/AuthContext'
 import { Logo } from '../components/Layout'
 import { DEMO_EMAIL, DEMO_PASSWORD } from '../api/mock/data'
-import { USING_MOCK } from '../api'
 import { ROUTES, SIGN_IN_ERROR } from '../constants'
+
+/** Sign-in is still the demo account, so its details are shown. */
+export const DEMO_SIGN_IN = true
 import { messageOf } from '../lib/errors'
 
 export function SignIn() {
@@ -15,7 +17,7 @@ export function SignIn() {
   const [password, setPassword] = useState('')
   const [errors, setErrors] = useState<{ email?: string; password?: string; form?: string }>({})
   const [busy, setBusy] = useState(false)
-  const from = (location.state as { from?: string } | null)?.from ?? ROUTES.stocks
+  const from = (location.state as { from?: string } | null)?.from ?? ROUTES.drawdownReversion
 
   if (session) return <Navigate to={from} replace />
 
@@ -61,9 +63,9 @@ export function SignIn() {
         <button type="submit" className="button primary" disabled={busy}>
           {busy ? 'Signing in…' : 'Sign in'}
         </button>
-        {USING_MOCK && (
+        {DEMO_SIGN_IN && (
           <p className="hint">
-            Demo build with sample data. Use <strong>{DEMO_EMAIL}</strong> and password <strong>{DEMO_PASSWORD}</strong>.
+            Demo sign-in. Use <strong>{DEMO_EMAIL}</strong> and password <strong>{DEMO_PASSWORD}</strong>.
           </p>
         )}
       </form>

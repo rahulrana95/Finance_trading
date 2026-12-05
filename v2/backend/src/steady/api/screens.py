@@ -1,4 +1,4 @@
-"""The market-fall screener: read the latest result, or start a new screen in the background."""
+"""Drawdown Reversion: read the latest scan, start a new one, and read prices for its charts."""
 
 from dataclasses import asdict
 from datetime import date
@@ -6,7 +6,7 @@ from datetime import date
 from fastapi import APIRouter, BackgroundTasks, HTTPException, status
 
 from steady.api.schemas import CloseOut, ScreenStateOut
-from steady.constants import MSG_UNKNOWN_STOCK, SCREENS_PATH
+from steady.constants import MSG_UNKNOWN_STOCK, PRICES_PATH, SCREENS_PATH
 from steady.ports import PriceSourceError
 from steady.services.screener import ScreenerService, ScreenState
 
@@ -16,7 +16,7 @@ def to_out(state: ScreenState) -> ScreenStateOut:
 
 
 def screens_router(screener: ScreenerService) -> APIRouter:
-    router = APIRouter(prefix=SCREENS_PATH, tags=["screens"])
+    router = APIRouter(prefix=SCREENS_PATH, tags=["drawdown reversion"])
 
     @router.get("/latest")
     def latest() -> ScreenStateOut:
@@ -28,7 +28,13 @@ def screens_router(screener: ScreenerService) -> APIRouter:
             tasks.add_task(screener.execute)
         return to_out(screener.state())
 
-    @router.get("/prices/{symbol}")
+    return router
+
+
+def prices_router(screener: ScreenerService) -> APIRouter:
+    router = APIRouter(prefix=PRICES_PATH, tags=["prices"])
+
+    @router.get("/{symbol}")
     def prices(symbol: str, start: date | None = None, end: date | None = None) -> list[CloseOut]:
         """Daily closes for the charts, between two dates if given."""
         if not screener.known(symbol):

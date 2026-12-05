@@ -1,7 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { datesQuery, getJson, ideasQuery, liveAlgo, liveScreen, liveStocks, postJson, waitForRun, waitUntil } from './http'
+import { datesQuery, getJson, liveScreen, postJson, waitUntil } from './http'
 import { sleep } from '../lib/sleep'
-import type { Run } from './types'
 
 const reply = (ok: boolean, status: number, body: unknown) =>
   vi.fn().mockResolvedValue({ ok, status, json: () => (body === undefined ? Promise.reject(new Error('no json')) : Promise.resolve(body)) })
@@ -29,16 +28,6 @@ describe('getJson', () => {
   })
 })
 
-describe('live stocks', () => {
-  it('reads the list and one stock from the backend', async () => {
-    const fetchMock = reply(true, 200, [])
-    vi.stubGlobal('fetch', fetchMock)
-    await liveStocks.listStocks()
-    await liveStocks.getStock('M&M')
-    expect(fetchMock.mock.calls.map((c) => c[0])).toEqual(['/api/stocks', '/api/stocks/M%26M'])
-  })
-})
-
 describe('postJson', () => {
   it('sends the body as JSON', async () => {
     const fetchMock = reply(true, 202, { id: 'r1' })
@@ -48,62 +37,9 @@ describe('postJson', () => {
   })
 })
 
-describe('ideasQuery', () => {
-  it('is empty when nothing narrows the list', () => {
-    expect(ideasQuery()).toBe('')
-    expect(ideasQuery({ instrumentType: 'any', status: 'any', minZone: 0, minScore: 0 })).toBe('')
-  })
-  it('sends only the filters that are set', () => {
-    expect(ideasQuery({ instrumentType: 'combo', status: 'new', minZone: 2, minScore: 70 })).toBe('?instrumentType=combo&status=new&minZone=2&minScore=70')
-    expect(ideasQuery({ minScore: 60 })).toBe('?minScore=60')
-  })
-})
-
-const run = (status: Run['status']): Run => ({ id: 'r1', kind: 'on_demand', status, startedAt: '', summary: '', steps: [] })
-
-describe('waitForRun', () => {
-  it('asks again until the run has finished', async () => {
-    const get = vi.fn().mockResolvedValueOnce(run('running')).mockResolvedValueOnce(run('running')).mockResolvedValue(run('done'))
-    const wait = vi.fn().mockResolvedValue(undefined)
-    expect((await waitForRun('r1', get, wait)).status).toBe('done')
-    expect(get).toHaveBeenCalledTimes(3)
-    expect(wait.mock.calls).toEqual([[1000], [1000]])
-  })
-  it('gives up after the allowed number of tries and returns what it has', async () => {
-    const get = vi.fn().mockResolvedValue(run('running'))
-    expect((await waitForRun('r1', get, () => Promise.resolve(), 3)).status).toBe('running')
-    expect(get).toHaveBeenCalledTimes(3)
-  })
-})
-
 describe('sleep', () => {
   it('waits and then continues', async () => {
     await expect(sleep(1)).resolves.toBeUndefined()
-  })
-})
-
-describe('live runs and ideas', () => {
-  it('lists runs and ideas from the backend', async () => {
-    const fetchMock = reply(true, 200, [])
-    vi.stubGlobal('fetch', fetchMock)
-    await liveAlgo.listRuns()
-    await liveAlgo.listRecommendations({ status: 'new' })
-    await liveAlgo.listRecommendations()
-    expect(fetchMock.mock.calls.map((c) => c[0])).toEqual(['/api/runs', '/api/recommendations?status=new', '/api/recommendations'])
-  })
-  it('starts a run and waits for it to finish', async () => {
-    const fetchMock = vi.fn()
-      .mockResolvedValueOnce({ ok: true, status: 202, json: () => Promise.resolve(run('running')) })
-      .mockResolvedValue({ ok: true, status: 200, json: () => Promise.resolve(run('done')) })
-    vi.stubGlobal('fetch', fetchMock)
-    expect((await liveAlgo.startRun('on_demand')).status).toBe('done')
-    expect(fetchMock.mock.calls.map((c) => c[0])).toEqual(['/api/runs', '/api/runs/r1'])
-  })
-  it('does not wait when the answer is already final', async () => {
-    const fetchMock = reply(true, 202, run('done'))
-    vi.stubGlobal('fetch', fetchMock)
-    await liveAlgo.startRun('dry_run')
-    expect(fetchMock).toHaveBeenCalledOnce()
   })
 })
 
@@ -113,7 +49,7 @@ describe('live screener', () => {
     const fetchMock = reply(true, 200, state(false))
     vi.stubGlobal('fetch', fetchMock)
     expect(await liveScreen.getScreen()).toEqual(state(false))
-    expect(fetchMock.mock.calls[0]![0]).toBe('/api/screens/latest')
+    expect(fetchMock.mock.calls[0]![0]).toBe('/api/algos/drawdown-reversion/latest')
   })
   it('starts a screen and waits until it is no longer running', async () => {
     const fetchMock = vi.fn()
@@ -121,7 +57,7 @@ describe('live screener', () => {
       .mockResolvedValue({ ok: true, status: 200, json: () => Promise.resolve(state(false)) })
     vi.stubGlobal('fetch', fetchMock)
     expect((await liveScreen.startScreen()).running).toBe(false)
-    expect(fetchMock.mock.calls.map((c) => c[0])).toEqual(['/api/screens', '/api/screens/latest'])
+    expect(fetchMock.mock.calls.map((c) => c[0])).toEqual(['/api/algos/drawdown-reversion', '/api/algos/drawdown-reversion/latest'])
   })
   it('does not wait when the screen was not started', async () => {
     const fetchMock = reply(true, 202, state(false))
@@ -150,6 +86,18 @@ describe('prices for charts', () => {
     const fetchMock = reply(true, 200, [])
     vi.stubGlobal('fetch', fetchMock)
     await liveScreen.getPrices('M&M', '2020-01-01', '2020-02-01')
-    expect(fetchMock.mock.calls[0]![0]).toBe('/api/screens/prices/M%26M?start=2020-01-01&end=2020-02-01')
+    expect(fetchMock.mock.calls[0]![0]).toBe('/api/prices/M%26M?start=2020-01-01&end=2020-02-01')
+  })
+})
+
+describe('waitUntil with a pause', () => {
+  it('asks again until done, pausing between tries, and gives up after the allowed tries', async () => {
+    const get = vi.fn().mockResolvedValueOnce(1).mockResolvedValueOnce(2).mockResolvedValue(3)
+    const pause = vi.fn().mockResolvedValue(undefined)
+    expect(await waitUntil(get, (v) => v === 3, pause)).toBe(3)
+    expect(pause.mock.calls).toEqual([[1000], [1000]])
+    const never = vi.fn().mockResolvedValue(0)
+    expect(await waitUntil(never, () => false, () => Promise.resolve(), 3)).toBe(0)
+    expect(never).toHaveBeenCalledTimes(3)
   })
 })

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { linePath, scaleY } from './chart'
 import { messageOf } from './errors'
-import { bannerText, needsSummary, priceOrNeeds } from './format'
+import { bannerText } from './format'
 import { readJson, remove, writeJson } from './storage'
 
 const blocked = {
@@ -46,15 +46,9 @@ describe('chart', () => {
   it('handles a single point', () => expect(linePath([5], 5, 5, 800, 200)).toBe('M0.0 100.0'))
 })
 
-describe('priceOrNeeds and bannerText', () => {
-  it('shows the price when there is one', () => expect(priceOrNeeds({ lastPrice: 85, priceAsOf: '2026-11-17' })).toBe('₹85.00'))
-  it('says needs data when the source did not answer', () => expect(priceOrNeeds({ lastPrice: 0, priceAsOf: '' })).toBe('Needs data'))
+describe('bannerText', () => {
   it('describes where the data comes from', () => {
-    expect(bannerText(true)).toContain('live from the server')
+    expect(bannerText(true)).toContain('public sources')
     expect(bannerText(false)).toContain('Sample data')
   })
-})
-
-describe('needsSummary', () => {
-  it('counts in words', () => expect([0, 1, 3].map(needsSummary)).toEqual(['Complete', '1 item', '3 items']))
 })

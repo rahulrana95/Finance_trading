@@ -1,4 +1,6 @@
-"""The screener over HTTP: start a screen, then read the result."""
+"""Drawdown Reversion over HTTP: start a scan, read the result, and read prices for charts."""
+
+import time
 
 from tests.conftest import ClientFactory
 from tests.support import FakePrices, closes
@@ -18,16 +20,16 @@ CHANCE_KEYS = {"targetPct", "months", "hits", "total", "pct", "low", "high"}
 
 
 def test_before_any_screen_there_is_nothing_to_show(make_client: ClientFactory):
-    body = make_client(None).get("/api/screens/latest").json()
+    body = make_client(None).get("/api/algos/drawdown-reversion/latest").json()
     assert body == {"running": False, "error": None, "screen": None}
 
 
 def test_a_screen_runs_in_the_background_and_can_then_be_read(make_client: ClientFactory):
     client = make_client(None, FakePrices({"TITAN": FELL, "ICICIBANK": FELL}, default=FLAT))
-    started = client.post("/api/screens")
+    started = client.post("/api/algos/drawdown-reversion")
     assert started.status_code == 202
     assert started.json() == {"running": True, "error": None, "screen": None}
-    body = client.get("/api/screens/latest").json()
+    body = client.get("/api/algos/drawdown-reversion/latest").json()
     assert (body["running"], body["error"]) == (False, None)
     screen = body["screen"]
     assert (screen["universe"], screen["priced"], screen["market"]) == (501, 501, "fine")
@@ -52,8 +54,8 @@ def test_a_screen_runs_in_the_background_and_can_then_be_read(make_client: Clien
 def test_asking_again_while_one_is_running_does_not_start_another(make_client: ClientFactory):
     client = make_client(None, FakePrices(default=FLAT))
     assert client.app.state.screener.start() is True  # type: ignore[attr-defined]
-    assert client.post("/api/screens").json()["running"] is True
-    assert client.get("/api/screens/latest").json() == {
+    assert client.post("/api/algos/drawdown-reversion").json()["running"] is True
+    assert client.get("/api/algos/drawdown-reversion/latest").json() == {
         "running": True,
         "error": None,
         "screen": None,
@@ -62,24 +64,57 @@ def test_asking_again_while_one_is_running_does_not_start_another(make_client: C
 
 def test_a_failed_screen_says_why(make_client: ClientFactory):
     client = make_client(None, FakePrices(default=None))
-    client.post("/api/screens")
-    body = client.get("/api/screens/latest").json()
+    client.post("/api/algos/drawdown-reversion")
+    body = client.get("/api/algos/drawdown-reversion/latest").json()
     assert (body["running"], body["screen"]) == (False, None)
     assert body["error"] == "no prices for ^NSEI"
 
 
 def test_prices_for_a_chart_can_be_cut_to_dates(make_client: ClientFactory):
     client = make_client(None, FakePrices(default=FLAT))
-    every = client.get("/api/screens/prices/TITAN").json()
+    every = client.get("/api/prices/TITAN").json()
     assert len(every) == 400
     assert every[-1] == {"day": "2026-11-17", "close": 100.0}
-    cut = client.get("/api/screens/prices/TITAN?start=2026-11-10&end=2026-11-12").json()
+    cut = client.get("/api/prices/TITAN?start=2026-11-10&end=2026-11-12").json()
     assert [c["day"] for c in cut] == ["2026-11-10", "2026-11-11", "2026-11-12"]
-    assert len(client.get("/api/screens/prices/^NSEI").json()) == 400
+    assert len(client.get("/api/prices/^NSEI").json()) == 400
 
 
 def test_prices_for_an_unknown_or_unavailable_stock(make_client: ClientFactory):
     client = make_client(None, FakePrices({"TITAN": None}, default=FLAT))
-    assert client.get("/api/screens/prices/ZZZ").status_code == 404
-    failed = client.get("/api/screens/prices/TITAN")
+    assert client.get("/api/prices/ZZZ").status_code == 404
+    failed = client.get("/api/prices/TITAN")
     assert (failed.status_code, failed.json()) == (503, {"detail": "no prices for TITAN"})
+
+
+def test_only_these_routes_are_published(make_client: ClientFactory):
+    paths = make_client(None).get("/api/openapi.json").json()["paths"]
+    assert list(paths) == [
+        "/api/health",
+        "/api/algos/drawdown-reversion/latest",
+        "/api/algos/drawdown-reversion",
+        "/api/prices/{symbol}",
+    ]
+
+
+def test_the_removed_routes_are_gone(make_client: ClientFactory):
+    client = make_client(None)
+    for path in ("/api/stocks", "/api/runs", "/api/recommendations", "/api/screens/latest"):
+        assert client.get(path).status_code == 404
+
+
+def test_with_the_scheduler_on_a_scan_runs_at_start(make_client: ClientFactory):
+    with make_client(None, FakePrices(default=FLAT), scheduler=True) as client:
+        deadline = time.monotonic() + 10
+        body: dict[str, object] = {}
+        while time.monotonic() < deadline:
+            body = client.get("/api/algos/drawdown-reversion/latest").json()
+            if body["screen"]:
+                break
+            time.sleep(0.05)
+        assert body["screen"] is not None
+
+
+def test_without_the_scheduler_nothing_runs_by_itself(make_client: ClientFactory):
+    with make_client(None) as client:
+        assert client.get("/api/algos/drawdown-reversion/latest").json()["screen"] is None

@@ -6,7 +6,7 @@ import { PastSignals } from '../components/screener/PastSignals'
 import { RecoveryOdds } from '../components/screener/RecoveryOdds'
 import { SortTh } from '../components/SortTh'
 import { Card, Pill, State } from '../components/ui'
-import { CONFIDENCE_KIND, CONFIDENCE_LABEL, MARKET_KIND, MARKET_LABEL, MARKET_TEXT, NO_HIGH_TEXT, NOT_EVIDENCE_TEXT, NOT_STEADY_LABEL, PAGE_NOTES, PRICES_NOT_LIVE, SCREEN_CAVEAT, STEADY_LABEL } from '../constants'
+import { CONFIDENCE_KIND, CONFIDENCE_LABEL, MARKET_KIND, MARKET_LABEL, MARKET_TEXT, NO_HIGH_TEXT, NOT_EVIDENCE_TEXT, NOT_STEADY_LABEL, PAGE_NOTE, PRICES_NOT_LIVE, SCREEN_CAVEAT, STEADY_LABEL } from '../constants'
 import { messageOf } from '../lib/errors'
 import { dateTime, day, pct, price } from '../lib/format'
 import { businessNote, cellOf, columnValue, countBy, demergerNote, ownRecord, pickRows, rowOdds, type ScreenColumn } from '../lib/screen'
@@ -141,7 +141,7 @@ function Fallen({ screen }: { screen: Screen }) {
 /** The newest price date among the fallen stocks, or nothing when the list is empty. */
 export const latestPriceDay = (screen: Screen): string | undefined => screen.rows.map((r) => r.priceAsOf).sort().at(-1)
 
-export function Screener() {
+export function DrawdownReversion() {
   const { data, error, loading, reload } = useAsync(() => api.getScreen(), [])
   const [busy, setBusy] = useState(false)
   const [failure, setFailure] = useState<string>()
@@ -165,21 +165,21 @@ export function Screener() {
     <>
       <header className="page-head">
         <div>
-          <h1>Screener</h1>
-          <p className="muted">Which fallen stocks are worth buying, and how sure the history is.</p>
+          <h1>Drawdown Reversion</h1>
+          <p className="muted">Buy steady companies after a deep fall, when the whole market has fallen too.</p>
         </div>
         <button type="button" className="button primary" disabled={busy || data?.running} onClick={screenNow}>
-          {busy || data?.running ? 'Screening…' : 'Screen now'}
+          {busy || data?.running ? 'Scanning…' : 'Scan now'}
         </button>
       </header>
-      <PageNote lines={[...PAGE_NOTES.screener, `${PRICES_NOT_LIVE}${priced ? ` Latest price: ${day(priced)}.` : ''} It refreshes at 18:30 on weekdays and when you press Screen now.`]} />
+      <PageNote lines={[...PAGE_NOTE, `${PRICES_NOT_LIVE}${priced ? ` Latest price: ${day(priced)}.` : ''} It refreshes at 18:30 on weekdays and when you press Scan now.`]} />
       {(failure ?? data?.error) && <p className="error" role="alert">{failure ?? data?.error}</p>}
-      <State loading={loading} error={error} empty={!screen && 'No screen yet. Press Screen now; it takes under a minute.'}>
+      <State loading={loading} error={error} empty={!screen && 'No scan yet. Press Scan now; it takes under a minute.'}>
         {screen && (
           <>
             <Card title="Market today" aside={<Pill kind={MARKET_KIND[screen.market]}>{MARKET_LABEL[screen.market]}</Pill>}>
               <p>Nifty is {pct(screen.marketBelowPct)} below its 1-year high. {MARKET_TEXT[screen.market]}</p>
-              <p className="muted small">Screened {dateTime(screen.createdAt)} · prices for {screen.priced} of {screen.universe} stocks</p>
+              <p className="muted small">Scanned {dateTime(screen.createdAt)} · prices for {screen.priced} of {screen.universe} stocks</p>
             </Card>
             <Picks screen={screen} />
             <Fallen screen={screen} />

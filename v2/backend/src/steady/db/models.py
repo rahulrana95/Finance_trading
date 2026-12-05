@@ -1,4 +1,7 @@
-"""Database tables. A change here needs a new migration in db/migrations/versions."""
+"""Database tables. A change here needs a new migration in db/migrations/versions.
+
+The runs and ideas tables from migration 0001 are no longer used; they are left in place
+so no stored data is deleted."""
 
 from datetime import UTC, datetime
 from typing import Any
@@ -23,29 +26,6 @@ class UtcDateTime(TypeDecorator[datetime]):
 
 class Base(DeclarativeBase):
     pass
-
-
-class RunRow(Base):
-    __tablename__ = "runs"
-
-    seq: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
-    id: Mapped[str] = mapped_column(String(32), unique=True)
-    kind: Mapped[str] = mapped_column(String(16))
-    status: Mapped[str] = mapped_column(String(16), index=True)
-    started_at: Mapped[datetime] = mapped_column(UtcDateTime)
-    finished_at: Mapped[datetime | None] = mapped_column(UtcDateTime)
-    summary: Mapped[str] = mapped_column(String(200))
-    steps: Mapped[list[dict[str, Any]]] = mapped_column(JSON)
-
-
-class IdeaRow(Base):
-    __tablename__ = "ideas"
-
-    id: Mapped[str] = mapped_column(String(32), primary_key=True)
-    symbol: Mapped[str] = mapped_column(String(32), index=True)
-    status: Mapped[str] = mapped_column(String(16), index=True)
-    created_at: Mapped[datetime] = mapped_column(UtcDateTime)
-    body: Mapped[dict[str, Any]] = mapped_column(JSON)  # name, zone, plan, prices, reasons, risks
 
 
 class ScreenRecord(Base):

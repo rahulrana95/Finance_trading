@@ -24,6 +24,10 @@ Owner decision, in conversation:
 - **Backend:** typed Python (FastAPI, Pydantic, mypy strict).
 - **Interface:** React with TypeScript, built as a single-page app and served by the
   Python service.
+- **One algo at a time (owner decision, 2026-12-05):** the app now holds only Drawdown
+  Reversion, at `/algos/drawdown-reversion`; each later algo gets its own page under `/algos/`.
+  The stock list, ideas, trades, algo runs and settings pages were removed. Their database
+  tables (runs, ideas) are left in place, unused, so no stored data was deleted.
 - **Database:** Railway Postgres, in the same project as the app (owner decision, 2026-11-19;
   replaces Supabase for v2). Plain Postgres, so moving later is a copy. Sign-in is still to
   be chosen: it no longer comes with the database.

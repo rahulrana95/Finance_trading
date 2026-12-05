@@ -1,22 +1,17 @@
 import { describe, expect, it } from 'vitest'
 import { composeApi, mockOptions } from './index'
-import { liveAlgo, liveScreen, liveStocks } from './http'
+import { liveScreen } from './http'
 import { createMockApi } from './mock/mockApi'
 
 describe('composeApi', () => {
   const mock = createMockApi({ delayMs: 0 })
   it('keeps the mock untouched when not live', () => expect(composeApi(mock, false)).toBe(mock))
-  it('swaps in the live stock, run and idea routes and keeps the rest', () => {
+  it('uses the server for scans and prices, and keeps the demo sign-in', () => {
     const api = composeApi(mock, true)
-    expect(api.listStocks).toBe(liveStocks.listStocks)
-    expect(api.getStock).toBe(liveStocks.getStock)
-    expect(api.listRuns).toBe(liveAlgo.listRuns)
-    expect(api.startRun).toBe(liveAlgo.startRun)
-    expect(api.listRecommendations).toBe(liveAlgo.listRecommendations)
     expect(api.getScreen).toBe(liveScreen.getScreen)
     expect(api.startScreen).toBe(liveScreen.startScreen)
     expect(api.getPrices).toBe(liveScreen.getPrices)
-    expect(api.approve).toBe(mock.approve)
+    expect(api.signIn).toBe(mock.signIn)
   })
 })
 

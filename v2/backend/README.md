@@ -6,17 +6,11 @@ address.
 | Route | Returns |
 |---|---|
 | `GET /api/health` | Status, version and time |
-| `GET /api/stocks` | The stock table: price, distance below the 6-month high, zone, recovery figures, scores and missing data |
-| `GET /api/stocks/{symbol}` | One stock |
-| `GET /api/runs`, `GET /api/runs/{id}` | Algo runs with every step in plain words |
-| `POST /api/runs` | Start a run (`on_demand` or `dry_run`). Answers 202 at once; the run finishes in the background |
-| `GET /api/screens/latest` | The latest market-fall screen: market state, odds from past falls, and stocks in a deep fall today |
-| `GET /api/screens/prices/{symbol}` | Daily closes for a stock or `^NSEI`, optionally `?start=&end=` dates, for the charts |
-| `POST /api/screens` | Start a screen of about 500 stocks. Answers 202; it finishes in the background |
-| `GET /api/recommendations` | Ideas the algo proposed, with the stepped plan. Filters: `instrumentType`, `status`, `minZone`, `minScore` |
+| `GET /api/algos/drawdown-reversion/latest` | The latest market-fall screen: market state, odds from past falls, and stocks in a deep fall today |
+| `GET /api/prices/{symbol}` | Daily closes for a stock or `^NSEI`, optionally `?start=&end=` dates, for the charts |
+| `POST /api/algos/drawdown-reversion` | Start a screen of about 500 stocks. Answers 202; it finishes in the background |
 
-With `STEADY_SCHEDULER=true` the algo runs once at start and then every 5 minutes, Monday to
-Friday, 09:15 to 15:30 India time. Runs and ideas are kept in Postgres when
+With `STEADY_SCHEDULER=true` Drawdown Reversion scans at start if the last scan is stale. Runs and ideas are kept in Postgres when
 `STEADY_DATABASE_URL` is set (tables are brought up to date at start by Alembic, migrations
 in `src/steady/db/migrations`); without it they live in memory and a restart clears them.
 The screener also runs at 18:30 India time on weekdays, and at start if the stored screen is

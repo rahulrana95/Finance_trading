@@ -17,7 +17,7 @@ import {
   type TradeLogEntry,
 } from '../types'
 import { MOCK_DELAY_MS } from '../../constants'
-import { DEFAULT_SETTINGS, DEMO_EMAIL, DEMO_PASSWORD, MOCK_NOW, MOCK_SCREEN, SEED_STOCKS, SNAPSHOT, type Snapshot } from './data'
+import { DEFAULT_SETTINGS, DEMO_EMAIL, DEMO_PASSWORD, MOCK_MARKET, MOCK_NOW, MOCK_SCREEN, SEED_STOCKS, SNAPSHOT, type Snapshot } from './data'
 import { belowHighPct, buildPlan, evidence, financialScore, mockCharges, round2, stabilityScore, zone } from './engine'
 
 const clone = <T>(x: T): T => structuredClone(x)
@@ -269,6 +269,10 @@ export function createMockApi({ delayMs = MOCK_DELAY_MS, now = () => new Date(MO
     async startScreen() {
       screen = { ...screen, id: id('screen'), createdAt: now().toISOString() }
       return wait({ running: false, error: null, screen })
+    },
+    async getPrices(symbol, start, end) {
+      if (!MOCK_SCREEN.signals.some((x) => x.symbol === symbol) && symbol !== '^NSEI') throw new ApiError(`Unknown stock ${symbol}`, 'not_found')
+      return wait(MOCK_MARKET.map((p) => ({ day: p.day, close: p.close / 10 })).filter((p) => (!start || p.day >= start) && (!end || p.day <= end)))
     },
     getSettings: () => wait(settings),
     async updateSettings(patch) {

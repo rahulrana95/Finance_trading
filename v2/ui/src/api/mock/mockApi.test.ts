@@ -195,3 +195,13 @@ describe('edge cases', () => {
     await expect(api.approve(small.id, 'paper')).rejects.toThrow('smaller than one share')
   })
 })
+
+describe('mock prices for charts', () => {
+  it('gives the sample market path, cut to dates when asked, and refuses unknown stocks', async () => {
+    const api = createMockApi({ delayMs: 0 })
+    expect(await api.getPrices('^NSEI')).toHaveLength(160)
+    const cut = await api.getPrices('TITAN', '2020-01-01', '2020-01-31')
+    expect(cut.map((p) => p.day)).toEqual(['2020-01-06', '2020-01-13', '2020-01-20', '2020-01-27'])
+    await expect(api.getPrices('ZZZ')).rejects.toMatchObject({ code: 'not_found' })
+  })
+})

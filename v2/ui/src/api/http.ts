@@ -1,6 +1,6 @@
-import { DEFAULT_ERROR, IDEAS_URL, RUN_POLL_MS, RUN_POLL_TRIES, RUNS_URL, SCREEN_POLL_TRIES, SCREENS_URL, STOCKS_URL } from '../constants'
+import { DEFAULT_ERROR, IDEAS_URL, RUN_POLL_MS, RUN_POLL_TRIES, PRICES_URL, RUNS_URL, SCREEN_POLL_TRIES, SCREENS_URL, STOCKS_URL } from '../constants'
 import { sleep as realSleep, type Sleep } from '../lib/sleep'
-import { ApiError, type Api, type RecFilter, type Recommendation, type Run, type ScreenState, type Stock } from './types'
+import { ApiError, type Api, type RecFilter, type Recommendation, type Run, type DayClose, type ScreenState, type Stock } from './types'
 
 /** Send a request and read the JSON answer; failures become ApiError with the server's reason. */
 async function request<T>(url: string, init: RequestInit): Promise<T> {
@@ -65,8 +65,18 @@ export const liveAlgo: Pick<Api, 'listRuns' | 'startRun' | 'listRecommendations'
 
 const latestScreen = (): Promise<ScreenState> => getJson<ScreenState>(`${SCREENS_URL}/latest`)
 
-export const liveScreen: Pick<Api, 'getScreen' | 'startScreen'> = {
+/** Only the dates that are set are sent. */
+export function datesQuery(start?: string, end?: string): string {
+  const params = new URLSearchParams()
+  if (start) params.set('start', start)
+  if (end) params.set('end', end)
+  const query = params.toString()
+  return query ? `?${query}` : ''
+}
+
+export const liveScreen: Pick<Api, 'getScreen' | 'startScreen' | 'getPrices'> = {
   getScreen: latestScreen,
+  getPrices: (symbol, start, end) => getJson<DayClose[]>(`${PRICES_URL}/${encodeURIComponent(symbol)}${datesQuery(start, end)}`),
   startScreen: async () => {
     const started = await postJson<ScreenState>(SCREENS_URL, {})
     return started.running ? waitUntil(latestScreen, (state) => !state.running, realSleep, SCREEN_POLL_TRIES) : started

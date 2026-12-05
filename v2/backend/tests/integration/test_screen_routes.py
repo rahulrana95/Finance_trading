@@ -11,9 +11,10 @@ ROW_KEYS = {
     "evidence",
 }  # fmt: skip
 ODDS_KEYS = {
-    "level", "market", "events", "gain20In4mPct", "gain20In6mPct", "higherAfter6mPct",
-    "eventsWithYear", "gain20In12mPct", "higherAfter12mPct", "fellFurtherPct",
+    "level", "market", "steadyOnly", "events", "eventsWithYear", "higherAfter12mPct",
+    "fellFurtherPct", "chances",
 }  # fmt: skip
+CHANCE_KEYS = {"targetPct", "months", "hits", "total", "pct", "low", "high"}
 
 
 def test_before_any_screen_there_is_nothing_to_show(make_client: ClientFactory):
@@ -32,7 +33,10 @@ def test_a_screen_runs_in_the_background_and_can_then_be_read(make_client: Clien
     assert (screen["universe"], screen["priced"], screen["market"]) == (501, 501, "fine")
     assert [r["symbol"] for r in screen["rows"]] == ["ICICIBANK", "TITAN"]
     assert set(screen["rows"][0]) == ROW_KEYS
-    assert len(screen["odds"]) == 12
+    assert len(screen["odds"]) == 36
+    assert set(screen["odds"][0]["chances"][0]) == CHANCE_KEYS
+    assert screen["signals"] == []
+    assert set(screen["marketSeries"][0]) == {"day", "close", "belowPct"}
     assert screen["rows"][0]["confidence"] == "low"
     assert set(screen["rows"][0]["evidence"][0]) == {"label", "met", "detail"}
     assert screen["rows"][0]["quality"] == {
@@ -62,3 +66,20 @@ def test_a_failed_screen_says_why(make_client: ClientFactory):
     body = client.get("/api/screens/latest").json()
     assert (body["running"], body["screen"]) == (False, None)
     assert body["error"] == "no prices for ^NSEI"
+
+
+def test_prices_for_a_chart_can_be_cut_to_dates(make_client: ClientFactory):
+    client = make_client(None, FakePrices(default=FLAT))
+    every = client.get("/api/screens/prices/TITAN").json()
+    assert len(every) == 400
+    assert every[-1] == {"day": "2026-11-17", "close": 100.0}
+    cut = client.get("/api/screens/prices/TITAN?start=2026-11-10&end=2026-11-12").json()
+    assert [c["day"] for c in cut] == ["2026-11-10", "2026-11-11", "2026-11-12"]
+    assert len(client.get("/api/screens/prices/^NSEI").json()) == 400
+
+
+def test_prices_for_an_unknown_or_unavailable_stock(make_client: ClientFactory):
+    client = make_client(None, FakePrices({"TITAN": None}, default=FLAT))
+    assert client.get("/api/screens/prices/ZZZ").status_code == 404
+    failed = client.get("/api/screens/prices/TITAN")
+    assert (failed.status_code, failed.json()) == (503, {"detail": "no prices for TITAN"})

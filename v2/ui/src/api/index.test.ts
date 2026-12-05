@@ -15,6 +15,7 @@ describe('composeApi', () => {
     expect(api.listRecommendations).toBe(liveAlgo.listRecommendations)
     expect(api.getScreen).toBe(liveScreen.getScreen)
     expect(api.startScreen).toBe(liveScreen.startScreen)
+    expect(api.getPrices).toBe(liveScreen.getPrices)
     expect(api.approve).toBe(mock.approve)
   })
 })

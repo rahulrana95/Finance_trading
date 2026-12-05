@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { getJson, ideasQuery, liveAlgo, liveScreen, liveStocks, postJson, waitForRun, waitUntil } from './http'
+import { datesQuery, getJson, ideasQuery, liveAlgo, liveScreen, liveStocks, postJson, waitForRun, waitUntil } from './http'
 import { sleep } from '../lib/sleep'
 import type { Run } from './types'
 
@@ -136,5 +136,20 @@ describe('waitUntil', () => {
     const get = vi.fn().mockResolvedValue(1)
     expect(await waitUntil(get, () => true)).toBe(1)
     expect(get).toHaveBeenCalledOnce()
+  })
+})
+
+describe('prices for charts', () => {
+  it('sends only the dates that are set', () => {
+    expect(datesQuery()).toBe('')
+    expect(datesQuery('2020-01-01')).toBe('?start=2020-01-01')
+    expect(datesQuery(undefined, '2020-02-01')).toBe('?end=2020-02-01')
+    expect(datesQuery('2020-01-01', '2020-02-01')).toBe('?start=2020-01-01&end=2020-02-01')
+  })
+  it('asks the server for a stock between two dates', async () => {
+    const fetchMock = reply(true, 200, [])
+    vi.stubGlobal('fetch', fetchMock)
+    await liveScreen.getPrices('M&M', '2020-01-01', '2020-02-01')
+    expect(fetchMock.mock.calls[0]![0]).toBe('/api/screens/prices/M%26M?start=2020-01-01&end=2020-02-01')
   })
 })

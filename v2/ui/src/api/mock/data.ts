@@ -1,7 +1,7 @@
 // Seed data for the mock. Prices and recovery figures are a real snapshot (daily closes to
 // 17 Nov 2026 from a public source). Business figures are from the research notes in
 // research/2026-11-market-moves/company_research.md; null means "not confirmed".
-import type { Business, Evidence, FinYear, MarketState, Odds, Quality, Screen, Settings, StockStatus } from '../types'
+import type { Business, Evidence, FinYear, MarketPoint, MarketState, Odds, Quality, Screen, Settings, Signal, StockStatus } from '../types'
 import snapshot from './prices.snapshot.json'
 
 export interface SeedStock {
@@ -133,9 +133,18 @@ export const DEMO_EMAIL = 'demo@steady.app'
 export const DEMO_PASSWORD = 'paper-trading'
 export const MOCK_NOW = '2026-11-17T15:25:00+05:30'
 
-const odds = (level: number, market: MarketState, events: number, six: [number, number, number], year: [number, number, number]): Odds => ({
-  level, market, events, gain20In4mPct: six[0], gain20In6mPct: six[1], higherAfter6mPct: six[2], eventsWithYear: events - 20, gain20In12mPct: year[0], higherAfter12mPct: year[1], fellFurtherPct: year[2],
+const HORIZON_ROW = [1, 3, 6, 12]
+/** Sample odds: `base` is the 12-month chance of +20%; nearer times and bigger targets get less. */
+const odds = (level: number, market: MarketState, steadyOnly: boolean, events: number, base: number): Odds => ({
+  level, market, steadyOnly, events, eventsWithYear: events - 5, higherAfter12mPct: base, fellFurtherPct: market === 'fine' ? 50 : 34,
+  chances: [5, 10, 20, 30, 40].flatMap((targetPct, t) =>
+    HORIZON_ROW.map((months, h) => {
+      const pct = Math.max(0, Math.min(100, Math.round(base - 12 * t + 6 - 15 * (3 - h))))
+      return { targetPct, months, hits: Math.round((pct * events) / 100), total: events, pct, low: Math.max(0, pct - 8), high: Math.min(100, pct + 6) }
+    }),
+  ),
 })
+
 const why = (below: number, high: string, worstDay: number, past: string): Evidence[] => [
   { label: 'The whole market is in a fall', met: false, detail: 'Nifty is 2.1% below its 1-year high; a market-wide fall starts at 10%.' },
   { label: 'The market fall is deep (15% or more)', met: false, detail: 'This is the case with the best record in both test periods.' },
@@ -153,12 +162,13 @@ const UNSTEADY: Quality = { passes: false, years: 'FY2023-FY2026', revenueGrowth
 // Sample screen: odds close to the measured ones in the research log; the rows are examples.
 export const MOCK_SCREEN: Screen = {
   id: 'screen-sample', createdAt: MOCK_NOW, universe: 501, priced: 499, marketBelowPct: 2.1, market: 'fine',
-  odds: [
-    odds(20, 'deep', 420, [86, 62, 84], [72, 90, 33]), odds(20, 'down', 654, [82, 58, 70], [61, 67, 34]), odds(20, 'fine', 3360, [69.6, 48.6, 55.9], [54.3, 58.2, 47.9]),
-    odds(25, 'deep', 389, [87, 66, 85], [74, 92, 33]), odds(25, 'down', 611, [83, 60, 70], [60, 68, 36]), odds(25, 'fine', 2052, [69.6, 48.0, 55.8], [51.8, 55.4, 51.7]),
-    odds(30, 'deep', 364, [89, 70, 87], [77, 93, 31]), odds(30, 'down', 550, [84, 64, 74], [63, 66, 37]), odds(30, 'fine', 1335, [71.9, 50.8, 54.3], [51.7, 53.0, 56.3]),
-    odds(40, 'deep', 255, [93, 80, 88], [84, 92, 33]), odds(40, 'down', 362, [90, 74, 78], [70, 68, 36]), odds(40, 'fine', 589, [75.0, 53.3, 51.4], [49.1, 50.2, 62.5]),
-  ],
+  odds: [20, 25, 30, 35, 40, 50].flatMap((level) =>
+    (['deep', 'down', 'fine'] as const).flatMap((market) =>
+      [false, true].map((steady) => odds(level, market, steady, market === 'deep' ? 120 : market === 'down' ? 300 : 900, (market === 'deep' ? 92 : market === 'down' ? 73 : 64) + (level - 20) / 5)),
+    ),
+  ),
+  signals: [] as Signal[],
+  marketSeries: [] as MarketPoint[],
   rows: [
     { symbol: 'VEDL', name: 'Vedanta', industry: 'Metals & Mining', lastPrice: 236.35, priceAsOf: '2026-11-17', yearHigh: 787.5, belowPct: 70, level: 40, ownFalls: 10, ownHigherAfterYear: 5, ownFallsWithYear: 9, worstDayPct: 62, quality: UNSTEADY, confidence: 'low', evidence: why(70, '788', 62, PAST_40) },
     { symbol: 'KPITTECH', name: 'KPIT Technologies', industry: 'Information Technology', lastPrice: 520.6, priceAsOf: '2026-11-17', yearHigh: 1269.8, belowPct: 59, level: 40, ownFalls: 7, ownHigherAfterYear: 5, ownFallsWithYear: 7, worstDayPct: 9.5, quality: STEADY, confidence: 'low', evidence: why(59, '1,270', 9.5, PAST_40) },
@@ -167,3 +177,17 @@ export const MOCK_SCREEN: Screen = {
     { symbol: 'NESTLEIND', name: 'Nestle India', industry: 'Consumer goods', lastPrice: 1294.4, priceAsOf: '2026-11-17', yearHigh: 1680, belowPct: 23, level: 20, ownFalls: 3, ownHigherAfterYear: 3, ownFallsWithYear: 3, worstDayPct: 5, quality: STEADY, confidence: 'low', evidence: why(23, '1,680', 5, PAST_20) },
   ],
 }
+
+/** A sample market path: a deep fall in early 2020 and a smaller one in 2022, weekly points. */
+export const MOCK_MARKET: MarketPoint[] = Array.from({ length: 160 }, (_, i) => {
+  const close = 10000 + i * 40 - (i >= 58 && i < 72 ? 3000 : 0) - (i >= 100 && i < 110 ? 1200 : 0)
+  const day = new Date(Date.UTC(2019, 0, 7 + i * 7)).toISOString().slice(0, 10)
+  return { day, close, belowPct: i >= 58 && i < 72 ? 28 : i >= 100 && i < 110 ? 11 : 1 }
+})
+MOCK_SCREEN.marketSeries = MOCK_MARKET
+MOCK_SCREEN.signals = [
+  { symbol: 'TITAN', name: 'Titan', day: '2020-03-23', price: 900, belowPct: 41.2, marketBelowPct: 38.1, steady: true, best: [12.5, 35.1, 61.0, 96.4], end12m: 88.2, worst12m: -4.1 },
+  { symbol: 'KPITTECH', name: 'KPIT Technologies', day: '2020-03-12', price: 70, belowPct: 27.0, marketBelowPct: 22.4, steady: true, best: [3.1, 18.0, 44.0, 120.0], end12m: 101.0, worst12m: -25.0 },
+  { symbol: 'VEDL', name: 'Vedanta', day: '2020-03-12', price: 100, belowPct: 30.0, marketBelowPct: 22.4, steady: false, best: [1.0, 9.0, 15.0, 18.0], end12m: -2.0, worst12m: -31.0 },
+  { symbol: 'NESTLEIND', name: 'Nestle India', day: '2026-10-30', price: 1200, belowPct: 25.5, marketBelowPct: 15.2, steady: true, best: [6.0, null, null, null], end12m: null, worst12m: null },
+]

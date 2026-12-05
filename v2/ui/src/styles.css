@@ -133,3 +133,6 @@ input[type='checkbox'], input[type='radio'] { width: 18px; height: 18px; accent-
 .evidence .met { color: #0a5a3f; } .evidence .unmet { color: var(--loss-ink); }
 .pick { padding: 14px 0; border-top: 1px solid var(--border); } .pick:first-of-type { border-top: 0; }
 .evidence-row td { background: var(--surface-2, #f6f7f4); padding: 4px 16px 16px; white-space: normal; }
+.chart-band { fill: #f3c9b5; opacity: 0.55; } .chart-window { fill: var(--accent-soft); opacity: 0.5; } .chart-dot { fill: var(--accent-ink); } .chart-dot.on { fill: #b4441f; }
+.chart-target { stroke: #0a5a3f; stroke-dasharray: 6 4; stroke-width: 1.5; } .figure { margin: 12px 0; }
+.period-counts { margin: 8px 0; padding-left: 18px; line-height: 1.6; }

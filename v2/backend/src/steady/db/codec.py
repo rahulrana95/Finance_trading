@@ -6,9 +6,20 @@ from typing import Any
 
 from steady.core.plan import Plan, PlanStep
 from steady.core.quality import Financials, Quality
-from steady.core.screen import Odds
+from steady.core.screen import Chance, Odds
 from steady.db.models import IdeaRow, RunRow, ScreenRecord
-from steady.domain import Close, Evidence, Idea, Run, RunStep, Screen, ScreenRow, StoredPrices
+from steady.domain import (
+    Close,
+    Evidence,
+    Idea,
+    MarketPoint,
+    Run,
+    RunStep,
+    Screen,
+    ScreenRow,
+    Signal,
+    StoredPrices,
+)
 
 RUN_COLUMNS = ("kind", "status", "started_at", "finished_at", "summary")
 IDEA_COLUMNS = ("id", "symbol", "status", "created_at")
@@ -53,7 +64,11 @@ def screen_values(screen: Screen) -> dict[str, Any]:
 
 def to_screen(row: ScreenRecord) -> Screen:
     body = dict(row.body)
-    odds = tuple(Odds(**o) for o in body.pop("odds"))
+    odds = tuple(
+        Odds(**{**o, "chances": tuple(Chance(**c) for c in o["chances"])}) for o in body.pop("odds")
+    )
+    signals = tuple(Signal(**{**x, "best": tuple(x["best"])}) for x in body.pop("signals"))
+    series = tuple(MarketPoint(**p) for p in body.pop("market_series"))
     rows = tuple(
         ScreenRow(
             **{
@@ -64,7 +79,15 @@ def to_screen(row: ScreenRecord) -> Screen:
         )
         for r in body.pop("rows")
     )
-    return Screen(id=row.id, created_at=row.created_at, odds=odds, rows=rows, **body)
+    return Screen(
+        id=row.id,
+        created_at=row.created_at,
+        odds=odds,
+        rows=rows,
+        signals=signals,
+        market_series=series,
+        **body,
+    )
 
 
 def closes_values(prices: StoredPrices) -> list[list[Any]]:

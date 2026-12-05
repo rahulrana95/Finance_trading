@@ -1,4 +1,4 @@
-"""Deep falls from the 1-year high and what followed them. Pure functions, no I/O."""
+"""Falls from the 1-year high and what followed them. Pure functions, no I/O."""
 
 from collections import deque
 from collections.abc import Iterable, Sequence
@@ -10,10 +10,10 @@ from steady.constants import (
     CONFIDENCE_LOW,
     CONFIDENCE_MEDIUM,
     DEMERGER_DROP_PCT,
-    FOUR_MONTH_DAYS,
     FURTHER_FALL_PCT,
-    HALF_YEAR_DAYS,
     HIGH_MIN_LEVEL_PCT,
+    HORIZON_DAYS,
+    HORIZON_MONTHS,
     MARKET_DEEP,
     MARKET_DEEP_PCT,
     MARKET_DOWN,
@@ -24,40 +24,53 @@ from steady.constants import (
     SCREEN_MIN_HISTORY,
     SCREEN_REARM_PCT,
     SCREEN_WINDOW_DAYS,
-    TARGET_GAIN_PCT,
+    TARGETS_PCT,
     YEAR_DAYS,
 )
+from steady.core.stats import wilson
 
 
 @dataclass(frozen=True)
 class DipEvent:
-    """The first close at least `level` % below the 1-year high, and what came next."""
+    """The first close at least `level` % below the 1-year high, and what came next.
+
+    `best` holds the largest rise from that close within 1, 3, 6 and 12 months; None where
+    that much time has not passed yet.
+    """
 
     index: int
     level: float
     market: str
-    best_4m: float
-    best_6m: float
-    end_6m: float
-    best_12m: float | None
+    best: tuple[float | None, ...]
     end_12m: float | None
     worst_12m: float | None
 
 
 @dataclass(frozen=True)
+class Chance:
+    """How often a rise of `target_pct` came within `months`, with a 95% range."""
+
+    target_pct: float
+    months: int
+    hits: int
+    total: int
+    pct: float
+    low: float
+    high: float
+
+
+@dataclass(frozen=True)
 class Odds:
-    """How falls of one size turned out in one market state (deep fall, fall, or fine)."""
+    """What followed falls of one depth, in one market state, for all stocks or steady ones."""
 
     level: float
     market: str
+    steady_only: bool
     events: int
-    gain20_4m_pct: float
-    gain20_6m_pct: float
-    higher_6m_pct: float
     events_12m: int
-    gain20_12m_pct: float
     higher_12m_pct: float
     fell_further_12m_pct: float
+    chances: tuple[Chance, ...]
 
 
 def below_high_series(
@@ -82,7 +95,21 @@ def level_reached(below_pct: float, levels: Sequence[float] = SCREEN_LEVELS_PCT)
 
 
 def _change(closes: Sequence[float], start: int, picked: float) -> float:
-    return (picked / closes[start] - 1) * 100
+    # Rounded so that an exact 20% rise is not stored as 19.9999...
+    return round((picked / closes[start] - 1) * 100, 6)
+
+
+def _outcome(
+    closes: Sequence[float], t: int
+) -> tuple[tuple[float | None, ...], float | None, float | None]:
+    best = tuple(
+        _change(closes, t, max(closes[t + 1 : t + days + 1])) if t + days < len(closes) else None
+        for days in HORIZON_DAYS
+    )
+    if t + YEAR_DAYS >= len(closes):
+        return best, None, None
+    year = closes[t + 1 : t + YEAR_DAYS + 1]
+    return best, _change(closes, t, year[-1]), _change(closes, t, min(year))
 
 
 def dip_events(
@@ -90,7 +117,7 @@ def dip_events(
     market: Sequence[str],
     levels: Sequence[float] = SCREEN_LEVELS_PCT,
 ) -> list[DipEvent]:
-    """Every fall that has at least six months of prices after it."""
+    """Every fall with at least a month of prices after it."""
     depths = below_high_series(closes)
     events: list[DipEvent] = []
     armed = dict.fromkeys(levels, True)
@@ -104,23 +131,10 @@ def dip_events(
             if not armed[level] or depth < level:
                 continue
             armed[level], last[level] = False, t
-            if t + HALF_YEAR_DAYS >= len(closes):
+            if t + HORIZON_DAYS[0] >= len(closes):
                 continue
-            half = closes[t + 1 : t + HALF_YEAR_DAYS + 1]
-            year = closes[t + 1 : t + YEAR_DAYS + 1] if t + YEAR_DAYS < len(closes) else None
-            events.append(
-                DipEvent(
-                    index=t,
-                    level=level,
-                    market=market[t],
-                    best_4m=_change(closes, t, max(half[:FOUR_MONTH_DAYS])),
-                    best_6m=_change(closes, t, max(half)),
-                    end_6m=_change(closes, t, half[-1]),
-                    best_12m=_change(closes, t, max(year)) if year else None,
-                    end_12m=_change(closes, t, year[-1]) if year else None,
-                    worst_12m=_change(closes, t, min(year)) if year else None,
-                )
-            )
+            best, end, worst = _outcome(closes, t)
+            events.append(DipEvent(t, level, market[t], best, end, worst))
     return events
 
 
@@ -128,38 +142,53 @@ def _share(flags: Sequence[bool]) -> float:
     return round(100 * sum(flags) / len(flags), 1) if flags else 0.0
 
 
+def _chances(group: list[DipEvent]) -> tuple[Chance, ...]:
+    out = []
+    for target in TARGETS_PCT:
+        for h, months in enumerate(HORIZON_MONTHS):
+            seen = [b for e in group if (b := e.best[h]) is not None]
+            hits = sum(1 for b in seen if b >= target)
+            low, high = wilson(hits, len(seen))
+            out.append(
+                Chance(
+                    target, months, hits, len(seen), _share([b >= target for b in seen]), low, high
+                )
+            )
+    return tuple(out)
+
+
 def odds_table(
-    events: Iterable[DipEvent], levels: Sequence[float] = SCREEN_LEVELS_PCT
+    events: Iterable[DipEvent], steady_only: bool, levels: Sequence[float] = SCREEN_LEVELS_PCT
 ) -> list[Odds]:
-    """One row per fall size and market state, from every stock's past falls."""
+    """One row per fall depth and market state, from every stock's past falls."""
     events = list(events)
     table = []
     for level in levels:
         for state in MARKET_STATES:
             group = [e for e in events if e.level == level and e.market == state]
-            # These three fields are set together, so one check covers them all.
             year = [
-                (e.best_12m, e.end_12m, e.worst_12m)
+                (e.end_12m, e.worst_12m)
                 for e in group
-                if e.best_12m is not None and e.end_12m is not None and e.worst_12m is not None
+                if e.end_12m is not None and e.worst_12m is not None
             ]
             table.append(
                 Odds(
                     level=level,
                     market=state,
+                    steady_only=steady_only,
                     events=len(group),
-                    gain20_4m_pct=_share([e.best_4m >= TARGET_GAIN_PCT for e in group]),
-                    gain20_6m_pct=_share([e.best_6m >= TARGET_GAIN_PCT for e in group]),
-                    higher_6m_pct=_share([e.end_6m > 0 for e in group]),
                     events_12m=len(year),
-                    gain20_12m_pct=_share([best >= TARGET_GAIN_PCT for best, _, _ in year]),
-                    higher_12m_pct=_share([end > 0 for _, end, _ in year]),
-                    fell_further_12m_pct=_share(
-                        [worst <= -FURTHER_FALL_PCT for _, _, worst in year]
-                    ),
+                    higher_12m_pct=_share([end > 0 for end, _ in year]),
+                    fell_further_12m_pct=_share([worst <= -FURTHER_FALL_PCT for _, worst in year]),
+                    chances=_chances(group),
                 )
             )
     return table
+
+
+def chance(odds: Odds, target_pct: float, months: int) -> Chance:
+    """The cell of an odds row for one target and time."""
+    return next(c for c in odds.chances if c.target_pct == target_pct and c.months == months)
 
 
 def worst_day_pct(closes: Sequence[float], window: int = SCREEN_WINDOW_DAYS) -> float:

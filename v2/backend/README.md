@@ -11,6 +11,7 @@ address.
 | `GET /api/runs`, `GET /api/runs/{id}` | Algo runs with every step in plain words |
 | `POST /api/runs` | Start a run (`on_demand` or `dry_run`). Answers 202 at once; the run finishes in the background |
 | `GET /api/screens/latest` | The latest market-fall screen: market state, odds from past falls, and stocks in a deep fall today |
+| `GET /api/screens/prices/{symbol}` | Daily closes for a stock or `^NSEI`, optionally `?start=&end=` dates, for the charts |
 | `POST /api/screens` | Start a screen of about 500 stocks. Answers 202; it finishes in the background |
 | `GET /api/recommendations` | Ideas the algo proposed, with the stepped plan. Filters: `instrumentType`, `status`, `minZone`, `minScore` |
 
@@ -28,6 +29,10 @@ and a confidence: high only when Nifty is 15% or more below its 1-year high, the
 Prices and results are saved in the database (tables `price_history`, `fundamentals`): a scan
 fetches only the last days of prices, reuses them after the day's close, and refetches results
 weekly. A full first scan takes about 11 seconds, a repeat about 2.
+Odds are kept for every fall depth (20-50%), market state and group (all stocks, steady ones):
+the chance of a 5-40% rise within 1, 3, 6 and 12 months, each with a 95% range. Each screen
+also lists past signals (25%+ falls while Nifty was 15%+ down) with their outcomes, and a
+weekly Nifty series for the chart.
 The algo only proposes ideas: there is no order code.
 
 Prices are daily closes fetched from a public, unofficial source and cached for 30 minutes.

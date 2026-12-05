@@ -139,17 +139,50 @@ export interface Run {
 export type MarketState = 'deep' | 'down' | 'fine'
 export type Confidence = 'high' | 'medium' | 'low'
 
+export interface Chance {
+  targetPct: number
+  months: number
+  hits: number
+  total: number
+  pct: number
+  low: number
+  high: number
+}
+
 export interface Odds {
   level: number
   market: MarketState
+  steadyOnly: boolean
   events: number
-  gain20In4mPct: number
-  gain20In6mPct: number
-  higherAfter6mPct: number
   eventsWithYear: number
-  gain20In12mPct: number
   higherAfter12mPct: number
   fellFurtherPct: number
+  chances: Chance[]
+}
+
+export interface Signal {
+  symbol: string
+  name: string
+  day: string
+  price: number
+  belowPct: number
+  marketBelowPct: number
+  steady: boolean
+  /** Largest rise within 1, 3, 6 and 12 months; null where that time has not passed. */
+  best: Array<number | null>
+  end12m: number | null
+  worst12m: number | null
+}
+
+export interface MarketPoint {
+  day: string
+  close: number
+  belowPct: number
+}
+
+export interface DayClose {
+  day: string
+  close: number
 }
 
 export interface Evidence {
@@ -193,6 +226,8 @@ export interface Screen {
   market: MarketState
   odds: Odds[]
   rows: ScreenRow[]
+  signals: Signal[]
+  marketSeries: MarketPoint[]
 }
 
 export interface ScreenState {
@@ -249,6 +284,7 @@ export interface Api {
   startRun(kind: RunKind): Promise<Run>
   getScreen(): Promise<ScreenState>
   startScreen(): Promise<ScreenState>
+  getPrices(symbol: string, start?: string, end?: string): Promise<DayClose[]>
   getSettings(): Promise<Settings>
   updateSettings(patch: Partial<Settings>): Promise<Settings>
 }

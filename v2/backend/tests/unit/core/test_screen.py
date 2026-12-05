@@ -5,6 +5,7 @@ import pytest
 from steady.core.screen import (
     DipEvent,
     below_high_series,
+    chance,
     confidence,
     dip_events,
     level_reached,
@@ -33,7 +34,8 @@ def test_an_old_high_drops_out_of_the_one_year_window():
 
 
 @pytest.mark.parametrize(
-    ("below", "level"), [(0, 0), (19.9, 0), (20, 20), (27, 25), (33, 30), (80, 40)]
+    ("below", "level"),
+    [(0, 0), (19.9, 0), (20, 20), (27, 25), (33, 30), (37, 35), (45, 40), (80, 50)],
 )
 def test_the_deepest_level_reached(below: float, level: float):
     assert level_reached(below) == level
@@ -43,8 +45,8 @@ def test_a_fall_is_recorded_once_per_level_with_what_followed():
     events = dip_events(STORY, NO_MARKET_FALL)
     assert [(e.index, e.level) for e in events] == [(130, 20.0), (130, 25.0), (130, 30.0)]
     first = events[0]
-    assert [first.best_4m, first.best_6m, first.end_6m] == pytest.approx([20.0, 20.0, 20.0])
-    assert [first.best_12m, first.end_12m, first.worst_12m] == pytest.approx([30.0, 30.0, 20.0])
+    assert list(first.best) == pytest.approx([20.0, 20.0, 20.0, 30.0])
+    assert [first.end_12m, first.worst_12m] == pytest.approx([30.0, 20.0])
     assert first.market == "fine"
 
 
@@ -55,12 +57,14 @@ def test_the_market_state_on_the_day_is_kept():
 
 def test_a_fall_with_six_months_but_not_a_year_has_no_year_result():
     events = dip_events(STORY[:300], NO_MARKET_FALL[:300])
-    assert events[0].end_6m == pytest.approx(20.0)
-    assert (events[0].best_12m, events[0].end_12m, events[0].worst_12m) == (None, None, None)
+    assert events[0].best[:3] == pytest.approx((20.0, 20.0, 20.0))
+    assert (events[0].best[3], events[0].end_12m, events[0].worst_12m) == (None, None, None)
+    short = dip_events(STORY[:200], NO_MARKET_FALL[:200])[0]
+    assert short.best[1:] == (20.0, None, None)  # three months known, not six
 
 
-def test_a_fall_too_recent_to_judge_is_left_out():
-    assert dip_events(STORY[:200], NO_MARKET_FALL[:200]) == []
+def test_a_fall_less_than_a_month_old_is_left_out():
+    assert dip_events(STORY[:150], NO_MARKET_FALL[:150]) == []
 
 
 def test_a_second_fall_counts_only_after_the_stock_came_back_near_its_high():
@@ -80,41 +84,44 @@ def test_a_fall_that_lasts_over_a_year_counts_again():
 
 
 def event(
-    level: float, down: str, best6: float, end6: float, year: tuple[float, float, float] | None
+    level: float,
+    market: str,
+    best: tuple[float | None, ...],
+    end: float | None,
+    worst: float | None,
 ):
-    best12, end12, worst12 = year or (None, None, None)
-    return DipEvent(0, level, down, best6 * 0.9, best6, end6, best12, end12, worst12)
+    return DipEvent(0, level, market, best, end, worst)
 
 
-def test_the_odds_table_counts_each_outcome():
-    events = [
-        event(25, "deep", 25, 12, (40, 35, -5)),
-        event(25, "deep", 12, -3, (10, -8, -30)),
-        event(25, "deep", 5, 2, None),
-        event(25, "fine", 9, -1, (5, -20, -25)),
-    ]
-    table = {(o.level, o.market): o for o in odds_table(events)}
-    assert len(table) == 12
-    down = table[25.0, "deep"]
-    assert (down.events, down.events_12m) == (3, 2)
-    assert (down.gain20_4m_pct, down.gain20_6m_pct, down.higher_6m_pct) == (33.3, 33.3, 66.7)
-    assert (down.gain20_12m_pct, down.higher_12m_pct, down.fell_further_12m_pct) == (
-        50.0,
-        50.0,
-        50.0,
-    )
+EVENTS = [
+    event(25, "deep", (3.0, 12.0, 25.0, 40.0), 35.0, -5.0),
+    event(25, "deep", (6.0, 9.0, 12.0, 10.0), -8.0, -30.0),
+    event(25, "deep", (2.0, 21.0, None, None), None, None),
+    event(25, "fine", (1.0, 4.0, 9.0, 5.0), -20.0, -25.0),
+]
+
+
+def test_the_odds_table_counts_each_target_and_time():
+    table = {(o.level, o.market): o for o in odds_table(EVENTS, steady_only=True)}
+    assert len(table) == 18  # six fall depths, three market states
+    deep = table[25.0, "deep"]
+    assert (deep.steady_only, deep.events, deep.events_12m) == (True, 3, 2)
+    assert (deep.higher_12m_pct, deep.fell_further_12m_pct) == (50.0, 50.0)
+    assert len(deep.chances) == 20  # five targets, four times
+    month = chance(deep, 5.0, 1)
+    assert (month.hits, month.total, month.pct) == (1, 3, 33.3)
+    assert chance(deep, 10.0, 3).hits == 2
+    year = chance(deep, 20.0, 12)
+    assert (year.hits, year.total, year.pct) == (1, 2, 50.0)
+    assert year.low < 50.0 < year.high
     alone = table[25.0, "fine"]
-    assert (alone.events, alone.higher_6m_pct, alone.fell_further_12m_pct) == (1, 0.0, 100.0)
+    assert (alone.events, alone.higher_12m_pct, alone.fell_further_12m_pct) == (1, 0.0, 100.0)
 
 
 def test_a_group_with_no_falls_shows_zeros():
-    empty = odds_table([])[0]
-    assert (empty.events, empty.events_12m, empty.higher_6m_pct, empty.higher_12m_pct) == (
-        0,
-        0,
-        0.0,
-        0.0,
-    )
+    empty = odds_table([], steady_only=False)[0]
+    assert (empty.events, empty.events_12m, empty.higher_12m_pct) == (0, 0, 0.0)
+    assert {(c.total, c.pct, c.low, c.high) for c in empty.chances} == {(0, 0.0, 0.0, 0.0)}
 
 
 def test_the_biggest_one_day_drop_in_the_last_year():

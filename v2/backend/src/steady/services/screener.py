@@ -11,16 +11,21 @@ from datetime import date, timedelta
 from steady.clock import Clock
 from steady.constants import (
     CONFIDENCE_ORDER,
+    DEMERGER_DROP_PCT,
     FINANCIAL_INDUSTRY,
+    MARKET_DEEP,
+    MARKET_SAMPLE_DAYS,
     MARKET_SYMBOL,
     SCREEN_LEVELS_PCT,
     SCREEN_MAX_AGE_HOURS,
     SCREEN_WORKERS,
+    SIGNAL_LEVEL_PCT,
     WHY_NO_DATA,
 )
 from steady.core.quality import Quality, judge
 from steady.core.screen import (
     DipEvent,
+    Odds,
     below_high_series,
     confidence,
     dip_events,
@@ -29,7 +34,7 @@ from steady.core.screen import (
     odds_table,
     worst_day_pct,
 )
-from steady.domain import Close, Listing, Screen, ScreenRow
+from steady.domain import Close, Listing, MarketPoint, Screen, ScreenRow, Signal
 from steady.ports import (
     FundamentalsError,
     FundamentalsSource,
@@ -40,14 +45,6 @@ from steady.ports import (
 from steady.services.evidence import build_evidence
 
 log = logging.getLogger(__name__)
-
-
-@dataclass(frozen=True)
-class ScreenState:
-    running: bool
-    error: str | None
-    screen: Screen | None
-
 
 NO_RESULTS = Quality(False, "", None, None, (WHY_NO_DATA,))
 
@@ -61,21 +58,66 @@ class ScreenInputs:
     fundamentals: FundamentalsSource
 
 
+@dataclass(frozen=True)
+class ScreenState:
+    running: bool
+    error: str | None
+    screen: Screen | None
+
+
+@dataclass(frozen=True)
+class StockCheck:
+    """One stock's past falls, its past signals, and its row if it is in a fall today."""
+
+    events: list[DipEvent]
+    signals: list[Signal]
+    row: ScreenRow | None
+
+
 def _new_id() -> str:
     return uuid.uuid4().hex
 
 
+def _signals(
+    listing: Listing, closes: list[Close], events: list[DipEvent], market_below: dict[date, float]
+) -> list[Signal]:
+    prices = [c.close for c in closes]
+    depths = below_high_series(prices)
+    found = []
+    for e in events:
+        if e.level != SIGNAL_LEVEL_PCT or e.market != MARKET_DEEP:
+            continue
+        if worst_day_pct(prices[: e.index + 1]) >= DEMERGER_DROP_PCT:
+            continue
+        day = closes[e.index].day
+        found.append(
+            Signal(
+                symbol=listing.symbol,
+                name=listing.name,
+                day=day.isoformat(),
+                price=round(prices[e.index], 2),
+                below_pct=round(depths[e.index] or 0.0, 1),
+                market_below_pct=round(market_below.get(day, 0.0), 1),
+                steady=False,  # set once the stock's results are known
+                best=tuple(None if b is None else round(b, 1) for b in e.best),
+                end_12m=None if e.end_12m is None else round(e.end_12m, 1),
+                worst_12m=None if e.worst_12m is None else round(e.worst_12m, 1),
+            )
+        )
+    return found
+
+
 def check_stock(
     listing: Listing, closes: list[Close], market_below: dict[date, float]
-) -> tuple[list[DipEvent], ScreenRow | None]:
-    """A stock's past falls, and its row if it is in a deep fall today."""
+) -> StockCheck:
     prices = [c.close for c in closes]
     states = [market_state(market_below.get(c.day, 0.0)) for c in closes]
     events = dip_events(prices, states)
+    signals = _signals(listing, closes, events, market_below)
     below = below_high_series(prices)[-1]
     level = level_reached(below) if below is not None else 0.0
     if level == 0.0 or below is None:
-        return events, None
+        return StockCheck(events, signals, None)
     own = [e for e in events if e.level == SCREEN_LEVELS_PCT[0]]
     with_year = [e for e in own if e.end_12m is not None]
     row = ScreenRow(
@@ -91,11 +133,25 @@ def check_stock(
         own_higher_after_year=sum(1 for e in with_year if e.end_12m is not None and e.end_12m > 0),
         own_falls_with_year=len(with_year),
         worst_day_pct=round(worst_day_pct(prices), 1),
-        quality=NO_RESULTS,  # judged later, only for stocks that are in a fall
+        quality=NO_RESULTS,  # judged once results are fetched
         confidence="",  # set once the odds table for the whole list is known
         evidence=(),
     )
-    return events, row
+    return StockCheck(events, signals, row)
+
+
+def market_series(closes: list[Close], depths: list[float | None]) -> tuple[MarketPoint, ...]:
+    """One point a week, always ending on the latest close, for the market chart. Each point
+    carries the deepest fall of its week, so a short deep fall still shows."""
+    picked = list(range(len(closes) - 1, -1, -MARKET_SAMPLE_DAYS))[::-1]
+
+    def deepest(i: int) -> float:
+        return max((d or 0.0) for d in depths[max(0, i - MARKET_SAMPLE_DAYS + 1) : i + 1])
+
+    return tuple(
+        MarketPoint(closes[i].day.isoformat(), round(closes[i].close, 2), round(deepest(i), 1))
+        for i in picked
+    )
 
 
 class ScreenerService:
@@ -152,64 +208,89 @@ class ScreenerService:
         self.run()
         return True
 
+    def known(self, symbol: str) -> bool:
+        return symbol == MARKET_SYMBOL or any(x.symbol == symbol for x in self._universe)
+
+    def closes(self, symbol: str) -> list[Close]:
+        """Daily closes for one stock or the market. Raises PriceSourceError."""
+        return self._prices.daily_closes(symbol)
+
     def _closes(self, listing: Listing) -> list[Close] | None:
         try:
-            return self._prices.daily_closes(listing.symbol)
+            return self.closes(listing.symbol)
         except PriceSourceError:
             return None
 
-    def _quality(self, row: ScreenRow) -> Quality:
+    def _quality(self, listing: Listing) -> Quality:
         try:
-            results = self._fundamentals.financials(row.symbol)
+            results = self._fundamentals.financials(listing.symbol)
         except FundamentalsError:
             return NO_RESULTS
-        return judge(results, financial=row.industry == FINANCIAL_INDUSTRY)
+        return judge(results, financial=listing.industry == FINANCIAL_INDUSTRY)
 
     def _screen(self) -> Screen:
-        market = self._prices.daily_closes(MARKET_SYMBOL)
+        market = self.closes(MARKET_SYMBOL)
         depths = below_high_series([c.close for c in market])
         market_below = {c.day: d for c, d in zip(market, depths, strict=True) if d is not None}
         market_now = depths[-1] or 0.0
-        events: list[DipEvent] = []
-        rows: list[ScreenRow] = []
-        priced = 0
         with ThreadPoolExecutor(max_workers=SCREEN_WORKERS) as pool:
-            for listing, closes in zip(
-                self._universe, pool.map(self._closes, self._universe), strict=True
-            ):
-                if not closes:
-                    continue
-                priced += 1
-                found, row = check_stock(listing, closes, market_below)
-                events += found
-                if row:
-                    rows.append(row)
-        if not priced:
-            raise PriceSourceError("The price source did not answer for any stock.")
-        with ThreadPoolExecutor(max_workers=SCREEN_WORKERS) as pool:
-            rows = [
-                replace(row, quality=quality)
-                for row, quality in zip(rows, pool.map(self._quality, rows), strict=True)
+            priced = [
+                (listing, closes)
+                for listing, closes in zip(
+                    self._universe, pool.map(self._closes, self._universe), strict=True
+                )
+                if closes
             ]
-        state = market_state(market_now)
-        table = odds_table(events)
-        by_level = {o.level: o for o in table if o.market == state}
-        judged = [
-            replace(
-                row,
-                confidence=confidence(row.level, state, row.worst_day_pct, row.quality.passes),
-                evidence=build_evidence(row, state, market_now, by_level.get(row.level)),
+            if not priced:
+                raise PriceSourceError("The price source did not answer for any stock.")
+            listings = [listing for listing, _ in priced]
+            quality = dict(
+                zip((x.symbol for x in listings), pool.map(self._quality, listings), strict=True)
             )
-            for row in rows
+        checks = [
+            (listing, check_stock(listing, closes, market_below)) for listing, closes in priced
+        ]
+        steady = {symbol for symbol, q in quality.items() if q.passes}
+        every = [e for _, c in checks for e in c.events]
+        steady_events = [e for listing, c in checks if listing.symbol in steady for e in c.events]
+        table = odds_table(every, steady_only=False) + odds_table(steady_events, steady_only=True)
+        state = market_state(market_now)
+        judged = [
+            self._judge(c.row, quality[x.symbol], state, market_now, table)
+            for x, c in checks
+            if c.row
         ]
         judged.sort(key=lambda r: (CONFIDENCE_ORDER[r.confidence], -r.below_pct, r.symbol))
+        signals = sorted(
+            (replace(s, steady=s.symbol in steady) for _, c in checks for s in c.signals),
+            key=lambda s: (s.day, s.symbol),
+            reverse=True,
+        )
         return Screen(
             id=self._new_id(),
             created_at=self._clock(),
             universe=len(self._universe),
-            priced=priced,
+            priced=len(priced),
             market_below_pct=round(market_now, 1),
             market=state,
             odds=tuple(table),
             rows=tuple(judged),
+            signals=tuple(signals),
+            market_series=market_series(market, depths),
+        )
+
+    @staticmethod
+    def _judge(
+        row: ScreenRow, quality: Quality, state: str, market_now: float, table: list[Odds]
+    ) -> ScreenRow:
+        odds = next(
+            o
+            for o in table
+            if o.level == row.level and o.market == state and o.steady_only == quality.passes
+        )
+        row = replace(row, quality=quality)
+        return replace(
+            row,
+            confidence=confidence(row.level, state, row.worst_day_pct, quality.passes),
+            evidence=build_evidence(row, state, market_now, odds),
         )

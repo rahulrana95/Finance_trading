@@ -1,15 +1,20 @@
 import { describe, expect, it } from 'vitest'
 import { MOCK_SCREEN } from '../api/mock/data'
 import type { ScreenRow } from '../api/types'
-import { businessNote, columnValue, countBy, demergerNote, oddsFor, ownRecord, ownShare, pickRows } from './screen'
+import { businessNote, cellOf, columnValue, countBy, demergerNote, oddsFor, ownRecord, ownShare, pickRows, rowOdds } from './screen'
 
 const row = (patch: Partial<ScreenRow>): ScreenRow => ({ ...MOCK_SCREEN.rows[1]!, ...patch })
 
 describe('screen helpers', () => {
-  it('picks the odds for the fall size in the current market state', () => {
-    expect(oddsFor(MOCK_SCREEN, 25)?.higherAfter6mPct).toBe(55.8)
-    expect(oddsFor({ ...MOCK_SCREEN, market: 'deep' }, 25)?.higherAfter6mPct).toBe(85)
-    expect(oddsFor(MOCK_SCREEN, 99)).toBeUndefined()
+  it('picks the odds for a fall depth, market state and business group', () => {
+    expect(oddsFor(MOCK_SCREEN, 25, true)?.higherAfter12mPct).toBe(65)
+    expect(oddsFor(MOCK_SCREEN, 25, false, 'deep')?.higherAfter12mPct).toBe(93)
+    expect(oddsFor({ ...MOCK_SCREEN, market: 'deep' }, 40, true)?.events).toBe(120)
+    expect(oddsFor(MOCK_SCREEN, 99, true)).toBeUndefined()
+    const kpit = MOCK_SCREEN.rows[1]!
+    expect(rowOdds(MOCK_SCREEN, kpit)).toBe(oddsFor(MOCK_SCREEN, 40, true))
+    expect(cellOf(rowOdds(MOCK_SCREEN, kpit), 20, 12)?.pct).toBe(50)
+    expect(cellOf(undefined, 20, 12)).toBeUndefined()
   })
   it("describes a stock's own record, or says there is none", () => {
     expect(ownRecord(row({ ownHigherAfterYear: 5, ownFallsWithYear: 7 }))).toBe('5 of 7 higher after a year')

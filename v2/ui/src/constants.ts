@@ -7,6 +7,7 @@ export const STOCKS_URL = '/api/stocks'
 export const RUNS_URL = '/api/runs'
 export const IDEAS_URL = '/api/recommendations'
 export const SCREENS_URL = '/api/screens'
+export const PRICES_URL = '/api/screens/prices'
 export const SCREEN_POLL_TRIES = 180
 export const DEMERGER_DROP_PCT = 35
 export const RUN_POLL_MS = 1000
@@ -77,3 +78,9 @@ export const PAGE_NOTES = {
 } as const
 export const STEADY_LABEL = 'Steady, growing'
 export const NOT_STEADY_LABEL = 'Not steady'
+export const LEVELS = [20, 25, 30, 35, 40, 50] as const
+export const TARGETS = [5, 10, 20, 30, 40] as const
+export const HORIZONS = [1, 3, 6, 12] as const
+export const DEEP_FALL_PCT = 15
+export const SIGNAL_NOTE = 'A past signal is a stock closing 25% or more below its 1-year high while Nifty was 15% or more below its own. "Steady" uses today\u2019s results, so it flatters old signals.'
+export const ODDS_NOTE = 'Each cell: how often a stock that had fallen this far rose by the target within the time, from that day\u2019s close. The range in brackets is where the true rate likely lies (95%); fewer past falls means a wider range.'

@@ -763,3 +763,64 @@ The 90%+ case rests on few episodes: of 104 steady-business events with Nifty 15
 same results. The worst steady-business falls lost 40-54% in the next four months (Central Bank
 2018, Gravita 2018, eClerx 2019, KPIL 2019). The screener's "High" confidence now also requires
 the business check.
+
+---
+
+## 2026-12-05 · Desk-style audit of the screener's buy rule, and odds by fall depth (T4.8)
+
+**Verdict: the rule's edge is real but comes from one condition: the whole market being in a
+deep fall. In that case a stock down 25% rose 20% within a year 92-94% of the time, in both
+halves of the data, but it rests on about 6-8 separate market falls (mostly 2016 and 2020).
+As a portfolio it adds little on its own because money waits idle for years; with idle money
+in a liquid fund it made about 10-11% a year with every year positive, and a 27-28% drawdown
+in 2020.**
+
+Research only, closing prices with dividends, today's Nifty 500 members (companies that failed
+are missing), business check judged on today's results (look-ahead). Code:
+`research/2026-11-market-moves/audit_dips.py`, `depth_ladder.py`.
+
+"High" signal (Nifty 15%+ down, stock 25%+ below its 1-year high, steady business, no
+demerger-sized drop), 2015-2026: 113 buys, 84 stocks, 8 separate market falls. Chance of
+reaching each rise from the buy price, with the 95% range:
+
+| Rise | Within 1 month | Within 3 months | Within 6 months | Within 12 months |
+|---|---|---|---|---|
+| +5% | 57% (47-65) | 76% (67-83) | 89% (82-94) | 100% (97-100) |
+| +10% | 39% (30-48) | 64% (55-73) | 81% (73-87) | 97% (92-99) |
+| +15% | 25% (18-33) | 54% (45-63) | 79% (70-85) | 95% (90-98) |
+| +20% | 18% (12-26) | 46% (37-55) | 72% (63-80) | 94% (89-97) |
+| +30% | 3% (1-8) | 29% (21-38) | 57% (48-66) | 87% (80-92) |
+| +40% | 2% (0-6) | 19% (13-27) | 40% (32-49) | 79% (70-86) |
+
+Higher after 12 months 94%; 36% first fell another 20% and 19% another 30%; worst 12-month
+result -26%; median +63%. Last 5 years: 19 buys in 3 calendar years (2022, 2025, 2026),
++20% within 12 months 15 of 15 known. Last 10 years: 81 buys, 96%. Buys by year: 2015 1,
+2016 31, 2020 62, 2022 7, 2025 8, 2026 4. Not-steady stocks in the same market falls: +20%
+within 12 months 91% (n=271), so the business check adds about 3 points.
+
+By the depth of the stock's own fall (all stocks, +20% within 3 months / 12 months):
+
+| Stock down | Market fine | Market 10-15% down | Market 15%+ down |
+|---|---|---|---|
+| 20%+ | 32% / 65% | 36% / 73% | 40% / 87% |
+| 25%+ | 32% / 63% | 37% / 73% | 48% / 92% |
+| 30%+ | 33% / 62% | 42% / 76% | 51% / 94% |
+| 40%+ | 39% / 65% | 50% / 79% | 63% / 94% |
+| 50%+ | 48% / 67% | 59% / 81% | 76% / 96% |
+
+Entry and exit variants (High signal, 12-month window): buying at the signal 94% reached +20%,
+average +79%; waiting for a 5% bounce off the low 94%, average +89%, buying 3.7% lower on
+average; buying in thirds (now, -10%, -20%) 98% from the average price, all three filled 38%
+of the time. A -20% stop cut wins from 94% to 68% and the return from 4.5% to 2.2% a year.
+
+Portfolio, Rs 50 L, a fixed slice per buy, sell at +20% or after 12 months, 0.25% costs,
+2015-2026 (Nifty alone: 11.3% a year, max drawdown -38%):
+
+| Idle money | Slice | CAGR | Max drawdown | Years up |
+|---|---|---|---|---|
+| Cash | 5% / 10% | 4.5% / 5.1% | -29% / -28% | 7 of 11 |
+| Liquid fund (6.5%) | 5% / 10% | 10.2% / 10.7% | -28% / -27% | 11 of 11 |
+| Nifty | 5% / 10% | 12.0% / 11.6% | -43% / -41% | 10-11 of 11 |
+| Nifty, last 5 years | 10% | 13.2% (Nifty alone 9.8%) | -17% | 5 of 5 |
+
+Selling at +30% instead of +20% raised the cash version from 4.5% to 5.5% a year.

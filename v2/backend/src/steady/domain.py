@@ -111,6 +111,30 @@ class ScreenRow:
 
 
 @dataclass(frozen=True)
+class Signal:
+    """A past moment a stock fell 25%+ while the whole market was in a deep fall, and what came
+    next. `steady` is judged on today's results, so it flatters old signals (see the research)."""
+
+    symbol: str
+    name: str
+    day: str
+    price: float
+    below_pct: float
+    market_below_pct: float
+    steady: bool
+    best: tuple[float | None, ...]  # largest rise within 1, 3, 6 and 12 months
+    end_12m: float | None
+    worst_12m: float | None
+
+
+@dataclass(frozen=True)
+class MarketPoint:
+    day: str
+    close: float
+    below_pct: float
+
+
+@dataclass(frozen=True)
 class Screen:
     id: str
     created_at: datetime
@@ -120,6 +144,8 @@ class Screen:
     market: str
     odds: tuple[Odds, ...]
     rows: tuple[ScreenRow, ...]
+    signals: tuple[Signal, ...]
+    market_series: tuple[MarketPoint, ...]
 
 
 @dataclass(frozen=True)

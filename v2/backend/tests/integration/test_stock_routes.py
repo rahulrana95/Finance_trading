@@ -95,4 +95,5 @@ def test_the_routes_are_in_the_published_schema(make_client: ClientFactory):
         "/api/recommendations",
         "/api/screens/latest",
         "/api/screens",
+        "/api/screens/prices/{symbol}",
     ]

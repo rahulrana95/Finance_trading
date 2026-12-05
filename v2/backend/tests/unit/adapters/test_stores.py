@@ -10,11 +10,22 @@ from steady.adapters.memory import MemoryStore
 from steady.constants import IDEA_EXPIRED, IDEA_NEW, KIND_ON_DEMAND, RUN_DONE
 from steady.core.plan import Plan, PlanStep
 from steady.core.quality import Quality
-from steady.core.screen import Odds
+from steady.core.screen import Chance, Odds
 from steady.db.engine import make_engine
 from steady.db.models import Base, ScreenRecord
 from steady.db.store import SqlStore
-from steady.domain import Close, Evidence, Idea, Run, RunStep, Screen, ScreenRow, StoredPrices
+from steady.domain import (
+    Close,
+    Evidence,
+    Idea,
+    MarketPoint,
+    Run,
+    RunStep,
+    Screen,
+    ScreenRow,
+    Signal,
+    StoredPrices,
+)
 from steady.ports import Store
 from tests.support import results
 
@@ -109,7 +120,7 @@ def test_the_latest_screen_is_kept_whole(make):
     store: Store = make(50)
     assert store.latest_screen() is None
     why = (Evidence("The whole market is in a fall", True, "Nifty is 16% below."),)
-    odds = (Odds(25.0, "deep", 3, 40.0, 33.3, 66.7, 2, 50.0, 50.0, 50.0),)
+    odds = (Odds(25.0, "deep", True, 3, 2, 50.0, 50.0, (Chance(20.0, 12, 1, 2, 50.0, 9.5, 90.5),)),)
     rows = (
         ScreenRow(
             "TITAN",
@@ -129,8 +140,23 @@ def test_the_latest_screen_is_kept_whole(make):
             why,
         ),
     )
-    first = Screen("s1", NOW, 500, 447, 16.0, "deep", odds, rows)
-    second = Screen("s2", NOW + timedelta(days=1), 500, 440, 3.0, "fine", (), ())
+    signals = (
+        Signal(
+            "TITAN",
+            "Titan",
+            "2020-03-23",
+            900.0,
+            31.0,
+            38.0,
+            True,
+            (5.0, 30.0, None, None),
+            None,
+            None,
+        ),
+    )
+    series = (MarketPoint("2026-12-04", 26000.0, 2.4),)
+    first = Screen("s1", NOW, 500, 447, 16.0, "deep", odds, rows, signals, series)
+    second = Screen("s2", NOW + timedelta(days=1), 500, 440, 3.0, "fine", (), (), (), ())
     store.save_screen(first)
     assert store.latest_screen() == first
     store.save_screen(second)

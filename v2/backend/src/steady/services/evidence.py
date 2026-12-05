@@ -2,27 +2,32 @@
 
 from steady.constants import (
     DEMERGER_DROP_PCT,
+    GOOD_CHANCE_PCT,
     HIGH_MIN_LEVEL_PCT,
+    KEY_TARGET_PCT,
     MARKET_DEEP,
     MARKET_DEEP_PCT,
     MARKET_DOWN_PCT,
     MARKET_FINE,
 )
-from steady.core.screen import Odds
+from steady.core.screen import Odds, chance
 from steady.domain import Evidence, ScreenRow
 from steady.utils.format import inr
 
-EVIDENCE_GOOD_PCT = 70.0  # the past result counts in favour when this share ended higher
+GROUP = {True: "steady businesses", False: "all stocks"}
 
 
 def build_evidence(
-    row: ScreenRow, market: str, market_below: float, odds: Odds | None
+    row: ScreenRow, market: str, market_below: float, odds: Odds
 ) -> tuple[Evidence, ...]:
+    year = chance(odds, KEY_TARGET_PCT, 12) if odds.events else None
     past = (
-        f"{odds.events} past falls like this: {odds.gain20_4m_pct:.0f}% rose 20% within "
-        f"4 months and {odds.gain20_12m_pct:.0f}% within a year; "
+        f"{odds.events} past falls like this ({GROUP[odds.steady_only]}): "
+        f"{chance(odds, KEY_TARGET_PCT, 3).pct:.0f}% rose 20% within 3 months, "
+        f"{chance(odds, KEY_TARGET_PCT, 6).pct:.0f}% within 6 months and "
+        f"{year.pct:.0f}% within a year (likely range {year.low:.0f}-{year.high:.0f}%); "
         f"{odds.fell_further_12m_pct:.0f}% fell another 20% first."
-        if odds and odds.events
+        if year
         else "No past fall like this to compare with."
     )
     q = row.quality
@@ -56,8 +61,8 @@ def build_evidence(
             f"Its biggest one-day drop in the last year was {row.worst_day_pct:.0f}%.",
         ),
         Evidence(
-            "Similar falls usually ended higher",
-            bool(odds and odds.events and odds.higher_6m_pct >= EVIDENCE_GOOD_PCT),
+            "Similar falls usually rose 20% within a year",
+            bool(year and year.pct >= GOOD_CHANCE_PCT),
             past,
         ),
     )

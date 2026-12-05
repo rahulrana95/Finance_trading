@@ -40,6 +40,8 @@ Run from this folder (needs `pandas`, `scikit-learn`, `lightgbm`):
     python3 dipquality.py      # buying strong stocks after 20-40% falls, with and without a market-wide fall
     python3 dipevidence.py     # which evidence raises the odds after a deep fall (basis of the screener's confidence)
     python3 quality_dips.py    # owner's rule: steady, growing companies down 25% -> +20% within 3-4 months?
+    python3 audit_dips.py      # desk-style audit: odds ladder with 95% ranges, entries, exits, portfolio
+    python3 depth_ladder.py    # chance of +5..30% within 1..12 months for each fall depth and market state
     python3 rel90.py           # reversal and breakout signals with target / stop outcomes
     python3 stock_study.py ICICI   # same search on one stock (needs data/ICICI.json from Yahoo ICICIBANK.NS)
     python3 dips.py ICICI 2016-01-01 126   # falls of 5-30% from the 6-month high and time to recover

@@ -1,12 +1,19 @@
 // Pure helpers for the Screener page.
-import type { Confidence, Odds, Screen, ScreenRow } from '../api/types'
+import type { Chance, Confidence, MarketState, Odds, Screen, ScreenRow } from '../api/types'
 import { CONFIDENCE_RANK, DEMERGER_DROP_PCT } from '../constants'
 import type { SortValue } from './sort'
 
 export type ScreenColumn = 'confidence' | 'business' | 'name' | 'industry' | 'price' | 'below' | 'record'
 
-/** The odds row for a fall of this size in today's market state. */
-export const oddsFor = (screen: Screen, level: number): Odds | undefined => screen.odds.find((o) => o.level === level && o.market === screen.market)
+/** The odds row for a fall of this depth, in a market state, for all stocks or steady ones. */
+export const oddsFor = (screen: Screen, level: number, steady: boolean, market: MarketState = screen.market): Odds | undefined =>
+  screen.odds.find((o) => o.level === level && o.market === market && o.steadyOnly === steady)
+
+/** The odds that apply to a fallen stock: its own depth, today's market, its business group. */
+export const rowOdds = (screen: Screen, row: ScreenRow): Odds | undefined => oddsFor(screen, row.level, row.quality.passes)
+
+export const cellOf = (odds: Odds | undefined, targetPct: number, months: number): Chance | undefined =>
+  odds?.chances.find((c) => c.targetPct === targetPct && c.months === months)
 
 /** Share of the stock's own past falls that ended higher a year later, or -1 when it has none. */
 export const ownShare = (row: ScreenRow): number => (row.ownFallsWithYear ? row.ownHigherAfterYear / row.ownFallsWithYear : -1)

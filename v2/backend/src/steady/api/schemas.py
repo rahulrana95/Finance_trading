@@ -117,17 +117,49 @@ class IdeaOut(CamelModel):
     created_at: datetime
 
 
+class ChanceOut(CamelModel):
+    target_pct: float
+    months: int
+    hits: int
+    total: int
+    pct: float
+    low: float
+    high: float
+
+
 class OddsOut(CamelModel):
     level: float
     market: str
+    steady_only: bool
     events: int
-    gain20_4m_pct: float = Field(alias="gain20In4mPct")
-    gain20_6m_pct: float = Field(alias="gain20In6mPct")
-    higher_6m_pct: float = Field(alias="higherAfter6mPct")
     events_12m: int = Field(alias="eventsWithYear")
-    gain20_12m_pct: float = Field(alias="gain20In12mPct")
     higher_12m_pct: float = Field(alias="higherAfter12mPct")
     fell_further_12m_pct: float = Field(alias="fellFurtherPct")
+    chances: list[ChanceOut]
+
+
+class SignalOut(CamelModel):
+    symbol: str
+    name: str
+    day: str
+    price: float
+    below_pct: float
+    market_below_pct: float
+    steady: bool
+    best: list[float | None]
+    end_12m: float | None = Field(alias="end12m")
+    worst_12m: float | None = Field(alias="worst12m")
+
+
+class PointOut(CamelModel):
+    day: str
+    close: float
+    below_pct: float
+
+
+class CloseOut(CamelModel):
+    day: str
+    close: float
 
 
 class QualityOut(CamelModel):
@@ -171,6 +203,8 @@ class ScreenOut(CamelModel):
     market: str
     odds: list[OddsOut]
     rows: list[ScreenRowOut]
+    signals: list[SignalOut]
+    market_series: list[PointOut]
 
 
 class ScreenStateOut(CamelModel):

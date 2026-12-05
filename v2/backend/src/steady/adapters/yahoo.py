@@ -62,8 +62,9 @@ class YahooPriceSource:
         retry=retry_if_exception_type(httpx.HTTPError),
         reraise=True,
     )
-    def _fetch(self, symbol: str) -> Any:  # noqa: ANN401 - JSON from outside
-        start = datetime.fromisoformat(PRICE_HISTORY_START).replace(tzinfo=UTC)
+    def _fetch(self, symbol: str, since: date | None) -> Any:  # noqa: ANN401 - JSON from outside
+        first = since or date.fromisoformat(PRICE_HISTORY_START)
+        start = datetime(first.year, first.month, first.day, tzinfo=UTC)
         response = self._client.get(
             YAHOO_URL.format(symbol=ticker(symbol)),
             params={
@@ -75,8 +76,8 @@ class YahooPriceSource:
         response.raise_for_status()
         return response.json()
 
-    def daily_closes(self, symbol: str) -> list[Close]:
+    def daily_closes(self, symbol: str, since: date | None = None) -> list[Close]:
         try:
-            return parse_chart(self._fetch(symbol))
+            return parse_chart(self._fetch(symbol, since))
         except (httpx.HTTPError, ValueError) as error:
             raise PriceSourceError(f"Could not fetch prices for {symbol}") from error

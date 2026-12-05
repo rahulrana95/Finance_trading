@@ -712,3 +712,54 @@ Inside market falls (Nifty 10%+ down), factors that did not hold in both periods
 
 Deep market falls (Nifty 15%+ down) occurred in 2015, 2016, 2020, 2022, 2025 and 2026, so the
 "High" case rests on about six episodes. Even there 21-35% of stocks fell another 20% first.
+
+---
+
+## 2026-12-05 · Owner's rule: steady, growing companies down 25% recover 20-40% within 3-4 months (T4.8)
+
+**Verdict: not 90%. Strong businesses that fell 25% from their 1-year high rose 20% within 4
+months 43% of the time, the same as weaker ones (42%). Judged only on results known at the time
+(July 2025 to August 2026) it was 33%. The rule comes close to 90% only over 12 months and only
+in a deep market fall (Nifty 15% or more down): 94% rose 20% within a year, but about half did so
+within 4 months, and 38% first fell another 20%.**
+
+Research only, closing prices with dividends, no costs, today's Nifty 500 members.
+Code: `research/2026-11-market-moves/quality_dips.py`. Results: Yahoo annual results FY2023-FY2026
+(the source has only four years), refreshed prices to 2026-12-04.
+
+Business check ("steady, growing"): profit positive every year; revenue and profit up at least 8%
+a year; no year with revenue down 5%+ or profit down 10%+; for non-financial companies, operating
+cash flow positive in 3 of 4 years and debt below equity. 155 of 501 pass on FY2023-FY2026. Most
+common failures: profit fell 10%+ in a year (211), profit growth under 8% (180), revenue growth
+under 8% (155).
+
+Fell 25% from the 1-year high, 2015-2026 (business judged on today's results, which flatters it):
+
+| Group | Falls | +20% within 3 months | +20% within 4 months | +30% / +40% within 4 months | Fell 15% more first |
+|---|---|---|---|---|---|
+| All stocks | 3,130 | 35% | 43% | 26% / 17% | 38% |
+| Steady businesses | 873 | 35% | 43% | 25% / 16% | 36% |
+| Not steady | 2,257 | 35% | 42% | 26% / 17% | 39% |
+| Steady, Nifty 15%+ down | 112 | 46% | 53% | 36% / 24% | 48% |
+| Steady, Nifty 10-15% down | 206 | 36% | 46% | 20% / 12% | 28% |
+| Steady, Nifty under 10% down | 555 | 32% | 41% | 25% / 16% | 37% |
+| Steady, fell 40%+ from 6-month high | 253 | 57% | 66% | 47% / 28% | 35% |
+
+Point in time (no look-ahead): falls July 2025 to August 2026, business judged on FY2023-FY2025
+only: steady 33% reached +20% within 4 months (n=121), others 35% (n=227).
+
+Longer horizon (fell 25-40% from the 1-year high):
+
+| Case | +20% within 6 months | +20% within 12 months | Back to the old high within 12 months | Fell 20% more first |
+|---|---|---|---|---|
+| Steady, any market (fell 25%) | 55% | 72% | 46% | 42% |
+| Steady, Nifty 15%+ down (fell 25%) | 72% | 94% | 72% | 38% |
+| All stocks, Nifty 15%+ down (fell 25%) | 75% | 92% | 71% | 33% |
+| Steady, Nifty 15%+ down (fell 30%) | 73% | 96% | 66% | 38% |
+| All stocks, Nifty 15%+ down (fell 30%), 2015-2020 / 2021-2026 | 75% / 82% | 94% / 97% | 67% / 56% | 34% / 10% |
+
+The 90%+ case rests on few episodes: of 104 steady-business events with Nifty 15%+ down and a
+30% fall, 66 were in 2020 and 26 in 2016. 6-month, 12-month and 18-month highs gave nearly the
+same results. The worst steady-business falls lost 40-54% in the next four months (Central Bank
+2018, Gravita 2018, eClerx 2019, KPIL 2019). The screener's "High" confidence now also requires
+the business check.

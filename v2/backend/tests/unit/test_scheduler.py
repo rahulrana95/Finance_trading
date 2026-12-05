@@ -13,9 +13,9 @@ from steady.constants import (
 )
 from steady.scheduler import build_scheduler, scheduled_run
 from steady.services.algo import AlgoService
-from steady.services.screener import ScreenerService
+from steady.services.screener import ScreenerService, ScreenInputs
 from steady.services.stocks import StockService
-from tests.support import FakePrices, closes
+from tests.support import FakeFundamentals, FakePrices, closes
 
 OPEN = datetime(2026, 11, 17, 7, 0, tzinfo=UTC)  # Tuesday 12:30 in India
 CLOSED = datetime(2026, 11, 21, 7, 0, tzinfo=UTC)  # Saturday
@@ -41,7 +41,8 @@ def test_a_tick_outside_market_hours_does_nothing():
 
 
 def test_the_scheduler_has_a_start_run_and_a_five_minute_job():
-    screener = ScreenerService([], FakePrices(), MemoryStore(), lambda: OPEN)
+    inputs = ScreenInputs([], FakePrices(), FakeFundamentals())
+    screener = ScreenerService(inputs, MemoryStore(), lambda: OPEN)
     scheduler = build_scheduler(make(OPEN), screener, lambda: OPEN)
     jobs = {job.id: job for job in scheduler.get_jobs()}
     assert set(jobs) == {

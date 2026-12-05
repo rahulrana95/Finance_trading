@@ -21,8 +21,13 @@ in `src/steady/db/migrations`); without it they live in memory and a restart cle
 The screener also runs at 18:30 India time on weekdays, and at start if the stored screen is
 older than 20 hours. Its odds are how often each outcome followed past falls of the same size
 (from the 1-year high, with or without Nifty also 10% down); the method and its test are in
-`BACKTEST_RESULTS.md` (2026-11-20). Each fallen stock gets a confidence: high only when Nifty is 15% or more below its 1-year
-high and the stock is down 25% or more, with the evidence listed in plain words.
+`BACKTEST_RESULTS.md` (2026-11-20). Each fallen stock gets a business check from four years of annual results (revenue and profit
+up 8%+ a year, no falling year, no loss, cash positive and debt below equity for non-lenders)
+and a confidence: high only when Nifty is 15% or more below its 1-year high, the stock is down
+25% or more and the business check passes, with the evidence listed in plain words.
+Prices and results are saved in the database (tables `price_history`, `fundamentals`): a scan
+fetches only the last days of prices, reuses them after the day's close, and refetches results
+weekly. A full first scan takes about 11 seconds, a repeat about 2.
 The algo only proposes ideas: there is no order code.
 
 Prices are daily closes fetched from a public, unofficial source and cached for 30 minutes.

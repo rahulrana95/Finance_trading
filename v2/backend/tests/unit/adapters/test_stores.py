@@ -1,7 +1,7 @@
 """Both stores for runs and ideas (memory and database) must behave the same."""
 
 from dataclasses import replace
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, date, datetime, timedelta
 
 import pytest
 from sqlalchemy.orm import Session
@@ -9,12 +9,14 @@ from sqlalchemy.orm import Session
 from steady.adapters.memory import MemoryStore
 from steady.constants import IDEA_EXPIRED, IDEA_NEW, KIND_ON_DEMAND, RUN_DONE
 from steady.core.plan import Plan, PlanStep
+from steady.core.quality import Quality
 from steady.core.screen import Odds
 from steady.db.engine import make_engine
 from steady.db.models import Base, ScreenRecord
 from steady.db.store import SqlStore
-from steady.domain import Evidence, Idea, Run, RunStep, Screen, ScreenRow
+from steady.domain import Close, Evidence, Idea, Run, RunStep, Screen, ScreenRow, StoredPrices
 from steady.ports import Store
+from tests.support import results
 
 NOW = datetime(2026, 11, 17, 10, 0, tzinfo=UTC)
 
@@ -107,7 +109,7 @@ def test_the_latest_screen_is_kept_whole(make):
     store: Store = make(50)
     assert store.latest_screen() is None
     why = (Evidence("The whole market is in a fall", True, "Nifty is 16% below."),)
-    odds = (Odds(25.0, "deep", 3, 66.7, 33.3, 66.7, 2, 50.0, 50.0, 50.0),)
+    odds = (Odds(25.0, "deep", 3, 40.0, 33.3, 66.7, 2, 50.0, 50.0, 50.0),)
     rows = (
         ScreenRow(
             "TITAN",
@@ -122,6 +124,7 @@ def test_the_latest_screen_is_kept_whole(make):
             1,
             2,
             6.5,
+            Quality(True, "FY2023-FY2026", 12.0, None, ("x",)),
             "high",
             why,
         ),
@@ -140,3 +143,18 @@ def test_a_screen_stored_by_an_older_version_is_ignored():
         session.add(ScreenRecord(id="old", created_at=NOW, body={"market_down": True, "rows": []}))
     assert store.latest_screen() is None
     store.close()
+
+
+def test_prices_and_results_are_saved_and_replaced(make):
+    store: Store = make(50)
+    assert store.stored_prices("TITAN") is None
+    assert store.stored_financials("TITAN") is None
+    prices = StoredPrices((Close(date(2026, 12, 3), 101.5), Close(date(2026, 12, 4), 99.0)), NOW)
+    store.save_prices("TITAN", prices)
+    assert store.stored_prices("TITAN") == prices
+    later = StoredPrices(prices.closes[:1], NOW + timedelta(days=1))
+    store.save_prices("TITAN", later)
+    assert store.stored_prices("TITAN") == later
+    books = results(cash_flow=(None, 1.0, 2.0, 3.0), debt=None)
+    store.save_financials("TITAN", books, NOW)
+    assert store.stored_financials("TITAN") == (books, NOW)

@@ -43,7 +43,7 @@ def test_a_fall_is_recorded_once_per_level_with_what_followed():
     events = dip_events(STORY, NO_MARKET_FALL)
     assert [(e.index, e.level) for e in events] == [(130, 20.0), (130, 25.0), (130, 30.0)]
     first = events[0]
-    assert [first.best_6m, first.end_6m] == pytest.approx([20.0, 20.0])
+    assert [first.best_4m, first.best_6m, first.end_6m] == pytest.approx([20.0, 20.0, 20.0])
     assert [first.best_12m, first.end_12m, first.worst_12m] == pytest.approx([30.0, 30.0, 20.0])
     assert first.market == "fine"
 
@@ -83,7 +83,7 @@ def event(
     level: float, down: str, best6: float, end6: float, year: tuple[float, float, float] | None
 ):
     best12, end12, worst12 = year or (None, None, None)
-    return DipEvent(0, level, down, best6, end6, best12, end12, worst12)
+    return DipEvent(0, level, down, best6 * 0.9, best6, end6, best12, end12, worst12)
 
 
 def test_the_odds_table_counts_each_outcome():
@@ -97,8 +97,8 @@ def test_the_odds_table_counts_each_outcome():
     assert len(table) == 12
     down = table[25.0, "deep"]
     assert (down.events, down.events_12m) == (3, 2)
-    assert (down.gain10_6m_pct, down.gain20_6m_pct, down.higher_6m_pct) == (66.7, 33.3, 66.7)
-    assert (down.gain30_12m_pct, down.higher_12m_pct, down.fell_further_12m_pct) == (
+    assert (down.gain20_4m_pct, down.gain20_6m_pct, down.higher_6m_pct) == (33.3, 33.3, 66.7)
+    assert (down.gain20_12m_pct, down.higher_12m_pct, down.fell_further_12m_pct) == (
         50.0,
         50.0,
         50.0,
@@ -146,4 +146,8 @@ def test_the_market_has_three_states(below: float, state: str):
 def test_confidence_is_high_only_in_a_deep_market_fall(
     level: float, market: str, worst_day: float, expected: str
 ):
-    assert confidence(level, market, worst_day) == expected
+    assert confidence(level, market, worst_day, steady_business=True) == expected
+
+
+def test_a_deep_fall_needs_a_steady_business_for_high_confidence():
+    assert confidence(30, "deep", 5, steady_business=False) == "medium"

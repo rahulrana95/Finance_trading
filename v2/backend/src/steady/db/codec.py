@@ -1,13 +1,14 @@
 """Turns runs and ideas into table rows and back."""
 
 from dataclasses import asdict
-from datetime import datetime
+from datetime import date, datetime
 from typing import Any
 
 from steady.core.plan import Plan, PlanStep
+from steady.core.quality import Financials, Quality
 from steady.core.screen import Odds
 from steady.db.models import IdeaRow, RunRow, ScreenRecord
-from steady.domain import Evidence, Idea, Run, RunStep, Screen, ScreenRow
+from steady.domain import Close, Evidence, Idea, Run, RunStep, Screen, ScreenRow, StoredPrices
 
 RUN_COLUMNS = ("kind", "status", "started_at", "finished_at", "summary")
 IDEA_COLUMNS = ("id", "symbol", "status", "created_at")
@@ -54,7 +55,32 @@ def to_screen(row: ScreenRecord) -> Screen:
     body = dict(row.body)
     odds = tuple(Odds(**o) for o in body.pop("odds"))
     rows = tuple(
-        ScreenRow(**{**r, "evidence": tuple(Evidence(**e) for e in r["evidence"])})
+        ScreenRow(
+            **{
+                **r,
+                "evidence": tuple(Evidence(**e) for e in r["evidence"]),
+                "quality": Quality(**{**r["quality"], "reasons": tuple(r["quality"]["reasons"])}),
+            }
+        )
         for r in body.pop("rows")
     )
     return Screen(id=row.id, created_at=row.created_at, odds=odds, rows=rows, **body)
+
+
+def closes_values(prices: StoredPrices) -> list[list[Any]]:
+    return [[c.day.isoformat(), c.close] for c in prices.closes]
+
+
+def to_prices(closes: list[list[Any]], fetched_at: datetime) -> StoredPrices:
+    return StoredPrices(
+        tuple(Close(date.fromisoformat(d), float(v)) for d, v in closes), fetched_at
+    )
+
+
+def financials_values(f: Financials) -> dict[str, Any]:
+    return asdict(f)
+
+
+def to_financials(body: dict[str, Any]) -> Financials:
+    tuples = {k: tuple(v) for k, v in body.items() if isinstance(v, list)}
+    return Financials(**{**body, **tuples})

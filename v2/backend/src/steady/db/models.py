@@ -55,3 +55,21 @@ class ScreenRecord(Base):
     id: Mapped[str] = mapped_column(String(32), unique=True)
     created_at: Mapped[datetime] = mapped_column(UtcDateTime)
     body: Mapped[dict[str, Any]] = mapped_column(JSON)  # market state, odds table and rows
+
+
+class PriceHistory(Base):
+    """Daily closes per symbol, so a screen does not refetch years of prices every time."""
+
+    __tablename__ = "price_history"
+
+    symbol: Mapped[str] = mapped_column(String(32), primary_key=True)
+    fetched_at: Mapped[datetime] = mapped_column(UtcDateTime)
+    closes: Mapped[list[list[Any]]] = mapped_column(JSON)  # [["2026-12-04", 1234.5], ...]
+
+
+class FundamentalsRecord(Base):
+    __tablename__ = "fundamentals"
+
+    symbol: Mapped[str] = mapped_column(String(32), primary_key=True)
+    fetched_at: Mapped[datetime] = mapped_column(UtcDateTime)
+    body: Mapped[dict[str, Any]] = mapped_column(JSON)

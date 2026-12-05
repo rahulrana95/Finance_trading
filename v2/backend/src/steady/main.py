@@ -8,6 +8,7 @@ from fastapi import FastAPI
 from steady.adapters.memory import MemoryStore
 from steady.adapters.seed import load_seed_stocks, load_universe
 from steady.adapters.yahoo import YahooPriceSource, new_client
+from steady.adapters.yahoo_fundamentals import YahooFundamentals
 from steady.api import api_router
 from steady.clock import Clock, utc_now
 from steady.config import Settings
@@ -16,10 +17,11 @@ from steady.db.engine import make_engine
 from steady.db.migrate import upgrade
 from steady.db.store import SqlStore
 from steady.middleware import add_middleware
-from steady.ports import PriceSource, Store
+from steady.ports import FundamentalsSource, PriceSource, Store
 from steady.scheduler import build_scheduler
 from steady.services.algo import AlgoService
-from steady.services.screener import ScreenerService
+from steady.services.cache import CachedFundamentals, CachedPrices
+from steady.services.screener import ScreenerService, ScreenInputs
 from steady.services.stocks import StockService
 from steady.web.spa import mount_interface
 
@@ -33,14 +35,23 @@ def make_store(settings: Settings) -> Store:
 
 
 def create_app(
-    settings: Settings, clock: Clock = utc_now, prices: PriceSource | None = None
+    settings: Settings,
+    clock: Clock = utc_now,
+    prices: PriceSource | None = None,
+    fundamentals: FundamentalsSource | None = None,
 ) -> FastAPI:
     source = prices or YahooPriceSource(new_client(), clock)
     stocks = StockService(load_seed_stocks(), source, clock)
     store = make_store(settings)
     algo = AlgoService(stocks, store, clock)
     algo.recover()
-    screener = ScreenerService(load_universe(), source, store, clock)
+    results = fundamentals or YahooFundamentals(new_client(), clock)
+    inputs = ScreenInputs(
+        load_universe(),
+        CachedPrices(source, store, clock),
+        CachedFundamentals(results, store, clock),
+    )
+    screener = ScreenerService(inputs, store, clock)
 
     @asynccontextmanager
     async def lifespan(_: FastAPI) -> AsyncIterator[None]:

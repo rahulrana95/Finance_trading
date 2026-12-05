@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { MOCK_SCREEN } from '../api/mock/data'
 import type { ScreenRow } from '../api/types'
-import { columnValue, countBy, demergerNote, oddsFor, ownRecord, ownShare, pickRows } from './screen'
+import { businessNote, columnValue, countBy, demergerNote, oddsFor, ownRecord, ownShare, pickRows } from './screen'
 
 const row = (patch: Partial<ScreenRow>): ScreenRow => ({ ...MOCK_SCREEN.rows[1]!, ...patch })
 
@@ -27,6 +27,7 @@ describe('screen helpers', () => {
     expect(pickRows(rows, 40, '')).toHaveLength(4)
     expect(pickRows(rows, 20, '  chem ').map((r) => r.symbol)).toEqual(['PIIND'])
     expect(pickRows(rows, 20, 'swiggy')).toHaveLength(1)
+    expect(pickRows(rows, 20, '', true).map((r) => r.symbol)).toEqual(['KPITTECH', 'NESTLEIND'])
   })
   it('gives each column a value to sort by', () => {
     const r = row({ confidence: 'high', belowPct: 30, lastPrice: 12.5, ownHigherAfterYear: 1, ownFallsWithYear: 2 })
@@ -37,9 +38,19 @@ describe('screen helpers', () => {
     expect(columnValue(r, 'price')).toBe(12.5)
     expect(columnValue(r, 'below')).toBe(30)
     expect(columnValue(r, 'record')).toBe(0.5)
+    expect(columnValue(r, 'business')).toBeCloseTo(1021.2)
+    expect(columnValue(row({ quality: { ...r.quality, passes: false, profitGrowthPct: null } }), 'business')).toBe(-100)
   })
   it('counts stocks at each confidence', () => {
     expect(countBy(MOCK_SCREEN.rows, 'low')).toBe(5)
     expect(countBy(MOCK_SCREEN.rows, 'high')).toBe(0)
+  })
+})
+
+describe('business note', () => {
+  it('gives the growth for a steady business and the first reason otherwise', () => {
+    expect(businessNote(row({}))).toBe('Revenue +18%/yr, profit +21%/yr')
+    expect(businessNote(MOCK_SCREEN.rows[0]!)).toBe('Profit fell 10% or more in a year')
+    expect(businessNote(row({ quality: { passes: false, years: '', revenueGrowthPct: null, profitGrowthPct: null, reasons: [] } }))).toBe('')
   })
 })

@@ -143,11 +143,11 @@ export interface Odds {
   level: number
   market: MarketState
   events: number
-  gain10In6mPct: number
+  gain20In4mPct: number
   gain20In6mPct: number
   higherAfter6mPct: number
   eventsWithYear: number
-  gain30In12mPct: number
+  gain20In12mPct: number
   higherAfter12mPct: number
   fellFurtherPct: number
 }
@@ -156,6 +156,14 @@ export interface Evidence {
   label: string
   met: boolean
   detail: string
+}
+
+export interface Quality {
+  passes: boolean
+  years: string
+  revenueGrowthPct: number | null
+  profitGrowthPct: number | null
+  reasons: string[]
 }
 
 export interface ScreenRow {
@@ -171,6 +179,7 @@ export interface ScreenRow {
   ownHigherAfterYear: number
   ownFallsWithYear: number
   worstDayPct: number
+  quality: Quality
   confidence: Confidence
   evidence: Evidence[]
 }

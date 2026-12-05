@@ -10,9 +10,8 @@ from steady.constants import (
     CONFIDENCE_LOW,
     CONFIDENCE_MEDIUM,
     DEMERGER_DROP_PCT,
+    FOUR_MONTH_DAYS,
     FURTHER_FALL_PCT,
-    GAIN_6M_PCT,
-    GAIN_12M_PCT,
     HALF_YEAR_DAYS,
     HIGH_MIN_LEVEL_PCT,
     MARKET_DEEP,
@@ -25,6 +24,7 @@ from steady.constants import (
     SCREEN_MIN_HISTORY,
     SCREEN_REARM_PCT,
     SCREEN_WINDOW_DAYS,
+    TARGET_GAIN_PCT,
     YEAR_DAYS,
 )
 
@@ -36,6 +36,7 @@ class DipEvent:
     index: int
     level: float
     market: str
+    best_4m: float
     best_6m: float
     end_6m: float
     best_12m: float | None
@@ -50,11 +51,11 @@ class Odds:
     level: float
     market: str
     events: int
-    gain10_6m_pct: float
+    gain20_4m_pct: float
     gain20_6m_pct: float
     higher_6m_pct: float
     events_12m: int
-    gain30_12m_pct: float
+    gain20_12m_pct: float
     higher_12m_pct: float
     fell_further_12m_pct: float
 
@@ -112,6 +113,7 @@ def dip_events(
                     index=t,
                     level=level,
                     market=market[t],
+                    best_4m=_change(closes, t, max(half[:FOUR_MONTH_DAYS])),
                     best_6m=_change(closes, t, max(half)),
                     end_6m=_change(closes, t, half[-1]),
                     best_12m=_change(closes, t, max(year)) if year else None,
@@ -146,11 +148,11 @@ def odds_table(
                     level=level,
                     market=state,
                     events=len(group),
-                    gain10_6m_pct=_share([e.best_6m >= GAIN_6M_PCT[0] for e in group]),
-                    gain20_6m_pct=_share([e.best_6m >= GAIN_6M_PCT[1] for e in group]),
+                    gain20_4m_pct=_share([e.best_4m >= TARGET_GAIN_PCT for e in group]),
+                    gain20_6m_pct=_share([e.best_6m >= TARGET_GAIN_PCT for e in group]),
                     higher_6m_pct=_share([e.end_6m > 0 for e in group]),
                     events_12m=len(year),
-                    gain30_12m_pct=_share([best >= GAIN_12M_PCT for best, _, _ in year]),
+                    gain20_12m_pct=_share([best >= TARGET_GAIN_PCT for best, _, _ in year]),
                     higher_12m_pct=_share([end > 0 for _, end, _ in year]),
                     fell_further_12m_pct=_share(
                         [worst <= -FURTHER_FALL_PCT for _, _, worst in year]
@@ -173,15 +175,16 @@ def market_state(below_pct: float) -> str:
     return MARKET_DOWN if below_pct >= MARKET_DOWN_PCT else MARKET_FINE
 
 
-def confidence(level: float, market: str, worst_day: float) -> str:
-    """High only for the case with the best tested record: a deep market fall and a 25%+ fall.
+def confidence(level: float, market: str, worst_day: float, steady_business: bool) -> str:
+    """High only for the case with the best tested record: a deep market fall, a 25%+ fall,
+    and a steady, growing business (the owner's rule).
 
-    Measured on 2015-2020 and 2021-2026 separately (BACKTEST_RESULTS.md, 2026-11-20): the
-    stock's own past recoveries, size and long-term trend did not change the odds, so they
-    are not part of this.
+    Measured on 2015-2020 and 2021-2026 separately (BACKTEST_RESULTS.md, 2026-11-20 and
+    2026-12-05): the stock's own past recoveries, size and long-term trend did not change the
+    odds, so they are not part of this.
     """
     if market == MARKET_FINE or worst_day >= DEMERGER_DROP_PCT:
         return CONFIDENCE_LOW
-    if market == MARKET_DEEP and level >= HIGH_MIN_LEVEL_PCT:
+    if market == MARKET_DEEP and level >= HIGH_MIN_LEVEL_PCT and steady_business:
         return CONFIDENCE_HIGH
     return CONFIDENCE_MEDIUM

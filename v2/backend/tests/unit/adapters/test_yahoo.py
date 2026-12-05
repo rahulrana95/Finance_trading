@@ -119,3 +119,14 @@ def test_it_is_labelled_unofficial():
 def test_an_index_is_asked_for_without_the_share_suffix():
     assert ticker("TITAN") == "TITAN.NS"
     assert ticker("^NSEI") == "^NSEI"
+
+
+def test_asks_only_for_days_since_a_date_when_given():
+    seen: list[httpx.Request] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen.append(request)
+        return httpx.Response(200, json=chart([100.0]))
+
+    source(handler).daily_closes("TITAN", since=date(2026, 11, 20))
+    assert seen[0].url.params["period1"] == str(int(datetime(2026, 11, 20, tzinfo=UTC).timestamp()))

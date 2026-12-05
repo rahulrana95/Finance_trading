@@ -7,8 +7,8 @@ import pytest
 from steady.adapters.memory import MemoryStore
 from steady.domain import Close, Listing
 from steady.ports import PriceSourceError
-from steady.services.screener import ScreenerService, check_stock
-from tests.support import FakePrices, closes
+from steady.services.screener import ScreenerService, ScreenInputs, check_stock
+from tests.support import FakeFundamentals, FakePrices, closes, results
 
 NOW = datetime(2026, 11, 17, 13, 0, tzinfo=UTC)
 FLAT = closes([100.0] * 400)
@@ -26,9 +26,18 @@ def clock() -> datetime:
     return NOW
 
 
-def make(data: dict[str, list[Close] | None], universe=(A, B, C), store: MemoryStore | None = None):
+GOOD = FakeFundamentals(default=results())
+
+
+def make(
+    data: dict[str, list[Close] | None],
+    universe=(A, B, C),
+    store: MemoryStore | None = None,
+    fundamentals: FakeFundamentals = GOOD,
+):
     prices = FakePrices({"^NSEI": FLAT, **data}, default=FLAT)
-    return ScreenerService(list(universe), prices, store or MemoryStore(), clock, lambda: "s1")
+    inputs = ScreenInputs(list(universe), prices, fundamentals)
+    return ScreenerService(inputs, store or MemoryStore(), clock, lambda: "s1")
 
 
 def test_a_stock_in_a_deep_fall_gets_a_row_with_its_own_record():
@@ -67,16 +76,16 @@ def test_a_screen_lists_fallen_stocks_deepest_first_with_the_odds_table():
     assert odds[25.0, "deep"].events == 0
     assert {r.confidence for r in screen.rows} == {"low"}
     first = screen.rows[1].evidence
-    assert [e.met for e in first] == [False, False, True, True, True]
+    assert [e.met for e in first] == [False, False, True, True, True, True]
     assert (
         first[0].detail == "Nifty is 0.0% below its 1-year high; a market-wide fall starts at 10%."
     )
     assert first[2].detail == "It is 25.0% below its 1-year high of 100."
-    assert first[4].detail == (
-        "1 past falls like this: 100% were higher after 6 months, 100% after a year, "
-        "and 0% fell another 20% first."
+    assert first[5].detail == (
+        "1 past falls like this: 0% rose 20% within 4 months and 100% within a year; "
+        "0% fell another 20% first."
     )
-    assert screen.rows[0].evidence[4].detail == "No past fall like this to compare with."
+    assert screen.rows[0].evidence[5].detail == "No past fall like this to compare with."
 
 
 def test_a_falling_market_is_flagged():
@@ -152,15 +161,16 @@ def test_a_recent_screen_is_not_repeated_but_an_old_one_is():
     store = MemoryStore()
     assert make({}, store=store).run_if_stale() is True
     assert make({}, store=store).run_if_stale() is False
-    later = ScreenerService(
-        [A], FakePrices(default=FLAT), store, lambda: NOW + timedelta(hours=21), lambda: "s2"
-    )
+    inputs = ScreenInputs([A], FakePrices(default=FLAT), GOOD)
+    later = ScreenerService(inputs, store, lambda: NOW + timedelta(hours=21), lambda: "s2")
     assert later.run_if_stale() is True
     assert store.latest_screen().id == "s2"  # type: ignore[union-attr]
 
 
 def test_ids_are_unique_by_default():
-    service = ScreenerService([A], FakePrices(default=FLAT), MemoryStore(), clock)
+    service = ScreenerService(
+        ScreenInputs([A], FakePrices(default=FLAT), GOOD), MemoryStore(), clock
+    )
     first = service.run().screen
     second = service.run().screen
     assert first is not None
@@ -171,3 +181,35 @@ def test_ids_are_unique_by_default():
 def test_the_fake_reports_a_missing_symbol():
     with pytest.raises(PriceSourceError):
         FakePrices({"X": None}).daily_closes("X")
+
+
+def test_a_deep_fall_without_a_steady_business_is_only_medium():
+    market = closes([100.0] * 399 + [80.0])
+    shrinking = results(revenue=(140.0, 125.0, 110.0, 100.0))
+    fundamentals = FakeFundamentals({"AAA": shrinking, "CCC": None}, default=results())
+    state = make(
+        {"^NSEI": market, "AAA": FELL, "BBB": FELL, "CCC": FELL}, fundamentals=fundamentals
+    ).run()
+    assert state.screen is not None
+    rows = {r.symbol: r for r in state.screen.rows}
+    assert rows["BBB"].confidence == "high"
+    assert (rows["AAA"].confidence, rows["CCC"].confidence) == ("medium", "medium")
+    assert rows["AAA"].quality.reasons == (
+        "Revenue grew less than 8% a year",
+        "Revenue fell 5% or more in a year",
+    )
+    assert rows["CCC"].quality.reasons == ("No financial results available",)
+    business = rows["BBB"].evidence[3]
+    assert (business.label, business.met) == ("A steady, growing business", True)
+    assert business.detail.startswith("Over FY2023-FY2026 revenue grew 12% a year and profit 14%")
+    assert sorted(fundamentals.calls) == ["AAA", "BBB", "CCC"]  # only stocks in a fall are checked
+
+
+def test_lenders_are_not_judged_on_debt():
+    market = closes([100.0] * 399 + [80.0])
+    borrowed = FakeFundamentals(default=results(debt=500.0, equity=100.0))
+    state = make({"^NSEI": market, "AAA": FELL, "BBB": FELL}, fundamentals=borrowed).run()
+    assert state.screen is not None
+    rows = {r.symbol: r for r in state.screen.rows}
+    assert rows["AAA"].industry == "Banks"
+    assert rows["BBB"].quality.reasons == ("Debt is larger than shareholders' equity",)

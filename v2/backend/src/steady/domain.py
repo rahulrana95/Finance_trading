@@ -4,6 +4,7 @@ from dataclasses import dataclass, field
 from datetime import date, datetime
 
 from steady.core.plan import Plan
+from steady.core.quality import Quality
 from steady.core.scoring import FinYear
 from steady.core.screen import Odds
 
@@ -104,6 +105,7 @@ class ScreenRow:
     own_higher_after_year: int
     own_falls_with_year: int
     worst_day_pct: float  # biggest one-day drop in the last year; a huge one suggests a demerger
+    quality: Quality
     confidence: str
     evidence: tuple[Evidence, ...]
 
@@ -118,3 +120,9 @@ class Screen:
     market: str
     odds: tuple[Odds, ...]
     rows: tuple[ScreenRow, ...]
+
+
+@dataclass(frozen=True)
+class StoredPrices:
+    closes: tuple[Close, ...]
+    fetched_at: datetime

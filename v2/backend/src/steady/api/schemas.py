@@ -121,13 +121,21 @@ class OddsOut(CamelModel):
     level: float
     market: str
     events: int
-    gain10_6m_pct: float = Field(alias="gain10In6mPct")
+    gain20_4m_pct: float = Field(alias="gain20In4mPct")
     gain20_6m_pct: float = Field(alias="gain20In6mPct")
     higher_6m_pct: float = Field(alias="higherAfter6mPct")
     events_12m: int = Field(alias="eventsWithYear")
-    gain30_12m_pct: float = Field(alias="gain30In12mPct")
+    gain20_12m_pct: float = Field(alias="gain20In12mPct")
     higher_12m_pct: float = Field(alias="higherAfter12mPct")
     fell_further_12m_pct: float = Field(alias="fellFurtherPct")
+
+
+class QualityOut(CamelModel):
+    passes: bool
+    years: str
+    revenue_growth_pct: float | None
+    profit_growth_pct: float | None
+    reasons: list[str]
 
 
 class EvidenceOut(CamelModel):
@@ -149,6 +157,7 @@ class ScreenRowOut(CamelModel):
     own_higher_after_year: int
     own_falls_with_year: int
     worst_day_pct: float
+    quality: QualityOut
     confidence: str
     evidence: list[EvidenceOut]
 

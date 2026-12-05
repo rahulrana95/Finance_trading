@@ -10,7 +10,7 @@ from pydantic import SecretStr
 
 from steady.config import Settings
 from steady.main import create_app
-from tests.support import FakePrices, closes
+from tests.support import FakeFundamentals, FakePrices, closes, results
 
 FIXED_NOW = datetime(2026, 11, 17, 10, 0, tzinfo=UTC)
 TEST_VERSION = "1.2.3"
@@ -41,6 +41,7 @@ def make_client() -> Iterator[ClientFactory]:
         prices: FakePrices | None = None,
         scheduler: bool = False,
         database_url: str | None = None,
+        fundamentals: FakeFundamentals | None = None,
     ) -> TestClient:
         settings = Settings(
             static_dir=static,
@@ -49,7 +50,16 @@ def make_client() -> Iterator[ClientFactory]:
             database_url=SecretStr(database_url) if database_url else None,
         )
         source = prices or FakePrices(default=SLIDE)
-        clients.append(TestClient(create_app(settings, clock=lambda: FIXED_NOW, prices=source)))
+        clients.append(
+            TestClient(
+                create_app(
+                    settings,
+                    clock=lambda: FIXED_NOW,
+                    prices=source,
+                    fundamentals=fundamentals or FakeFundamentals(default=results()),
+                )
+            )
+        )
         return clients[-1]
 
     yield make

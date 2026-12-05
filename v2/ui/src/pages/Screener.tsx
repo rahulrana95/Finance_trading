@@ -4,10 +4,10 @@ import type { Evidence, Odds, Screen, ScreenRow } from '../api/types'
 import { PageNote } from '../components/PageNote'
 import { SortTh } from '../components/SortTh'
 import { Card, Pill, State } from '../components/ui'
-import { CONFIDENCE_KIND, CONFIDENCE_LABEL, MARKET_KIND, MARKET_LABEL, MARKET_ROW_LABEL, MARKET_TEXT, NO_HIGH_TEXT, NOT_EVIDENCE_TEXT, PAGE_NOTES, PRICES_NOT_LIVE, SCREEN_CAVEAT } from '../constants'
+import { CONFIDENCE_KIND, CONFIDENCE_LABEL, MARKET_KIND, MARKET_LABEL, MARKET_ROW_LABEL, MARKET_TEXT, NO_HIGH_TEXT, NOT_EVIDENCE_TEXT, NOT_STEADY_LABEL, PAGE_NOTES, PRICES_NOT_LIVE, SCREEN_CAVEAT, STEADY_LABEL } from '../constants'
 import { messageOf } from '../lib/errors'
 import { dateTime, day, pct, price } from '../lib/format'
-import { columnValue, countBy, demergerNote, oddsFor, ownRecord, pickRows, type ScreenColumn } from '../lib/screen'
+import { businessNote, columnValue, countBy, demergerNote, oddsFor, ownRecord, pickRows, type ScreenColumn } from '../lib/screen'
 import { sortRows, useSort } from '../lib/sort'
 import { useAsync } from '../lib/useAsync'
 
@@ -33,8 +33,8 @@ function OddsTable({ odds }: { odds: Odds[] }) {
         <thead>
           <tr>
             <th>Stock fell at least</th><th>Market that day</th><th className="right">Past falls</th>
-            <th className="right">Reached +10% in 6 months</th><th className="right">Reached +20% in 6 months</th><th className="right">Higher after 6 months</th>
-            <th className="right">Reached +30% in a year</th><th className="right">Higher after a year</th><th className="right">Fell 20% more first</th>
+            <th className="right">Rose 20% within 4 months</th><th className="right">Rose 20% within 6 months</th><th className="right">Rose 20% within a year</th>
+            <th className="right">Higher after a year</th><th className="right">Fell 20% more first</th>
           </tr>
         </thead>
         <tbody>
@@ -43,11 +43,10 @@ function OddsTable({ odds }: { odds: Odds[] }) {
               <td className="strong">{o.level}%</td>
               <td>{MARKET_ROW_LABEL[o.market]}</td>
               <td className="right num">{o.events}</td>
-              <td className="right num">{chance(o.gain10In6mPct)}</td>
+              <td className="right num strong">{chance(o.gain20In4mPct)}</td>
               <td className="right num">{chance(o.gain20In6mPct)}</td>
-              <td className="right num strong">{chance(o.higherAfter6mPct)}</td>
-              <td className="right num">{chance(o.gain30In12mPct)}</td>
-              <td className="right num strong">{chance(o.higherAfter12mPct)}</td>
+              <td className="right num strong">{chance(o.gain20In12mPct)}</td>
+              <td className="right num">{chance(o.higherAfter12mPct)}</td>
               <td className="right num">{chance(o.fellFurtherPct)}</td>
             </tr>
           ))}
@@ -73,7 +72,7 @@ function Picks({ screen }: { screen: Screen }) {
           return (
             <div className="pick" key={r.symbol} aria-label={`Pick ${r.name}`} role="group">
               <p><span className="strong">{r.name}</span> · {r.industry} · {price(r.lastPrice)} · {pct(r.belowPct)} below its 1-year high</p>
-              <p>After similar falls: {chance(odds?.higherAfter6mPct)} higher after 6 months, {chance(odds?.higherAfter12mPct)} after a year; {chance(odds?.fellFurtherPct)} fell another 20% first.</p>
+              <p>After similar falls: {chance(odds?.gain20In4mPct)} rose 20% within 4 months and {chance(odds?.gain20In12mPct)} within a year; {chance(odds?.fellFurtherPct)} fell another 20% first.</p>
               <EvidenceList items={r.evidence} />
             </div>
           )
@@ -97,18 +96,21 @@ function Row({ row, screen }: { row: ScreenRow; screen: Screen }) {
           <div><button type="button" className="link-button" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? 'Hide evidence' : 'Evidence'}</button></div>
         </td>
         <td><Pill kind={CONFIDENCE_KIND[row.confidence]}>{CONFIDENCE_LABEL[row.confidence]}</Pill></td>
+        <td>
+          <Pill kind={row.quality.passes ? 'good' : 'neutral'}>{row.quality.passes ? STEADY_LABEL : NOT_STEADY_LABEL}</Pill>
+          <div className="small muted">{businessNote(row)}</div>
+        </td>
         <td>{row.industry}</td>
         <td className="right num">{price(row.lastPrice)}</td>
         <td className="right num">{pct(row.belowPct)}</td>
-        <td className="right num strong">{chance(odds?.higherAfter6mPct)}</td>
-        <td className="right num">{chance(odds?.gain10In6mPct)}</td>
-        <td className="right num">{chance(odds?.gain30In12mPct)}</td>
+        <td className="right num strong">{chance(odds?.gain20In4mPct)}</td>
+        <td className="right num strong">{chance(odds?.gain20In12mPct)}</td>
         <td className="right num">{chance(odds?.fellFurtherPct)}</td>
         <td>{ownRecord(row)}</td>
       </tr>
       {open && (
         <tr className="evidence-row">
-          <td colSpan={10} aria-label={`Evidence for ${row.name}`}><EvidenceList items={row.evidence} /></td>
+          <td colSpan={11} aria-label={`Evidence for ${row.name}`}><EvidenceList items={row.evidence} /></td>
         </tr>
       )}
     </>
@@ -118,8 +120,9 @@ function Row({ row, screen }: { row: ScreenRow; screen: Screen }) {
 function Fallen({ screen }: { screen: Screen }) {
   const [minLevel, setMinLevel] = useState(20)
   const [search, setSearch] = useState('')
+  const [onlySteady, setOnlySteady] = useState(false)
   const [sort, onSort] = useSort<ScreenColumn>({ key: 'confidence', dir: 'desc' })
-  const rows = useMemo(() => sortRows(pickRows(screen.rows, minLevel, search), sort, columnValue), [screen.rows, minLevel, search, sort])
+  const rows = useMemo(() => sortRows(pickRows(screen.rows, minLevel, search, onlySteady), sort, columnValue), [screen.rows, minLevel, search, onlySteady, sort])
   const head = { sort, onSort }
   return (
     <Card title={`Stocks in a deep fall today (${rows.length})`}>
@@ -132,6 +135,10 @@ function Fallen({ screen }: { screen: Screen }) {
         <label>Find
           <input type="search" value={search} placeholder="Name or industry" onChange={(e) => setSearch(e.target.value)} />
         </label>
+        <label className="check">
+          <input type="checkbox" checked={onlySteady} onChange={(e) => setOnlySteady(e.target.checked)} />
+          Only steady, growing businesses
+        </label>
       </div>
       <p className="muted small">Press a column heading to sort; press it again to reverse.</p>
       <State loading={false} error={undefined} empty={!rows.length && 'No stock matches.'}>
@@ -141,10 +148,11 @@ function Fallen({ screen }: { screen: Screen }) {
               <tr>
                 <SortTh label="Stock" column="name" {...head} />
                 <SortTh label="Confidence" column="confidence" numeric {...head} />
+                <SortTh label="Business" column="business" numeric {...head} />
                 <SortTh label="Industry" column="industry" {...head} />
                 <SortTh label="Price" column="price" numeric {...head} />
                 <SortTh label="Below 1-year high" column="below" numeric {...head} />
-                <th className="right">Higher after 6 months</th><th className="right">Reached +10% in 6 months</th><th className="right">Reached +30% in a year</th>
+                <th className="right">Rose 20% within 4 months</th><th className="right">Rose 20% within a year</th>
                 <th className="right">Fell 20% more first</th>
                 <SortTh label="Its own record" column="record" numeric {...head} />
               </tr>

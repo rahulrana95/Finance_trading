@@ -13,7 +13,7 @@
 | Task | Milestone | Branch / change | Owner |
 |---|---|---|---|
 | T4.8 Market-move research (calm score) | M4 | `claude/wizardly-shannon-w509vv` | Claude |
-| V2.15 market-fall screener live; next V2.11 sign-in, then trades after decision D1 | v2 | `claude/wizardly-shannon-w509vv` | Claude |
+| V2.17 screener business check and saved data live; next V2.11 sign-in, then trades after decision D1 | v2 | `claude/wizardly-shannon-w509vv` | Claude |
 
 ---
 
@@ -208,6 +208,7 @@ the decisions in `v2/docs/PRD.md` section 8.
 | V2.7 | Price adapter (done: public source) and financials adapter (still a seed file) | 5h | Claude | doing |
 | V2.8 | Stock table service and read-only API (done, live); status changes wait for sign-in | 5h | Claude | doing |
 | V2.15 | Market-fall screener over about 500 stocks: odds table from past falls, stocks in a deep fall today, daily run, Screener page (rules from the research logged 2026-11-20) | 6h | Claude | review |
+| V2.17 | Screener business check (4 years of results), 4- and 12-month odds, saved prices and results for fast scans | 6h | Claude | review |
 | V2.16 | Screener confidence (high / medium / low) with plain-word evidence; page notes on every page; click-to-sort table columns | 5h | Claude | review |
 | V2.9 | Algo run service, run log, API (read-only ideas, no orders) | 6h | Claude | review |
 | V2.10 | Paper broker, trading and portfolio services, API | 6h | Claude | blocked |

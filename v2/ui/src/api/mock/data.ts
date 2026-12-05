@@ -1,7 +1,7 @@
 // Seed data for the mock. Prices and recovery figures are a real snapshot (daily closes to
 // 17 Nov 2026 from a public source). Business figures are from the research notes in
 // research/2026-11-market-moves/company_research.md; null means "not confirmed".
-import type { Business, Evidence, FinYear, MarketState, Odds, Screen, Settings, StockStatus } from '../types'
+import type { Business, Evidence, FinYear, MarketState, Odds, Quality, Screen, Settings, StockStatus } from '../types'
 import snapshot from './prices.snapshot.json'
 
 export interface SeedStock {
@@ -134,17 +134,21 @@ export const DEMO_PASSWORD = 'paper-trading'
 export const MOCK_NOW = '2026-11-17T15:25:00+05:30'
 
 const odds = (level: number, market: MarketState, events: number, six: [number, number, number], year: [number, number, number]): Odds => ({
-  level, market, events, gain10In6mPct: six[0], gain20In6mPct: six[1], higherAfter6mPct: six[2], eventsWithYear: events - 20, gain30In12mPct: year[0], higherAfter12mPct: year[1], fellFurtherPct: year[2],
+  level, market, events, gain20In4mPct: six[0], gain20In6mPct: six[1], higherAfter6mPct: six[2], eventsWithYear: events - 20, gain20In12mPct: year[0], higherAfter12mPct: year[1], fellFurtherPct: year[2],
 })
 const why = (below: number, high: string, worstDay: number, past: string): Evidence[] => [
   { label: 'The whole market is in a fall', met: false, detail: 'Nifty is 2.1% below its 1-year high; a market-wide fall starts at 10%.' },
   { label: 'The market fall is deep (15% or more)', met: false, detail: 'This is the case with the best record in both test periods.' },
   { label: 'The stock has fallen 25% or more', met: below >= 25, detail: `It is ${below.toFixed(1)}% below its 1-year high of ${high}.` },
+  { label: 'A steady, growing business', met: false, detail: 'Profit fell 10% or more in a year.' },
   { label: 'No sign of a demerger or split', met: worstDay < 35, detail: `Its biggest one-day drop in the last year was ${worstDay.toFixed(0)}%.` },
   { label: 'Similar falls usually ended higher', met: false, detail: past },
 ]
 const PAST_40 = '589 past falls like this: 51% were higher after 6 months, 50% after a year, and 63% fell another 20% first.'
 const PAST_20 = '3,360 past falls like this: 56% were higher after 6 months, 58% after a year, and 48% fell another 20% first.'
+
+const STEADY: Quality = { passes: true, years: 'FY2023-FY2026', revenueGrowthPct: 18.4, profitGrowthPct: 21.2, reasons: [] }
+const UNSTEADY: Quality = { passes: false, years: 'FY2023-FY2026', revenueGrowthPct: 4.1, profitGrowthPct: null, reasons: ['Profit fell 10% or more in a year', 'Revenue grew less than 8% a year'] }
 
 // Sample screen: odds close to the measured ones in the research log; the rows are examples.
 export const MOCK_SCREEN: Screen = {
@@ -156,10 +160,10 @@ export const MOCK_SCREEN: Screen = {
     odds(40, 'deep', 255, [93, 80, 88], [84, 92, 33]), odds(40, 'down', 362, [90, 74, 78], [70, 68, 36]), odds(40, 'fine', 589, [75.0, 53.3, 51.4], [49.1, 50.2, 62.5]),
   ],
   rows: [
-    { symbol: 'VEDL', name: 'Vedanta', industry: 'Metals & Mining', lastPrice: 236.35, priceAsOf: '2026-11-17', yearHigh: 787.5, belowPct: 70, level: 40, ownFalls: 10, ownHigherAfterYear: 5, ownFallsWithYear: 9, worstDayPct: 62, confidence: 'low', evidence: why(70, '788', 62, PAST_40) },
-    { symbol: 'KPITTECH', name: 'KPIT Technologies', industry: 'Information Technology', lastPrice: 520.6, priceAsOf: '2026-11-17', yearHigh: 1269.8, belowPct: 59, level: 40, ownFalls: 7, ownHigherAfterYear: 5, ownFallsWithYear: 7, worstDayPct: 9.5, confidence: 'low', evidence: why(59, '1,270', 9.5, PAST_40) },
-    { symbol: 'PIIND', name: 'PI Industries', industry: 'Chemicals', lastPrice: 1603.2, priceAsOf: '2026-11-17', yearHigh: 3560.5, belowPct: 55, level: 40, ownFalls: 7, ownHigherAfterYear: 5, ownFallsWithYear: 7, worstDayPct: 11, confidence: 'low', evidence: why(55, '3,561', 11, PAST_40) },
-    { symbol: 'SWIGGY', name: 'Swiggy', industry: 'Consumer Services', lastPrice: 179.14, priceAsOf: '2026-11-17', yearHigh: 416.5, belowPct: 57, level: 40, ownFalls: 2, ownHigherAfterYear: 0, ownFallsWithYear: 0, worstDayPct: 8, confidence: 'low', evidence: why(57, '417', 8, PAST_40) },
-    { symbol: 'NESTLEIND', name: 'Nestle India', industry: 'Consumer goods', lastPrice: 1294.4, priceAsOf: '2026-11-17', yearHigh: 1680, belowPct: 23, level: 20, ownFalls: 3, ownHigherAfterYear: 3, ownFallsWithYear: 3, worstDayPct: 5, confidence: 'low', evidence: why(23, '1,680', 5, PAST_20) },
+    { symbol: 'VEDL', name: 'Vedanta', industry: 'Metals & Mining', lastPrice: 236.35, priceAsOf: '2026-11-17', yearHigh: 787.5, belowPct: 70, level: 40, ownFalls: 10, ownHigherAfterYear: 5, ownFallsWithYear: 9, worstDayPct: 62, quality: UNSTEADY, confidence: 'low', evidence: why(70, '788', 62, PAST_40) },
+    { symbol: 'KPITTECH', name: 'KPIT Technologies', industry: 'Information Technology', lastPrice: 520.6, priceAsOf: '2026-11-17', yearHigh: 1269.8, belowPct: 59, level: 40, ownFalls: 7, ownHigherAfterYear: 5, ownFallsWithYear: 7, worstDayPct: 9.5, quality: STEADY, confidence: 'low', evidence: why(59, '1,270', 9.5, PAST_40) },
+    { symbol: 'PIIND', name: 'PI Industries', industry: 'Chemicals', lastPrice: 1603.2, priceAsOf: '2026-11-17', yearHigh: 3560.5, belowPct: 55, level: 40, ownFalls: 7, ownHigherAfterYear: 5, ownFallsWithYear: 7, worstDayPct: 11, quality: UNSTEADY, confidence: 'low', evidence: why(55, '3,561', 11, PAST_40) },
+    { symbol: 'SWIGGY', name: 'Swiggy', industry: 'Consumer Services', lastPrice: 179.14, priceAsOf: '2026-11-17', yearHigh: 416.5, belowPct: 57, level: 40, ownFalls: 2, ownHigherAfterYear: 0, ownFallsWithYear: 0, worstDayPct: 8, quality: UNSTEADY, confidence: 'low', evidence: why(57, '417', 8, PAST_40) },
+    { symbol: 'NESTLEIND', name: 'Nestle India', industry: 'Consumer goods', lastPrice: 1294.4, priceAsOf: '2026-11-17', yearHigh: 1680, belowPct: 23, level: 20, ownFalls: 3, ownHigherAfterYear: 3, ownFallsWithYear: 3, worstDayPct: 5, quality: STEADY, confidence: 'low', evidence: why(23, '1,680', 5, PAST_20) },
   ],
 }

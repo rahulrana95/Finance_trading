@@ -19,11 +19,18 @@ def build_evidence(
     row: ScreenRow, market: str, market_below: float, odds: Odds | None
 ) -> tuple[Evidence, ...]:
     past = (
-        f"{odds.events} past falls like this: {odds.higher_6m_pct:.0f}% were higher after "
-        f"6 months, {odds.higher_12m_pct:.0f}% after a year, and "
+        f"{odds.events} past falls like this: {odds.gain20_4m_pct:.0f}% rose 20% within "
+        f"4 months and {odds.gain20_12m_pct:.0f}% within a year; "
         f"{odds.fell_further_12m_pct:.0f}% fell another 20% first."
         if odds and odds.events
         else "No past fall like this to compare with."
+    )
+    q = row.quality
+    business = (
+        f"Over {q.years} revenue grew {q.revenue_growth_pct:.0f}% a year and profit "
+        f"{q.profit_growth_pct:.0f}% a year, with no falling year."
+        if q.passes
+        else "; ".join(q.reasons) + "."
     )
     return (
         Evidence(
@@ -42,6 +49,7 @@ def build_evidence(
             row.level >= HIGH_MIN_LEVEL_PCT,
             f"It is {row.below_pct:.1f}% below its 1-year high of {inr(row.year_high)}.",
         ),
+        Evidence("A steady, growing business", q.passes, business),
         Evidence(
             "No sign of a demerger or split",
             row.worst_day_pct < DEMERGER_DROP_PCT,

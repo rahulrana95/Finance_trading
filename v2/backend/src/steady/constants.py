@@ -162,11 +162,42 @@ HIGH_MIN_LEVEL_PCT = 25.0
 DEMERGER_DROP_PCT = 35.0  # a one-day drop this large is usually a demerger or split
 HALF_YEAR_DAYS = 126
 YEAR_DAYS = 252
-GAIN_6M_PCT = (10.0, 20.0)
-GAIN_12M_PCT = 30.0
+FOUR_MONTH_DAYS = 84
+TARGET_GAIN_PCT = 20.0  # the owner's target: a 20% rise from the buy price
 FURTHER_FALL_PCT = 20.0
 SCREEN_WORKERS = 8
 SCREEN_MAX_AGE_HOURS = 20
 SCREEN_HOUR, SCREEN_MINUTE = 18, 30
 SCREENER_JOB_ID = "screener"
 SCREENER_START_JOB_ID = "screener-at-start"
+
+# --- fundamentals (quality check for the screener) ---
+YAHOO_FUNDAMENTALS_URL = (
+    "https://query1.finance.yahoo.com/ws/fundamentals-timeseries/v1/finance/timeseries/{ticker}"
+)
+YAHOO_FUNDAMENTALS_NAME = "Yahoo Finance annual results (unofficial)"
+REVENUE_KEY, PROFIT_KEY, CASH_FLOW_KEY = (
+    "annualTotalRevenue",
+    "annualNetIncome",
+    "annualOperatingCashFlow",
+)
+DEBT_KEY, EQUITY_KEY = "annualTotalDebt", "annualStockholdersEquity"
+FUNDAMENTAL_KEYS = (REVENUE_KEY, PROFIT_KEY, CASH_FLOW_KEY, DEBT_KEY, EQUITY_KEY)
+FUNDAMENTALS_START = "2010-01-01"
+QUALITY_YEARS = 4  # the source gives about four years of annual results
+QUALITY_MIN_YEARS = 3
+QUALITY_MIN_GROWTH_PCT = 8.0
+QUALITY_REVENUE_DROP_PCT = 5.0
+QUALITY_PROFIT_DROP_PCT = 10.0
+FINANCIAL_INDUSTRY = "Financial Services"  # lenders carry debt by design, so it is not checked
+WHY_MISSING = "Fewer than three years of results available"
+WHY_LOSS = "A loss in at least one year"
+WHY_SLOW_REVENUE = "Revenue grew less than 8% a year"
+WHY_SLOW_PROFIT = "Profit grew less than 8% a year"
+WHY_REVENUE_DROP = "Revenue fell 5% or more in a year"
+WHY_PROFIT_DROP = "Profit fell 10% or more in a year"
+WHY_CASH = "Cash from operations was negative in more than one year"
+WHY_DEBT = "Debt is larger than shareholders' equity"
+WHY_NO_DATA = "No financial results available"
+FUNDAMENTALS_MAX_AGE_DAYS = 7
+PRICE_REFETCH_OVERLAP_DAYS = 10  # refetch the last days too, in case the source corrected them

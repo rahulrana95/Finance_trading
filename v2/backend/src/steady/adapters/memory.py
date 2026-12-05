@@ -3,9 +3,11 @@
 import threading
 from collections import deque
 from dataclasses import replace
+from datetime import datetime
 
 from steady.constants import IDEA_EXPIRED, IDEA_NEW, MAX_RUNS_KEPT
-from steady.domain import Idea, Run, Screen
+from steady.core.quality import Financials
+from steady.domain import Idea, Run, Screen, StoredPrices
 
 
 class MemoryStore:
@@ -14,6 +16,8 @@ class MemoryStore:
         self._runs: deque[Run] = deque(maxlen=max_runs)
         self._ideas: dict[str, Idea] = {}
         self._screen: Screen | None = None
+        self._prices: dict[str, StoredPrices] = {}
+        self._financials: dict[str, tuple[Financials, datetime]] = {}
 
     def add_run(self, run: Run) -> None:
         self._runs.appendleft(run)
@@ -46,6 +50,18 @@ class MemoryStore:
 
     def latest_screen(self) -> Screen | None:
         return self._screen
+
+    def stored_prices(self, symbol: str) -> StoredPrices | None:
+        return self._prices.get(symbol)
+
+    def save_prices(self, symbol: str, prices: StoredPrices) -> None:
+        self._prices[symbol] = prices
+
+    def stored_financials(self, symbol: str) -> tuple[Financials, datetime] | None:
+        return self._financials.get(symbol)
+
+    def save_financials(self, symbol: str, financials: Financials, fetched_at: datetime) -> None:
+        self._financials[symbol] = (financials, fetched_at)
 
     def close(self) -> None:
         """Nothing to release."""

@@ -89,7 +89,7 @@ describe('drawdown reversion', () => {
   it('shows the last scan, today\'s call, the track record and the tabs', async () => {
     await openSignedIn('/algos/drawdown-reversion')
     expect(await screen.findByRole('heading', { name: /No buy today\. 1 steady business on the watch list\./ })).toBeInTheDocument()
-    expect(screen.getByLabelText('Last scanned')).toHaveTextContent('499 of 501 stocks · next scan 18:30 on weekdays')
+    expect(screen.getByLabelText('Last scanned')).toHaveTextContent(/17 Nov 2026, 3:25 pm IST .* · 499 of 501 stocks · next scan .* IST \(weekdays at 6:30 pm IST\)/)
     expect(screen.getByRole('region', { name: "Today's call" })).toHaveTextContent('Watching')
     expect(screen.getByRole('meter', { name: 'Nifty fall from its 1-year high' })).toBeInTheDocument()
     expect(screen.getByRole('region', { name: 'Track record' })).toHaveTextContent(/3\s*buys in 2 market falls/)

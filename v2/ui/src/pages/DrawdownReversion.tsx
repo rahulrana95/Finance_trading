@@ -9,10 +9,11 @@ import { TodayCall } from '../components/drawdown/TodayCall'
 import { TrackRecord } from '../components/drawdown/TrackRecord'
 import { PastSignals } from '../components/screener/PastSignals'
 import { RecoveryOdds } from '../components/screener/RecoveryOdds'
-import { NEXT_SCAN, PRICES_NOT_LIVE, TABS, type TabId } from '../constants'
+import { PRICES_NOT_LIVE, TABS, type TabId } from '../constants'
 import { State } from '../components/ui'
 import { messageOf } from '../lib/errors'
 import { ago, dateTime } from '../lib/format'
+import { nextScan } from '../lib/schedule'
 import { useAsync } from '../lib/useAsync'
 import { rank } from '../lib/verdict'
 
@@ -63,7 +64,7 @@ export function DrawdownReversion() {
         <div className="scan-box">
           <p className="muted small" aria-label="Last scanned">
             {screen ? <>Last scanned <b>{dateTime(screen.createdAt)}</b> ({ago(screen.createdAt)}) · {screen.priced} of {screen.universe} stocks · </> : null}
-            next scan {NEXT_SCAN}
+            next scan <b>{dateTime(nextScan().toISOString())}</b> (weekdays at 6:30 pm IST)
           </p>
           <button type="button" className="button primary" disabled={running} onClick={scanNow}>
             {running ? 'Scanning…' : 'Scan now'}

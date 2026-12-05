@@ -8,7 +8,8 @@ describe('format', () => {
     expect(pct(85, 0)).toBe('85%')
   })
   it('formats dates in India time', () => {
-    expect(dateTime('2026-11-17T15:25:00+05:30')).toContain('15:25')
+    expect(dateTime('2026-11-17T15:25:00+05:30')).toBe('17 Nov 2026, 3:25 pm IST')
+    expect(dateTime('2026-12-05T06:22:00Z')).toBe('5 Dec 2026, 11:52 am IST')
     expect(day('2026-11-17T15:25:00+05:30')).toContain('2026')
   })
 })

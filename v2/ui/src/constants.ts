@@ -48,7 +48,8 @@ export const SIGNAL_NOTE = 'A past signal is a stock closing 25% or more below i
 export const ODDS_NOTE = 'Each cell: how often a stock that had fallen this far rose by the target within the time, from that day\u2019s close. The range in brackets is where the true rate likely lies (95%); fewer past falls means a wider range.'
 
 // --- Drawdown Reversion page ---
-export const NEXT_SCAN = '18:30 on weekdays'
+export const SCAN_HOUR_IST = 18
+export const SCAN_MINUTE_IST = 30
 export const MARKET_SYMBOL = '^NSEI'
 export const WATCH_MARKET_PCT = 10
 export const BUY_LEVEL_PCT = 25

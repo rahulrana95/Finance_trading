@@ -7,8 +7,14 @@ export const price = (value: number): string => `₹${inr2.format(value)}`
 export const pct = (value: number, digits = 1): string => `${value.toFixed(digits)}%`
 /** The banner under the menu, by where the data comes from. */
 export const bannerText = (live: boolean): string => (live ? BANNER_LIVE : BANNER_MOCK)
-export const dateTime = (iso: string): string =>
-  new Date(iso).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Kolkata' })
+const IST_PARTS = new Intl.DateTimeFormat('en-IN', {
+  day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true, timeZone: 'Asia/Kolkata',
+})
+/** A moment in India time with the year and am/pm: "5 Dec 2026, 11:52 am IST". */
+export function dateTime(iso: string): string {
+  const part = Object.fromEntries(IST_PARTS.formatToParts(new Date(iso)).map((p) => [p.type, p.value]))
+  return `${part.day} ${part.month} ${part.year}, ${part.hour}:${part.minute} ${String(part.dayPeriod).toLowerCase()} IST`
+}
 export const day = (iso: string): string =>
   new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' })
 

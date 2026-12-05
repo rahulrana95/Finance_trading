@@ -6,6 +6,8 @@ from typing import Protocol
 from steady.core.quality import Financials
 from steady.domain import (
     AgentEvent,
+    Candle,
+    ChartSnapshot,
     Close,
     IndexList,
     IndexMember,
@@ -96,4 +98,20 @@ class Store(Protocol):
     def save_option_day(self, option_day: OptionDay) -> None: ...
     def agent_events(self, kind: str) -> list[AgentEvent]: ...
     def append_agent_event(self, event: AgentEvent) -> None: ...
+    def save_chart_snapshot(self, snapshot: ChartSnapshot) -> ChartSnapshot: ...
+    def chart_snapshots(self) -> list[ChartSnapshot]: ...
+    def delete_chart_snapshot(self, snapshot_id: int) -> bool: ...
     def close(self) -> None: ...
+
+
+class CandleError(Exception):
+    """Chart prices could not be fetched."""
+
+
+class CandleSource(Protocol):
+    """Chart bars for one stock or index at one interval, oldest first."""
+
+    name: str
+    live: bool  # True for a real-time feed; False for delayed prices
+
+    def candles(self, symbol: str, interval: str) -> list[Candle]: ...

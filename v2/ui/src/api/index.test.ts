@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { composeApi, mockOptions } from './index'
-import { liveScreen } from './http'
+import { liveCharts, liveScreen } from './http'
 import { createMockApi } from './mock/mockApi'
 
 describe('composeApi', () => {
@@ -12,6 +12,7 @@ describe('composeApi', () => {
     expect(api.startScreen).toBe(liveScreen.startScreen)
     expect(api.getIndices).toBe(liveScreen.getIndices)
     expect(api.getPrices).toBe(liveScreen.getPrices)
+    expect(api.getCandles).toBe(liveCharts.getCandles)
     expect(api.signIn).toBe(mock.signIn)
   })
 })

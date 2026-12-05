@@ -1,7 +1,7 @@
 // Sample answers so the interface works without the server (local development and tests).
-import { ApiError, type Api, type Session } from '../types'
+import { ApiError, type Api, type Session, type Snapshot } from '../types'
 import { MOCK_DELAY_MS } from '../../constants'
-import { DEMO_EMAIL, DEMO_PASSWORD, MOCK_AGENT, MOCK_DAILY_NIFTY, MOCK_DAILY_STOCK, MOCK_INDICES, MOCK_NOW, MOCK_OWNER_TOKEN, MOCK_SCREEN } from './data'
+import { DEMO_EMAIL, DEMO_PASSWORD, MOCK_AGENT, MOCK_DAILY_NIFTY, MOCK_DAILY_STOCK, MOCK_INDICES, MOCK_NOW, MOCK_OWNER_TOKEN, MOCK_SCREEN, MOCK_SYMBOLS, mockBars } from './data'
 
 const clone = <T>(x: T): T => structuredClone(x)
 const MAX_SIGN_IN_TRIES = 5
@@ -18,6 +18,14 @@ export function createMockApi({ delayMs = MOCK_DELAY_MS, now = () => new Date(MO
   let failedSignIns = 0
   let scans = 0
   let killSwitch = MOCK_AGENT.killSwitch
+  let snapshots: Snapshot[] = []
+  let nextId = 1
+  const summary = ({ body, ...rest }: Snapshot) => ({ ...rest, periods: body.periods.length, bars: body.periods.reduce((n, p) => n + p.rows.length, 0) })
+  const find = (id: number): Snapshot => {
+    const found = snapshots.find((s) => s.id === id)
+    if (!found) throw new ApiError('No such recording', '404')
+    return found
+  }
 
   return {
     async signIn(email, password): Promise<Session> {
@@ -47,6 +55,24 @@ export function createMockApi({ delayMs = MOCK_DELAY_MS, now = () => new Date(MO
       if (!on && ownerToken !== MOCK_OWNER_TOKEN) throw new ApiError('Only the owner can turn the kill switch off', '403')
       killSwitch = on
       return wait({ on })
+    },
+    getSymbols: () => wait(MOCK_SYMBOLS),
+    async getCandles(symbol, interval) {
+      if (!MOCK_SYMBOLS.some((s) => s.symbol === symbol)) throw new ApiError(`Unknown symbol ${symbol}`, '404')
+      return wait({ symbol, interval, source: 'Sample data', live: false, candles: mockBars(symbol, interval) })
+    },
+    listSnapshots: () => wait(snapshots.map(summary)),
+    getSnapshot: async (id) => wait(find(id)),
+    async saveSnapshot(input) {
+      const draft: Snapshot = { ...input, id: nextId++, createdAt: now().toISOString(), periods: 0, bars: 0 }
+      const saved = { ...draft, ...summary(draft) }
+      snapshots = [saved, ...snapshots]
+      return wait(summary(saved))
+    },
+    async deleteSnapshot(id) {
+      find(id)
+      snapshots = snapshots.filter((s) => s.id !== id)
+      return wait(undefined)
     },
   }
 }

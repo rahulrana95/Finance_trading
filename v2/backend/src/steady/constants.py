@@ -214,3 +214,31 @@ KILL_SWITCH_PATH = "/kill-switch"
 OWNER_HEADER = "X-Steady-Admin"
 MSG_ADMIN_ONLY = "Only the owner can turn the kill switch off"
 DAILY_TIME_EXIT = "time exit: last daily run before the day before expiry"
+
+# Live charts and recorded periods
+CANDLES_PATH = "/candles"
+SYMBOLS_PATH = "/symbols"
+SNAPSHOTS_PATH = "/snapshots"
+# interval -> (Yahoo interval, Yahoo range): the most history Yahoo gives for each
+CHART_INTERVALS = {
+    "1m": ("1m", "5d"),
+    "5m": ("5m", "60d"),
+    "15m": ("15m", "60d"),
+    "1h": ("60m", "730d"),
+    "1d": ("1d", "max"),
+    "1wk": ("1wk", "max"),
+}
+INTRADAY_CACHE_SECONDS = 20  # charts poll; one fetch serves every viewer for this long
+DAILY_CACHE_SECONDS = 300
+CHART_INDICES = (
+    ("^NSEI", "Nifty 50"),
+    ("^NSEBANK", "Nifty Bank"),
+    ("^BSESN", "Sensex"),
+    ("^CNXIT", "Nifty IT"),
+)
+SNAPSHOT_MAX_ROWS = 5_000
+SNAPSHOT_MAX_COLUMNS = 80
+SNAPSHOT_NAME_MAX = 80
+SNAPSHOT_NOTE_MAX = 1_000
+YAHOO_DELAYED_NAME = "Yahoo Finance (delayed, unofficial)"
+CHART_HISTORY_START = 946_684_800  # 2000-01-01 UTC, in seconds: the start of long charts

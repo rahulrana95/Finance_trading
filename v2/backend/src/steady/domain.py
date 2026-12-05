@@ -151,3 +151,28 @@ class AgentEvent:
     at: datetime
     kind: str
     body: dict[str, Any]
+
+
+@dataclass(frozen=True)
+class Candle:
+    """One bar of a price chart; `at` is the bar's start, in the market's time."""
+
+    at: datetime
+    open: float
+    high: float
+    low: float
+    close: float
+    volume: float
+
+
+@dataclass(frozen=True)
+class ChartSnapshot:
+    """A period picked on a chart, with every chosen indicator's value on each bar."""
+
+    id: int | None
+    created_at: datetime
+    name: str
+    symbol: str
+    interval: str
+    note: str
+    body: dict[str, Any]

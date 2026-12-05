@@ -98,3 +98,17 @@ class AgentEventRecord(Base):
     at: Mapped[datetime] = mapped_column(UtcDateTime)
     kind: Mapped[str] = mapped_column(String(32), index=True)
     body: Mapped[dict[str, Any]] = mapped_column(JSON)
+
+
+class ChartSnapshotRecord(Base):
+    """A period recorded from a chart: its bars and indicator values, as the owner saved them."""
+
+    __tablename__ = "chart_snapshots"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    created_at: Mapped[datetime] = mapped_column(UtcDateTime)
+    name: Mapped[str] = mapped_column(String(80))
+    symbol: Mapped[str] = mapped_column(String(32), index=True)
+    interval: Mapped[str] = mapped_column(String(8))
+    note: Mapped[str] = mapped_column(String(1000))
+    body: Mapped[dict[str, Any]] = mapped_column(JSON)

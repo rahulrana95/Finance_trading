@@ -41,6 +41,11 @@ export function Layout() {
         <Logo />
         <input type="search" aria-label="Find an algo" placeholder="Find an algo" value={find} onChange={(e) => setFind(e.target.value)} />
         <NavLink to={ROUTES.algos} end className={linkClass}>All algos</NavLink>
+        <div className="side-group">
+          <p className="side-title">Analyse</p>
+          <NavLink to={ROUTES.charts} className={linkClass}>Live charts</NavLink>
+          <NavLink to={ROUTES.recordings} className={linkClass}>Recordings</NavLink>
+        </div>
         {(Object.keys(ALGO_GROUPS) as AlgoGroup[]).map((group) => {
           const algos = shown.filter((a) => a.group === group)
           return (

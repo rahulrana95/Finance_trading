@@ -1,6 +1,6 @@
-import { AGENT_URL, DEFAULT_ERROR, INDICES_URL, OWNER_HEADER, POLL_MS, PRICES_URL, SCREEN_POLL_TRIES, SCAN_URL } from '../constants'
+import { AGENT_URL, CANDLES_URL, DEFAULT_ERROR, SNAPSHOTS_URL, SYMBOLS_URL, INDICES_URL, OWNER_HEADER, POLL_MS, PRICES_URL, SCREEN_POLL_TRIES, SCAN_URL } from '../constants'
 import { sleep as realSleep, type Sleep } from '../lib/sleep'
-import { ApiError, type AgentSnapshot, type Api, type DayClose, type IndexList, type ScreenState } from './types'
+import { ApiError, type AgentSnapshot, type Api, type Candles, type ChartSymbol, type DayClose, type IndexList, type ScreenState, type Snapshot, type SnapshotSummary } from './types'
 
 /** Send a request and read the JSON answer; failures become ApiError with the server's reason. */
 async function request<T>(url: string, init: RequestInit): Promise<T> {
@@ -14,7 +14,7 @@ async function request<T>(url: string, init: RequestInit): Promise<T> {
     const body = (await response.json().catch(() => null)) as { detail?: unknown } | null
     throw new ApiError(typeof body?.detail === 'string' ? body.detail : DEFAULT_ERROR, String(response.status))
   }
-  return (await response.json()) as T
+  return (response.status === 204 ? undefined : await response.json()) as T
 }
 
 export const getJson = <T>(url: string): Promise<T> => request<T>(url, {})
@@ -56,4 +56,13 @@ export const liveScreen: Pick<Api, 'getScreen' | 'startScreen' | 'getPrices' | '
 export const liveAgent: Pick<Api, 'getAgent' | 'setKillSwitch'> = {
   getAgent: () => getJson<AgentSnapshot>(AGENT_URL),
   setKillSwitch: (on, ownerToken) => postJson<{ on: boolean }>(`${AGENT_URL}/kill-switch`, { on }, ownerToken ? { [OWNER_HEADER]: ownerToken } : {}),
+}
+
+export const liveCharts: Pick<Api, 'getSymbols' | 'getCandles' | 'listSnapshots' | 'getSnapshot' | 'saveSnapshot' | 'deleteSnapshot'> = {
+  getSymbols: () => getJson<ChartSymbol[]>(SYMBOLS_URL),
+  getCandles: (symbol, interval) => getJson<Candles>(`${CANDLES_URL}/${encodeURIComponent(symbol)}?interval=${encodeURIComponent(interval)}`),
+  listSnapshots: () => getJson<SnapshotSummary[]>(SNAPSHOTS_URL),
+  getSnapshot: (id) => getJson<Snapshot>(`${SNAPSHOTS_URL}/${id}`),
+  saveSnapshot: (snapshot) => postJson<SnapshotSummary>(SNAPSHOTS_URL, snapshot),
+  deleteSnapshot: (id) => request<void>(`${SNAPSHOTS_URL}/${id}`, { method: 'DELETE' }),
 }

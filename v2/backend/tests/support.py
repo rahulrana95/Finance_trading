@@ -5,8 +5,9 @@ from datetime import UTC, date, datetime, timedelta
 from typing import Any
 
 from steady.core.quality import Financials
-from steady.domain import Close, IndexMember, OptionDay
+from steady.domain import Candle, Close, IndexMember, OptionDay
 from steady.ports import (
+    CandleError,
     FundamentalsError,
     IndexSourceError,
     LogoSourceError,
@@ -136,3 +137,23 @@ class FakeOptionDays:
         if found == "holiday":
             return OptionDay(day, (), True, self._clock())
         return OptionDay(day, tuple(found), False, self._clock())
+
+
+class FakeCandles:
+    """Bars by (symbol, interval); a symbol mapped to None fails."""
+
+    name = "Fake candles"
+    live = False
+
+    def __init__(self, data: dict[str, list[Candle] | None] | None = None) -> None:
+        self.calls: list[tuple[str, str]] = []
+        self._data = data or {}
+
+    def candles(self, symbol: str, interval: str) -> list[Candle]:
+        self.calls.append((symbol, interval))
+        found = self._data.get(
+            symbol, [Candle(datetime(2026, 12, 4, tzinfo=UTC), 1, 2, 0.5, 1.5, 10)]
+        )
+        if found is None:
+            raise CandleError(f"Could not fetch chart prices for {symbol}")
+        return found

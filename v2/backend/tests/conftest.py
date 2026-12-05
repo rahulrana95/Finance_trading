@@ -11,6 +11,7 @@ from pydantic import SecretStr
 from steady.config import Settings
 from steady.main import Sources, create_app
 from tests.support import (
+    FakeCandles,
     FakeFundamentals,
     FakeIndices,
     FakeLogos,
@@ -53,6 +54,7 @@ def make_client() -> Iterator[ClientFactory]:
         indices: FakeIndices | None = None,
         logos: FakeLogos | None = None,
         options: FakeOptionDays | None = None,
+        candles: FakeCandles | None = None,
         admin_token: str | None = None,
     ) -> TestClient:
         settings = Settings(
@@ -74,6 +76,7 @@ def make_client() -> Iterator[ClientFactory]:
                         indices=indices or FakeIndices(),
                         logos=logos or FakeLogos(),
                         options=options or FakeOptionDays(),
+                        candles=candles or FakeCandles(),
                     ),
                 )
             )

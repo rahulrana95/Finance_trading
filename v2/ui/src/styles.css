@@ -289,3 +289,30 @@ select { appearance: none; -webkit-appearance: none; padding-right: 36px; max-wi
 .chat-you { align-self: flex-end; background: var(--accent-soft); color: var(--accent-ink); }
 .chat-agent { align-self: flex-start; background: var(--neutral-soft); }
 .chat-form { display: flex; gap: 8px; } .chat-form input { flex: 1; min-width: 0; min-height: 44px; padding: 0 12px; border: 1px solid #c9cac4; border-radius: 9px; font: inherit; }
+
+/* Live charts */
+.chart-status { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.chart-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
+.chart-tools input[type='search'] { min-width: 180px; }
+.chart-tools select { max-width: 280px; }
+.indicators { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+.indicators .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-ink); font-weight: 600; }
+.ind-settings-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.ind-settings { display: flex; flex-direction: column; gap: 2px; }
+.ind-settings input { width: 120px; }
+.ind-settings input[aria-invalid='true'] { border-color: var(--loss); }
+.kchart-wrap { position: relative; margin-bottom: 8px; }
+.kchart { height: 620px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; }
+.record-layer { position: absolute; inset: 0; z-index: 20; cursor: crosshair; touch-action: none; }
+.band { position: absolute; top: 0; bottom: 0; z-index: 10; background: rgba(29, 79, 92, 0.12); border-left: 1px solid var(--accent); border-right: 1px solid var(--accent); pointer-events: none; }
+.band span { position: absolute; top: 4px; left: 4px; font-size: 12px; font-weight: 600; color: var(--accent-ink); }
+.band.drafting { background: rgba(29, 79, 92, 0.2); }
+.save-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; margin-top: 12px; }
+.save-row label { display: flex; flex-direction: column; gap: 2px; }
+.save-row .grow { flex: 1; min-width: 200px; }
+.values { max-height: 420px; overflow: auto; }
+.values td, .values th { padding: 6px 10px; font-variant-numeric: tabular-nums; }
+.recordings { display: grid; grid-template-columns: minmax(200px, 260px) 1fr; gap: 16px; align-items: start; }
+.recording-body { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+@media (max-width: 760px) { .recordings { grid-template-columns: 1fr; } .kchart { height: 480px; } }

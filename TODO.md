@@ -13,7 +13,7 @@
 | Task | Milestone | Branch / change | Owner |
 |---|---|---|---|
 | T4.8 Market-move research (calm score) | M4 | `claude/wizardly-shannon-w509vv` | Claude |
-| V2.29 options paper agent (review); V2.28 v1 engine in the v2 image; V2.27 F&O tag with lot size; V2.26 company logos; V2.25 NSE index database and filter; V2.24 bounce check with support/resistance; V2.23 fall range filter; V2.22 priority sort and dropdown fix; V2.21 market cap, money traded, sortable columns, size filter, chart hover, "why it fell" (after V2.20 redesign); next V2.11 sign-in, then trades after decision D1 | v2 | `claude/wizardly-shannon-w509vv` | Claude |
+| V2.30 live charts with indicators and recorded periods (review); V2.29 options paper agent (review); V2.28 v1 engine in the v2 image; V2.27 F&O tag with lot size; V2.26 company logos; V2.25 NSE index database and filter; V2.24 bounce check with support/resistance; V2.23 fall range filter; V2.22 priority sort and dropdown fix; V2.21 market cap, money traded, sortable columns, size filter, chart hover, "why it fell" (after V2.20 redesign); next V2.11 sign-in, then trades after decision D1 | v2 | `claude/wizardly-shannon-w509vv` | Claude |
 
 ---
 
@@ -218,6 +218,7 @@ the decisions in `v2/docs/PRD.md` section 8.
 | V2.27 | F&O on each stock: NSE's F&O lot-size file (nsearchives fo_mktlots.csv) kept as one more list ("F&O stocks", group Derivatives) with this month's lot; each row says "F&O · lot N" or "No F&O", and the Index filter can show F&O stocks only. Information only; no orders | 2h | Claude | review |
 | V2.28 | The v2 image includes the v1 engine package (fintrade) as a path dependency, so the options agent reuses the tested rule gate, entries, exits, charges and replay engine instead of copying them. Image now builds from the repo root (Railway root /, Dockerfile v2/Dockerfile) | 1h | Claude | review |
 | V2.29 | Options paper agent on daily NSE data: conviction (expected move, OI walls, change in OI, credit, liquidity), v1 replay engine for limits/fills/costs, append-only journal, scheduler, kill switch, dashboard, trade detail, learning, data and chat pages (chat without an LLM). Dhan intraday data later | 6h | Claude | review |
+| V2.30 | Live charts (KLineChart, Apache-2.0) for Nifty indices and Nifty 500 stocks, 1 min to weekly, with Yahoo history (delayed; Dhan real-time later); 14 indicators with editable settings; Record mode: drag to pick several periods, every indicator value and its settings per bar, CSV, saved recordings (chart_snapshots table) and analysis (compare one value across periods, crossings through 0, rising share, move and worst dip). Study only, sends no orders | 6h | Claude | review |
 | V2.19 | One algo only: Drawdown Reversion at /algos/drawdown-reversion; stock list, ideas, trades, algo runs and settings removed (owner's request, 2026-12-05) | 4h | Claude | review |
 | V2.18 | Screener odds for any fall depth (5-40% rises, 1-12 months, 95% ranges), past signals with outcomes, market and stock charts | 6h | Claude | review |
 | V2.17 | Screener business check (4 years of results), 4- and 12-month odds, saved prices and results for fast scans | 6h | Claude | review |

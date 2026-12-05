@@ -186,6 +186,12 @@ export interface Api {
   getAgent(): Promise<AgentSnapshot>
   /** Anyone may switch it on; switching it off needs the owner's token. */
   setKillSwitch(on: boolean, ownerToken?: string): Promise<{ on: boolean }>
+  getSymbols(): Promise<ChartSymbol[]>
+  getCandles(symbol: string, interval: string): Promise<Candles>
+  listSnapshots(): Promise<SnapshotSummary[]>
+  getSnapshot(id: number): Promise<Snapshot>
+  saveSnapshot(snapshot: NewSnapshot): Promise<SnapshotSummary>
+  deleteSnapshot(id: number): Promise<void>
 }
 
 // --- Options paper agent (GET /api/agent). Money arrives as text rupees, 2 decimals. ---
@@ -301,4 +307,61 @@ export interface AgentSnapshot {
   closed?: AgentClosedTrade[]
   decisions?: AgentDecision[]
   market?: AgentMarket | null
+}
+
+// --- Live charts and recorded periods ---
+export interface ChartSymbol {
+  symbol: string
+  name: string
+  kind: 'index' | 'stock'
+}
+export interface Bar {
+  t: number // bar start, ms since 1970
+  o: number
+  h: number
+  l: number
+  c: number
+  v: number
+}
+export interface Candles {
+  symbol: string
+  interval: string
+  source: string
+  live: boolean
+  candles: Bar[]
+}
+export interface IndicatorSetting {
+  name: string
+  params: number[]
+  figures: string[]
+}
+export interface RecordedPeriod {
+  start: number
+  end: number
+  rows: (number | null)[][]
+}
+export interface SnapshotBody {
+  indicators: IndicatorSetting[]
+  columns: string[]
+  periods: RecordedPeriod[]
+}
+export interface SnapshotSummary {
+  id: number
+  createdAt: string
+  name: string
+  symbol: string
+  interval: string
+  note: string
+  periods: number
+  bars: number
+}
+export interface Snapshot extends SnapshotSummary {
+  body: SnapshotBody
+}
+export interface NewSnapshot {
+  name: string
+  symbol: string
+  interval: string
+  note: string
+  body: SnapshotBody
 }

@@ -15,6 +15,7 @@ from steady.db.models import Base, FundamentalsRecord, PriceHistory, ScreenRecor
 from steady.db.store import SqlStore
 from steady.domain import (
     AgentEvent,
+    ChartSnapshot,
     Close,
     Evidence,
     IndexList,
@@ -218,3 +219,18 @@ def test_agent_events_are_appended_and_read_by_kind(make):
         store.append_agent_event(event)
     assert store.agent_events("run") == [first, second]
     assert store.agent_events("kill_switch") == [switch]
+
+
+def test_chart_snapshots_are_saved_listed_newest_first_and_deleted(make):
+    store: Store = make()
+    assert store.chart_snapshots() == []
+    body = {"columns": ["close"], "periods": [{"start": 1, "end": 2, "rows": [[1.5]]}]}
+    first = store.save_chart_snapshot(ChartSnapshot(None, NOW, "MACD up", "^NSEI", "1d", "n", body))
+    second = store.save_chart_snapshot(ChartSnapshot(None, NOW, "b", "TITAN", "5m", "", body))
+    assert first.id is not None
+    assert second.id is not None
+    assert first.id != second.id
+    assert store.chart_snapshots() == [second, first]
+    assert store.delete_chart_snapshot(first.id) is True
+    assert store.delete_chart_snapshot(first.id) is False
+    assert store.chart_snapshots() == [second]

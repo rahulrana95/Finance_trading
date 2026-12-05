@@ -1,9 +1,18 @@
 """In-memory store, used when no database is set. Lost on restart."""
 
+from dataclasses import replace
 from datetime import date, datetime
 
 from steady.core.quality import Financials
-from steady.domain import AgentEvent, IndexList, Logo, OptionDay, Screen, StoredPrices
+from steady.domain import (
+    AgentEvent,
+    ChartSnapshot,
+    IndexList,
+    Logo,
+    OptionDay,
+    Screen,
+    StoredPrices,
+)
 
 
 class MemoryStore:
@@ -15,6 +24,8 @@ class MemoryStore:
         self._logos: dict[str, Logo] = {}
         self._option_days: dict[date, OptionDay] = {}
         self._events: list[AgentEvent] = []
+        self._snapshots: list[ChartSnapshot] = []
+        self._next_snapshot = 1
 
     def save_screen(self, screen: Screen) -> None:
         self._screen = screen
@@ -60,3 +71,18 @@ class MemoryStore:
 
     def close(self) -> None:
         """Nothing to release."""
+
+    def save_chart_snapshot(self, snapshot: ChartSnapshot) -> ChartSnapshot:
+        saved = replace(snapshot, id=self._next_snapshot)
+        self._next_snapshot += 1
+        self._snapshots.append(saved)
+        return saved
+
+    def chart_snapshots(self) -> list[ChartSnapshot]:
+        return list(reversed(self._snapshots))
+
+    def delete_chart_snapshot(self, snapshot_id: int) -> bool:
+        kept = [s for s in self._snapshots if s.id != snapshot_id]
+        found = len(kept) < len(self._snapshots)
+        self._snapshots = kept
+        return found

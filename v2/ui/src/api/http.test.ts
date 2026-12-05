@@ -123,3 +123,24 @@ describe('liveAgent', () => {
     expect(fetchMock.mock.calls[2]![1].headers['X-Steady-Admin']).toBe('secret')
   })
 })
+
+describe('liveCharts', () => {
+  it('asks the server for symbols, candles and recordings', async () => {
+    const { liveCharts } = await import('./http')
+    const fetchMock = reply(true, 200, [])
+    vi.stubGlobal('fetch', fetchMock)
+    await liveCharts.getSymbols()
+    await liveCharts.getCandles('^NSEI', '5m')
+    await liveCharts.listSnapshots()
+    await liveCharts.getSnapshot(3)
+    await liveCharts.saveSnapshot({ name: 'a', symbol: '^NSEI', interval: '1d', note: '', body: { indicators: [], columns: [], periods: [] } })
+    expect(fetchMock.mock.calls.map((c) => c[0])).toEqual(['/api/symbols', '/api/candles/%5ENSEI?interval=5m', '/api/snapshots', '/api/snapshots/3', '/api/snapshots'])
+  })
+  it('deletes a recording; the server answers with no body', async () => {
+    const { liveCharts } = await import('./http')
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true, status: 204, json: () => Promise.reject(new Error('no body')) })
+    vi.stubGlobal('fetch', fetchMock)
+    expect(await liveCharts.deleteSnapshot(4)).toBeUndefined()
+    expect(fetchMock.mock.calls[0]).toMatchObject(['/api/snapshots/4', { method: 'DELETE' }])
+  })
+})

@@ -11,6 +11,7 @@ from steady.adapters.nse_indices import NseIndices
 from steady.adapters.nse_options import NseOptionDays, new_nse_client
 from steady.adapters.seed import load_universe
 from steady.adapters.yahoo import YahooPriceSource, new_client
+from steady.adapters.yahoo_candles import YahooCandles
 from steady.adapters.yahoo_fundamentals import YahooFundamentals
 from steady.adapters.yahoo_logos import YahooLogos
 from steady.api import Services, api_router
@@ -22,6 +23,7 @@ from steady.db.migrate import upgrade
 from steady.db.store import SqlStore
 from steady.middleware import add_middleware
 from steady.ports import (
+    CandleSource,
     FundamentalsSource,
     IndexSource,
     LogoSource,
@@ -32,6 +34,7 @@ from steady.ports import (
 from steady.scheduler import build_scheduler
 from steady.services.agent import AgentService
 from steady.services.cache import CachedFundamentals, CachedPrices
+from steady.services.charts import ChartService
 from steady.services.indices import IndexService
 from steady.services.logos import LogoService
 from steady.services.screener import ScreenerService, ScreenInputs
@@ -55,14 +58,16 @@ class Sources:
     indices: IndexSource | None = None
     logos: LogoSource | None = None
     options: OptionDataSource | None = None
+    candles: CandleSource | None = None
 
 
 def create_app(settings: Settings, clock: Clock = utc_now, sources: Sources = Sources()) -> FastAPI:
     source = sources.prices or YahooPriceSource(new_client(), clock)
     store = make_store(settings)
     results = sources.fundamentals or YahooFundamentals(new_client(), clock)
+    universe = load_universe()
     inputs = ScreenInputs(
-        load_universe(),
+        universe,
         CachedPrices(source, store, clock),
         CachedFundamentals(results, store, clock),
     )
@@ -76,6 +81,8 @@ def create_app(settings: Settings, clock: Clock = utc_now, sources: Sources = So
         settings.agent_capital,
         settings.agent_start,
     )
+
+    charts = ChartService(sources.candles or YahooCandles(new_client()), store, clock, universe)
 
     @asynccontextmanager
     async def lifespan(_: FastAPI) -> AsyncIterator[None]:
@@ -98,7 +105,7 @@ def create_app(settings: Settings, clock: Clock = utc_now, sources: Sources = So
     app.state.store, app.state.screener, app.state.agent = store, screener, agent
     add_middleware(app)
     app.include_router(
-        api_router(settings, clock, Services(screener, index_service, logo_service, agent))
+        api_router(settings, clock, Services(screener, index_service, logo_service, agent, charts))
     )
     mount_interface(app, settings.static_dir)  # last: it answers every remaining address
     return app

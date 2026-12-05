@@ -4,7 +4,7 @@ in-memory store."""
 from datetime import datetime
 
 from fintrade.core.limits import HARD_LIMITS
-from sqlalchemy import Engine, select
+from sqlalchemy import Engine, delete, select
 from sqlalchemy.orm import Session
 
 from steady.core.quality import Financials
@@ -22,6 +22,7 @@ from steady.db.codec import (
 )
 from steady.db.models import (
     AgentEventRecord,
+    ChartSnapshotRecord,
     FundamentalsRecord,
     IndexRecord,
     LogoRecord,
@@ -29,7 +30,15 @@ from steady.db.models import (
     PriceHistory,
     ScreenRecord,
 )
-from steady.domain import AgentEvent, IndexList, Logo, OptionDay, Screen, StoredPrices
+from steady.domain import (
+    AgentEvent,
+    ChartSnapshot,
+    IndexList,
+    Logo,
+    OptionDay,
+    Screen,
+    StoredPrices,
+)
 
 
 class SqlStore:
@@ -143,5 +152,33 @@ class SqlStore:
         with Session(self._engine) as session, session.begin():
             session.add(AgentEventRecord(at=event.at, kind=event.kind, body=event.body))
 
+    def save_chart_snapshot(self, snapshot: ChartSnapshot) -> ChartSnapshot:
+        record = ChartSnapshotRecord(
+            created_at=snapshot.created_at,
+            name=snapshot.name,
+            symbol=snapshot.symbol,
+            interval=snapshot.interval,
+            note=snapshot.note,
+            body=snapshot.body,
+        )
+        with Session(self._engine) as session, session.begin():
+            session.add(record)
+            session.flush()
+            return _snapshot(record)
+
+    def chart_snapshots(self) -> list[ChartSnapshot]:
+        query = select(ChartSnapshotRecord).order_by(ChartSnapshotRecord.id.desc())
+        with Session(self._engine) as session:
+            return [_snapshot(r) for r in session.scalars(query).all()]
+
+    def delete_chart_snapshot(self, snapshot_id: int) -> bool:
+        query = delete(ChartSnapshotRecord).where(ChartSnapshotRecord.id == snapshot_id)
+        with Session(self._engine) as session, session.begin():
+            return bool(session.execute(query).rowcount)  # type: ignore[attr-defined]
+
     def close(self) -> None:
         self._engine.dispose()
+
+
+def _snapshot(r: ChartSnapshotRecord) -> ChartSnapshot:
+    return ChartSnapshot(r.id, r.created_at, r.name, r.symbol, r.interval, r.note, r.body)

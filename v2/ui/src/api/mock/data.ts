@@ -1,5 +1,5 @@
 // Sample data for the interface when it runs without the server.
-import type { AgentSnapshot, Cause, Evidence, FallWhy, IndexList, MarketPoint, MarketState, Odds, Quality, Recovery, Screen, Signal } from '../types'
+import type { AgentSnapshot, Bar, ChartSymbol, Cause, Evidence, FallWhy, IndexList, MarketPoint, MarketState, Odds, Quality, Recovery, Screen, Signal } from '../types'
 
 export const DEMO_EMAIL = 'demo@steady.app'
 export const DEMO_PASSWORD = 'paper-trading'
@@ -195,3 +195,25 @@ export const MOCK_AGENT: AgentSnapshot = {
   market: { day: '2026-12-11', expiry: '2026-12-22', forward: 25412.3, atmIv: 0.1405, expectedMovePct: 0.0244, putWall: '25000', callWall: '26000', putCallRatio: 0.94 },
 }
 export const MOCK_OWNER_TOKEN = 'owner'
+
+// --- Live charts ---
+export const MOCK_SYMBOLS: ChartSymbol[] = [
+  { symbol: '^NSEI', name: 'Nifty 50', kind: 'index' },
+  { symbol: '^NSEBANK', name: 'Nifty Bank', kind: 'index' },
+  { symbol: 'RELIANCE.NS', name: 'Reliance Industries', kind: 'stock' },
+  { symbol: 'TCS.NS', name: 'Tata Consultancy Services', kind: 'stock' },
+]
+const STEP_MS: Record<string, number> = { '1m': 60_000, '5m': 300_000, '15m': 900_000, '1h': 3_600_000, '1d': 86_400_000, '1wk': 604_800_000 }
+export const MOCK_BAR_COUNT = 400
+
+/** A made-up but steady price path: same bars every time for the same symbol and interval. */
+export function mockBars(symbol: string, interval: string, end: number = Date.parse(MOCK_NOW)): Bar[] {
+  const step = STEP_MS[interval] ?? STEP_MS['1d']!
+  const base = symbol.startsWith('^') ? 24_000 : 1_400
+  return Array.from({ length: MOCK_BAR_COUNT }, (_, i) => {
+    const wave = Math.sin(i / 12) * 0.04 + Math.sin(i / 3) * 0.006 + i * 0.0004
+    const c = Math.round(base * (1 + wave) * 100) / 100
+    const o = Math.round(base * (1 + wave - Math.cos(i / 2) * 0.004) * 100) / 100
+    return { t: end - (MOCK_BAR_COUNT - 1 - i) * step, o, h: Math.max(o, c) * 1.003, l: Math.min(o, c) * 0.997, c, v: 1_000_000 + ((i * 7919) % 500_000) }
+  })
+}

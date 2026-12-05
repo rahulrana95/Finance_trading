@@ -8,6 +8,9 @@ export const INDICES_URL = '/api/indices'
 export const LOGOS_URL = '/api/logos'
 export const AGENT_URL = '/api/agent'
 export const OWNER_HEADER = 'X-Steady-Admin'
+export const SYMBOLS_URL = '/api/symbols'
+export const CANDLES_URL = '/api/candles'
+export const SNAPSHOTS_URL = '/api/snapshots'
 /** The list of stocks with futures and options on NSE, kept with the index lists. */
 export const FNO_NAME = 'F&O stocks'
 export const POLL_MS = 1000
@@ -25,6 +28,8 @@ export const ROUTES = {
   algos: '/algos',
   drawdownReversion: '/algos/drawdown-reversion',
   optionsAgent: '/algos/options-agent',
+  charts: '/charts',
+  recordings: '/recordings',
 } as const
 
 export type AlgoGroup = 'stock' | 'option'
@@ -171,3 +176,36 @@ export const AGENT_QUESTIONS = [
   'Is the kill switch on?',
   'When does it run?',
 ] as const
+
+// --- Live charts ---
+export const CHART_INTERVALS = [
+  { id: '1m', label: '1 min', poll: 15_000 },
+  { id: '5m', label: '5 min', poll: 20_000 },
+  { id: '15m', label: '15 min', poll: 30_000 },
+  { id: '1h', label: '1 hour', poll: 60_000 },
+  { id: '1d', label: 'Day', poll: 300_000 },
+  { id: '1wk', label: 'Week', poll: 900_000 },
+] as const
+export type ChartInterval = (typeof CHART_INTERVALS)[number]['id']
+export const DEFAULT_SYMBOL = '^NSEI'
+/** The chart library's own indicators (KLineChart, Apache-2.0). Main sits on the price pane. */
+export const INDICATOR_CATALOG = [
+  { name: 'EMA', label: 'EMA', pane: 'main', params: [9, 21, 200] },
+  { name: 'MA', label: 'Moving average', pane: 'main', params: [20, 50, 200] },
+  { name: 'BOLL', label: 'Bollinger bands', pane: 'main', params: [20, 2] },
+  { name: 'SAR', label: 'Parabolic SAR', pane: 'main', params: [2, 2, 20] },
+  { name: 'VOL', label: 'Volume', pane: 'sub', params: [5, 10, 20] },
+  { name: 'RSI', label: 'RSI', pane: 'sub', params: [14] },
+  { name: 'MACD', label: 'MACD', pane: 'sub', params: [12, 26, 9] },
+  { name: 'DMI', label: 'ADX / DMI', pane: 'sub', params: [14, 14] },
+  { name: 'KDJ', label: 'Stochastic (KDJ)', pane: 'sub', params: [9, 3, 3] },
+  { name: 'CCI', label: 'CCI', pane: 'sub', params: [20] },
+  { name: 'OBV', label: 'On-balance volume', pane: 'sub', params: [30] },
+  { name: 'WR', label: 'Williams %R', pane: 'sub', params: [14] },
+  { name: 'ROC', label: 'Rate of change', pane: 'sub', params: [12, 6] },
+  { name: 'TRIX', label: 'TRIX', pane: 'sub', params: [12, 9] },
+] as const
+export const DEFAULT_INDICATORS = ['EMA', 'VOL', 'RSI', 'MACD']
+export const PRICE_COLUMNS = ['time', 'open', 'high', 'low', 'close', 'volume'] as const
+export const CHART_NOTE = 'Prices from Yahoo Finance are delayed and unofficial: fine for study, not for placing trades. Real-time prices come with the Dhan feed.'
+export const RECORD_HELP = 'Record is on: drag across the chart to pick a period. Pick as many as you like, then save them together.'

@@ -881,3 +881,43 @@ Sitting just above an old low was slightly worse, not better; the other splits f
 halves. "Every earlier fall got back to its old high" (2+ earlier falls, point in time): 68% /
 84% against 61% / 75% for the rest in any market, and 70-89% against 77-88% inside market falls
 on small samples (10-33 buys): no reliable edge.
+
+---
+
+## 2026-12-05 · Reversion timing, volume signals and upside potential (V2.24)
+
+**Verdict: waiting for a "turn" did not help. A 5% bounce, a close back above the 20-day
+average, a selling climax on 3x volume, or volume drying up near the low all gave the same
+odds as buying at once (within 1-4 points, not better in both halves), and none cut the "fell
+another 20% first" rate in both halves. What sets the odds is the market state (stock alone: 55-67%
+rose 20% within a year; Nifty 10%+ down: 77-84%). Upside: stocks typically recovered part of the
+way to the old high, not all of it; the deeper the fall, the larger the rise but the smaller the
+share that got all the way back.**
+
+Research only. Code: `research/2026-12-conviction/reversion.py`. Same events and data as the
+conviction study (fell 25%+, collapsed names included, next-close buy, sell at +20% or 12 months,
+0.25% costs). Triggers had up to 60 trading days to fire.
+
+| Entry | Stock alone: fired / +20% / fell 20% more (2013-19; 2020-26) | Nifty 10%+ down: same |
+|---|---|---|
+| At once | 100% / 55% / 54%; 100% / 66% / 43% | 100% / 77% / 22%; 100% / 84% / 29% |
+| 5% bounce off the low | 99% / 56% / 51%; 94% / 67% / 40% | 100% / 73% / 28%; 100% / 80% / 23% |
+| Back above 20-day average | 93% / 56% / 53%; 83% / 65% / 40% | 79% / 73% / 29%; 86% / 80% / 19% |
+| Selling climax then reversal | 21% / 60% / 51%; 20% / 65% / 42% | 18% / 68% / 29%; 21% / 79% / 19% |
+| Volume dried up near the low | 70% / 56% / 52%; 63% / 67% / 42% | 63% / 75% / 28%; 56% / 80% / 22% |
+
+Upside by room to the old high (bought at once; best rise within 12 months):
+
+| Room to old high | Market | Falls | Median best rise | Reached 3/4 of the room | Got all the way back |
+|---|---|---|---|---|---|
+| 33-50% | alone | 1,336 | +26% | 48% | 39% |
+| 33-50% | Nifty 10%+ down | 888 | +42% | 67% | 56% |
+| 50-75% | alone | 336 | +30% | 36% | 31% |
+| 50-75% | Nifty 10%+ down | 160 | +56% | 61% | 46% |
+| 75-150% | alone | 236 | +40% | 34% | 26% |
+| 75-150% | Nifty 10%+ down | 138 | +55% | 39% | 26% |
+| 150%+ | alone | 90 | +67% | 18% | 11% |
+| 150%+ | Nifty 10%+ down | 77 | +109% | 25% | 18% |
+
+Not yet tested: NSE delivery % (share of volume taken into demat). NSE's daily archive files
+with delivery data are reachable; its live website and API are blocked from cloud servers.

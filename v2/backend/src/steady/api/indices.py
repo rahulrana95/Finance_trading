@@ -19,7 +19,13 @@ def indices_router(service: IndexService) -> APIRouter:
                 group=i.group,
                 fetched_at=i.fetched_at,
                 members=[
-                    MemberOut(symbol=m.symbol, company=m.company, industry=m.industry, isin=m.isin)
+                    MemberOut(
+                        symbol=m.symbol,
+                        company=m.company,
+                        industry=m.industry,
+                        isin=m.isin,
+                        lot=m.lot,
+                    )
                     for m in i.members
                 ],
             )

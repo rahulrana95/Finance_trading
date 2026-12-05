@@ -2,8 +2,9 @@
 
 import time
 
+from steady.domain import IndexMember
 from tests.conftest import ClientFactory
-from tests.support import PNG, FakeLogos, FakePrices, closes
+from tests.support import PNG, FakeIndices, FakeLogos, FakePrices, closes
 
 FLAT = closes([100.0] * 400)
 FELL = closes([100.0] * 130 + [70.0] + [84.0] * 126 + [91.0] * 130 + [100.0] * 12 + [75.0])
@@ -151,6 +152,14 @@ def test_index_lists_with_members(make_client: ClientFactory):
         ],
     }
     assert body[-1]["name"] == "F&O stocks"
+
+
+def test_fno_lot_sizes_reach_the_app(make_client: ClientFactory):
+    lots: dict[str, list[IndexMember] | None] = {
+        "fo_mktlots": [IndexMember("TITAN", "TITAN COMPANY", "", "", 175)]
+    }
+    body = make_client(None, indices=FakeIndices(lots)).get("/api/indices").json()
+    assert body[-1]["members"][0]["lot"] == 175
 
 
 def test_a_logo_is_served_from_the_app_with_a_week_of_caching(make_client: ClientFactory):

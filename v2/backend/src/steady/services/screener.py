@@ -32,6 +32,7 @@ from steady.core.screen import (
     level_reached,
     market_state,
     odds_table,
+    recoveries,
     worst_day_pct,
 )
 from steady.domain import Close, Listing, MarketPoint, Screen, ScreenRow, Signal
@@ -112,7 +113,7 @@ def check_stock(
 ) -> StockCheck:
     prices = [c.close for c in closes]
     states = [market_state(market_below.get(c.day, 0.0)) for c in closes]
-    events = dip_events(prices, states)
+    events = dip_events(prices, states, days=[c.day for c in closes])
     signals = _signals(listing, closes, events, market_below)
     below = below_high_series(prices)[-1]
     level = level_reached(below) if below is not None else 0.0
@@ -132,6 +133,7 @@ def check_stock(
         own_falls=len(own),
         own_higher_after_year=sum(1 for e in with_year if e.end_12m is not None and e.end_12m > 0),
         own_falls_with_year=len(with_year),
+        own_recovery=recoveries((e for e in events if e.level == level), closes[-1].day),
         worst_day_pct=round(worst_day_pct(prices), 1),
         quality=NO_RESULTS,  # judged once results are fetched
         confidence="",  # set once the odds table for the whole list is known
@@ -253,7 +255,10 @@ class ScreenerService:
         steady = {symbol for symbol, q in quality.items() if q.passes}
         every = [e for _, c in checks for e in c.events]
         steady_events = [e for listing, c in checks if listing.symbol in steady for e in c.events]
-        table = odds_table(every, steady_only=False) + odds_table(steady_events, steady_only=True)
+        as_of = market[-1].day
+        table = odds_table(every, steady_only=False, as_of=as_of) + odds_table(
+            steady_events, steady_only=True, as_of=as_of
+        )
         state = market_state(market_now)
         judged = [
             self._judge(c.row, quality[x.symbol], state, market_now, table)

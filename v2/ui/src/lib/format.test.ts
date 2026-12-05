@@ -12,3 +12,21 @@ describe('format', () => {
     expect(day('2026-11-17T15:25:00+05:30')).toContain('2026')
   })
 })
+
+describe('more formats', () => {
+  it('shows rupees, months, signs and month names', async () => {
+    const { ago, monthYear, months, rupees, signed, whole } = await import('./format')
+    expect(rupees(83333.3)).toBe('₹83,333')
+    expect(whole(22427.4)).toBe('22,427')
+    expect([months(null), months(4.12), months(18)]).toEqual(['–', '4.1 mo', '1.5 yrs'])
+    expect([signed(13.2), signed(-31)]).toEqual(['+13%', '−31%'])
+    expect(monthYear('2020-03-23')).toMatch(/Mar.*2020/)
+    const now = new Date('2026-12-05T12:00:00Z')
+    expect(ago('2026-12-05T11:59:30Z', now)).toBe('just now')
+    expect(ago('2026-12-05T11:30:00Z', now)).toBe('30 minutes ago')
+    expect(ago('2026-12-05T11:00:00Z', now)).toBe('1 hour ago')
+    expect(ago('2026-12-05T07:00:00Z', now)).toBe('5 hours ago')
+    expect(ago('2026-12-01T12:00:00Z', now)).toBe('4 days ago')
+    expect(ago('2026-12-06T12:00:00Z', now)).toBe('just now')
+  })
+})

@@ -13,7 +13,7 @@
 | Task | Milestone | Branch / change | Owner |
 |---|---|---|---|
 | T4.8 Market-move research (calm score) | M4 | `claude/wizardly-shannon-w509vv` | Claude |
-| V2.19 app cut to one algo (Drawdown Reversion), awaiting the owner's review of the mocks; next V2.11 sign-in, then trades after decision D1 | v2 | `claude/wizardly-shannon-w509vv` | Claude |
+| V2.20 multi-algo layout and Drawdown Reversion redesign (owner approved the v3 mocks); next V2.11 sign-in, then trades after decision D1 | v2 | `claude/wizardly-shannon-w509vv` | Claude |
 
 ---
 
@@ -208,6 +208,7 @@ the decisions in `v2/docs/PRD.md` section 8.
 | V2.7 | Price adapter (done: public source) and financials adapter (still a seed file) | 5h | Claude | doing |
 | V2.8 | Stock table service and read-only API (done, live); status changes wait for sign-in | 5h | Claude | doing |
 | V2.15 | Market-fall screener over about 500 stocks: odds table from past falls, stocks in a deep fall today, daily run, Screener page (rules from the research logged 2026-11-20) | 6h | Claude | review |
+| V2.20 | Multi-algo layout (sidebar, All algos page) and Drawdown Reversion redesign: last scanned + Scan now, today's call with Nifty meter, track record, tabs, Buy/Watch/Avoid with score, row opens stock vs Nifty chart with recovery periods shaded, plan, evidence, 3/5/10-year recovery tables, how it moves with Nifty, suggested basket (owner approved mocks, 2026-12-05) | 6h | Claude | review |
 | V2.19 | One algo only: Drawdown Reversion at /algos/drawdown-reversion; stock list, ideas, trades, algo runs and settings removed (owner's request, 2026-12-05) | 4h | Claude | review |
 | V2.18 | Screener odds for any fall depth (5-40% rises, 1-12 months, 95% ranges), past signals with outcomes, market and stock charts | 6h | Claude | review |
 | V2.17 | Screener business check (4 years of results), 4- and 12-month odds, saved prices and results for fast scans | 6h | Claude | review |

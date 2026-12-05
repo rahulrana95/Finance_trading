@@ -1,0 +1,51 @@
+import { api } from '../../api'
+import type { Screen, ScreenRow } from '../../api/types'
+import { MARKET_SYMBOL, type Verdict } from '../../constants'
+import { cellOf, rowOdds } from '../../lib/screen'
+import { useAsync } from '../../lib/useAsync'
+import type { Score } from '../../lib/verdict'
+import { State } from '../ui'
+import { EvidenceList } from './EvidenceList'
+import { NiftyMove } from './NiftyMove'
+import { PlanBox } from './PlanBox'
+import { RecoveryTable } from './RecoveryTable'
+import { StockChart } from './StockChart'
+
+const MARKET_WORDS = { deep: 'in a deep market fall', down: 'while the market was in a fall', fine: 'while the market was fine' } as const
+const pctOf = (value: number | undefined): string => (value === undefined ? '–' : `${value.toFixed(0)}%`)
+
+/** Everything about one stock, opened below its row: chart, odds, plan, evidence and history. */
+export function StockPanel({ screen, row, verdict, score }: { screen: Screen; row: ScreenRow; verdict: Verdict; score: Score }) {
+  const prices = useAsync(() => Promise.all([api.getPrices(row.symbol), api.getPrices(MARKET_SYMBOL)]), [row.symbol])
+  const odds = rowOdds(screen, row)
+  const [stock, nifty] = prices.data ?? [[], []]
+  const group = row.quality.passes ? 'steady businesses' : 'all stocks'
+  return (
+    <div className="panel" aria-label={`Details for ${row.name}`}>
+      <State loading={prices.loading} error={prices.error}>
+        <StockChart name={row.name} stock={stock} nifty={nifty} />
+      </State>
+      <div className="odds-strip">
+        <div><span className="muted small">Rose 10% within 3 months</span><b>{pctOf(cellOf(odds, 10, 3)?.pct)}</b></div>
+        <div><span className="muted small">Rose 20% within 6 months</span><b>{pctOf(cellOf(odds, 20, 6)?.pct)}</b></div>
+        <div><span className="muted small">Rose 20% within a year</span><b>{score.pct}%</b><span className="muted small">likely {score.low}–{score.high}%</span></div>
+        <div><span className="muted small">Fell another 20% first</span><b>{pctOf(odds?.fellFurtherPct)}</b></div>
+      </div>
+      <div className="panel-cols">
+        <div>
+          <PlanBox screen={screen} row={row} verdict={verdict} />
+          <h4>Why this score</h4>
+          <EvidenceList items={row.evidence} />
+        </div>
+        <div>
+          <h4>All stocks that fell {row.level}%+ {MARKET_WORDS[screen.market]} ({group})</h4>
+          <RecoveryTable label="Similar falls" rows={odds?.recovery ?? []} />
+          <h4>{row.name}: its own falls of {row.level}%+</h4>
+          <RecoveryTable label="Its own falls" rows={row.ownRecovery} />
+          <h4>How it moves with Nifty</h4>
+          {prices.data && <NiftyMove stock={stock} nifty={nifty} />}
+        </div>
+      </div>
+    </div>
+  )
+}

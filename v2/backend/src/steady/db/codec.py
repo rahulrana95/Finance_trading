@@ -5,7 +5,7 @@ from datetime import date, datetime
 from typing import Any
 
 from steady.core.quality import Financials, Quality
-from steady.core.screen import Chance, Odds
+from steady.core.screen import Chance, Odds, Recovery
 from steady.db.models import ScreenRecord
 from steady.domain import (
     Close,
@@ -26,7 +26,14 @@ def screen_values(screen: Screen) -> dict[str, Any]:
 def to_screen(row: ScreenRecord) -> Screen:
     body = dict(row.body)
     odds = tuple(
-        Odds(**{**o, "chances": tuple(Chance(**c) for c in o["chances"])}) for o in body.pop("odds")
+        Odds(
+            **{
+                **o,
+                "chances": tuple(Chance(**c) for c in o["chances"]),
+                "recovery": tuple(Recovery(**r) for r in o["recovery"]),
+            }
+        )
+        for o in body.pop("odds")
     )
     signals = tuple(Signal(**{**x, "best": tuple(x["best"])}) for x in body.pop("signals"))
     series = tuple(MarketPoint(**p) for p in body.pop("market_series"))
@@ -35,6 +42,7 @@ def to_screen(row: ScreenRecord) -> Screen:
             **{
                 **r,
                 "evidence": tuple(Evidence(**e) for e in r["evidence"]),
+                "own_recovery": tuple(Recovery(**x) for x in r["own_recovery"]),
                 "quality": Quality(**{**r["quality"], "reasons": tuple(r["quality"]["reasons"])}),
             }
         )

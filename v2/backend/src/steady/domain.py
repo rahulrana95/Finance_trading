@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from datetime import date, datetime
 
 from steady.core.quality import Quality
-from steady.core.screen import Odds
+from steady.core.screen import Odds, Recovery
 
 
 @dataclass(frozen=True)
@@ -44,6 +44,7 @@ class ScreenRow:
     own_falls: int
     own_higher_after_year: int
     own_falls_with_year: int
+    own_recovery: tuple[Recovery, ...]  # this stock's own falls of the same depth
     worst_day_pct: float  # biggest one-day drop in the last year; a huge one suggests a demerger
     quality: Quality
     confidence: str

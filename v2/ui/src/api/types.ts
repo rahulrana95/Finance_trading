@@ -13,6 +13,18 @@ export interface Chance {
   high: number
 }
 
+/** Falls in the last `years` years and how they recovered (months to get back to the old high). */
+export interface Recovery {
+  years: number
+  times: number
+  back: number
+  avgMonths: number | null
+  fastestMonths: number | null
+  slowestMonths: number | null
+  rose20Pct: number | null
+  withYear: number
+}
+
 export interface Odds {
   level: number
   market: MarketState
@@ -22,6 +34,7 @@ export interface Odds {
   higherAfter12mPct: number
   fellFurtherPct: number
   chances: Chance[]
+  recovery: Recovery[]
 }
 
 export interface Signal {
@@ -75,6 +88,7 @@ export interface ScreenRow {
   ownFalls: number
   ownHigherAfterYear: number
   ownFallsWithYear: number
+  ownRecovery: Recovery[]
   worstDayPct: number
   quality: Quality
   confidence: Confidence
@@ -98,19 +112,6 @@ export interface ScreenState {
   running: boolean
   error: string | null
   screen: Screen | null
-}
-
-export interface Settings {
-  paperCapital: number
-  perStockCapPct: number
-  levels: number[]
-  parts: number[]
-  hardExitPct: number
-  pauseDrawdownPct: number
-  killSwitch: boolean
-  alwaysOn: boolean
-  realLocked: boolean
-  broker: string | null
 }
 
 export interface Session {

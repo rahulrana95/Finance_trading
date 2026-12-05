@@ -127,6 +127,17 @@ class ChanceOut(CamelModel):
     high: float
 
 
+class RecoveryOut(CamelModel):
+    years: int
+    times: int
+    back: int
+    avg_months: float | None
+    fastest_months: float | None
+    slowest_months: float | None
+    rose_20_pct: float | None = Field(alias="rose20Pct")
+    with_year: int
+
+
 class OddsOut(CamelModel):
     level: float
     market: str
@@ -136,6 +147,7 @@ class OddsOut(CamelModel):
     higher_12m_pct: float = Field(alias="higherAfter12mPct")
     fell_further_12m_pct: float = Field(alias="fellFurtherPct")
     chances: list[ChanceOut]
+    recovery: list[RecoveryOut]
 
 
 class SignalOut(CamelModel):
@@ -188,6 +200,7 @@ class ScreenRowOut(CamelModel):
     own_falls: int
     own_higher_after_year: int
     own_falls_with_year: int
+    own_recovery: list[RecoveryOut]
     worst_day_pct: float
     quality: QualityOut
     confidence: str

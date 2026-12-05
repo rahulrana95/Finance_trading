@@ -1,5 +1,5 @@
 // Every fixed name, label and message the interface uses, in one place.
-import type { Confidence, MarketState } from './api/types'
+import type { MarketState } from './api/types'
 
 export const SESSION_KEY = 'steady.session'
 export const SCAN_URL = '/api/algos/drawdown-reversion'
@@ -16,36 +16,84 @@ export const SIGN_IN_ERROR = 'Could not sign in.'
 
 export const ROUTES = {
   signIn: '/sign-in',
+  algos: '/algos',
   drawdownReversion: '/algos/drawdown-reversion',
 } as const
 
-/** One entry per algo; each new algo gets its own page and a line here. */
-export const NAV_LINKS = [{ to: ROUTES.drawdownReversion, label: 'Drawdown Reversion' }] as const
-
-export const PAGE_NOTE = [
-  'Drawdown Reversion buys steady, growing companies after a deep fall, but only when the whole market (Nifty) has fallen 15% or more. It checks about 500 stocks after every weekday close and on demand.',
-  'For every stock that has fallen, it shows how often similar falls rose 5 to 40% within 1 to 12 months since 2016, with a likely range. High confidence needs a deep market fall, a 25% fall in the stock, and a steady business; press Evidence on any row to see why.',
-] as const
-export const SCREEN_CAVEAT = 'Chances are how often it happened after similar falls since 2016, across these stocks. They describe the past and are not a promise. The list holds today\u2019s index members only, so companies that failed and left the index are missing and the real figures are somewhat worse.'
-export const MARKET_LABEL: Record<MarketState, string> = { deep: 'Deep market fall', down: 'Market in a fall', fine: 'Market not in a fall' }
-export const MARKET_ROW_LABEL: Record<MarketState, string> = { deep: 'Deep fall (15% or more)', down: 'In a fall (10 to 15%)', fine: 'Not in a fall' }
-export const MARKET_TEXT: Record<MarketState, string> = {
-  deep: 'This is a deep market-wide fall, the case where buying fallen stocks has worked best in every period tested.',
-  down: 'The whole market is in a fall. Fallen stocks have done better than usual in this case, but less reliably than in a deep fall.',
-  fine: 'The market is not in a fall. Stocks that fall on their own have been close to a coin toss, so treat the list below as a watch list.',
+export type AlgoGroup = 'stock' | 'option'
+export interface AlgoEntry {
+  name: string
+  group: AlgoGroup
+  /** Missing for an algo that is planned but not built. */
+  to?: string
+  about: string
 }
+/** One entry per algo; each new algo gets its own page and a line here. */
+export const ALGOS: readonly AlgoEntry[] = [
+  { name: 'Drawdown Reversion', group: 'stock', to: ROUTES.drawdownReversion, about: 'Buys steady companies after a deep fall, when the whole market has fallen too.' },
+  { name: 'Next stock algo', group: 'stock', about: 'Planned.' },
+  { name: 'Next option algo', group: 'option', about: 'Planned.' },
+]
+export const ALGO_GROUPS: Record<AlgoGroup, string> = { stock: 'Stock algos', option: 'Option algos' }
+
+export const SCREEN_CAVEAT = 'Chances are how often it happened after similar falls since 2016, across these stocks. They describe the past and are not a promise. The list holds today\u2019s index members only, so companies that failed and left the index are missing and the real figures are somewhat worse.'
+export const MARKET_ROW_LABEL: Record<MarketState, string> = { deep: 'Deep fall (15% or more)', down: 'In a fall (10 to 15%)', fine: 'Not in a fall' }
 export const MARKET_KIND = { deep: 'good', down: 'accent', fine: 'neutral' } as const
-export const CONFIDENCE_LABEL: Record<Confidence, string> = { high: 'High', medium: 'Medium', low: 'Low' }
-export const CONFIDENCE_KIND = { high: 'good', medium: 'accent', low: 'neutral' } as const
-export const CONFIDENCE_RANK: Record<Confidence, number> = { high: 3, medium: 2, low: 1 }
-export const NO_HIGH_TEXT = 'High confidence needs all of: a deep market-wide fall (Nifty 15% or more below its 1-year high), a stock down 25% or more, and a steady, growing business. In past falls like that about 9 in 10 rose 20% within a year, but only about half did so within 4 months.'
-export const NOT_EVIDENCE_TEXT = 'A stock\u2019s own past recoveries, its size and its long-term trend are not part of the confidence: in the tests they did not change the odds.'
 export const PRICES_NOT_LIVE = 'Prices are daily closing prices from a public source, not real time.'
-export const STEADY_LABEL = 'Steady, growing'
-export const NOT_STEADY_LABEL = 'Not steady'
 export const LEVELS = [20, 25, 30, 35, 40, 50] as const
 export const TARGETS = [5, 10, 20, 30, 40] as const
 export const HORIZONS = [1, 3, 6, 12] as const
 export const DEEP_FALL_PCT = 15
 export const SIGNAL_NOTE = 'A past signal is a stock closing 25% or more below its 1-year high while Nifty was 15% or more below its own. "Steady" uses today\u2019s results, so it flatters old signals.'
 export const ODDS_NOTE = 'Each cell: how often a stock that had fallen this far rose by the target within the time, from that day\u2019s close. The range in brackets is where the true rate likely lies (95%); fewer past falls means a wider range.'
+
+// --- Drawdown Reversion page ---
+export const NEXT_SCAN = '18:30 on weekdays'
+export const MARKET_SYMBOL = '^NSEI'
+export const WATCH_MARKET_PCT = 10
+export const BUY_LEVEL_PCT = 25
+export const KEY_TARGET_PCT = 20
+export const PLAN_CAPITAL = 5_000_000 // the paper capital, ₹50 L
+export const PLAN_SLICE = 0.05 // at most 5% in one stock
+export const PLAN_STEPS = [0, 10, 20] as const // buy a third now, a third 10% lower, a third 20% lower
+export const PLAN_SELL_PCT = 30
+export const PLAN_REVIEW_MONTHS = 12
+export const BASKET_SIZE = 10
+export const BASKET_PER_INDUSTRY = 2
+export const FIRST_ROWS = 50
+export const RECOVERY_FALL_PCT = 20 // the chart shades recoveries from falls this deep
+export const NIFTY_FALL_PCT = 10 // the Nifty table lists market falls this deep
+export const MOVE_YEARS = 3
+export type Verdict = 'buy' | 'watch' | 'avoid'
+export const VERDICT_LABEL: Record<Verdict, string> = { buy: 'Buy', watch: 'Watch', avoid: 'Avoid' }
+export const VERDICT_RANK: Record<Verdict, number> = { buy: 3, watch: 2, avoid: 1 }
+export const TABS = [
+  { id: 'recommendations', label: 'Recommendations' },
+  { id: 'basket', label: 'Suggested basket' },
+  { id: 'chances', label: 'Chance table' },
+  { id: 'signals', label: 'Past signals & charts' },
+  { id: 'how', label: 'How it works' },
+] as const
+export type TabId = (typeof TABS)[number]['id']
+export const CALL_TITLE: Record<MarketState, string> = {
+  deep: 'Buy signal',
+  down: 'Get ready',
+  fine: 'Watching',
+}
+export const CALL_TEXT: Record<MarketState, string> = {
+  deep: 'Nifty is in a deep fall, the case with the best record. Buys are steady businesses down 25% or more.',
+  down: 'Nifty is in a fall but not a deep one yet. No buys until it is 15% below its high; the watch list is ready.',
+  fine: 'Nifty is not in a fall, so there is nothing to buy. Stocks that fall on their own have been close to a coin toss.',
+}
+export const NO_STOP_NOTE = 'No stop-loss: in the tests a 20% stop cut the share that rose 20% within a year from 94% to 68%. Keep spare money in a liquid fund. This is a rule from past data, not advice.'
+export const SCORE_NOTE = 'Score = how many of 100 similar past falls rose 20% within a year (same fall size, same market state, same kind of business), since 2016. Buy needs a deep market fall, a 25% fall and a steady business.'
+export const TRACK_NOTE = 'Track record: every past Buy signal (a steady business down 25% or more while Nifty was 15% or more down). The business check uses today\u2019s results, so it flatters the past.'
+export const MOVE_NOTE = 'Weekly moves over the last 3 years. Match is how closely the two move together, from 0 (not at all) to 1 (in step).'
+export const HOW_IT_WORKS = [
+  'Every weekday after the close it checks about 500 stocks (the Nifty 500) and Nifty itself.',
+  'A stock is in a fall when it closes 20% or more below its highest close of the last year.',
+  'Buy needs all of: Nifty 15% or more below its 1-year high, the stock 25% or more below its own, a steady, growing business (four years of results), and no one-day drop of 35% or more (a demerger or split).',
+  'Watch: a steady business down 25% or more while the market is not yet in a deep fall. It becomes a Buy if Nifty falls far enough.',
+  'Avoid: everything else. The business is not steady, or the fall is under 25%.',
+  'The score is the share of similar past falls that rose 20% within a year. The plan buys in thirds and sells at +30%; it never places an order.',
+] as const

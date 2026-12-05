@@ -7,7 +7,7 @@ from sqlalchemy.orm import Session
 
 from steady.adapters.memory import MemoryStore
 from steady.core.quality import Quality
-from steady.core.screen import Chance, Odds
+from steady.core.screen import Chance, Odds, Recovery
 from steady.db.engine import make_engine
 from steady.db.models import Base, ScreenRecord
 from steady.db.store import SqlStore
@@ -49,7 +49,9 @@ def test_the_latest_screen_is_kept_whole(make):
     store: Store = make()
     assert store.latest_screen() is None
     why = (Evidence("The whole market is in a fall", True, "Nifty is 16% below."),)
-    odds = (Odds(25.0, "deep", True, 3, 2, 50.0, 50.0, (Chance(20.0, 12, 1, 2, 50.0, 9.5, 90.5),)),)
+    back = (Recovery(3, 2, 1, 4.5, 4.5, 4.5, 50.0, 2),)
+    cell = (Chance(20.0, 12, 1, 2, 50.0, 9.5, 90.5),)
+    odds = (Odds(25.0, "deep", True, 3, 2, 50.0, 50.0, cell, back),)
     rows = (
         ScreenRow(
             "TITAN",
@@ -63,6 +65,7 @@ def test_the_latest_screen_is_kept_whole(make):
             2,
             1,
             2,
+            back,
             6.5,
             Quality(True, "FY2023-FY2026", 12.0, None, ("x",)),
             "high",

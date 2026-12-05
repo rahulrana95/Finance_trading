@@ -29,7 +29,7 @@ def odds(events: int, steady: bool, by_months: dict[int, float]) -> Odds:
         for target in (5.0, 10.0, 20.0, 30.0, 40.0)
         for months in (1, 3, 6, 12)
     )
-    return Odds(30.0, "deep", steady, events, events, 94.0, 35.0, cells)
+    return Odds(30.0, "deep", steady, events, events, 94.0, 35.0, cells, ())
 
 
 GOOD = odds(107, True, {3: 45.0, 6: 73.0, 12: 96.0})
@@ -41,7 +41,22 @@ def row(
     below: float, high: float, level: float, worst_day: float, quality: Quality = STEADY
 ) -> ScreenRow:
     return ScreenRow(
-        "X", "X", "X", 1.0, "2026-11-17", high, below, level, 0, 0, 0, worst_day, quality, "", ()
+        "X",
+        "X",
+        "X",
+        1.0,
+        "2026-11-17",
+        high,
+        below,
+        level,
+        0,
+        0,
+        0,
+        (),
+        worst_day,
+        quality,
+        "",
+        (),
     )
 
 

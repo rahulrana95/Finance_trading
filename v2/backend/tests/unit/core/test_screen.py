@@ -1,5 +1,7 @@
 """Falls from the 1-year high and the odds table built from them."""
 
+from datetime import date, timedelta
+
 import pytest
 
 from steady.core.screen import (
@@ -11,6 +13,8 @@ from steady.core.screen import (
     level_reached,
     market_state,
     odds_table,
+    recoveries,
+    recovery,
     worst_day_pct,
 )
 
@@ -48,6 +52,15 @@ def test_a_fall_is_recorded_once_per_level_with_what_followed():
     assert list(first.best) == pytest.approx([20.0, 20.0, 20.0, 30.0])
     assert [first.end_12m, first.worst_12m] == pytest.approx([30.0, 20.0])
     assert first.market == "fine"
+    assert first.back_days is None  # it never got back to 100
+    assert first.day is None  # no dates given
+
+
+def test_a_fall_knows_when_it_got_back_to_its_old_high_and_its_date():
+    closes = [100.0] * 130 + [70.0] + [84.0] * 30 + [100.0] * 40
+    days = [date(2020, 1, 1) + timedelta(days=i) for i in range(len(closes))]
+    first = dip_events(closes, ["fine"] * len(closes), days=days)[0]
+    assert (first.back_days, first.day) == (31, days[130])
 
 
 def test_the_market_state_on_the_day_is_kept():
@@ -90,7 +103,7 @@ def event(
     end: float | None,
     worst: float | None,
 ):
-    return DipEvent(0, level, market, best, end, worst)
+    return DipEvent(0, level, market, best, end, worst, None)
 
 
 EVENTS = [
@@ -101,13 +114,45 @@ EVENTS = [
 ]
 
 
+AS_OF = date(2026, 12, 4)
+
+
+def dated(years_ago: float, back_days: int | None, best_year: float | None) -> DipEvent:
+    day = AS_OF - timedelta(days=round(years_ago * 365.25))
+    return DipEvent(0, 25, "deep", (1.0, 2.0, 3.0, best_year), None, None, back_days, day)
+
+
+def test_recovery_counts_falls_in_each_period_with_their_times():
+    falls = [
+        dated(1, 21, None),  # back in a month, too recent for a year result
+        dated(2, None, 10.0),  # not back yet
+        dated(4, 63, 25.0),
+        dated(8, 252, 20.0),
+        dated(12, 42, 50.0),  # older than ten years
+        DipEvent(0, 25, "deep", (1.0, 2.0, 3.0, 4.0), None, None, 5, None),  # undated
+    ]
+    three, five, ten = recoveries(falls, AS_OF)
+    assert (three.years, three.times, three.back, three.avg_months) == (3, 2, 1, 1.0)
+    assert (three.rose_20_pct, three.with_year) == (0.0, 1)
+    assert (five.times, five.back, five.fastest_months, five.slowest_months) == (3, 2, 1.0, 3.0)
+    assert (five.avg_months, five.rose_20_pct) == (2.0, 50.0)
+    assert (ten.times, ten.back, ten.slowest_months, ten.rose_20_pct) == (4, 3, 12.0, 66.7)
+
+
+def test_recovery_of_no_falls_is_blank():
+    empty = recovery([], AS_OF, 5)
+    assert (empty.times, empty.back, empty.avg_months, empty.fastest_months) == (0, 0, None, None)
+    assert (empty.slowest_months, empty.rose_20_pct, empty.with_year) == (None, None, 0)
+
+
 def test_the_odds_table_counts_each_target_and_time():
-    table = {(o.level, o.market): o for o in odds_table(EVENTS, steady_only=True)}
+    table = {(o.level, o.market): o for o in odds_table(EVENTS, steady_only=True, as_of=AS_OF)}
     assert len(table) == 18  # six fall depths, three market states
     deep = table[25.0, "deep"]
     assert (deep.steady_only, deep.events, deep.events_12m) == (True, 3, 2)
     assert (deep.higher_12m_pct, deep.fell_further_12m_pct) == (50.0, 50.0)
     assert len(deep.chances) == 20  # five targets, four times
+    assert [r.years for r in deep.recovery] == [3, 5, 10]
     month = chance(deep, 5.0, 1)
     assert (month.hits, month.total, month.pct) == (1, 3, 33.3)
     assert chance(deep, 10.0, 3).hits == 2
@@ -119,7 +164,7 @@ def test_the_odds_table_counts_each_target_and_time():
 
 
 def test_a_group_with_no_falls_shows_zeros():
-    empty = odds_table([], steady_only=False)[0]
+    empty = odds_table([], steady_only=False, as_of=AS_OF)[0]
     assert (empty.events, empty.events_12m, empty.higher_12m_pct) == (0, 0, 0.0)
     assert {(c.total, c.pct, c.low, c.high) for c in empty.chances} == {(0, 0.0, 0.0, 0.0)}
 

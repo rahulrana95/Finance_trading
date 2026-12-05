@@ -1,14 +1,20 @@
 // Sample data for the interface when it runs without the server.
-import type { Evidence, MarketPoint, MarketState, Odds, Quality, Screen, Signal } from '../types'
+import type { Evidence, MarketPoint, MarketState, Odds, Quality, Recovery, Screen, Signal } from '../types'
 
 export const DEMO_EMAIL = 'demo@steady.app'
 export const DEMO_PASSWORD = 'paper-trading'
 export const MOCK_NOW = '2026-11-17T15:25:00+05:30'
 
 const HORIZON_ROW = [1, 3, 6, 12]
+/** Sample recovery rows for the last 3, 5 and 10 years. */
+export const recovery = (times: number, back: number, avg: number, rose: number): Recovery[] =>
+  [3, 5, 10].map((years, i) => ({
+    years, times: times * (i + 1), back: back * (i + 1), avgMonths: avg + i, fastestMonths: 0.8, slowestMonths: avg * 4 + i, rose20Pct: rose, withYear: times * (i + 1) - 1,
+  }))
 /** Sample odds: `base` is the 12-month chance of +20%; nearer times and bigger targets get less. */
 const odds = (level: number, market: MarketState, steadyOnly: boolean, events: number, base: number): Odds => ({
   level, market, steadyOnly, events, eventsWithYear: events - 5, higherAfter12mPct: base, fellFurtherPct: market === 'fine' ? 50 : 34,
+  recovery: recovery(Math.round(events / 20), Math.round(events / 25), market === 'deep' ? 6.3 : 9.1, Math.min(100, Math.round(base))),
   chances: [5, 10, 20, 30, 40].flatMap((targetPct, t) =>
     HORIZON_ROW.map((months, h) => {
       const pct = Math.max(0, Math.min(100, Math.round(base - 12 * t + 6 - 15 * (3 - h))))
@@ -42,11 +48,11 @@ export const MOCK_SCREEN: Screen = {
   signals: [] as Signal[],
   marketSeries: [] as MarketPoint[],
   rows: [
-    { symbol: 'VEDL', name: 'Vedanta', industry: 'Metals & Mining', lastPrice: 236.35, priceAsOf: '2026-11-17', yearHigh: 787.5, belowPct: 70, level: 40, ownFalls: 10, ownHigherAfterYear: 5, ownFallsWithYear: 9, worstDayPct: 62, quality: UNSTEADY, confidence: 'low', evidence: why(70, '788', 62, PAST_40) },
-    { symbol: 'KPITTECH', name: 'KPIT Technologies', industry: 'Information Technology', lastPrice: 520.6, priceAsOf: '2026-11-17', yearHigh: 1269.8, belowPct: 59, level: 40, ownFalls: 7, ownHigherAfterYear: 5, ownFallsWithYear: 7, worstDayPct: 9.5, quality: STEADY, confidence: 'low', evidence: why(59, '1,270', 9.5, PAST_40) },
-    { symbol: 'PIIND', name: 'PI Industries', industry: 'Chemicals', lastPrice: 1603.2, priceAsOf: '2026-11-17', yearHigh: 3560.5, belowPct: 55, level: 40, ownFalls: 7, ownHigherAfterYear: 5, ownFallsWithYear: 7, worstDayPct: 11, quality: UNSTEADY, confidence: 'low', evidence: why(55, '3,561', 11, PAST_40) },
-    { symbol: 'SWIGGY', name: 'Swiggy', industry: 'Consumer Services', lastPrice: 179.14, priceAsOf: '2026-11-17', yearHigh: 416.5, belowPct: 57, level: 40, ownFalls: 2, ownHigherAfterYear: 0, ownFallsWithYear: 0, worstDayPct: 8, quality: UNSTEADY, confidence: 'low', evidence: why(57, '417', 8, PAST_40) },
-    { symbol: 'NESTLEIND', name: 'Nestle India', industry: 'Consumer goods', lastPrice: 1294.4, priceAsOf: '2026-11-17', yearHigh: 1680, belowPct: 23, level: 20, ownFalls: 3, ownHigherAfterYear: 3, ownFallsWithYear: 3, worstDayPct: 5, quality: STEADY, confidence: 'low', evidence: why(23, '1,680', 5, PAST_20) },
+    { symbol: 'VEDL', name: 'Vedanta', industry: 'Metals & Mining', lastPrice: 236.35, priceAsOf: '2026-11-17', yearHigh: 787.5, belowPct: 70, level: 40, ownFalls: 10, ownHigherAfterYear: 5, ownFallsWithYear: 9, worstDayPct: 62, quality: UNSTEADY, confidence: 'low', ownRecovery: recovery(1, 1, 7.2, 50), evidence: why(70, '788', 62, PAST_40) },
+    { symbol: 'KPITTECH', name: 'KPIT Technologies', industry: 'Information Technology', lastPrice: 520.6, priceAsOf: '2026-11-17', yearHigh: 1269.8, belowPct: 59, level: 40, ownFalls: 7, ownHigherAfterYear: 5, ownFallsWithYear: 7, worstDayPct: 9.5, quality: STEADY, confidence: 'low', ownRecovery: recovery(1, 1, 5.3, 100), evidence: why(59, '1,270', 9.5, PAST_40) },
+    { symbol: 'PIIND', name: 'PI Industries', industry: 'Chemicals', lastPrice: 1603.2, priceAsOf: '2026-11-17', yearHigh: 3560.5, belowPct: 55, level: 40, ownFalls: 7, ownHigherAfterYear: 5, ownFallsWithYear: 7, worstDayPct: 11, quality: UNSTEADY, confidence: 'low', ownRecovery: recovery(0, 0, 0, 0).map((r) => ({ ...r, times: 0, back: 0, avgMonths: null, fastestMonths: null, slowestMonths: null, rose20Pct: null, withYear: 0 })), evidence: why(55, '3,561', 11, PAST_40) },
+    { symbol: 'SWIGGY', name: 'Swiggy', industry: 'Consumer Services', lastPrice: 179.14, priceAsOf: '2026-11-17', yearHigh: 416.5, belowPct: 57, level: 40, ownFalls: 2, ownHigherAfterYear: 0, ownFallsWithYear: 0, worstDayPct: 8, quality: UNSTEADY, confidence: 'low', ownRecovery: recovery(1, 0, 0, 0), evidence: why(57, '417', 8, PAST_40) },
+    { symbol: 'NESTLEIND', name: 'Nestle India', industry: 'Consumer goods', lastPrice: 1294.4, priceAsOf: '2026-11-17', yearHigh: 1680, belowPct: 23, level: 20, ownFalls: 3, ownHigherAfterYear: 3, ownFallsWithYear: 3, worstDayPct: 5, quality: STEADY, confidence: 'low', ownRecovery: recovery(1, 1, 3.1, 100), evidence: why(23, '1,680', 5, PAST_20) },
   ],
 }
 
@@ -63,3 +69,7 @@ MOCK_SCREEN.signals = [
   { symbol: 'VEDL', name: 'Vedanta', day: '2020-03-12', price: 100, belowPct: 30.0, marketBelowPct: 22.4, steady: false, best: [1.0, 9.0, 15.0, 18.0], end12m: -2.0, worst12m: -31.0 },
   { symbol: 'NESTLEIND', name: 'Nestle India', day: '2026-10-30', price: 1200, belowPct: 25.5, marketBelowPct: 15.2, steady: true, best: [6.0, null, null, null], end12m: null, worst12m: null },
 ]
+
+/** Sample daily closes: Nifty follows the market path; a stock swings 1.5 times as much and has a fresh fall at the end. */
+export const MOCK_DAILY_NIFTY = MOCK_MARKET.map((p) => ({ day: p.day, close: p.close }))
+export const MOCK_DAILY_STOCK = MOCK_MARKET.map((p, i) => ({ day: p.day, close: Math.round((100 + (p.close / 100 - 100) * 1.5) * (i >= 150 ? 0.7 : 1) * 100) / 100 }))

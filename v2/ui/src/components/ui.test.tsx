@@ -42,6 +42,6 @@ describe('Layout', () => {
         </AuthProvider>
       </MemoryRouter>,
     )
-    expect(screen.getByRole('link', { name: 'Drawdown Reversion' })).not.toHaveClass('on')
+    expect(screen.getByRole('link', { name: /^Drawdown Reversion/ })).not.toHaveClass('on')
   })
 })

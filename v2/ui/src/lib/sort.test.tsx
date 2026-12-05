@@ -1,7 +1,6 @@
 import { act, render, renderHook, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
-import { PageNote } from '../components/PageNote'
 import { SortTh } from '../components/SortTh'
 import { nextSort, sortRows, useSort } from './sort'
 
@@ -48,12 +47,5 @@ describe('SortTh', () => {
   it('shows an ascending arrow', () => {
     render(<table><thead><tr><SortTh label="Name" column="n" sort={{ key: 'n', dir: 'asc' }} onSort={vi.fn()} /></tr></thead></table>)
     expect(screen.getByRole('columnheader')).toHaveAttribute('aria-sort', 'ascending')
-  })
-})
-
-describe('PageNote', () => {
-  it('lists the lines', () => {
-    render(<PageNote lines={['What it does.', 'How fresh it is.']} />)
-    expect(screen.getByRole('list', { name: 'About this page' })).toHaveTextContent('What it does.How fresh it is.')
   })
 })

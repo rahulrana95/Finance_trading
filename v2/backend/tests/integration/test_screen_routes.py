@@ -9,12 +9,13 @@ FLAT = closes([100.0] * 400)
 FELL = closes([100.0] * 130 + [70.0] + [84.0] * 126 + [91.0] * 130 + [100.0] * 12 + [75.0])
 ROW_KEYS = {
     "symbol", "name", "industry", "lastPrice", "priceAsOf", "yearHigh", "belowPct", "level",
-    "ownFalls", "ownHigherAfterYear", "ownFallsWithYear", "worstDayPct", "quality", "confidence",
+    "ownFalls", "ownHigherAfterYear", "ownFallsWithYear", "ownRecovery", "worstDayPct", "quality",
+    "confidence",
     "evidence",
 }  # fmt: skip
 ODDS_KEYS = {
     "level", "market", "steadyOnly", "events", "eventsWithYear", "higherAfter12mPct",
-    "fellFurtherPct", "chances",
+    "fellFurtherPct", "chances", "recovery",
 }  # fmt: skip
 CHANCE_KEYS = {"targetPct", "months", "hits", "total", "pct", "low", "high"}
 
@@ -37,6 +38,16 @@ def test_a_screen_runs_in_the_background_and_can_then_be_read(make_client: Clien
     assert set(screen["rows"][0]) == ROW_KEYS
     assert len(screen["odds"]) == 36
     assert set(screen["odds"][0]["chances"][0]) == CHANCE_KEYS
+    assert set(screen["rows"][0]["ownRecovery"][0]) == {
+        "years",
+        "times",
+        "back",
+        "avgMonths",
+        "fastestMonths",
+        "slowestMonths",
+        "rose20Pct",
+        "withYear",
+    }
     assert screen["signals"] == []
     assert set(screen["marketSeries"][0]) == {"day", "close", "belowPct"}
     assert screen["rows"][0]["confidence"] == "low"

@@ -44,8 +44,14 @@ export function reasonsOf(screen: Screen, row: ScreenRow): string[] {
   return [market, business, `Fell ${row.belowPct.toFixed(0)}% from its 1-year high`]
 }
 
-export type SortKey = 'best' | 'score' | 'below' | 'name' | 'price' | 'cap' | 'traded'
+export type SortKey = 'best' | 'score' | 'below' | 'name' | 'price' | 'cap' | 'size' | 'traded'
 export type SortDir = 'asc' | 'desc'
+/** One step of a sort: the column and its direction. Several steps sort in priority order. */
+export interface SortRule {
+  key: SortKey
+  dir: SortDir
+}
+const SIZE_RANK: Record<Size, number> = { large: 3, mid: 2, small: 1, '': 0 }
 export interface Ranked {
   row: ScreenRow
   verdict: Verdict
@@ -59,11 +65,12 @@ export function sortValue(item: Ranked, key: SortKey): number | string {
   const { row, verdict, score } = item
   const values: Record<SortKey, number | string> = {
     best: VERDICT_RANK[verdict] * 1e6 + score.pct * 1e3 + row.belowPct,
-    score: score.pct * 1e3 + row.belowPct,
+    score: score.pct,
     below: row.belowPct,
     name: row.name,
     price: row.lastPrice,
     cap: row.marketCap ?? -1,
+    size: SIZE_RANK[row.size],
     traded: row.tradedValue,
   }
   return values[key]
@@ -72,14 +79,24 @@ export function sortValue(item: Ranked, key: SortKey): number | string {
 /** Names start A to Z; numbers start largest first. */
 export const firstDir = (key: SortKey): SortDir => (key === 'name' ? 'asc' : 'desc')
 
-export function sortRanked(items: Ranked[], key: SortKey, dir: SortDir = firstDir(key)): Ranked[] {
-  const sign = dir === 'asc' ? 1 : -1
+function compare(a: Ranked, b: Ranked, { key, dir }: SortRule): number {
+  const x = sortValue(a, key)
+  const y = sortValue(b, key)
+  return (dir === 'asc' ? 1 : -1) * (typeof x === 'number' && typeof y === 'number' ? x - y : String(x).localeCompare(String(y)))
+}
+
+/** Sort by the first rule; where two stocks tie, by the next rule, and so on. */
+export function sortByRules(items: Ranked[], rules: SortRule[]): Ranked[] {
   return [...items].sort((a, b) => {
-    const x = sortValue(a, key)
-    const y = sortValue(b, key)
-    return sign * (typeof x === 'number' && typeof y === 'number' ? x - y : String(x).localeCompare(String(y)))
+    for (const rule of rules) {
+      const order = compare(a, b, rule)
+      if (order) return order
+    }
+    return 0
   })
 }
+
+export const sortRanked = (items: Ranked[], key: SortKey, dir: SortDir = firstDir(key)): Ranked[] => sortByRules(items, [{ key, dir }])
 
 export interface Filters {
   verdict: Verdict | 'all'

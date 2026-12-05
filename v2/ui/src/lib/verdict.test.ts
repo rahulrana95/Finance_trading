@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { MOCK_SCREEN } from '../api/mock/data'
 import type { Screen, ScreenRow, Signal } from '../api/types'
-import { basketOf, filterRanked, meterOf, planOf, rank, reasonsOf, scoreOf, sortRanked, trackRecordOf, verdictOf, type Ranked } from './verdict'
+import { basketOf, sortByRules, filterRanked, meterOf, planOf, rank, reasonsOf, scoreOf, sortRanked, trackRecordOf, verdictOf, type Ranked } from './verdict'
 
 const kpit = MOCK_SCREEN.rows[1] as ScreenRow
 const row = (patch: Partial<ScreenRow>): ScreenRow => ({ ...kpit, ...patch })
@@ -30,7 +30,7 @@ describe('verdicts', () => {
 describe('sorting and filtering', () => {
   const items = [item({ symbol: 'A', name: 'Beta', belowPct: 30 }, 80), item({ symbol: 'B', name: 'Alpha', belowPct: 50 }, 80), item({ symbol: 'C', name: 'Gamma', belowPct: 40 }, 95)]
   it('sorts by score, depth and name', () => {
-    expect(sortRanked(items, 'score').map((i) => i.row.symbol)).toEqual(['C', 'B', 'A'])
+    expect(sortRanked(items, 'score').map((i) => i.row.symbol)).toEqual(['C', 'A', 'B'])
     expect(sortRanked(items, 'below').map((i) => i.row.symbol)).toEqual(['B', 'C', 'A'])
     expect(sortRanked(items, 'name').map((i) => i.row.symbol)).toEqual(['B', 'A', 'C'])
     expect(sortRanked(items, 'name', 'desc').map((i) => i.row.symbol)).toEqual(['C', 'A', 'B'])
@@ -40,6 +40,11 @@ describe('sorting and filtering', () => {
     expect(sortRanked(sized, 'cap').map((i) => i.row.symbol)).toEqual(['C', 'A', 'B'])
     expect(sortRanked(sized, 'traded').map((i) => i.row.symbol)).toEqual(['B', 'C', 'A'])
     expect(sortRanked(sized, 'price', 'asc').map((i) => i.row.symbol)).toEqual(['A', 'C', 'B'])
+  })
+  it('breaks ties with the next rule, and keeps the order when every rule ties', () => {
+    const tied = [item({ symbol: 'A', size: 'small', name: 'A' }, 80), item({ symbol: 'B', size: 'large', name: 'B' }, 80), item({ symbol: 'C', size: 'mid', name: 'C' }, 90), item({ symbol: 'D', size: '', name: 'D' }, 80)]
+    expect(sortByRules(tied, [{ key: 'score', dir: 'desc' }, { key: 'size', dir: 'desc' }]).map((i) => i.row.symbol)).toEqual(['C', 'B', 'A', 'D'])
+    expect(sortByRules(tied, [{ key: 'score', dir: 'asc' }]).map((i) => i.row.symbol)).toEqual(['A', 'B', 'D', 'C'])
   })
   it('filters by symbol words as well as names', () => {
     expect(filterRanked(rank(MOCK_SCREEN), { verdict: 'all', minLevel: 20, steadyOnly: false, industry: '', size: '', search: 'vedl' })).toHaveLength(1)

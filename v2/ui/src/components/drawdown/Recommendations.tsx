@@ -3,19 +3,26 @@ import type { Screen, Size } from '../../api/types'
 import { FIRST_ROWS, LEVELS, SCORE_NOTE, SIZE_LABEL, VERDICT_LABEL, type Verdict } from '../../constants'
 import { crores, price, rupees, shares } from '../../lib/format'
 import { demergerNote } from '../../lib/screen'
-import { filterRanked, firstDir, rank, reasonsOf, sortRanked, type Filters, type Ranked, type SortDir, type SortKey } from '../../lib/verdict'
+import { filterRanked, firstDir, rank, reasonsOf, sortByRules, type Filters, type Ranked, type SortKey, type SortRule } from '../../lib/verdict'
 import { StockPanel } from './StockPanel'
 
 const VERDICTS: Verdict[] = ['buy', 'watch', 'avoid']
 const SIZES: Exclude<Size, ''>[] = ['large', 'mid', 'small']
 const SORTS: Record<SortKey, string> = {
-  best: 'Best first (verdict, then score)', score: 'Score', below: 'Deepest fall', cap: 'Market cap', traded: 'Traded a day', price: 'Price', name: 'Name',
+  best: 'Verdict', score: 'Score', size: 'Size (large, mid, small)', cap: 'Market cap', traded: 'Traded a day', below: 'Down from high', price: 'Price', name: 'Name',
 }
+const DIR_WORD: Record<SortKey, [string, string]> = {
+  best: ['Avoid first', 'Buy first'], score: ['low first', 'high first'], size: ['small first', 'large first'], cap: ['small first', 'large first'],
+  traded: ['least first', 'most first'], below: ['least first', 'most first'], price: ['low first', 'high first'], name: ['A to Z', 'Z to A'],
+}
+const MAX_RULES = 4
+const word = (r: SortRule) => DIR_WORD[r.key][r.dir === 'asc' ? 0 : 1]
 const COLUMNS: [SortKey | null, string][] = [
   ['name', 'Stock'], ['below', 'Down from high'], ['price', 'Price'], ['cap', 'Market cap'], ['traded', 'Traded a day'],
   ['score', 'Score (of 100)'], ['best', 'Verdict'], [null, 'Why'],
 ]
 const ARROW = { asc: '▲', desc: '▼' } as const
+const START_SORT: SortRule[] = [{ key: 'best', dir: 'desc' }, { key: 'score', dir: 'desc' }, { key: 'below', dir: 'desc' }]
 
 function Row({ screen, item, open, onToggle }: { screen: Screen; item: Ranked; open: boolean; onToggle: () => void }) {
   const { row, verdict, score } = item
@@ -43,14 +50,21 @@ const START: Filters = { verdict: 'all', minLevel: 20, steadyOnly: false, indust
 /** Every fallen stock with a verdict, a score and the reasons; press a row to open it. */
 export function Recommendations({ screen }: { screen: Screen }) {
   const [filters, setFilters] = useState<Filters>(START)
-  const [sort, setSort] = useState<{ key: SortKey; dir: SortDir }>({ key: 'best', dir: 'desc' })
+  const [rules, setRules] = useState<SortRule[]>(START_SORT)
   const [openSymbol, setOpenSymbol] = useState<string>()
   const [showAll, setShowAll] = useState(false)
   const ranked = useMemo(() => rank(screen), [screen])
-  const shown = useMemo(() => sortRanked(filterRanked(ranked, filters), sort.key, sort.dir), [ranked, filters, sort])
+  const shown = useMemo(() => sortByRules(filterRanked(ranked, filters), rules), [ranked, filters, rules])
   const industries = useMemo(() => [...new Set(screen.rows.map((r) => r.industry))].sort(), [screen.rows])
   const set = (patch: Partial<Filters>) => setFilters((f) => ({ ...f, ...patch }))
-  const sortBy = (key: SortKey) => setSort((s) => (s.key === key ? { key, dir: s.dir === 'asc' ? 'desc' : 'asc' } : { key, dir: firstDir(key) }))
+  const flip = (r: SortRule): SortRule => ({ key: r.key, dir: r.dir === 'asc' ? 'desc' : 'asc' })
+  /** A heading press sorts by that column alone; pressing the only sort column again reverses it. */
+  const sortBy = (key: SortKey) => setRules((rs) => (rs.length === 1 && rs[0]?.key === key ? [flip(rs[0])] : [{ key, dir: firstDir(key) }]))
+  const flipAt = (i: number) => setRules((rs) => rs.map((r, j) => (j === i ? flip(r) : r)))
+  const removeAt = (i: number) => setRules((rs) => rs.filter((_, j) => j !== i))
+  const add = (key: SortKey) => setRules((rs) => [...rs, { key, dir: firstDir(key) }])
+  const unused = (Object.keys(SORTS) as SortKey[]).filter((k) => !rules.some((r) => r.key === k))
+  const place = (key: SortKey) => rules.findIndex((r) => r.key === key)
   const count = (v: Verdict) => ranked.filter((r) => r.verdict === v).length
   const page = showAll ? shown : shown.slice(0, FIRST_ROWS)
   return (
@@ -87,11 +101,27 @@ export function Recommendations({ screen }: { screen: Screen }) {
         <label>Find
           <input type="search" value={filters.search} placeholder="Name or symbol" onChange={(e) => set({ search: e.target.value })} />
         </label>
-        <label>Sort by
-          <select value={sort.key} onChange={(e) => setSort({ key: e.target.value as SortKey, dir: firstDir(e.target.value as SortKey) })}>
-            {(Object.keys(SORTS) as SortKey[]).map((k) => <option key={k} value={k}>{SORTS[k]}</option>)}
+      </div>
+      <div className="sort-bar" role="group" aria-label="Sort order">
+        <span className="small muted">Sort by</span>
+        {rules.map((r, i) => (
+          <span key={r.key} className="sort-chip">
+            {i > 0 && <span className="muted small">then</span>}
+            <button type="button" className="sort-chip-main" aria-label={`${SORTS[r.key]}, ${word(r)}. Press to reverse`} onClick={() => flipAt(i)}>
+              <b>{SORTS[r.key]}</b> {word(r)} <span aria-hidden="true">{ARROW[r.dir]}</span>
+            </button>
+            {rules.length > 1 && (
+              <button type="button" className="sort-chip-x" aria-label={`Stop sorting by ${SORTS[r.key]}`} onClick={() => removeAt(i)}>×</button>
+            )}
+          </span>
+        ))}
+        {rules.length < MAX_RULES && (
+          <select aria-label="Then sort by" value="" onChange={(e) => add(e.target.value as SortKey)}>
+            <option value="">+ then by…</option>
+            {unused.map((k) => <option key={k} value={k}>{SORTS[k]}</option>)}
           </select>
-        </label>
+        )}
+        <button type="button" className="sort-reset small" onClick={() => setRules(START_SORT)}>Reset</button>
       </div>
       <p className="counts small">
         {VERDICTS.map((v) => (
@@ -99,7 +129,7 @@ export function Recommendations({ screen }: { screen: Screen }) {
             {VERDICT_LABEL[v]} {count(v)}
           </button>
         ))}
-        <span className="muted">Showing {page.length} of {shown.length}. Press a heading to sort, again to reverse; press a row to open it.</span>
+        <span className="muted">Showing {page.length} of {shown.length}. Press a heading to sort by it alone, or build an order above; press a row to open it.</span>
       </p>
       {shown.length === 0 ? (
         <p className="muted">No stock matches.</p>
@@ -108,8 +138,11 @@ export function Recommendations({ screen }: { screen: Screen }) {
           <div className="rec-head small muted">
             {COLUMNS.map(([key, label]) =>
               key ? (
-                <button key={label} type="button" className={sort.key === key ? 'sort-button on' : 'sort-button'} aria-label={`Sort by ${label}`} onClick={() => sortBy(key)}>
-                  {label} <span aria-hidden="true">{sort.key === key ? ARROW[sort.dir] : '↕'}</span>
+                <button key={label} type="button" className={place(key) >= 0 ? 'sort-button on' : 'sort-button'} aria-label={`Sort by ${label}`} onClick={() => sortBy(key)}>
+                  {label}
+                  <span className="sort-mark" aria-hidden="true">
+                    {place(key) >= 0 ? `${ARROW[(rules[place(key)] as SortRule).dir]}${rules.length > 1 ? place(key) + 1 : ''}` : '↕'}
+                  </span>
                 </button>
               ) : (
                 <span key={label}>{label}</span>

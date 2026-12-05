@@ -123,7 +123,7 @@ describe('drawdown reversion', () => {
     expect(await within(panel).findByText(/with Nifty \(match/)).toBeInTheDocument()
     await user.click(within(list).getByRole('button', { name: /^KPIT Technologies/ }))
     expect(screen.queryByLabelText('Details for KPIT Technologies')).toBeNull()
-    await user.selectOptions(screen.getByLabelText('Sort by'), 'name')
+    await user.selectOptions(screen.getByLabelText('Then sort by'), 'name')
     await user.type(screen.getByLabelText('Find'), 'zzz')
     expect(screen.getByText('No stock matches.')).toBeInTheDocument()
   })

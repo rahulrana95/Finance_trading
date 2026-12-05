@@ -99,4 +99,5 @@ export const MOCK_INDICES: IndexList[] = [
   { name: 'Nifty Midcap 150', group: 'Size', fetchedAt: MOCK_NOW, members: [KPIT, PI] },
   { name: 'Nifty IT', group: 'Sector', fetchedAt: MOCK_NOW, members: [KPIT] },
   { name: 'Nifty Metal', group: 'Sector', fetchedAt: MOCK_NOW, members: [VEDANTA] },
+  { name: 'F&O stocks', group: 'Derivatives', fetchedAt: MOCK_NOW, members: [{ ...KPIT, lot: 400 }, { ...VEDANTA, lot: 1150 }, { ...PI, lot: null }] },
 ]

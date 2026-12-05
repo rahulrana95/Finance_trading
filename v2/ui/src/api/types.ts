@@ -158,6 +158,8 @@ export interface IndexMember {
   company: string
   industry: string
   isin: string
+  /** F&O lot size; only on the F&O list. */
+  lot?: number | null
 }
 export interface IndexList {
   name: string

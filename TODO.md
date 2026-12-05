@@ -13,7 +13,7 @@
 | Task | Milestone | Branch / change | Owner |
 |---|---|---|---|
 | T4.8 Market-move research (calm score) | M4 | `claude/wizardly-shannon-w509vv` | Claude |
-| V2.26 company logos; V2.25 NSE index database and filter; V2.24 bounce check with support/resistance; V2.23 fall range filter; V2.22 priority sort and dropdown fix; V2.21 market cap, money traded, sortable columns, size filter, chart hover, "why it fell" (after V2.20 redesign); next V2.11 sign-in, then trades after decision D1 | v2 | `claude/wizardly-shannon-w509vv` | Claude |
+| V2.27 F&O tag with lot size; V2.26 company logos; V2.25 NSE index database and filter; V2.24 bounce check with support/resistance; V2.23 fall range filter; V2.22 priority sort and dropdown fix; V2.21 market cap, money traded, sortable columns, size filter, chart hover, "why it fell" (after V2.20 redesign); next V2.11 sign-in, then trades after decision D1 | v2 | `claude/wizardly-shannon-w509vv` | Claude |
 
 ---
 
@@ -215,6 +215,7 @@ the decisions in `v2/docs/PRD.md` section 8.
 | V2.24 | Research: survivorship (collapsed names added), 5-10 buys a year, support levels, reversion timing and volume, upside by room to old high (BACKTEST_RESULTS.md 2026-12-05). App: daily volume in the price feed; Bounce check per stock (confidence from measured odds of +10% within 3 months, room to old high), support and resistance zones from 2-year turning points drawn on the chart, busiest price band by volume, turning signs shown as information | 6h | Claude | review |
 | V2.25 | NSE index database: 28 indices (broad, size, sector, theme) from the official NSE archive files, table index_lists (migration 0004), refreshed weekly, old list kept if NSE fails; GET /api/indices; Index filter on the list and index tags on each stock. Trading (buy/sell, paper P&L page) waits for owner decision D1 (AGENTS.md section 1); logos not started (no official free source) | 4h | Claude | review |
 | V2.26 | Company logos: website from Yahoo's company profile, 64px icon from Google's favicon service, stored in the database (table company_logos, migration 0005), kept 30 days, a miss retried after 7 days, old icon kept if a fetch fails; GET /api/logos/{symbol} with a week of browser caching; logo or initials on each recommendation row. Can move to Cloudflare R2 later behind the same Store methods | 3h | Claude | review |
+| V2.27 | F&O on each stock: NSE's F&O lot-size file (nsearchives fo_mktlots.csv) kept as one more list ("F&O stocks", group Derivatives) with this month's lot; each row says "F&O · lot N" or "No F&O", and the Index filter can show F&O stocks only. Information only; no orders | 2h | Claude | review |
 | V2.19 | One algo only: Drawdown Reversion at /algos/drawdown-reversion; stock list, ideas, trades, algo runs and settings removed (owner's request, 2026-12-05) | 4h | Claude | review |
 | V2.18 | Screener odds for any fall depth (5-40% rises, 1-12 months, 95% ranges), past signals with outcomes, market and stock charts | 6h | Claude | review |
 | V2.17 | Screener business check (4 years of results), 4- and 12-month odds, saved prices and results for fast scans | 6h | Claude | review |

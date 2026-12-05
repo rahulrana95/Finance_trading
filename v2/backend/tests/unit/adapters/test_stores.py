@@ -9,6 +9,7 @@ from steady.adapters.memory import MemoryStore
 from steady.core.quality import Quality
 from steady.core.screen import Chance, Odds, Recovery
 from steady.core.why import Drop, FallWhy
+from steady.db.codec import to_index
 from steady.db.engine import make_engine
 from steady.db.models import Base, FundamentalsRecord, PriceHistory, ScreenRecord
 from steady.db.store import SqlStore
@@ -173,3 +174,18 @@ def test_logos_are_saved_and_replaced_including_a_miss(make):
     found = Logo("https://www.kpit.com", b"\x89PNG", "image/png", NOW + timedelta(days=7))
     store.save_logo("KPITTECH", found)
     assert store.stored_logo("KPITTECH") == found
+
+
+def test_fno_lots_are_kept_and_old_four_field_members_still_load(make):
+    store = make()
+    fno = IndexList(
+        "F&O stocks", "Derivatives", (IndexMember("INFY", "INFOSYS", "", "", 400),), NOW
+    )
+    store.save_index(fno)
+    assert store.stored_indices() == [fno]
+
+
+def test_members_saved_before_lot_sizes_load_with_no_lot():
+    assert to_index("Nifty IT", "Sector", NOW, [["INFY", "Infosys", "IT", "INE0"]]) == IndexList(
+        "Nifty IT", "Sector", (IndexMember("INFY", "Infosys", "IT", "INE0", None),), NOW
+    )

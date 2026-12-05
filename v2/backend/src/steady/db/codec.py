@@ -91,9 +91,10 @@ def to_financials(body: dict[str, Any]) -> Financials | None:
     return Financials(**{**body, **tuples})
 
 
-def members_values(index: IndexList) -> list[list[str]]:
-    return [[m.symbol, m.company, m.industry, m.isin] for m in index.members]
+def members_values(index: IndexList) -> list[list[str | int | None]]:
+    return [[m.symbol, m.company, m.industry, m.isin, m.lot] for m in index.members]
 
 
-def to_index(name: str, group: str, fetched_at: datetime, members: list[list[str]]) -> IndexList:
+def to_index(name: str, group: str, fetched_at: datetime, members: list[list[Any]]) -> IndexList:
+    """Lists saved before lot sizes existed have four fields; the lot is then None."""
     return IndexList(name, group, tuple(IndexMember(*m) for m in members), fetched_at)

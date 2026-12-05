@@ -256,6 +256,7 @@ class MemberOut(CamelModel):
     company: str
     industry: str
     isin: str
+    lot: int | None = None
 
 
 class IndexOut(CamelModel):

@@ -146,9 +146,11 @@ def test_index_lists_with_members(make_client: ClientFactory):
                 "company": "Titan Company Ltd.",
                 "industry": "Consumer Durables",
                 "isin": "INE280A01028",
+                "lot": None,
             }
         ],
     }
+    assert body[-1]["name"] == "F&O stocks"
 
 
 def test_a_logo_is_served_from_the_app_with_a_week_of_caching(make_client: ClientFactory):

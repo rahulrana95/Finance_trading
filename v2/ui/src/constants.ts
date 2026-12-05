@@ -6,6 +6,8 @@ export const SCAN_URL = '/api/algos/drawdown-reversion'
 export const PRICES_URL = '/api/prices'
 export const INDICES_URL = '/api/indices'
 export const LOGOS_URL = '/api/logos'
+/** The list of stocks with futures and options on NSE, kept with the index lists. */
+export const FNO_NAME = 'F&O stocks'
 export const POLL_MS = 1000
 export const SCREEN_POLL_TRIES = 180
 export const DEMERGER_DROP_PCT = 35

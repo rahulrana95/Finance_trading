@@ -141,6 +141,12 @@ CAUSE_SECTOR, CAUSE_EARNINGS, CAUSE_SHOCK, CAUSE_VALUATION = (
 # NSE index member lists (official files on the NSE archive, refreshed weekly)
 NSE_INDEX_URL = "https://nsearchives.nseindia.com/content/indices/ind_{}list.csv"
 INDEX_MAX_AGE_DAYS = 7
+# Stocks with futures and options on NSE, with lot sizes. Treated as one more list.
+NSE_FNO_URL = "https://nsearchives.nseindia.com/content/fo/fo_mktlots.csv"
+FNO_KEY = "fo_mktlots"
+FNO_NAME = "F&O stocks"
+FNO_STOCKS_MARKER = "Derivatives on Individual Securities"
+FNO_LOT_COLUMN = 2  # this month's lot; columns are underlying, symbol, then one per month
 INDEXES_PATH = "/indices"
 INDEX_FILES: tuple[tuple[str, str, str], ...] = (  # name, file key, group
     ("Nifty 50", "nifty50", "Broad"),
@@ -171,6 +177,7 @@ INDEX_FILES: tuple[tuple[str, str, str], ...] = (  # name, file key, group
     ("Nifty Infrastructure", "niftyinfra", "Theme"),
     ("Nifty Commodities", "niftycommodities", "Theme"),
     ("Nifty MNC", "niftymnc", "Theme"),
+    (FNO_NAME, FNO_KEY, "Derivatives"),
 )
 
 # Company logos: website from Yahoo's company profile, icon from Google's favicon service,

@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import type { IndexList, Screen, Size } from '../../api/types'
-import { FALL_CEILING, FALL_FLOOR, FALL_PRESETS, FIRST_ROWS, SCORE_NOTE, SIZE_LABEL, VERDICT_LABEL, type Verdict } from '../../constants'
+import { FALL_CEILING, FALL_FLOOR, FNO_NAME, FALL_PRESETS, FIRST_ROWS, SCORE_NOTE, SIZE_LABEL, VERDICT_LABEL, type Verdict } from '../../constants'
 import { crores, price, rupees, shares } from '../../lib/format'
 import { demergerNote } from '../../lib/screen'
 import { filterRanked, firstDir, rank, reasonsOf, sortByRules, type Filters, type Ranked, type SortKey, type SortRule } from '../../lib/verdict'
@@ -23,15 +23,24 @@ const COLUMNS: [SortKey | null, string][] = [
   ['score', 'Score (of 100)'], ['best', 'Verdict'], [null, 'Why'],
 ]
 const ARROW = { asc: '▲', desc: '▼' } as const
+
+/** "F&O · lot 400", "F&O" or "No F&O"; empty when the F&O list is not loaded. */
+export function fnoLabel(indices: IndexList[], symbol: string): string {
+  const list = indices.find((i) => i.name === FNO_NAME)
+  if (!list) return ''
+  const found = list.members.find((m) => m.symbol === symbol)
+  if (!found) return 'No F&O'
+  return found.lot ? `F&O · lot ${found.lot.toLocaleString('en-IN')}` : 'F&O'
+}
 const START_SORT: SortRule[] = [{ key: 'best', dir: 'desc' }, { key: 'score', dir: 'desc' }, { key: 'below', dir: 'desc' }]
 
-function Row({ screen, item, open, onToggle, indexNames }: { screen: Screen; item: Ranked; open: boolean; onToggle: () => void; indexNames: string[] }) {
+function Row({ screen, item, open, onToggle, indexNames, fno }: { screen: Screen; item: Ranked; open: boolean; onToggle: () => void; indexNames: string[]; fno: string }) {
   const { row, verdict, score } = item
   const note = demergerNote(row)
   return (
     <li className={open ? 'rec open' : 'rec'}>
       <button type="button" className="rec-row" aria-expanded={open} aria-label={`${row.name}, ${VERDICT_LABEL[verdict]}, score ${score.pct}`} onClick={onToggle}>
-        <span className="rec-name"><Logo symbol={row.symbol} name={row.name} /><span><b>{row.name}</b><span className="muted small block">{row.industry}</span></span></span>
+        <span className="rec-name"><Logo symbol={row.symbol} name={row.name} /><span><b>{row.name}</b><span className="muted small block">{row.industry}{fno && <> · <span className={fno === 'No F&O' ? 'fno fno-no' : 'fno'}>{fno}</span></>}</span></span></span>
         <span><span className="down">▼ {row.belowPct.toFixed(1)}%</span><span className="muted small block">high {rupees(row.yearHigh)}</span></span>
         <span className="num">{price(row.lastPrice)}</span>
         <span className="num">{crores(row.marketCap)}{row.size && <span className="muted small block">{SIZE_LABEL[row.size]} cap</span>}</span>
@@ -180,7 +189,7 @@ export function Recommendations({ screen, indices = [] }: { screen: Screen; indi
           </div>
           <ul className="rec-list" aria-label="Recommendations">
             {page.map((item) => (
-              <Row key={item.row.symbol} screen={screen} item={item} indexNames={inIndex.get(item.row.symbol) ?? []} open={openSymbol === item.row.symbol} onToggle={() => setOpenSymbol(openSymbol === item.row.symbol ? undefined : item.row.symbol)} />
+              <Row key={item.row.symbol} screen={screen} item={item} indexNames={inIndex.get(item.row.symbol) ?? []} fno={fnoLabel(indices, item.row.symbol)} open={openSymbol === item.row.symbol} onToggle={() => setOpenSymbol(openSymbol === item.row.symbol ? undefined : item.row.symbol)} />
             ))}
           </ul>
           {shown.length > FIRST_ROWS && (

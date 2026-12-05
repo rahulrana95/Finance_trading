@@ -7,7 +7,7 @@ import type { DayClose, ScreenRow } from '../../api/types'
 import { addDays } from '../../lib/signals'
 import { NiftyMove } from './NiftyMove'
 import { PlanBox } from './PlanBox'
-import { Recommendations } from './Recommendations'
+import { Recommendations, fnoLabel } from './Recommendations'
 import { RecoveryTable } from './RecoveryTable'
 import { StockChart } from './StockChart'
 import { StockPanel } from './StockPanel'
@@ -164,7 +164,20 @@ describe('Recommendations by NSE index', () => {
     const list = screen.getByRole('list', { name: 'Recommendations' })
     expect(within(list).getAllByRole('button').map((b) => b.getAttribute('aria-label')?.split(',')[0])).toEqual(['KPIT Technologies', 'PI Industries'])
     await user.click(within(list).getByRole('button', { name: /^KPIT Technologies/ }))
-    expect(screen.getByLabelText('NSE indices')).toHaveTextContent('Nifty Midcap 150Nifty IT')
+    expect(screen.getByLabelText('NSE indices')).toHaveTextContent('Nifty Midcap 150Nifty ITF&O stocks')
+  })
+  it('says on each row whether the stock has F&O, with its lot size', () => {
+    render(<Recommendations screen={MOCK_SCREEN} indices={MOCK_INDICES} />)
+    const list = screen.getByRole('list', { name: 'Recommendations' })
+    expect(within(list).getByRole('button', { name: /^KPIT Technologies/ })).toHaveTextContent('F&O · lot 400')
+    expect(within(list).getByRole('button', { name: /^PI Industries/ }).querySelector('.fno')).toHaveTextContent(/^F&O$/)
+    expect(within(list).getByRole('button', { name: /^Swiggy/ }).querySelector('.fno-no')).toHaveTextContent('No F&O')
+    expect(within(screen.getByLabelText('Index')).getByRole('group', { name: 'Derivatives' })).toBeInTheDocument()
+  })
+  it('says nothing about F&O when the F&O list is not loaded', () => {
+    expect(fnoLabel(MOCK_INDICES.slice(0, 2), 'VEDL')).toBe('')
+    expect(fnoLabel(MOCK_INDICES, 'VEDL')).toBe('F&O · lot 1,150')
+    expect(fnoLabel(MOCK_INDICES, 'PIIND')).toBe('F&O')
   })
   it('hides the Index filter without lists, and says when a stock is in none', async () => {
     const user = userEvent.setup()

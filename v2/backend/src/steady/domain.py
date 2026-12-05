@@ -108,6 +108,7 @@ class IndexMember:
     company: str
     industry: str
     isin: str
+    lot: int | None = None  # F&O lot size; only on the F&O list
 
 
 @dataclass(frozen=True)

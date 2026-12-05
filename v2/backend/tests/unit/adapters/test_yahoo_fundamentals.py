@@ -31,12 +31,41 @@ PAYLOAD = {
             series("annualOperatingCashFlow", {2023: 8.0, 2024: 9.0, 2025: 10.0, 2026: 12.0}),
             series("annualTotalDebt", {2025: 30.0, 2026: 20.0}),
             {
+                "meta": {"type": ["quarterlyTotalRevenue"]},
+                "quarterlyTotalRevenue": [
+                    {"asOfDate": q, "reportedValue": {"raw": v}}
+                    for q, v in (("2026-06-30", 50.0), ("2025-09-30", 60.0), ("2026-09-30", 54.0))
+                ],
+            },
+            {
+                "meta": {"type": ["quarterlyNetIncome"]},
+                "quarterlyNetIncome": [
+                    {"asOfDate": "2025-09-30", "reportedValue": {"raw": 16.0}},
+                    {"asOfDate": "2026-09-30", "reportedValue": {"raw": 3.0}},
+                ],
+            },
+            series("annualOrdinarySharesNumber", {2025: 250.0, 2026: 266.0}),
+            {
                 "meta": {"type": ["annualStockholdersEquity"]},
                 "annualStockholdersEquity": [None, point(2026, 100.0)],
             },
         ]
     }
 }
+
+
+def test_keeps_the_quarters_in_order_and_the_latest_share_count():
+    f = parse_timeseries(PAYLOAD)
+    assert f.quarters == ("2025-09-30", "2026-06-30", "2026-09-30")
+    assert f.quarter_revenue == (60.0, 50.0, 54.0)
+    assert f.quarter_profit == (16.0, None, 3.0)
+    assert f.shares == 266.0
+
+
+def test_without_quarters_or_shares_those_are_empty():
+    only_years = {"timeseries": {"result": [PAYLOAD["timeseries"]["result"][0]]}}
+    f = parse_timeseries(only_years)
+    assert (f.quarters, f.quarter_profit, f.shares) == ((), (), None)
 
 
 def test_keeps_the_latest_four_years_and_marks_gaps():

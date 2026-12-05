@@ -98,3 +98,14 @@ export const HOW_IT_WORKS = [
   'Avoid: everything else. The business is not steady, or the fall is under 25%.',
   'The score is the share of similar past falls that rose 20% within a year. The plan buys in thirds and sells at +30%; it never places an order.',
 ] as const
+export const SIZE_LABEL = { large: 'Large', mid: 'Mid', small: 'Small', '': '' } as const
+export const CAUSE_TITLE = {
+  sector: 'Mainly its industry fell',
+  earnings: 'Mainly weaker results',
+  shock: 'Mainly a sudden one-day drop (news)',
+  valuation: 'Mainly the price cooled while results held up',
+  '': 'Cause not known',
+} as const
+export const WHY_NOTE = 'Rules on public numbers, no AI: the fall is set against Nifty and the same industry over the same days, the latest quarter against a year earlier, and the biggest one-day drops with their volume. Check the news on those dates.'
+export const NSE_QUOTE_URL = 'https://www.nseindia.com/get-quotes/equity?symbol='
+export const SCREENER_URL = 'https://www.screener.in/company/'

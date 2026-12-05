@@ -38,3 +38,18 @@ export function ago(iso: string, now: Date = new Date()): string {
   if (hours < 48) return hours === 1 ? '1 hour ago' : `${hours} hours ago`
   return `${Math.round(hours / 24)} days ago`
 }
+
+const CRORE = 1e7
+const LAKH = 1e5
+const inr1 = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 1 })
+/** Rupees in crores, or lakh crores for the largest: "₹7,543 Cr", "₹19.3 L Cr", "₹45 L". */
+export function crores(value: number | null): string {
+  if (value === null) return '–'
+  if (value >= LAKH * CRORE) return `₹${inr1.format(value / (LAKH * CRORE))} L Cr`
+  if (value >= CRORE) return `₹${inr0.format(value / CRORE)} Cr`
+  return `₹${inr0.format(value / LAKH)} L`
+}
+/** A count of shares in lakhs or crores: "12.3 L", "1.2 Cr". */
+export const shares = (value: number): string => (value >= CRORE ? `${inr1.format(value / CRORE)} Cr` : `${inr1.format(value / LAKH)} L`)
+/** "30 Sep 2026" from an ISO date. */
+export const shortDay = (iso: string): string => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })

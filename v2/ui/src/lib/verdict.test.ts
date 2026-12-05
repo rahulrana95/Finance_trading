@@ -33,9 +33,17 @@ describe('sorting and filtering', () => {
     expect(sortRanked(items, 'score').map((i) => i.row.symbol)).toEqual(['C', 'B', 'A'])
     expect(sortRanked(items, 'below').map((i) => i.row.symbol)).toEqual(['B', 'C', 'A'])
     expect(sortRanked(items, 'name').map((i) => i.row.symbol)).toEqual(['B', 'A', 'C'])
+    expect(sortRanked(items, 'name', 'desc').map((i) => i.row.symbol)).toEqual(['C', 'A', 'B'])
+  })
+  it('sorts by market cap (unknown last), money traded and price, and reverses on request', () => {
+    const sized = [item({ symbol: 'A', marketCap: 5e11, tradedValue: 1e9, lastPrice: 10 }, 80), item({ symbol: 'B', marketCap: null, tradedValue: 3e9, lastPrice: 30 }, 80), item({ symbol: 'C', marketCap: 9e11, tradedValue: 2e9, lastPrice: 20 }, 80)]
+    expect(sortRanked(sized, 'cap').map((i) => i.row.symbol)).toEqual(['C', 'A', 'B'])
+    expect(sortRanked(sized, 'traded').map((i) => i.row.symbol)).toEqual(['B', 'C', 'A'])
+    expect(sortRanked(sized, 'price', 'asc').map((i) => i.row.symbol)).toEqual(['A', 'C', 'B'])
   })
   it('filters by symbol words as well as names', () => {
-    expect(filterRanked(rank(MOCK_SCREEN), { verdict: 'all', minLevel: 20, steadyOnly: false, industry: '', search: 'vedl' })).toHaveLength(1)
+    expect(filterRanked(rank(MOCK_SCREEN), { verdict: 'all', minLevel: 20, steadyOnly: false, industry: '', size: '', search: 'vedl' })).toHaveLength(1)
+    expect(filterRanked(rank(MOCK_SCREEN), { verdict: 'all', minLevel: 20, steadyOnly: false, industry: '', size: 'mid', search: '' }).map((i) => i.row.symbol)).toEqual(['KPITTECH', 'PIIND'])
   })
   it('builds a basket of at most ten Buys, two per industry', () => {
     const many = Array.from({ length: 14 }, (_, i) => item({ symbol: `S${i}`, industry: `I${Math.floor(i / 3)}` }, 99 - i))

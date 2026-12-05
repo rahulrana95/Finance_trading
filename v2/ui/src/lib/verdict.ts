@@ -1,5 +1,5 @@
 // Pure helpers that turn a scan into calls: Buy, Watch or Avoid, a score, a plan and a basket.
-import type { Screen, ScreenRow, Signal } from '../api/types'
+import type { Screen, ScreenRow, Signal, Size } from '../api/types'
 import {
   BASKET_PER_INDUSTRY,
   BASKET_SIZE,
@@ -44,7 +44,8 @@ export function reasonsOf(screen: Screen, row: ScreenRow): string[] {
   return [market, business, `Fell ${row.belowPct.toFixed(0)}% from its 1-year high`]
 }
 
-export type SortKey = 'best' | 'score' | 'below' | 'name'
+export type SortKey = 'best' | 'score' | 'below' | 'name' | 'price' | 'cap' | 'traded'
+export type SortDir = 'asc' | 'desc'
 export interface Ranked {
   row: ScreenRow
   verdict: Verdict
@@ -53,14 +54,31 @@ export interface Ranked {
 
 export const rank = (screen: Screen): Ranked[] => screen.rows.map((row) => ({ row, verdict: verdictOf(row), score: scoreOf(screen, row) }))
 
-export function sortRanked(items: Ranked[], key: SortKey): Ranked[] {
-  const by: Record<SortKey, (a: Ranked, b: Ranked) => number> = {
-    best: (a, b) => VERDICT_RANK[b.verdict] - VERDICT_RANK[a.verdict] || b.score.pct - a.score.pct || b.row.belowPct - a.row.belowPct,
-    score: (a, b) => b.score.pct - a.score.pct || b.row.belowPct - a.row.belowPct,
-    below: (a, b) => b.row.belowPct - a.row.belowPct,
-    name: (a, b) => a.row.name.localeCompare(b.row.name),
+/** What each column sorts by. "Best" is the verdict, then the score, then the depth of the fall. */
+export function sortValue(item: Ranked, key: SortKey): number | string {
+  const { row, verdict, score } = item
+  const values: Record<SortKey, number | string> = {
+    best: VERDICT_RANK[verdict] * 1e6 + score.pct * 1e3 + row.belowPct,
+    score: score.pct * 1e3 + row.belowPct,
+    below: row.belowPct,
+    name: row.name,
+    price: row.lastPrice,
+    cap: row.marketCap ?? -1,
+    traded: row.tradedValue,
   }
-  return [...items].sort(by[key])
+  return values[key]
+}
+
+/** Names start A to Z; numbers start largest first. */
+export const firstDir = (key: SortKey): SortDir => (key === 'name' ? 'asc' : 'desc')
+
+export function sortRanked(items: Ranked[], key: SortKey, dir: SortDir = firstDir(key)): Ranked[] {
+  const sign = dir === 'asc' ? 1 : -1
+  return [...items].sort((a, b) => {
+    const x = sortValue(a, key)
+    const y = sortValue(b, key)
+    return sign * (typeof x === 'number' && typeof y === 'number' ? x - y : String(x).localeCompare(String(y)))
+  })
 }
 
 export interface Filters {
@@ -68,6 +86,7 @@ export interface Filters {
   minLevel: number
   steadyOnly: boolean
   industry: string
+  size: Size
   search: string
 }
 
@@ -79,6 +98,7 @@ export function filterRanked(items: Ranked[], f: Filters): Ranked[] {
       row.level >= f.minLevel &&
       (!f.steadyOnly || row.quality.passes) &&
       (!f.industry || row.industry === f.industry) &&
+      (!f.size || row.size === f.size) &&
       (!words || `${row.name} ${row.symbol}`.toLowerCase().includes(words)),
   )
 }

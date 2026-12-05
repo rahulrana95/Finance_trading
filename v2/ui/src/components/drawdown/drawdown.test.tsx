@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { api, resetMockApi } from '../../api'
@@ -12,6 +12,7 @@ import { RecoveryTable } from './RecoveryTable'
 import { StockChart } from './StockChart'
 import { StockPanel } from './StockPanel'
 import { TrackRecord } from './TrackRecord'
+import { WhyBox } from './WhyBox'
 
 afterEach(() => {
   vi.restoreAllMocks()
@@ -38,6 +39,80 @@ describe('StockChart', () => {
     expect(screen.queryByText(/Nifty: ₹100/)).toBeNull()
     render(<StockChart name="None" stock={[]} nifty={[]} />)
     expect(screen.getByText('No price history to draw.')).toBeInTheDocument()
+  })
+  it('shows the stock and Nifty on the day under the pointer, and hides them when it leaves', () => {
+    render(<StockChart name="KPIT" stock={MOCK_DAILY_STOCK} nifty={MOCK_DAILY_NIFTY} />)
+    const chart = screen.getByRole('img')
+    fireEvent.mouseMove(chart, { clientX: 10 })
+    expect(screen.queryByRole('status')).toBeNull() // no size yet: nothing to measure against
+    chart.getBoundingClientRect = () => ({ left: 0, width: 1000 }) as DOMRect
+    fireEvent.mouseMove(chart, { clientX: 14 })
+    const tip = screen.getByRole('status')
+    expect(tip).toHaveTextContent(/KPIT .* \(₹100 → ₹100\)/)
+    expect(tip).toHaveTextContent(/Nifty 10,000/)
+    expect(tip).not.toHaveAttribute('data-right')
+    fireEvent.mouseMove(chart, { clientX: 990 })
+    expect(screen.getByRole('status')).toHaveAttribute('data-right')
+    fireEvent.mouseLeave(chart)
+    expect(screen.queryByRole('status')).toBeNull()
+  })
+  it('shows only the stock on hover when there is no Nifty', () => {
+    render(<StockChart name="Solo" stock={MOCK_DAILY_STOCK} nifty={[]} />)
+    const chart = screen.getByRole('img')
+    chart.getBoundingClientRect = () => ({ left: 0, width: 1000 }) as DOMRect
+    fireEvent.mouseMove(chart, { clientX: 500 })
+    expect(screen.getByRole('status')).not.toHaveTextContent('Nifty')
+  })
+})
+
+describe('WhyBox', () => {
+  const vedl = MOCK_SCREEN.rows[0] as ScreenRow
+  it('sets the fall against Nifty, the industry, results and the biggest drops', () => {
+    render(<WhyBox row={vedl} />)
+    const box = screen.getByLabelText('Why Vedanta fell')
+    expect(within(box).getByRole('heading')).toHaveTextContent('Why it fell:')
+    expect(box).toHaveTextContent(/Nifty over the same days: −2%/)
+    expect(box).toHaveTextContent(/Metals & Mining stocks \(6\) over the same days: median −18%, so it fell much more than its industry/)
+    expect(box).toHaveTextContent(/revenue −14%, profit −48%/)
+    expect(box).toHaveTextContent(/−12\.4% on .* \(6\.1× normal volume\); −6\.2% on [^(]*\./)
+    expect(within(box).getByRole('link', { name: 'NSE announcements' })).toHaveAttribute('href', expect.stringContaining('symbol=VEDL'))
+    expect(within(box).getByRole('link', { name: 'Results on Screener' })).toHaveAttribute('href', 'https://www.screener.in/company/VEDL/')
+  })
+  it('says when the industry fell as much, and when there is nothing to compare', () => {
+    const { unmount } = render(<WhyBox row={kpit} />)
+    expect(screen.getByLabelText(/Why/)).toHaveTextContent('most of the fall was industry-wide')
+    unmount()
+    const bare = { ...vedl, why: { ...vedl.why, sectorPct: null, niftyPct: null, quarter: '', drops: [] } }
+    render(<WhyBox row={bare} />)
+    const box = screen.getByLabelText(/Why/)
+    expect(box).toHaveTextContent('No other stock from its industry in the list to compare with.')
+    expect(box).toHaveTextContent('Nifty over the same days: not known.')
+    expect(box).toHaveTextContent('No quarterly results available.')
+    expect(box).not.toHaveTextContent('Biggest one-day drops')
+  })
+})
+
+describe('Recommendations sorting', () => {
+  it('sorts by a heading, reverses on a second press, and filters by size', async () => {
+    const user = userEvent.setup()
+    render(<Recommendations screen={MOCK_SCREEN} />)
+    const names = () => within(screen.getByRole('list', { name: 'Recommendations' })).getAllByRole('button').map((b) => b.getAttribute('aria-label')?.split(',')[0])
+    await user.click(screen.getByRole('button', { name: 'Sort by Market cap' }))
+    expect(names()).toEqual(['Vedanta', 'PI Industries', 'KPIT Technologies', 'Swiggy', 'Nestle India'])
+    expect(screen.getByRole('button', { name: 'Sort by Market cap' })).toHaveTextContent('▼')
+    await user.click(screen.getByRole('button', { name: 'Sort by Market cap' }))
+    expect(names()[0]).toBe('Nestle India')
+    expect(screen.getByRole('button', { name: 'Sort by Market cap' })).toHaveTextContent('▲')
+    await user.click(screen.getByRole('button', { name: 'Sort by Stock' }))
+    expect(names()[0]).toBe('KPIT Technologies')
+    await user.click(screen.getByRole('button', { name: 'Sort by Stock' }))
+    expect(names()[0]).toBe('Vedanta')
+    await user.selectOptions(screen.getByLabelText('Sort by'), 'traded')
+    expect(names()[0]).toBe('Vedanta')
+    await user.selectOptions(screen.getByLabelText('Size'), 'small')
+    expect(names()).toEqual(['Swiggy'])
+    expect(screen.getByText('₹4,120 Cr')).toBeInTheDocument()
+    expect(screen.getByText('0.3 L shares')).toBeInTheDocument()
   })
 })
 

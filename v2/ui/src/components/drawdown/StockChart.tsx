@@ -1,6 +1,7 @@
+import { useState, type MouseEvent } from 'react'
 import type { DayClose } from '../../api/types'
 import { closeOn, episodes } from '../../lib/episodes'
-import { months, price } from '../../lib/format'
+import { months, price, shortDay, whole } from '../../lib/format'
 
 const W = 1000
 const H = 260
@@ -13,6 +14,7 @@ const LABEL_ROWS = 4
  * from the low of a 20%+ fall to the day it got back to its old high, red while it is not back.
  */
 export function StockChart({ name, stock, nifty }: { name: string; stock: DayClose[]; nifty: DayClose[] }) {
+  const [hover, setHover] = useState<number>()
   const first = stock[0]
   const last = stock[stock.length - 1]
   if (!first || !last || stock.length < 2) return <p className="muted">No price history to draw.</p>
@@ -31,9 +33,21 @@ export function StockChart({ name, stock, nifty }: { name: string; stock: DayClo
   for (let yr = new Date(t0).getUTCFullYear() + 1; yr <= new Date(last.day).getUTCFullYear(); yr++) years.push(yr)
   const since = first.day.slice(0, 4)
   const nNow = nIdx[nIdx.length - 1]
+  const onMove = (e: MouseEvent<SVGSVGElement>) => {
+    const box = e.currentTarget.getBoundingClientRect()
+    if (!box.width) return
+    const at = t0 + (((e.clientX - box.left) / box.width) * W - PAD) / (W - 2 * PAD) * span
+    let best = 0
+    stock.forEach((c, i) => {
+      if (Math.abs(Date.parse(c.day) - at) < Math.abs(Date.parse((stock[best] as DayClose).day) - at)) best = i
+    })
+    setHover(best)
+  }
+  const tip = hover === undefined ? undefined : (stock[hover] as DayClose)
+  const tipX = tip ? x(tip.day) : 0
   return (
     <figure className="figure">
-      <svg className="stock-chart" role="img" aria-label={`${name} against Nifty since ${since}, recovery periods shaded`} viewBox={`0 0 ${W} ${H}`}>
+      <svg className="stock-chart" role="img" aria-label={`${name} against Nifty since ${since}, recovery periods shaded`} viewBox={`0 0 ${W} ${H}`} onMouseMove={onMove} onMouseLeave={() => setHover(undefined)}>
         {falls.map((e) => (
           <rect key={e.peak} className={e.back ? 'band-back' : 'band-open'} x={x(e.low)} y={PAD} width={Math.max(x(e.back ?? last.day) - x(e.low), 3)} height={H - 2 * PAD - AXIS} />
         ))}
@@ -48,10 +62,20 @@ export function StockChart({ name, stock, nifty }: { name: string; stock: DayClo
             </text>
           )
         })}
+        {tip && <line className="hover-line" x1={tipX} x2={tipX} y1={PAD} y2={H - PAD - AXIS} />}
+        {tip && <circle className="chart-dot" cx={tipX} cy={y(sIdx[hover as number] as number)} r={4} />}
+        {tip && nIdx.length > 0 && <circle className="chart-dot nifty" cx={tipX} cy={y(nIdx[hover as number] as number)} r={4} />}
         {years.map((yr) => (
           <text key={yr} className="axis-label" x={x(`${yr}-01-01`)} y={H - 2} textAnchor="middle">{yr}</text>
         ))}
       </svg>
+      {tip && (
+        <div className="chart-tip" role="status" style={{ left: `${(tipX / W) * 100}%` }} data-right={tipX > W / 2 ? '' : undefined}>
+          <b>{shortDay(tip.day)}</b>
+          <span><i className="sw sw-stock" />{name} {price(tip.close)} (₹100 → ₹{Math.round(sIdx[hover as number] as number)})</span>
+          {nIdx.length > 0 && <span><i className="sw sw-nifty" />Nifty {whole(closeOn(nifty, tip.day))} (₹100 → ₹{Math.round(nIdx[hover as number] as number)})</span>}
+        </div>
+      )}
       <figcaption className="legend">
         <span><i className="sw sw-stock" />{name}: ₹100 in {since} is ₹{Math.round(sIdx[sIdx.length - 1] as number)} now</span>
         {nNow !== undefined && <span><i className="sw sw-nifty" />Nifty: ₹100 in {since} is ₹{Math.round(nNow)} now</span>}

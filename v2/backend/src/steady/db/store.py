@@ -52,7 +52,8 @@ class SqlStore:
     def stored_financials(self, symbol: str) -> tuple[Financials, datetime] | None:
         with Session(self._engine) as session:
             row = session.get(FundamentalsRecord, symbol)
-            return (to_financials(row.body), row.fetched_at) if row else None
+            found = to_financials(row.body) if row else None
+            return (found, row.fetched_at) if row and found else None
 
     def save_financials(self, symbol: str, financials: Financials, fetched_at: datetime) -> None:
         with Session(self._engine) as session, session.begin():

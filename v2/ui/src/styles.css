@@ -168,7 +168,7 @@ input[type='checkbox'], input[type='radio'] { width: 18px; height: 18px; accent-
 .count-chip.on { border-color: var(--ink); }
 .v-buy { background: #1f5f4a; color: #fff; } .v-watch { background: var(--warn-soft); color: var(--warn-ink); } .v-avoid { background: var(--neutral-soft); color: var(--ink-2); }
 .rec-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
-.rec-head, .rec-row { display: grid; grid-template-columns: 1.6fr 1fr 0.9fr 1.3fr 0.8fr 2fr 24px; gap: 12px; align-items: center; }
+.rec-head, .rec-row { display: grid; grid-template-columns: 1.5fr 0.9fr 0.8fr 1fr 0.8fr 1fr 0.8fr 1.8fr 24px; gap: 12px; align-items: center; }
 .rec-head { padding: 0 16px; text-transform: uppercase; font-size: 12px; letter-spacing: 0.04em; }
 .rec { border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
 .rec.open { border-color: #c9cac4; }
@@ -207,6 +207,15 @@ table.mini th, table.mini td { padding: 6px 8px; font-size: 13px; }
   .scan-box { align-items: flex-start; text-align: left; }
   .rec-head { display: none; }
   .rec-row { grid-template-columns: 1fr auto; }
-  .rec-row > span:nth-child(3), .rec-row > span:nth-child(6), .rec-row > .chev { display: none; }
+  .rec-row > span:nth-child(3), .rec-row > span:nth-child(5), .rec-row > span:nth-child(6), .rec-row > span:nth-child(8), .rec-row > .chev { display: none; }
 }
 table.mini td:first-child { white-space: nowrap; }
+
+/* Chart hover and the "why it fell" box */
+.figure { position: relative; }
+.hover-line { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 3; }
+.chart-dot.nifty { fill: #3d6fa8; }
+.chart-tip { position: absolute; top: 8px; transform: translateX(8px); display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; font-size: 13px; pointer-events: none; white-space: nowrap; box-shadow: 0 2px 8px rgb(0 0 0 / 0.08); }
+.chart-tip[data-right] { transform: translateX(calc(-100% - 8px)); }
+.why { margin: 12px 0; padding: 12px 16px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); }
+.why h4 { margin: 0 0 6px; } .why ul { margin: 0 0 6px; padding-left: 18px; } .why li { margin: 3px 0; }

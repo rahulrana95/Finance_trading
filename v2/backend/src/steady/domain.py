@@ -5,12 +5,14 @@ from datetime import date, datetime
 
 from steady.core.quality import Quality
 from steady.core.screen import Odds, Recovery
+from steady.core.why import FallWhy
 
 
 @dataclass(frozen=True)
 class Close:
     day: date
     close: float
+    volume: float = 0.0  # shares traded that day
 
 
 @dataclass(frozen=True)
@@ -49,6 +51,11 @@ class ScreenRow:
     quality: Quality
     confidence: str
     evidence: tuple[Evidence, ...]
+    market_cap: float | None  # rupees: shares outstanding x last price
+    size: str  # large, mid or small, by market-cap rank in the list; "" when unknown
+    traded_value: float  # average rupees traded a day over the last month
+    volume: float  # average shares traded a day over the last month
+    why: FallWhy
 
 
 @dataclass(frozen=True)

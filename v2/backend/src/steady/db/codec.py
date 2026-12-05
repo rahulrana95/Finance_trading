@@ -4,8 +4,10 @@ from dataclasses import asdict
 from datetime import date, datetime
 from typing import Any
 
+from steady.constants import STORED_CLOSE_FIELDS
 from steady.core.quality import Financials, Quality
 from steady.core.screen import Chance, Odds, Recovery
+from steady.core.why import Drop, FallWhy
 from steady.db.models import ScreenRecord
 from steady.domain import (
     Close,
@@ -43,6 +45,9 @@ def to_screen(row: ScreenRecord) -> Screen:
                 **r,
                 "evidence": tuple(Evidence(**e) for e in r["evidence"]),
                 "own_recovery": tuple(Recovery(**x) for x in r["own_recovery"]),
+                "why": FallWhy(
+                    **{**r["why"], "drops": tuple(Drop(**d) for d in r["why"]["drops"])}
+                ),
                 "quality": Quality(**{**r["quality"], "reasons": tuple(r["quality"]["reasons"])}),
             }
         )
@@ -60,12 +65,15 @@ def to_screen(row: ScreenRecord) -> Screen:
 
 
 def closes_values(prices: StoredPrices) -> list[list[Any]]:
-    return [[c.day.isoformat(), c.close] for c in prices.closes]
+    return [[c.day.isoformat(), c.close, c.volume] for c in prices.closes]
 
 
-def to_prices(closes: list[list[Any]], fetched_at: datetime) -> StoredPrices:
+def to_prices(closes: list[list[Any]], fetched_at: datetime) -> StoredPrices | None:
+    """None for prices saved by an older version without volume, so they are fetched again."""
+    if any(len(c) < STORED_CLOSE_FIELDS for c in closes):
+        return None
     return StoredPrices(
-        tuple(Close(date.fromisoformat(d), float(v)) for d, v in closes), fetched_at
+        tuple(Close(date.fromisoformat(d), float(v), float(n)) for d, v, n in closes), fetched_at
     )
 
 
@@ -73,6 +81,9 @@ def financials_values(f: Financials) -> dict[str, Any]:
     return asdict(f)
 
 
-def to_financials(body: dict[str, Any]) -> Financials:
+def to_financials(body: dict[str, Any]) -> Financials | None:
+    """None for results saved by an older version without quarters, so they are fetched again."""
+    if "quarters" not in body:
+        return None
     tuples = {k: tuple(v) for k, v in body.items() if isinstance(v, list)}
     return Financials(**{**body, **tuples})

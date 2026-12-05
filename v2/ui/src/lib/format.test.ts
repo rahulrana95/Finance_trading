@@ -30,4 +30,10 @@ describe('more formats', () => {
     expect(ago('2026-12-01T12:00:00Z', now)).toBe('4 days ago')
     expect(ago('2026-12-06T12:00:00Z', now)).toBe('just now')
   })
+  it('shows rupees in lakhs, crores and lakh crores, shares and short dates', async () => {
+    const { crores, shares, shortDay } = await import('./format')
+    expect([crores(null), crores(45e5), crores(7543e7), crores(19.3e12)]).toEqual(['–', '₹45 L', '₹7,543 Cr', '₹19.3 L Cr'])
+    expect([shares(12.3e5), shares(1.2e7)]).toEqual(['12.3 L', '1.2 Cr'])
+    expect(shortDay('2026-09-30')).toMatch(/30 Sept? 2026/)
+  })
 })

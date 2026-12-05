@@ -188,6 +188,25 @@ class EvidenceOut(CamelModel):
     detail: str
 
 
+class DropOut(CamelModel):
+    day: str
+    pct: float
+    volume_times: float | None
+
+
+class FallWhyOut(CamelModel):
+    peak_day: str
+    peak_price: float
+    nifty_pct: float | None
+    sector_pct: float | None
+    sector_peers: int
+    quarter: str
+    revenue_yoy_pct: float | None
+    profit_yoy_pct: float | None
+    drops: list[DropOut]
+    cause: str
+
+
 class ScreenRowOut(CamelModel):
     symbol: str
     name: str
@@ -205,6 +224,11 @@ class ScreenRowOut(CamelModel):
     quality: QualityOut
     confidence: str
     evidence: list[EvidenceOut]
+    market_cap: float | None
+    size: str
+    traded_value: float
+    volume: float
+    why: FallWhyOut
 
 
 class ScreenOut(CamelModel):

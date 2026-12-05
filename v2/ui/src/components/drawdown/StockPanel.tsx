@@ -10,6 +10,7 @@ import { NiftyMove } from './NiftyMove'
 import { PlanBox } from './PlanBox'
 import { RecoveryTable } from './RecoveryTable'
 import { StockChart } from './StockChart'
+import { WhyBox } from './WhyBox'
 
 const MARKET_WORDS = { deep: 'in a deep market fall', down: 'while the market was in a fall', fine: 'while the market was fine' } as const
 const pctOf = (value: number | undefined): string => (value === undefined ? '–' : `${value.toFixed(0)}%`)
@@ -25,6 +26,7 @@ export function StockPanel({ screen, row, verdict, score }: { screen: Screen; ro
       <State loading={prices.loading} error={prices.error}>
         <StockChart name={row.name} stock={stock} nifty={nifty} />
       </State>
+      <WhyBox row={row} />
       <div className="odds-strip">
         <div><span className="muted small">Rose 10% within 3 months</span><b>{pctOf(cellOf(odds, 10, 3)?.pct)}</b></div>
         <div><span className="muted small">Rose 20% within 6 months</span><b>{pctOf(cellOf(odds, 20, 6)?.pct)}</b></div>

@@ -29,6 +29,10 @@ class Financials:
     cash_flow: tuple[float | None, ...]
     debt: float | None
     equity: float | None
+    quarters: tuple[str, ...] = ()  # quarter end dates, oldest first (about five)
+    quarter_revenue: tuple[float | None, ...] = ()
+    quarter_profit: tuple[float | None, ...] = ()
+    shares: float | None = None  # shares outstanding at the last year end
 
 
 @dataclass(frozen=True)

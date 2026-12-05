@@ -4,6 +4,7 @@ from steady.core.quality import Quality
 from steady.core.screen import Chance, Odds
 from steady.domain import ScreenRow
 from steady.services.evidence import build_evidence
+from steady.services.screener import NO_WHY
 
 STEADY = Quality(True, "FY2023-FY2026", 12.4, 15.6, ())
 SHRINKING = Quality(
@@ -57,6 +58,11 @@ def row(
         quality,
         "",
         (),
+        None,
+        "",
+        0.0,
+        0.0,
+        NO_WHY,
     )
 
 

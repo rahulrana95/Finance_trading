@@ -1,5 +1,5 @@
 // Sample data for the interface when it runs without the server.
-import type { Evidence, MarketPoint, MarketState, Odds, Quality, Recovery, Screen, Signal } from '../types'
+import type { Cause, Evidence, FallWhy, MarketPoint, MarketState, Odds, Quality, Recovery, Screen, Signal } from '../types'
 
 export const DEMO_EMAIL = 'demo@steady.app'
 export const DEMO_PASSWORD = 'paper-trading'
@@ -22,6 +22,14 @@ const odds = (level: number, market: MarketState, steadyOnly: boolean, events: n
     }),
   ),
 })
+
+/** Sample "why it fell": the peak, the market and industry over the same days, results and big drops. */
+const fell = (peakPrice: number, nifty: number, sector: number | null, revenue: number | null, profit: number | null, cause: Cause): FallWhy => ({
+  peakDay: '2025-12-02', peakPrice, niftyPct: nifty, sectorPct: sector, sectorPeers: sector === null ? 0 : 6, quarter: revenue === null ? '' : '2026-09-30',
+  revenueYoyPct: revenue, profitYoyPct: profit, cause,
+  drops: cause === 'valuation' ? [] : [{ day: '2026-05-14', pct: -12.4, volumeTimes: 6.1 }, { day: '2026-08-07', pct: -6.2, volumeTimes: null }],
+})
+const CR = 1e7
 
 const why = (below: number, high: string, worstDay: number, past: string): Evidence[] => [
   { label: 'The whole market is in a fall', met: false, detail: 'Nifty is 2.1% below its 1-year high; a market-wide fall starts at 10%.' },
@@ -48,11 +56,11 @@ export const MOCK_SCREEN: Screen = {
   signals: [] as Signal[],
   marketSeries: [] as MarketPoint[],
   rows: [
-    { symbol: 'VEDL', name: 'Vedanta', industry: 'Metals & Mining', lastPrice: 236.35, priceAsOf: '2026-11-17', yearHigh: 787.5, belowPct: 70, level: 40, ownFalls: 10, ownHigherAfterYear: 5, ownFallsWithYear: 9, worstDayPct: 62, quality: UNSTEADY, confidence: 'low', ownRecovery: recovery(1, 1, 7.2, 50), evidence: why(70, '788', 62, PAST_40) },
-    { symbol: 'KPITTECH', name: 'KPIT Technologies', industry: 'Information Technology', lastPrice: 520.6, priceAsOf: '2026-11-17', yearHigh: 1269.8, belowPct: 59, level: 40, ownFalls: 7, ownHigherAfterYear: 5, ownFallsWithYear: 7, worstDayPct: 9.5, quality: STEADY, confidence: 'low', ownRecovery: recovery(1, 1, 5.3, 100), evidence: why(59, '1,270', 9.5, PAST_40) },
-    { symbol: 'PIIND', name: 'PI Industries', industry: 'Chemicals', lastPrice: 1603.2, priceAsOf: '2026-11-17', yearHigh: 3560.5, belowPct: 55, level: 40, ownFalls: 7, ownHigherAfterYear: 5, ownFallsWithYear: 7, worstDayPct: 11, quality: UNSTEADY, confidence: 'low', ownRecovery: recovery(0, 0, 0, 0).map((r) => ({ ...r, times: 0, back: 0, avgMonths: null, fastestMonths: null, slowestMonths: null, rose20Pct: null, withYear: 0 })), evidence: why(55, '3,561', 11, PAST_40) },
-    { symbol: 'SWIGGY', name: 'Swiggy', industry: 'Consumer Services', lastPrice: 179.14, priceAsOf: '2026-11-17', yearHigh: 416.5, belowPct: 57, level: 40, ownFalls: 2, ownHigherAfterYear: 0, ownFallsWithYear: 0, worstDayPct: 8, quality: UNSTEADY, confidence: 'low', ownRecovery: recovery(1, 0, 0, 0), evidence: why(57, '417', 8, PAST_40) },
-    { symbol: 'NESTLEIND', name: 'Nestle India', industry: 'Consumer goods', lastPrice: 1294.4, priceAsOf: '2026-11-17', yearHigh: 1680, belowPct: 23, level: 20, ownFalls: 3, ownHigherAfterYear: 3, ownFallsWithYear: 3, worstDayPct: 5, quality: STEADY, confidence: 'low', ownRecovery: recovery(1, 1, 3.1, 100), evidence: why(23, '1,680', 5, PAST_20) },
+    { symbol: 'VEDL', name: 'Vedanta', industry: 'Metals & Mining', lastPrice: 236.35, priceAsOf: '2026-11-17', yearHigh: 787.5, belowPct: 70, level: 40, ownFalls: 10, ownHigherAfterYear: 5, ownFallsWithYear: 9, worstDayPct: 62, quality: UNSTEADY, confidence: 'low', ownRecovery: recovery(1, 1, 7.2, 50), marketCap: 92400 * CR, size: 'large', tradedValue: 410 * CR, volume: 1.7e7, why: fell(787.5, -2.1, -18.4, -14.2, -48, 'earnings'), evidence: why(70, '788', 62, PAST_40) },
+    { symbol: 'KPITTECH', name: 'KPIT Technologies', industry: 'Information Technology', lastPrice: 520.6, priceAsOf: '2026-11-17', yearHigh: 1269.8, belowPct: 59, level: 40, ownFalls: 7, ownHigherAfterYear: 5, ownFallsWithYear: 7, worstDayPct: 9.5, quality: STEADY, confidence: 'low', ownRecovery: recovery(1, 1, 5.3, 100), marketCap: 14270 * CR, size: 'mid', tradedValue: 96.4 * CR, volume: 1.85e6, why: fell(1269.8, -2.1, -52.3, 4.1, 2.0, 'sector'), evidence: why(59, '1,270', 9.5, PAST_40) },
+    { symbol: 'PIIND', name: 'PI Industries', industry: 'Chemicals', lastPrice: 1603.2, priceAsOf: '2026-11-17', yearHigh: 3560.5, belowPct: 55, level: 40, ownFalls: 7, ownHigherAfterYear: 5, ownFallsWithYear: 7, worstDayPct: 11, quality: UNSTEADY, confidence: 'low', ownRecovery: recovery(0, 0, 0, 0).map((r) => ({ ...r, times: 0, back: 0, avgMonths: null, fastestMonths: null, slowestMonths: null, rose20Pct: null, withYear: 0 })), marketCap: 24300 * CR, size: 'mid', tradedValue: 38 * CR, volume: 2.4e5, why: fell(3560.5, -2.1, null, -11.5, -9, 'earnings'), evidence: why(55, '3,561', 11, PAST_40) },
+    { symbol: 'SWIGGY', name: 'Swiggy', industry: 'Consumer Services', lastPrice: 179.14, priceAsOf: '2026-11-17', yearHigh: 416.5, belowPct: 57, level: 40, ownFalls: 2, ownHigherAfterYear: 0, ownFallsWithYear: 0, worstDayPct: 8, quality: UNSTEADY, confidence: 'low', ownRecovery: recovery(1, 0, 0, 0), marketCap: 4120 * CR, size: 'small', tradedValue: 0.45 * CR, volume: 2.5e4, why: fell(416.5, -2.1, -8.3, null, null, 'shock'), evidence: why(57, '417', 8, PAST_40) },
+    { symbol: 'NESTLEIND', name: 'Nestle India', industry: 'Consumer goods', lastPrice: 1294.4, priceAsOf: '2026-11-17', yearHigh: 1680, belowPct: 23, level: 20, ownFalls: 3, ownHigherAfterYear: 3, ownFallsWithYear: 3, worstDayPct: 5, quality: STEADY, confidence: 'low', ownRecovery: recovery(1, 1, 3.1, 100), marketCap: null, size: '', tradedValue: 52 * CR, volume: 4.0e5, why: fell(1680, -2.1, -6.0, 3.2, 1.1, 'valuation'), evidence: why(23, '1,680', 5, PAST_20) },
   ],
 }
 

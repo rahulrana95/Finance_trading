@@ -22,7 +22,7 @@ from steady.constants import (
     SIGNAL_LEVEL_PCT,
     WHY_NO_DATA,
 )
-from steady.core.quality import Quality, judge
+from steady.core.quality import Financials, Quality, judge
 from steady.core.screen import (
     DipEvent,
     Odds,
@@ -34,6 +34,18 @@ from steady.core.screen import (
     odds_table,
     recoveries,
     worst_day_pct,
+)
+from steady.core.why import (
+    FallWhy,
+    big_drops,
+    change_pct,
+    close_on,
+    liquidity,
+    main_cause,
+    peak_index,
+    sector_change,
+    size_by_rank,
+    yoy_pct,
 )
 from steady.domain import Close, Listing, MarketPoint, Screen, ScreenRow, Signal
 from steady.ports import (
@@ -48,6 +60,7 @@ from steady.services.evidence import build_evidence
 log = logging.getLogger(__name__)
 
 NO_RESULTS = Quality(False, "", None, None, (WHY_NO_DATA,))
+NO_WHY = FallWhy("", 0.0, None, None, 0, "", None, None, (), "")  # filled in once peers are known
 
 
 @dataclass(frozen=True)
@@ -121,6 +134,7 @@ def check_stock(
         return StockCheck(events, signals, None)
     own = [e for e in events if e.level == SCREEN_LEVELS_PCT[0]]
     with_year = [e for e in own if e.end_12m is not None]
+    traded_value, volume = liquidity(prices, [c.volume for c in closes])
     row = ScreenRow(
         symbol=listing.symbol,
         name=listing.name,
@@ -138,8 +152,66 @@ def check_stock(
         quality=NO_RESULTS,  # judged once results are fetched
         confidence="",  # set once the odds table for the whole list is known
         evidence=(),
+        market_cap=None,  # set once results are known
+        size="",
+        traded_value=traded_value,
+        volume=volume,
+        why=NO_WHY,
     )
     return StockCheck(events, signals, row)
+
+
+def quality_of(listing: Listing, results: Financials | None) -> Quality:
+    """Lenders carry debt by design, so their debt is not judged."""
+    if results is None:
+        return NO_RESULTS
+    return judge(results, financial=listing.industry == FINANCIAL_INDUSTRY)
+
+
+@dataclass(frozen=True)
+class History:
+    """One symbol's days and closes, ready for lookups by date."""
+
+    days: list[date]
+    closes: list[float]
+    volumes: list[float]
+
+    @staticmethod
+    def of(closes: list[Close]) -> "History":
+        return History(
+            [c.day for c in closes], [c.close for c in closes], [c.volume for c in closes]
+        )
+
+    def change_since(self, day: date) -> float | None:
+        return change_pct(close_on(self.days, self.closes, day), self.closes[-1])
+
+
+def explain(
+    row: ScreenRow,
+    own: History,
+    market: History,
+    peers: list[History],
+    results: Financials | None,
+) -> FallWhy:
+    """Why this stock fell: against Nifty, its industry, its results and its biggest drops."""
+    peak = peak_index(own.closes)
+    peak_day = own.days[peak]
+    sector, count = sector_change([p.change_since(peak_day) for p in peers])
+    revenue = yoy_pct(results.quarter_revenue) if results else None
+    profit = yoy_pct(results.quarter_profit) if results else None
+    drops = big_drops(own.days, own.closes, own.volumes, peak)
+    return FallWhy(
+        peak_day=peak_day.isoformat(),
+        peak_price=round(own.closes[peak], 2),
+        nifty_pct=market.change_since(peak_day),
+        sector_pct=sector,
+        sector_peers=count,
+        quarter=results.quarters[-1] if results and results.quarters else "",
+        revenue_yoy_pct=revenue,
+        profit_yoy_pct=profit,
+        drops=drops,
+        cause=main_cause(row.below_pct, sector, revenue, profit, drops),
+    )
 
 
 def market_series(closes: list[Close], depths: list[float | None]) -> tuple[MarketPoint, ...]:
@@ -223,12 +295,11 @@ class ScreenerService:
         except PriceSourceError:
             return None
 
-    def _quality(self, listing: Listing) -> Quality:
+    def _results(self, listing: Listing) -> Financials | None:
         try:
-            results = self._fundamentals.financials(listing.symbol)
+            return self._fundamentals.financials(listing.symbol)
         except FundamentalsError:
-            return NO_RESULTS
-        return judge(results, financial=listing.industry == FINANCIAL_INDUSTRY)
+            return None
 
     def _screen(self) -> Screen:
         market = self.closes(MARKET_SYMBOL)
@@ -246,9 +317,19 @@ class ScreenerService:
             if not priced:
                 raise PriceSourceError("The price source did not answer for any stock.")
             listings = [listing for listing, _ in priced]
-            quality = dict(
-                zip((x.symbol for x in listings), pool.map(self._quality, listings), strict=True)
+            results = dict(
+                zip((x.symbol for x in listings), pool.map(self._results, listings), strict=True)
             )
+        quality = {x.symbol: quality_of(x, results[x.symbol]) for x in listings}
+        history = {x.symbol: History.of(closes) for x, closes in priced}
+        caps = {
+            symbol: r.shares * history[symbol].closes[-1]
+            for symbol, r in results.items()
+            if r and r.shares
+        }
+        sizes = size_by_rank(caps)
+        market_history = History.of(market)
+        industry = {x.symbol: x.industry for x in listings}
         checks = [
             (listing, check_stock(listing, closes, market_below)) for listing, closes in priced
         ]
@@ -261,7 +342,18 @@ class ScreenerService:
         )
         state = market_state(market_now)
         judged = [
-            self._judge(c.row, quality[x.symbol], state, market_now, table)
+            replace(
+                self._judge(c.row, quality[x.symbol], state, market_now, table),
+                market_cap=round(caps[x.symbol], 0) if x.symbol in caps else None,
+                size=sizes.get(x.symbol, ""),
+                why=explain(
+                    c.row,
+                    history[x.symbol],
+                    market_history,
+                    [h for s, h in history.items() if industry[s] == x.industry and s != x.symbol],
+                    results[x.symbol],
+                ),
+            )
             for x, c in checks
             if c.row
         ]

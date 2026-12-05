@@ -11,7 +11,7 @@ ROW_KEYS = {
     "symbol", "name", "industry", "lastPrice", "priceAsOf", "yearHigh", "belowPct", "level",
     "ownFalls", "ownHigherAfterYear", "ownFallsWithYear", "ownRecovery", "worstDayPct", "quality",
     "confidence",
-    "evidence",
+    "evidence", "marketCap", "size", "tradedValue", "volume", "why",
 }  # fmt: skip
 ODDS_KEYS = {
     "level", "market", "steadyOnly", "events", "eventsWithYear", "higherAfter12mPct",

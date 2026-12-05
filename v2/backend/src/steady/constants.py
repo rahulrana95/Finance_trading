@@ -88,7 +88,18 @@ REVENUE_KEY, PROFIT_KEY, CASH_FLOW_KEY = (
     "annualOperatingCashFlow",
 )
 DEBT_KEY, EQUITY_KEY = "annualTotalDebt", "annualStockholdersEquity"
-FUNDAMENTAL_KEYS = (REVENUE_KEY, PROFIT_KEY, CASH_FLOW_KEY, DEBT_KEY, EQUITY_KEY)
+QUARTER_REVENUE_KEY, QUARTER_PROFIT_KEY = "quarterlyTotalRevenue", "quarterlyNetIncome"
+SHARES_KEY = "annualOrdinarySharesNumber"
+FUNDAMENTAL_KEYS = (
+    REVENUE_KEY,
+    PROFIT_KEY,
+    CASH_FLOW_KEY,
+    DEBT_KEY,
+    EQUITY_KEY,
+    QUARTER_REVENUE_KEY,
+    QUARTER_PROFIT_KEY,
+    SHARES_KEY,
+)
 FUNDAMENTALS_START = "2010-01-01"
 QUALITY_YEARS = 4  # the source gives about four years of annual results
 QUALITY_MIN_YEARS = 3
@@ -107,3 +118,22 @@ WHY_DEBT = "Debt is larger than shareholders' equity"
 WHY_NO_DATA = "No financial results available"
 FUNDAMENTALS_MAX_AGE_DAYS = 7
 PRICE_REFETCH_OVERLAP_DAYS = 10  # refetch the last days too, in case the source corrected them
+
+# --- why a stock fell (rules on public numbers, no AI) ---
+LIQUIDITY_DAYS = 20  # average traded value and volume over the last month
+NORMAL_VOLUME_DAYS = 50  # "normal" volume before a big one-day drop
+BIG_DROPS = 3  # the largest one-day drops since the high
+LARGE_CAP_RANK, MID_CAP_RANK = 100, 250  # SEBI-style ranks by market cap, within this list
+SIZE_LARGE, SIZE_MID, SIZE_SMALL = "large", "mid", "small"
+SECTOR_SHARE = 0.6  # the sector explains the fall when it fell at least 60% as much
+PROFIT_HIT_PCT = 25.0  # profit down this much on a year ago counts as an earnings hit
+REVENUE_HIT_PCT = 10.0
+QUARTERS_A_YEAR = 4
+STORED_CLOSE_FIELDS = 3  # day, close, volume
+SHOCK_DROP_PCT = 10.0  # a one-day drop this large points to news (results, an order, a rule)
+CAUSE_SECTOR, CAUSE_EARNINGS, CAUSE_SHOCK, CAUSE_VALUATION = (
+    "sector",
+    "earnings",
+    "shock",
+    "valuation",
+)

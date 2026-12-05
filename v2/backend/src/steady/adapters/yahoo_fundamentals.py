@@ -17,7 +17,10 @@ from steady.constants import (
     PRICE_FETCH_ATTEMPTS,
     PROFIT_KEY,
     QUALITY_YEARS,
+    QUARTER_PROFIT_KEY,
+    QUARTER_REVENUE_KEY,
     REVENUE_KEY,
+    SHARES_KEY,
     YAHOO_FUNDAMENTALS_URL,
 )
 from steady.core.quality import Financials
@@ -25,25 +28,29 @@ from steady.ports import FundamentalsError
 
 
 def parse_timeseries(payload: Any) -> Financials:  # noqa: ANN401 - JSON from outside
-    """The latest few fiscal years, keyed by the year the fiscal year ends in."""
+    """The latest few fiscal years, keyed by the year the fiscal year ends in, and the latest
+    quarters, keyed by the quarter's end date."""
     try:
         series: dict[str, dict[str, float]] = {}
         for result in payload["timeseries"]["result"]:
             key = result["meta"]["type"][0]
             series[key] = {
-                point["asOfDate"][:4]: float(point["reportedValue"]["raw"])
+                point["asOfDate"]: float(point["reportedValue"]["raw"])
                 for point in result.get(key) or []
                 if point
             }
     except (KeyError, IndexError, TypeError, ValueError) as error:
         raise FundamentalsError("Unexpected response from the results source") from error
-    years = tuple(sorted(series.get(REVENUE_KEY, {}))[-QUALITY_YEARS:])
+    annual = {key: {day[:4]: v for day, v in values.items()} for key, values in series.items()}
+    years = tuple(sorted(annual.get(REVENUE_KEY, {}))[-QUALITY_YEARS:])
     if not years:
         raise FundamentalsError("The results source returned no annual results")
 
     def pick(key: str) -> tuple[float | None, ...]:
-        return tuple(series.get(key, {}).get(year) for year in years)
+        return tuple(annual.get(key, {}).get(year) for year in years)
 
+    quarters = tuple(sorted(series.get(QUARTER_REVENUE_KEY, {})))
+    shares = series.get(SHARES_KEY, {})
     return Financials(
         years=years,
         revenue=pick(REVENUE_KEY),
@@ -51,6 +58,10 @@ def parse_timeseries(payload: Any) -> Financials:  # noqa: ANN401 - JSON from ou
         cash_flow=pick(CASH_FLOW_KEY),
         debt=pick(DEBT_KEY)[-1],
         equity=pick(EQUITY_KEY)[-1],
+        quarters=quarters,
+        quarter_revenue=tuple(series[QUARTER_REVENUE_KEY][q] for q in quarters),
+        quarter_profit=tuple(series.get(QUARTER_PROFIT_KEY, {}).get(q) for q in quarters),
+        shares=shares[max(shares)] if shares else None,
     )
 
 

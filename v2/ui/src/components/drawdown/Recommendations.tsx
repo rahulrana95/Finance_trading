@@ -1,13 +1,21 @@
 import { useMemo, useState } from 'react'
-import type { Screen } from '../../api/types'
-import { FIRST_ROWS, LEVELS, SCORE_NOTE, VERDICT_LABEL, type Verdict } from '../../constants'
-import { price, rupees } from '../../lib/format'
+import type { Screen, Size } from '../../api/types'
+import { FIRST_ROWS, LEVELS, SCORE_NOTE, SIZE_LABEL, VERDICT_LABEL, type Verdict } from '../../constants'
+import { crores, price, rupees, shares } from '../../lib/format'
 import { demergerNote } from '../../lib/screen'
-import { filterRanked, rank, reasonsOf, sortRanked, type Filters, type Ranked, type SortKey } from '../../lib/verdict'
+import { filterRanked, firstDir, rank, reasonsOf, sortRanked, type Filters, type Ranked, type SortDir, type SortKey } from '../../lib/verdict'
 import { StockPanel } from './StockPanel'
 
 const VERDICTS: Verdict[] = ['buy', 'watch', 'avoid']
-const SORTS: Record<SortKey, string> = { best: 'Best first (verdict, then score)', score: 'Score', below: 'Deepest fall', name: 'Name' }
+const SIZES: Exclude<Size, ''>[] = ['large', 'mid', 'small']
+const SORTS: Record<SortKey, string> = {
+  best: 'Best first (verdict, then score)', score: 'Score', below: 'Deepest fall', cap: 'Market cap', traded: 'Traded a day', price: 'Price', name: 'Name',
+}
+const COLUMNS: [SortKey | null, string][] = [
+  ['name', 'Stock'], ['below', 'Down from high'], ['price', 'Price'], ['cap', 'Market cap'], ['traded', 'Traded a day'],
+  ['score', 'Score (of 100)'], ['best', 'Verdict'], [null, 'Why'],
+]
+const ARROW = { asc: '▲', desc: '▼' } as const
 
 function Row({ screen, item, open, onToggle }: { screen: Screen; item: Ranked; open: boolean; onToggle: () => void }) {
   const { row, verdict, score } = item
@@ -18,6 +26,8 @@ function Row({ screen, item, open, onToggle }: { screen: Screen; item: Ranked; o
         <span><b>{row.name}</b><span className="muted small block">{row.industry}</span></span>
         <span><span className="down">▼ {row.belowPct.toFixed(1)}%</span><span className="muted small block">high {rupees(row.yearHigh)}</span></span>
         <span className="num">{price(row.lastPrice)}</span>
+        <span className="num">{crores(row.marketCap)}{row.size && <span className="muted small block">{SIZE_LABEL[row.size]} cap</span>}</span>
+        <span className="num">{crores(row.tradedValue)}<span className="muted small block">{shares(row.volume)} shares</span></span>
         <span className="score-cell"><span className="score-n">{score.pct}</span><span className="bar"><i style={{ width: `${score.pct}%` }} /></span></span>
         <span><span className={`verdict v-${verdict}`}>{VERDICT_LABEL[verdict]}</span></span>
         <span className="small">{reasonsOf(screen, row).join(' · ')}{note && <span className="loss block">{note}</span>}</span>
@@ -28,18 +38,19 @@ function Row({ screen, item, open, onToggle }: { screen: Screen; item: Ranked; o
   )
 }
 
-const START: Filters = { verdict: 'all', minLevel: 20, steadyOnly: false, industry: '', search: '' }
+const START: Filters = { verdict: 'all', minLevel: 20, steadyOnly: false, industry: '', size: '', search: '' }
 
 /** Every fallen stock with a verdict, a score and the reasons; press a row to open it. */
 export function Recommendations({ screen }: { screen: Screen }) {
   const [filters, setFilters] = useState<Filters>(START)
-  const [sortKey, setSortKey] = useState<SortKey>('best')
+  const [sort, setSort] = useState<{ key: SortKey; dir: SortDir }>({ key: 'best', dir: 'desc' })
   const [openSymbol, setOpenSymbol] = useState<string>()
   const [showAll, setShowAll] = useState(false)
   const ranked = useMemo(() => rank(screen), [screen])
-  const shown = useMemo(() => sortRanked(filterRanked(ranked, filters), sortKey), [ranked, filters, sortKey])
+  const shown = useMemo(() => sortRanked(filterRanked(ranked, filters), sort.key, sort.dir), [ranked, filters, sort])
   const industries = useMemo(() => [...new Set(screen.rows.map((r) => r.industry))].sort(), [screen.rows])
   const set = (patch: Partial<Filters>) => setFilters((f) => ({ ...f, ...patch }))
+  const sortBy = (key: SortKey) => setSort((s) => (s.key === key ? { key, dir: s.dir === 'asc' ? 'desc' : 'asc' } : { key, dir: firstDir(key) }))
   const count = (v: Verdict) => ranked.filter((r) => r.verdict === v).length
   const page = showAll ? shown : shown.slice(0, FIRST_ROWS)
   return (
@@ -61,6 +72,12 @@ export function Recommendations({ screen }: { screen: Screen }) {
             <option value="all">All businesses</option><option value="steady">Steady, growing only</option>
           </select>
         </label>
+        <label>Size
+          <select value={filters.size} onChange={(e) => set({ size: e.target.value as Size })}>
+            <option value="">All sizes</option>
+            {SIZES.map((z) => <option key={z} value={z}>{SIZE_LABEL[z]} cap</option>)}
+          </select>
+        </label>
         <label>Industry
           <select value={filters.industry} onChange={(e) => set({ industry: e.target.value })}>
             <option value="">All industries</option>
@@ -71,7 +88,7 @@ export function Recommendations({ screen }: { screen: Screen }) {
           <input type="search" value={filters.search} placeholder="Name or symbol" onChange={(e) => set({ search: e.target.value })} />
         </label>
         <label>Sort by
-          <select value={sortKey} onChange={(e) => setSortKey(e.target.value as SortKey)}>
+          <select value={sort.key} onChange={(e) => setSort({ key: e.target.value as SortKey, dir: firstDir(e.target.value as SortKey) })}>
             {(Object.keys(SORTS) as SortKey[]).map((k) => <option key={k} value={k}>{SORTS[k]}</option>)}
           </select>
         </label>
@@ -82,14 +99,23 @@ export function Recommendations({ screen }: { screen: Screen }) {
             {VERDICT_LABEL[v]} {count(v)}
           </button>
         ))}
-        <span className="muted">Showing {page.length} of {shown.length}. Press a row to open its chart, plan and history.</span>
+        <span className="muted">Showing {page.length} of {shown.length}. Press a heading to sort, again to reverse; press a row to open it.</span>
       </p>
       {shown.length === 0 ? (
         <p className="muted">No stock matches.</p>
       ) : (
         <>
-          <div className="rec-head small muted" aria-hidden="true">
-            <span>Stock</span><span>Down from high</span><span>Price</span><span>Score (out of 100)</span><span>Verdict</span><span>Why</span><span />
+          <div className="rec-head small muted">
+            {COLUMNS.map(([key, label]) =>
+              key ? (
+                <button key={label} type="button" className={sort.key === key ? 'sort-button on' : 'sort-button'} aria-label={`Sort by ${label}`} onClick={() => sortBy(key)}>
+                  {label} <span aria-hidden="true">{sort.key === key ? ARROW[sort.dir] : '↕'}</span>
+                </button>
+              ) : (
+                <span key={label}>{label}</span>
+              ),
+            )}
+            <span />
           </div>
           <ul className="rec-list" aria-label="Recommendations">
             {page.map((item) => (
@@ -101,7 +127,7 @@ export function Recommendations({ screen }: { screen: Screen }) {
           )}
         </>
       )}
-      <p className="muted small">{SCORE_NOTE}</p>
+      <p className="muted small">{SCORE_NOTE} Market cap is shares outstanding × last price; traded a day is the average over the last month.</p>
     </section>
   )
 }

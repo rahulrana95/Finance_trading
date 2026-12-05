@@ -38,6 +38,13 @@ def test_parses_closes_in_india_dates_and_keeps_the_last_of_a_repeated_day():  #
     ]
 
 
+def test_keeps_the_volume_and_counts_a_missing_one_as_zero():
+    payload = chart([100.0, 101.0])
+    payload["chart"]["result"][0]["indicators"]["quote"][0]["volume"] = [5000, None]
+    assert [c.volume for c in parse_chart(payload)] == [5000.0, 0.0]
+    assert [c.volume for c in parse_chart(chart([100.0]))] == [0.0]
+
+
 def test_skips_empty_rows():
     assert [c.close for c in parse_chart(chart([None, 101.0]))] == [101.0]
 

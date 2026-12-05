@@ -34,19 +34,23 @@ def ticker(symbol: str) -> str:
 
 
 def parse_chart(payload: Any) -> list[Close]:  # noqa: ANN401 - JSON from outside
-    """Turns the chart JSON into closes, skipping empty rows and repeated days."""
+    """Turns the chart JSON into closes and volumes, skipping empty rows and repeated days."""
     try:
         result = payload["chart"]["result"][0]
-        pairs = zip(result["timestamp"], result["indicators"]["quote"][0]["close"], strict=True)
-        by_day: dict[date, float] = {}
-        for stamp, close in pairs:
+        quote = result["indicators"]["quote"][0]
+        stamps = result["timestamp"]
+        volumes = quote.get("volume") or [None] * len(stamps)
+        rows = zip(stamps, quote["close"], volumes, strict=True)
+        by_day: dict[date, tuple[float, float]] = {}
+        for stamp, close, volume in rows:
             if close is not None:
-                by_day[datetime.fromtimestamp(stamp, MARKET_TZ).date()] = float(close)
+                day = datetime.fromtimestamp(stamp, MARKET_TZ).date()
+                by_day[day] = (float(close), float(volume or 0))
     except (KeyError, IndexError, TypeError, ValueError) as error:
         raise PriceSourceError("Unexpected response from the price source") from error
     if not by_day:
         raise PriceSourceError("The price source returned no prices")
-    return [Close(day, close) for day, close in sorted(by_day.items())]
+    return [Close(day, close, volume) for day, (close, volume) in sorted(by_day.items())]
 
 
 class YahooPriceSource:

@@ -76,6 +76,30 @@ export interface Quality {
   reasons: string[]
 }
 
+export type Size = 'large' | 'mid' | 'small' | ''
+export type Cause = 'sector' | 'earnings' | 'shock' | 'valuation' | ''
+
+/** A large one-day fall since the high, and its volume against the 50 days before. */
+export interface Drop {
+  day: string
+  pct: number
+  volumeTimes: number | null
+}
+
+/** Why it fell, from public numbers: against Nifty, its industry, its results and its biggest drops. */
+export interface FallWhy {
+  peakDay: string
+  peakPrice: number
+  niftyPct: number | null
+  sectorPct: number | null
+  sectorPeers: number
+  quarter: string
+  revenueYoyPct: number | null
+  profitYoyPct: number | null
+  drops: Drop[]
+  cause: Cause
+}
+
 export interface ScreenRow {
   symbol: string
   name: string
@@ -93,6 +117,14 @@ export interface ScreenRow {
   quality: Quality
   confidence: Confidence
   evidence: Evidence[]
+  /** Rupees; null when the share count is unknown. */
+  marketCap: number | null
+  size: Size
+  /** Average rupees traded a day over the last month. */
+  tradedValue: number
+  /** Average shares traded a day over the last month. */
+  volume: number
+  why: FallWhy
 }
 
 export interface Screen {

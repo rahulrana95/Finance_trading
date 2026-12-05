@@ -8,8 +8,9 @@ from sqlalchemy.orm import Session
 from steady.adapters.memory import MemoryStore
 from steady.core.quality import Quality
 from steady.core.screen import Chance, Odds, Recovery
+from steady.core.why import Drop, FallWhy
 from steady.db.engine import make_engine
-from steady.db.models import Base, ScreenRecord
+from steady.db.models import Base, FundamentalsRecord, PriceHistory, ScreenRecord
 from steady.db.store import SqlStore
 from steady.domain import (
     Close,
@@ -70,6 +71,22 @@ def test_the_latest_screen_is_kept_whole(make):
             Quality(True, "FY2023-FY2026", 12.0, None, ("x",)),
             "high",
             why,
+            1_000_000.0,
+            "large",
+            50_000.0,
+            700.0,
+            FallWhy(
+                "2026-01-02",
+                100.0,
+                -3.0,
+                -20.0,
+                4,
+                "2026-09-30",
+                -5.0,
+                -40.0,
+                (Drop("2026-02-01", -12.0, 4.5), Drop("2026-03-01", -6.0, None)),
+                "earnings",
+            ),
         ),
     )
     signals = (
@@ -107,7 +124,9 @@ def test_prices_and_results_are_saved_and_replaced(make):
     store: Store = make()
     assert store.stored_prices("TITAN") is None
     assert store.stored_financials("TITAN") is None
-    prices = StoredPrices((Close(date(2026, 12, 3), 101.5), Close(date(2026, 12, 4), 99.0)), NOW)
+    prices = StoredPrices(
+        (Close(date(2026, 12, 3), 101.5, 1000.0), Close(date(2026, 12, 4), 99.0, 0.0)), NOW
+    )
     store.save_prices("TITAN", prices)
     assert store.stored_prices("TITAN") == prices
     later = StoredPrices(prices.closes[:1], NOW + timedelta(days=1))
@@ -116,3 +135,13 @@ def test_prices_and_results_are_saved_and_replaced(make):
     books = results(cash_flow=(None, 1.0, 2.0, 3.0), debt=None)
     store.save_financials("TITAN", books, NOW)
     assert store.stored_financials("TITAN") == (books, NOW)
+
+
+def test_prices_and_results_saved_by_an_older_version_are_fetched_again():
+    store = sql_store()
+    with Session(store._engine) as session, session.begin():
+        session.add(PriceHistory(symbol="OLD", fetched_at=NOW, closes=[["2026-12-04", 99.0]]))
+        session.add(FundamentalsRecord(symbol="OLD", fetched_at=NOW, body={"years": ["2026"]}))
+    assert store.stored_prices("OLD") is None
+    assert store.stored_financials("OLD") is None
+    store.close()

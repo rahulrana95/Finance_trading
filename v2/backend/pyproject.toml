@@ -16,6 +16,7 @@ dependencies = [
     "tzdata>=2024.1",
     "tenacity>=9.0",
     "uvicorn[standard]>=0.32",
+    "fintrade",
 ]
 
 [dependency-groups]
@@ -73,3 +74,6 @@ branch = true
 fail_under = 100
 show_missing = true
 skip_covered = true
+
+[tool.uv.sources]
+fintrade = { path = "../../backend" }

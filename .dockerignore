@@ -1,0 +1,11 @@
+# Build context is the repository root (v2/Dockerfile). Keep it small.
+.git
+research
+**/node_modules
+**/.venv
+**/__pycache__
+v2/ui/dist
+v2/ui/coverage
+backend/tests
+backend/data
+v2/backend/tests

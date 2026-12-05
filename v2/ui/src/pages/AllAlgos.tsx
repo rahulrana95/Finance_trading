@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { ALGO_GROUPS, ALGOS } from '../constants'
+import { ALGO_GROUPS, ALGOS, ROUTES } from '../constants'
 import { useDrawdownBadge } from '../components/Layout'
 
 /** Every algo on one page: what it does and what it says today. */
@@ -22,7 +22,7 @@ export function AllAlgos() {
                 <tr key={a.name}>
                   <td className="strong">{a.to ? <Link to={a.to}>{a.name}</Link> : a.name}</td>
                   <td>{ALGO_GROUPS[a.group]}</td>
-                  <td>{a.to ? (badge ?? '–') : 'Planned'}</td>
+                  <td>{a.to === ROUTES.drawdownReversion ? (badge ?? '–') : a.to ? 'Paper trading' : 'Planned'}</td>
                   <td className="muted">{a.about}</td>
                 </tr>
               ))}

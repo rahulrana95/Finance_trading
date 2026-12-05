@@ -51,7 +51,7 @@ export function Layout() {
                   a.to ? (
                     <NavLink key={a.name} to={a.to} className={linkClass}>
                       <span>{a.name}</span>
-                      {badge && <span className="side-badge">{badge}</span>}
+                      {badge && a.to === ROUTES.drawdownReversion && <span className="side-badge">{badge}</span>}
                     </NavLink>
                   ) : (
                     <span key={a.name} className="side-link planned">{a.name}<span className="side-badge muted">Planned</span></span>

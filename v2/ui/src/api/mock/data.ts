@@ -1,5 +1,5 @@
 // Sample data for the interface when it runs without the server.
-import type { Cause, Evidence, FallWhy, IndexList, MarketPoint, MarketState, Odds, Quality, Recovery, Screen, Signal } from '../types'
+import type { AgentSnapshot, Cause, Evidence, FallWhy, IndexList, MarketPoint, MarketState, Odds, Quality, Recovery, Screen, Signal } from '../types'
 
 export const DEMO_EMAIL = 'demo@steady.app'
 export const DEMO_PASSWORD = 'paper-trading'
@@ -101,3 +101,97 @@ export const MOCK_INDICES: IndexList[] = [
   { name: 'Nifty Metal', group: 'Sector', fetchedAt: MOCK_NOW, members: [VEDANTA] },
   { name: 'F&O stocks', group: 'Derivatives', fetchedAt: MOCK_NOW, members: [{ ...KPIT, lot: 400 }, { ...VEDANTA, lot: 1150 }, { ...PI, lot: null }] },
 ]
+
+// --- Options paper agent: a small sample snapshot (made up, for trying the page) ---
+const part = (name: string, points: number, most: number, detail: string) => ({ name, points, most, detail })
+const PARTS = [
+  part('Beyond the expected move', 22.5, 25, 'Short strike is 1.52 expected moves away (expected move to expiry ±2.4%, from ATM IV 14.1%)'),
+  part('Open interest wall', 16, 20, 'Biggest put OI between 24800 and the forward: 25000 (52.3 L shares, 80% of the largest put OI)'),
+  part('Change in open interest', 9, 15, 'Put writers added 8.1 L shares between 24800 and the forward today (60% of all new put OI)'),
+  part('Credit for the risk', 4.4, 15, 'Credit ₹13.10 is 13% of the 100-point hedge'),
+  part('Liquidity', 10, 10, 'Thinnest leg traded 61,420 contracts today'),
+  part('Delta', 8.4, 15, 'Short delta 0.085 (limit 0.12)'),
+]
+const candidate = (label: string, score: number, structure = 'bull_put') => ({
+  structure,
+  label,
+  width: '100',
+  shortDelta: '0.085',
+  score,
+  credit: '13.10',
+  maxLoss: '5648.50',
+})
+export const MOCK_AGENT: AgentSnapshot = {
+  status: 'running',
+  killSwitch: false,
+  ranAt: '2026-12-11T15:45:00Z',
+  startDay: '2026-12-07',
+  note: 'End-of-day paper trading on NSE’s daily F&O file: each day’s decision uses that day’s closing prices and fills at that close, moved against the agent by a modelled spread and slippage, with all charges.',
+  asOf: '2026-12-11',
+  data: { source: 'NSE F&O daily file (nsearchives)', daysStored: 5, holidays: [], lastDay: '2026-12-11', fetchedAt: '2026-12-11T13:45:00Z', error: '' },
+  account: {
+    capital: '500000.00',
+    equity: '500412.35',
+    realised: '310.20',
+    unrealised: '102.15',
+    openMaxLoss: '5648.50',
+    weekLoss: '0.00',
+    weekLimit: '5000.00',
+    monthDrawdown: '0.00',
+    monthLimit: '15000.00',
+    remainingBudget: '15000.00',
+    limitHit: false,
+    marginUsed: '38210.00',
+    marginLimit: '300000.00',
+    maxDrawdownPct: '0.12',
+    worstWeek: '-180.40',
+    worstMonth: '310.20',
+    trades: 3,
+    wins: 2,
+    daily: [
+      { day: '2026-12-07', equity: '499820.10' },
+      { day: '2026-12-08', equity: '499905.55' },
+      { day: '2026-12-09', equity: '500160.00' },
+      { day: '2026-12-10', equity: '500298.70' },
+      { day: '2026-12-11', equity: '500412.35' },
+    ],
+  },
+  open: [
+    {
+      id: 4,
+      structure: 'bull_put',
+      label: '24800 sold, 24700 bought',
+      legs: [
+        { side: 'buy', strike: '24700', type: 'PE', lots: 1 },
+        { side: 'sell', strike: '24800', type: 'PE', lots: 1 },
+      ],
+      expiry: '2026-12-22',
+      opened: '2026-12-11',
+      lotSize: 65,
+      credit: '13.10',
+      now: '11.20',
+      unrealised: '102.15',
+      maxProfit: '851.50',
+      maxLoss: '5648.50',
+      margin: '38210.00',
+      stopAt: '39.30',
+      targetAt: '6.55',
+      conviction: { ...candidate('24800 sold, 24700 bought', 70), parts: PARTS },
+    },
+  ],
+  closed: [
+    { id: 3, structure: 'bear_call', label: '26400 sold, 26500 bought', opened: '2026-12-09', closed: '2026-12-11', reasons: ['profit_target'], costs: '198.40', net: '240.60', conviction: 66 },
+    { id: 2, structure: 'iron_condor', label: '24600 / 26500 sold, 24500 / 26600 bought', opened: '2026-12-08', closed: '2026-12-10', reasons: ['stop_loss'], costs: '402.10', net: '-180.40', conviction: 58 },
+    { id: 1, structure: 'bull_put', label: '24500 sold, 24400 bought', opened: '2026-12-07', closed: '2026-12-09', reasons: ['profit_target'], costs: '199.00', net: '250.00', conviction: 72 },
+  ],
+  decisions: [
+    { day: '2026-12-11', kind: 'opened', details: ['trade 4 bull_put'], reason: 'chose conviction 70, profit at target ₹59', masked: { 'profit target does not cover costs': 11 }, chosen: { ...candidate('24800 sold, 24700 bought', 70), parts: PARTS }, candidates: [candidate('24800 sold, 24700 bought', 70), candidate('26400 sold, 26500 bought', 64, 'bear_call')] },
+    { day: '2026-12-10', kind: 'blocked', details: ['max_loss_exceeds_budget: open + new max loss 16955.25 > remaining 15000.00'], reason: 'chose conviction 61, profit at target ₹27', masked: {}, chosen: { ...candidate('24750 sold, 24650 bought', 61), parts: PARTS }, candidates: [] },
+    { day: '2026-12-09', kind: 'opened', details: ['trade 3 bear_call'], reason: 'chose conviction 66, profit at target ₹48', masked: {}, chosen: { ...candidate('26400 sold, 26500 bought', 66, 'bear_call'), parts: PARTS.map((p) => ({ ...p, points: p.points * 0.9 })) }, candidates: [] },
+    { day: '2026-12-08', kind: 'opened', details: ['trade 2 iron_condor'], reason: 'chose conviction 58, profit at target ₹20', masked: {}, chosen: { ...candidate('24600 / 26500 sold, 24500 / 26600 bought', 58, 'iron_condor'), parts: PARTS.map((p) => ({ ...p, points: p.points * 0.5 })) }, candidates: [] },
+    { day: '2026-12-07', kind: 'opened', details: ['trade 1 bull_put'], reason: 'chose conviction 72, profit at target ₹62', masked: {}, chosen: null, candidates: [] },
+    { day: '2026-12-04', kind: 'no_action', details: ['policy proposed nothing'], reason: 'every candidate was masked: 18 profit target does not cover costs', masked: { 'profit target does not cover costs': 18 }, chosen: null, candidates: [] },
+  ],
+  market: { day: '2026-12-11', expiry: '2026-12-22', forward: 25412.3, atmIv: 0.1405, expectedMovePct: 0.0244, putWall: '25000', callWall: '26000', putCallRatio: 0.94 },
+}
+export const MOCK_OWNER_TOKEN = 'owner'

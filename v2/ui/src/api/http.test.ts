@@ -107,3 +107,19 @@ describe('waitUntil with a pause', () => {
     expect(never).toHaveBeenCalledTimes(3)
   })
 })
+
+describe('liveAgent', () => {
+  it('reads the snapshot and sends the kill switch, with the owner token only when given', async () => {
+    const { liveAgent } = await import('./http')
+    const fetchMock = reply(true, 200, { status: 'waiting', killSwitch: false })
+    vi.stubGlobal('fetch', fetchMock)
+    expect(await liveAgent.getAgent()).toEqual({ status: 'waiting', killSwitch: false })
+    expect(fetchMock.mock.calls[0]![0]).toBe('/api/agent')
+    await liveAgent.setKillSwitch(true)
+    expect(fetchMock.mock.calls[1]![0]).toBe('/api/agent/kill-switch')
+    expect(fetchMock.mock.calls[1]![1].headers).not.toHaveProperty('X-Steady-Admin')
+    expect(fetchMock.mock.calls[1]![1].body).toBe('{"on":true}')
+    await liveAgent.setKillSwitch(false, 'secret')
+    expect(fetchMock.mock.calls[2]![1].headers['X-Steady-Admin']).toBe('secret')
+  })
+})

@@ -1,7 +1,7 @@
 // Sample answers so the interface works without the server (local development and tests).
 import { ApiError, type Api, type Session } from '../types'
 import { MOCK_DELAY_MS } from '../../constants'
-import { DEMO_EMAIL, DEMO_PASSWORD, MOCK_DAILY_NIFTY, MOCK_DAILY_STOCK, MOCK_INDICES, MOCK_NOW, MOCK_SCREEN } from './data'
+import { DEMO_EMAIL, DEMO_PASSWORD, MOCK_AGENT, MOCK_DAILY_NIFTY, MOCK_DAILY_STOCK, MOCK_INDICES, MOCK_NOW, MOCK_OWNER_TOKEN, MOCK_SCREEN } from './data'
 
 const clone = <T>(x: T): T => structuredClone(x)
 const MAX_SIGN_IN_TRIES = 5
@@ -17,6 +17,7 @@ export function createMockApi({ delayMs = MOCK_DELAY_MS, now = () => new Date(MO
   let screen = clone(MOCK_SCREEN)
   let failedSignIns = 0
   let scans = 0
+  let killSwitch = MOCK_AGENT.killSwitch
 
   return {
     async signIn(email, password): Promise<Session> {
@@ -41,5 +42,11 @@ export function createMockApi({ delayMs = MOCK_DELAY_MS, now = () => new Date(MO
       return wait(closes.filter((p) => (!start || p.day >= start) && (!end || p.day <= end)))
     },
     getIndices: () => wait(MOCK_INDICES),
+    getAgent: () => wait({ ...MOCK_AGENT, killSwitch }),
+    async setKillSwitch(on, ownerToken) {
+      if (!on && ownerToken !== MOCK_OWNER_TOKEN) throw new ApiError('Only the owner can turn the kill switch off', '403')
+      killSwitch = on
+      return wait({ on })
+    },
   }
 }

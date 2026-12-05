@@ -6,6 +6,8 @@ export const SCAN_URL = '/api/algos/drawdown-reversion'
 export const PRICES_URL = '/api/prices'
 export const INDICES_URL = '/api/indices'
 export const LOGOS_URL = '/api/logos'
+export const AGENT_URL = '/api/agent'
+export const OWNER_HEADER = 'X-Steady-Admin'
 /** The list of stocks with futures and options on NSE, kept with the index lists. */
 export const FNO_NAME = 'F&O stocks'
 export const POLL_MS = 1000
@@ -22,6 +24,7 @@ export const ROUTES = {
   signIn: '/sign-in',
   algos: '/algos',
   drawdownReversion: '/algos/drawdown-reversion',
+  optionsAgent: '/algos/options-agent',
 } as const
 
 export type AlgoGroup = 'stock' | 'option'
@@ -36,7 +39,7 @@ export interface AlgoEntry {
 export const ALGOS: readonly AlgoEntry[] = [
   { name: 'Drawdown Reversion', group: 'stock', to: ROUTES.drawdownReversion, about: 'Buys steady companies after a deep fall, when the whole market has fallen too.' },
   { name: 'Next stock algo', group: 'stock', about: 'Planned.' },
-  { name: 'Next option algo', group: 'option', about: 'Planned.' },
+  { name: 'Options agent', group: 'option', to: ROUTES.optionsAgent, about: 'Paper-sells hedged Nifty option spreads when its conviction score is high, inside every AGENTS.md limit.' },
 ]
 export const ALGO_GROUPS: Record<AlgoGroup, string> = { stock: 'Stock algos', option: 'Option algos' }
 
@@ -135,3 +138,36 @@ export const LEVELS_NOTE =
   'Levels are where the price turned before, from the last 2 years of daily closes. Tested on 2013-2026: buying near a support level did not raise the odds, so they are for placing buy steps and seeing nearby ceilings, not for the confidence.'
 export const TURN_NOTE =
   'Tested on 2013-2026: waiting for a bounce, a close above the 20-day average or a volume pattern gave the same odds as buying at once. Shown for information; buying in thirds handles timing.'
+
+// --- Options agent page ---
+export const AGENT_TABS = [
+  { id: 'overview', label: 'Overview' },
+  { id: 'decisions', label: 'Decisions' },
+  { id: 'learning', label: 'Learning' },
+  { id: 'data', label: 'Data' },
+  { id: 'ask', label: 'Ask' },
+] as const
+export type AgentTabId = (typeof AGENT_TABS)[number]['id']
+export const AGENT_RUNS_IST = '19:15, 21:15 and 23:15 IST on weekdays'
+export const STRUCTURE_LABEL: Record<string, string> = { bull_put: 'Bull put spread', bear_call: 'Bear call spread', iron_condor: 'Iron condor' }
+export const DECISION_LABEL: Record<string, string> = { opened: 'Opened', blocked: 'Blocked by a rule', no_action: 'No trade' }
+export const EXIT_LABEL: Record<string, string> = {
+  profit_target: 'Profit target',
+  stop_loss: 'Stop loss',
+  strike_touched: 'Short strike touched',
+  time_exit: 'Time exit',
+  loss_limit_hit: 'Loss limit hit',
+}
+/** Conviction bands for the learning table. */
+export const CONVICTION_BANDS: readonly [number, number][] = [[50, 60], [60, 70], [70, 101]]
+export const MIN_TRADES_TO_JUDGE = 20
+export const AGENT_LEARNING_NOTE = 'The agent does not change its own rules or weights. This page shows which parts of the score went with wins and losses; a change to the weights is tested on paper for 8 weeks and needs the owner\u2019s approval (AGENTS.md sections 3 and 4).'
+export const AGENT_QUESTIONS = [
+  'How is it doing?',
+  'Why no trade today?',
+  'What is open?',
+  'What does the market say?',
+  'What was the worst trade?',
+  'Is the kill switch on?',
+  'When does it run?',
+] as const

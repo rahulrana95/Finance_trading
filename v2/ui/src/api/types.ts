@@ -183,4 +183,122 @@ export interface Api {
   startScreen(): Promise<ScreenState>
   getPrices(symbol: string, start?: string, end?: string): Promise<DayClose[]>
   getIndices(): Promise<IndexList[]>
+  getAgent(): Promise<AgentSnapshot>
+  /** Anyone may switch it on; switching it off needs the owner's token. */
+  setKillSwitch(on: boolean, ownerToken?: string): Promise<{ on: boolean }>
+}
+
+// --- Options paper agent (GET /api/agent). Money arrives as text rupees, 2 decimals. ---
+export interface AgentLeg {
+  side: 'buy' | 'sell'
+  strike: string
+  type: 'CE' | 'PE'
+  lots: number
+}
+export interface ConvictionPart {
+  name: string
+  points: number
+  most: number
+  detail: string
+}
+export interface AgentCandidate {
+  structure: string
+  label: string
+  width: string
+  shortDelta: string
+  score: number
+  credit: string
+  maxLoss: string
+  parts?: ConvictionPart[]
+}
+export interface AgentOpenTrade {
+  id: number
+  structure: string
+  label: string
+  legs: AgentLeg[]
+  expiry: string
+  opened: string
+  lotSize: number
+  credit: string
+  now: string
+  unrealised: string
+  maxProfit: string
+  maxLoss: string
+  margin: string
+  stopAt: string
+  targetAt: string
+  conviction: AgentCandidate | null
+}
+export interface AgentClosedTrade {
+  id: number
+  structure: string
+  label: string
+  opened: string
+  closed: string
+  reasons: string[]
+  costs: string
+  net: string
+  conviction: number | null
+}
+export interface AgentDecision {
+  day: string
+  kind: 'opened' | 'blocked' | 'no_action'
+  details: string[]
+  reason: string
+  masked: Record<string, number>
+  chosen: AgentCandidate | null
+  candidates: AgentCandidate[]
+}
+export interface AgentMarket {
+  day: string
+  expiry: string
+  forward: number
+  atmIv: number
+  expectedMovePct: number
+  putWall: string | null
+  callWall: string | null
+  putCallRatio: number | null
+}
+export interface AgentAccount {
+  capital: string
+  equity: string
+  realised: string
+  unrealised: string
+  openMaxLoss: string
+  weekLoss: string
+  weekLimit: string
+  monthDrawdown: string
+  monthLimit: string
+  remainingBudget: string
+  limitHit: boolean
+  marginUsed: string
+  marginLimit: string
+  maxDrawdownPct: string
+  worstWeek: string
+  worstMonth: string
+  trades: number
+  wins: number
+  daily: { day: string; equity: string }[]
+}
+export interface AgentData {
+  source: string
+  daysStored: number
+  holidays: string[]
+  lastDay: string | null
+  fetchedAt: string | null
+  error: string
+}
+export interface AgentSnapshot {
+  status: 'starting' | 'waiting' | 'running'
+  killSwitch: boolean
+  ranAt?: string
+  startDay?: string
+  note?: string
+  data?: AgentData
+  asOf?: string
+  account?: AgentAccount
+  open?: AgentOpenTrade[]
+  closed?: AgentClosedTrade[]
+  decisions?: AgentDecision[]
+  market?: AgentMarket | null
 }

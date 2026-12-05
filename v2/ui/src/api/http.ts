@@ -1,6 +1,6 @@
-import { DEFAULT_ERROR, INDICES_URL, POLL_MS, PRICES_URL, SCREEN_POLL_TRIES, SCAN_URL } from '../constants'
+import { AGENT_URL, DEFAULT_ERROR, INDICES_URL, OWNER_HEADER, POLL_MS, PRICES_URL, SCREEN_POLL_TRIES, SCAN_URL } from '../constants'
 import { sleep as realSleep, type Sleep } from '../lib/sleep'
-import { ApiError, type Api, type DayClose, type IndexList, type ScreenState } from './types'
+import { ApiError, type AgentSnapshot, type Api, type DayClose, type IndexList, type ScreenState } from './types'
 
 /** Send a request and read the JSON answer; failures become ApiError with the server's reason. */
 async function request<T>(url: string, init: RequestInit): Promise<T> {
@@ -19,8 +19,8 @@ async function request<T>(url: string, init: RequestInit): Promise<T> {
 
 export const getJson = <T>(url: string): Promise<T> => request<T>(url, {})
 
-export const postJson = <T>(url: string, body: unknown): Promise<T> =>
-  request<T>(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+export const postJson = <T>(url: string, body: unknown, headers: Record<string, string> = {}): Promise<T> =>
+  request<T>(url, { method: 'POST', headers: { 'Content-Type': 'application/json', ...headers }, body: JSON.stringify(body) })
 
 /** The server finishes work in the background, so ask again until it is done or tries run out. */
 export async function waitUntil<T>(get: () => Promise<T>, done: (value: T) => boolean, sleep: Sleep = realSleep, tries: number = SCREEN_POLL_TRIES): Promise<T> {
@@ -51,4 +51,9 @@ export const liveScreen: Pick<Api, 'getScreen' | 'startScreen' | 'getPrices' | '
     const started = await postJson<ScreenState>(SCAN_URL, {})
     return started.running ? waitUntil(latestScreen, (state) => !state.running) : started
   },
+}
+
+export const liveAgent: Pick<Api, 'getAgent' | 'setKillSwitch'> = {
+  getAgent: () => getJson<AgentSnapshot>(AGENT_URL),
+  setKillSwitch: (on, ownerToken) => postJson<{ on: boolean }>(`${AGENT_URL}/kill-switch`, { on }, ownerToken ? { [OWNER_HEADER]: ownerToken } : {}),
 }

@@ -13,6 +13,9 @@ import { StockChart } from './StockChart'
 import { StockPanel } from './StockPanel'
 import { TrackRecord } from './TrackRecord'
 import { WhyBox } from './WhyBox'
+import { BounceBox, bounceLevel } from './BounceBox'
+import { levelsOf, turnOf } from '../../lib/levels'
+import { rowOdds } from '../../lib/screen'
 
 afterEach(() => {
   vi.restoreAllMocks()
@@ -31,6 +34,15 @@ describe('StockChart', () => {
     expect(container.querySelectorAll('.band-open')).toHaveLength(1)
     expect(screen.getByText(/· not back$/)).toBeInTheDocument()
     expect(screen.getByText(/Nifty: ₹100 in 2019 is ₹\d+ now/)).toBeInTheDocument()
+  })
+  it('draws support and resistance lines when given levels, and says so in the legend', () => {
+    const { container } = render(<StockChart name="KPIT" stock={MOCK_DAILY_STOCK} nifty={MOCK_DAILY_NIFTY} levels={levelsOf(MOCK_DAILY_STOCK)} />)
+    expect(container.querySelectorAll('.level-support').length).toBeGreaterThan(0)
+    expect(container.querySelectorAll('.level-resist').length).toBeGreaterThan(0)
+    expect(screen.getByText(/resistance, last 2 years/)).toBeInTheDocument()
+    const none = { supports: [], resistances: [], low: { day: '2025-01-01', close: 1 }, high: { day: '2025-01-02', close: 2 }, busiest: null }
+    render(<StockChart name="Bare" stock={MOCK_DAILY_STOCK} nifty={[]} levels={none} />)
+    expect(screen.getAllByText(/resistance, last 2 years/)).toHaveLength(1)
   })
   it('draws a flat stock with no Nifty line, and says when there is nothing to draw', () => {
     const flat = MOCK_DAILY_STOCK.map((c) => ({ ...c, close: 10 }))
@@ -62,6 +74,55 @@ describe('StockChart', () => {
     chart.getBoundingClientRect = () => ({ left: 0, width: 1000 }) as DOMRect
     fireEvent.mouseMove(chart, { clientX: 500 })
     expect(screen.getByRole('status')).not.toHaveTextContent('Nifty')
+  })
+})
+
+describe('BounceBox', () => {
+  const odds = rowOdds(MOCK_SCREEN, kpit)
+  it('grades the bounce from measured odds', () => {
+    expect([bounceLevel(undefined), bounceLevel(64), bounceLevel(65), bounceLevel(80)]).toEqual(['low', 'low', 'medium', 'high'])
+  })
+  it('shows the confidence, floors, ceilings, range, busiest band and turning signs', () => {
+    render(<BounceBox row={kpit} odds={odds} levels={levelsOf(MOCK_DAILY_STOCK)} turn={turnOf(MOCK_DAILY_STOCK)} />)
+    const box = screen.getByRole('region', { name: 'Bounce check for KPIT Technologies' })
+    expect(box).toHaveTextContent(/confidence/)
+    expect(box).toHaveTextContent(/of 100 similar falls rose 10% within 3 months/)
+    expect(box).toHaveTextContent('Back to its 1-year high of ₹1,269.80 is +144% away.')
+    expect(within(box).getByRole('heading', { name: 'Support below (floors)' })).toBeInTheDocument()
+    expect(box).toHaveTextContent(/turned here once/)
+    expect(box).toHaveTextContent(/Most traded between/)
+    expect(box).toHaveTextContent(/above its 1-year low/)
+    expect(box).toHaveTextContent(/× its normal volume/)
+  })
+  it('copes with no odds, no levels, flat levels and no volume', () => {
+    const flat = { supports: [], resistances: [{ price: 120, touches: 3, lastDay: '2026-01-01', distancePct: 5 }], low: { day: '2025-01-01', close: 90 }, high: { day: '2025-06-01', close: 130 }, busiest: null }
+    const { unmount } = render(<BounceBox row={kpit} odds={undefined} levels={flat} turn={{ low: { day: '2026-11-17', close: 500 }, abovePct: 0, daysSinceLow: 0, aboveShortAvg: false, volumeTimes: null }} />)
+    const box = screen.getByRole('region')
+    expect(box).toHaveTextContent('Low confidence')
+    expect(box).toHaveTextContent('No similar past falls to measure a bounce from.')
+    expect(box).toHaveTextContent('Below every turning point of the last 2 years.')
+    expect(box).toHaveTextContent('turned here 3 times')
+    expect(box).not.toHaveTextContent('Most traded')
+    expect(box).toHaveTextContent('At its 1-year low today')
+    expect(box).toHaveTextContent('Below its 20-day average')
+    expect(box).toHaveTextContent('Volume not known')
+    unmount()
+    render(<BounceBox row={kpit} odds={odds} levels={{ ...flat, resistances: [] }} turn={null} />)
+    expect(screen.getByRole('region')).toHaveTextContent('No turning point above in the last 2 years.')
+    expect(screen.getByRole('region')).not.toHaveTextContent('Is it turning?')
+    render(<BounceBox row={kpit} odds={odds} levels={null} turn={null} />)
+    expect(screen.getAllByRole('region')[1]).not.toHaveTextContent('Support below')
+  })
+  it('rates high and medium when the odds say so', () => {
+    const at = (pct: number) => ({ ...(odds as NonNullable<typeof odds>), chances: (odds as NonNullable<typeof odds>).chances.map((c) => (c.targetPct === 10 && c.months === 3 ? { ...c, pct } : c)) })
+    const { unmount } = render(<BounceBox row={kpit} odds={at(85)} levels={null} turn={null} />)
+    expect(screen.getByRole('region')).toHaveTextContent('High confidence')
+    unmount()
+    const only = { ...at(70), chances: at(70).chances.filter((c) => !(c.targetPct === 20 && c.months === 12)) }
+    render(<BounceBox row={kpit} odds={only} levels={null} turn={{ low: { day: '2026-10-01', close: 400 }, abovePct: 30, daysSinceLow: 30, aboveShortAvg: true, volumeTimes: 0.6 }} />)
+    expect(screen.getByRole('region')).toHaveTextContent('Medium confidence')
+    expect(screen.getByRole('region')).toHaveTextContent(/rose 10% within 3 months\. Back/)
+    expect(screen.getByRole('region')).toHaveTextContent('Above its 20-day average')
   })
 })
 

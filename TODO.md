@@ -13,7 +13,7 @@
 | Task | Milestone | Branch / change | Owner |
 |---|---|---|---|
 | T4.8 Market-move research (calm score) | M4 | `claude/wizardly-shannon-w509vv` | Claude |
-| V2.23 fall range filter; V2.22 priority sort and dropdown fix; V2.21 market cap, money traded, sortable columns, size filter, chart hover, "why it fell" (after V2.20 redesign); next V2.11 sign-in, then trades after decision D1 | v2 | `claude/wizardly-shannon-w509vv` | Claude |
+| V2.24 bounce check with support/resistance; V2.23 fall range filter; V2.22 priority sort and dropdown fix; V2.21 market cap, money traded, sortable columns, size filter, chart hover, "why it fell" (after V2.20 redesign); next V2.11 sign-in, then trades after decision D1 | v2 | `claude/wizardly-shannon-w509vv` | Claude |
 
 ---
 
@@ -212,6 +212,7 @@ the decisions in `v2/docs/PRD.md` section 8.
 | V2.21 | Recommendations: market cap (shares × price, large/mid/small by rank) and money traded a day in crores/lakhs, sortable column headings (press again to reverse), size filter; chart hover shows date, stock price and Nifty; "why it fell" from public numbers, no AI (Nifty and industry median over the same days, latest quarter revenue/profit vs a year earlier, biggest one-day drops with volume, links to NSE and Screener) | 6h | Claude | review |
 | V2.22 | Sort by several columns in priority (chips: "Score high first, then Size large first", reverse, remove, reset; heading press sorts by that column alone); Size sort; dropdown arrows drawn inside the box; heading arrows kept next to their label | 2h | Claude | review |
 | V2.23 | Fall filter is a range (any % from 20 to 100, two sliders plus presets 20%+, 25%+, 30–50%, 40%+, 50%+) on the exact fall, not the 5-point level; next: owner to approve the audit plan (support levels, reversion odds, red-flag checks, honest backtest) | 1h | Claude | review |
+| V2.24 | Research: survivorship (collapsed names added), 5-10 buys a year, support levels, reversion timing and volume, upside by room to old high (BACKTEST_RESULTS.md 2026-12-05). App: daily volume in the price feed; Bounce check per stock (confidence from measured odds of +10% within 3 months, room to old high), support and resistance zones from 2-year turning points drawn on the chart, busiest price band by volume, turning signs shown as information | 6h | Claude | review |
 | V2.19 | One algo only: Drawdown Reversion at /algos/drawdown-reversion; stock list, ideas, trades, algo runs and settings removed (owner's request, 2026-12-05) | 4h | Claude | review |
 | V2.18 | Screener odds for any fall depth (5-40% rises, 1-12 months, 95% ranges), past signals with outcomes, market and stock charts | 6h | Claude | review |
 | V2.17 | Screener business check (4 years of results), 4- and 12-month odds, saved prices and results for fast scans | 6h | Claude | review |

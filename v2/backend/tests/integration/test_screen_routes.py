@@ -85,7 +85,7 @@ def test_prices_for_a_chart_can_be_cut_to_dates(make_client: ClientFactory):
     client = make_client(None, FakePrices(default=FLAT))
     every = client.get("/api/prices/TITAN").json()
     assert len(every) == 400
-    assert every[-1] == {"day": "2026-11-17", "close": 100.0}
+    assert every[-1] == {"day": "2026-11-17", "close": 100.0, "volume": 0.0}
     cut = client.get("/api/prices/TITAN?start=2026-11-10&end=2026-11-12").json()
     assert [c["day"] for c in cut] == ["2026-11-10", "2026-11-11", "2026-11-12"]
     assert len(client.get("/api/prices/^NSEI").json()) == 400

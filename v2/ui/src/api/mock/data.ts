@@ -80,4 +80,8 @@ MOCK_SCREEN.signals = [
 
 /** Sample daily closes: Nifty follows the market path; a stock swings 1.5 times as much and has a fresh fall at the end. */
 export const MOCK_DAILY_NIFTY = MOCK_MARKET.map((p) => ({ day: p.day, close: p.close }))
-export const MOCK_DAILY_STOCK = MOCK_MARKET.map((p, i) => ({ day: p.day, close: Math.round((100 + (p.close / 100 - 100) * 1.5) * (i >= 150 ? 0.7 : 1) * 100) / 100 }))
+export const MOCK_DAILY_STOCK = MOCK_MARKET.map((p, i) => ({
+  day: p.day,
+  close: Math.round((100 + (p.close / 100 - 100) * 1.5 + 6 * Math.sin(i / 3)) * (i >= 150 ? 0.7 : 1) * 100) / 100,
+  volume: 1e6 * (1 + (i % 7) / 10) * (i >= 155 ? 2 : 1),
+}))

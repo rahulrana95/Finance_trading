@@ -60,6 +60,8 @@ export interface MarketPoint {
 export interface DayClose {
   day: string
   close: number
+  /** Shares traded that day; 0 or missing when unknown. */
+  volume?: number
 }
 
 export interface Evidence {

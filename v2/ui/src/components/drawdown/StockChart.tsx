@@ -1,6 +1,8 @@
 import { useState, type MouseEvent } from 'react'
 import type { DayClose } from '../../api/types'
 import { closeOn, episodes } from '../../lib/episodes'
+import type { Levels } from '../../lib/levels'
+import { LEVEL_LOOKBACK_DAYS } from '../../constants'
 import { months, price, shortDay, whole } from '../../lib/format'
 
 const W = 1000
@@ -13,7 +15,7 @@ const LABEL_ROWS = 4
  * The stock and Nifty, both starting at ₹100 on a log scale, with every recovery shaded: green
  * from the low of a 20%+ fall to the day it got back to its old high, red while it is not back.
  */
-export function StockChart({ name, stock, nifty }: { name: string; stock: DayClose[]; nifty: DayClose[] }) {
+export function StockChart({ name, stock, nifty, levels = null }: { name: string; stock: DayClose[]; nifty: DayClose[]; levels?: Levels | null }) {
   const [hover, setHover] = useState<number>()
   const first = stock[0]
   const last = stock[stock.length - 1]
@@ -51,6 +53,12 @@ export function StockChart({ name, stock, nifty }: { name: string; stock: DayClo
         {falls.map((e) => (
           <rect key={e.peak} className={e.back ? 'band-back' : 'band-open'} x={x(e.low)} y={PAD} width={Math.max(x(e.back ?? last.day) - x(e.low), 3)} height={H - 2 * PAD - AXIS} />
         ))}
+        {levels &&
+          [...levels.supports.map((z) => ['level-support', z] as const), ...levels.resistances.map((z) => ['level-resist', z] as const)].map(([cls, z]) => {
+            const from = x((stock[Math.max(0, stock.length - LEVEL_LOOKBACK_DAYS)] as DayClose).day)
+            const ly = y((z.price / first.close) * 100)
+            return <line key={`${cls}${z.price}`} className={cls} x1={from} x2={W - PAD} y1={ly} y2={ly} />
+          })}
         {nIdx.length > 0 && <path className="line-nifty" d={path(nIdx)} />}
         <path className="line-stock" d={path(sIdx)} />
         <circle className="chart-dot on" cx={x(last.day)} cy={y(sIdx[sIdx.length - 1] as number)} r={5} />
@@ -81,6 +89,9 @@ export function StockChart({ name, stock, nifty }: { name: string; stock: DayClo
         {nNow !== undefined && <span><i className="sw sw-nifty" />Nifty: ₹100 in {since} is ₹{Math.round(nNow)} now</span>}
         <span><i className="sw sw-back" />Recovery: from the low of a 20%+ fall to the day it got back to its old high (label: fall size → time from low to old high)</span>
         <span><i className="sw sw-open" />From the low, not back yet</span>
+        {levels && (levels.supports.length > 0 || levels.resistances.length > 0) && (
+          <span><i className="sw sw-support" />Support / <i className="sw sw-resist" />resistance, last 2 years</span>
+        )}
         <span><i className="sw sw-dot" />Today {price(last.close)} (last daily close)</span>
       </figcaption>
     </figure>

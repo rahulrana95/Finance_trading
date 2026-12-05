@@ -242,3 +242,14 @@ select { appearance: none; -webkit-appearance: none; padding-right: 36px; max-wi
 .fall-presets { display: flex; flex-wrap: wrap; gap: 4px; }
 .preset { min-height: 26px; padding: 0 9px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); font: inherit; font-size: 12px; cursor: pointer; color: var(--ink-2); }
 .preset.on { border-color: var(--ink); color: var(--ink); font-weight: 600; }
+
+/* Bounce check, support and resistance */
+.bounce { margin: 12px 0; padding: 12px 16px; border: 1px solid var(--border); border-radius: 10px; }
+.bounce-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; } .bounce-head h4 { margin: 0; }
+.conf { padding: 3px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; }
+.conf-high { background: #dff1e7; color: #0a5a3f; } .conf-medium { background: #fbf0d6; color: #7a5a06; } .conf-low { background: #f6e3dc; color: var(--loss-ink); }
+.bounce-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.bounce h5 { margin: 8px 0 4px; font-size: 13px; } .zones, .turn { margin: 0; padding-left: 18px; font-size: 14px; } .zones li, .turn li { margin: 3px 0; }
+.dist { color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.level-support { stroke: #2f8f5b; stroke-width: 1.2; stroke-dasharray: 6 4; } .level-resist { stroke: #c0502a; stroke-width: 1.2; stroke-dasharray: 6 4; }
+.sw-support { background: #2f8f5b; height: 2px; } .sw-resist { background: #c0502a; height: 2px; }

@@ -44,7 +44,7 @@ def prices_router(screener: ScreenerService) -> APIRouter:
         except PriceSourceError as error:
             raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, str(error)) from error
         return [
-            CloseOut(day=c.day.isoformat(), close=round(c.close, 2))
+            CloseOut(day=c.day.isoformat(), close=round(c.close, 2), volume=c.volume)
             for c in closes
             if (start is None or c.day >= start) and (end is None or c.day <= end)
         ]

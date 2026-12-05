@@ -113,3 +113,21 @@ export const CAUSE_TITLE = {
 export const WHY_NOTE = 'Rules on public numbers, no AI: the fall is set against Nifty and the same industry over the same days, the latest quarter against a year earlier, and the biggest one-day drops with their volume. Check the news on those dates.'
 export const NSE_QUOTE_URL = 'https://www.nseindia.com/get-quotes/equity?symbol='
 export const SCREENER_URL = 'https://www.screener.in/company/'
+
+// Support and resistance (reference levels; no tested edge, see BACKTEST_RESULTS.md 2026-12-05)
+export const LEVEL_LOOKBACK_DAYS = 504 // about 2 years of trading days
+export const SWING_DAYS = 10 // a turning point is the lowest (highest) close 10 days either side
+export const ZONE_PCT = 3 // turning points within 3% of each other form one zone
+export const MAX_ZONES = 3
+export const VOLUME_BINS = 24
+export const SHORT_AVG_DAYS = 20
+export const NORMAL_VOLUME_DAYS = 50
+export const RECENT_VOLUME_DAYS = 5
+export const BOUNCE_TARGET_PCT = 10
+export const BOUNCE_MONTHS = 3
+export const BOUNCE_HIGH_PCT = 80
+export const BOUNCE_MEDIUM_PCT = 65
+export const LEVELS_NOTE =
+  'Levels are where the price turned before, from the last 2 years of daily closes. Tested on 2013-2026: buying near a support level did not raise the odds, so they are for placing buy steps and seeing nearby ceilings, not for the confidence.'
+export const TURN_NOTE =
+  'Tested on 2013-2026: waiting for a bounce, a close above the 20-day average or a volume pattern gave the same odds as buying at once. Shown for information; buying in thirds handles timing.'

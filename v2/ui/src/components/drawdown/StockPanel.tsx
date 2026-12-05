@@ -11,6 +11,8 @@ import { PlanBox } from './PlanBox'
 import { RecoveryTable } from './RecoveryTable'
 import { StockChart } from './StockChart'
 import { WhyBox } from './WhyBox'
+import { BounceBox } from './BounceBox'
+import { levelsOf, turnOf } from '../../lib/levels'
 
 const MARKET_WORDS = { deep: 'in a deep market fall', down: 'while the market was in a fall', fine: 'while the market was fine' } as const
 const pctOf = (value: number | undefined): string => (value === undefined ? '–' : `${value.toFixed(0)}%`)
@@ -20,11 +22,13 @@ export function StockPanel({ screen, row, verdict, score }: { screen: Screen; ro
   const prices = useAsync(() => Promise.all([api.getPrices(row.symbol), api.getPrices(MARKET_SYMBOL)]), [row.symbol])
   const odds = rowOdds(screen, row)
   const [stock, nifty] = prices.data ?? [[], []]
+  const levels = levelsOf(stock)
   const group = row.quality.passes ? 'steady businesses' : 'all stocks'
   return (
     <div className="panel" aria-label={`Details for ${row.name}`}>
       <State loading={prices.loading} error={prices.error}>
-        <StockChart name={row.name} stock={stock} nifty={nifty} />
+        <StockChart name={row.name} stock={stock} nifty={nifty} levels={levels} />
+        <BounceBox row={row} odds={odds} levels={levels} turn={turnOf(stock)} />
       </State>
       <WhyBox row={row} />
       <div className="odds-strip">

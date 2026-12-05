@@ -172,6 +172,7 @@ class PointOut(CamelModel):
 class CloseOut(CamelModel):
     day: str
     close: float
+    volume: float = 0.0
 
 
 class QualityOut(CamelModel):

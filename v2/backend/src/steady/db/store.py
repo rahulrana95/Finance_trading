@@ -17,8 +17,8 @@ from steady.db.codec import (
     to_prices,
     to_screen,
 )
-from steady.db.models import FundamentalsRecord, IndexRecord, PriceHistory, ScreenRecord
-from steady.domain import IndexList, Screen, StoredPrices
+from steady.db.models import FundamentalsRecord, IndexRecord, LogoRecord, PriceHistory, ScreenRecord
+from steady.domain import IndexList, Logo, Screen, StoredPrices
 
 
 class SqlStore:
@@ -78,6 +78,23 @@ class SqlStore:
                     group_name=index.group,
                     fetched_at=index.fetched_at,
                     members=members_values(index),
+                )
+            )
+
+    def stored_logo(self, symbol: str) -> Logo | None:
+        with Session(self._engine) as session:
+            row = session.get(LogoRecord, symbol)
+            return Logo(row.website, row.image, row.content_type, row.fetched_at) if row else None
+
+    def save_logo(self, symbol: str, logo: Logo) -> None:
+        with Session(self._engine) as session, session.begin():
+            session.merge(
+                LogoRecord(
+                    symbol=symbol,
+                    website=logo.website,
+                    image=logo.image,
+                    content_type=logo.content_type,
+                    fetched_at=logo.fetched_at,
                 )
             )
 

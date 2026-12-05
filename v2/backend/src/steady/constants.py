@@ -172,3 +172,15 @@ INDEX_FILES: tuple[tuple[str, str, str], ...] = (  # name, file key, group
     ("Nifty Commodities", "niftycommodities", "Theme"),
     ("Nifty MNC", "niftymnc", "Theme"),
 )
+
+# Company logos: website from Yahoo's company profile, icon from Google's favicon service,
+# both fetched by the server and kept in the database.
+YAHOO_COOKIE_URL = "https://fc.yahoo.com"
+YAHOO_CRUMB_URL = "https://query2.finance.yahoo.com/v1/test/getcrumb"
+YAHOO_PROFILE_URL = "https://query2.finance.yahoo.com/v10/finance/quoteSummary/{}"
+ICON_URL = "https://www.google.com/s2/favicons"
+ICON_SIZE = 64
+LOGO_MAX_AGE_DAYS = 30
+LOGO_RETRY_DAYS = 7  # after a miss (no website or no icon), try again a week later
+LOGOS_PATH = "/logos"
+LOGO_CACHE_SECONDS = 7 * 24 * 3600

@@ -3,7 +3,7 @@
 from datetime import datetime
 
 from steady.core.quality import Financials
-from steady.domain import IndexList, Screen, StoredPrices
+from steady.domain import IndexList, Logo, Screen, StoredPrices
 
 
 class MemoryStore:
@@ -12,6 +12,7 @@ class MemoryStore:
         self._prices: dict[str, StoredPrices] = {}
         self._financials: dict[str, tuple[Financials, datetime]] = {}
         self._indices: dict[str, IndexList] = {}
+        self._logos: dict[str, Logo] = {}
 
     def save_screen(self, screen: Screen) -> None:
         self._screen = screen
@@ -36,6 +37,12 @@ class MemoryStore:
 
     def save_index(self, index: IndexList) -> None:
         self._indices[index.name] = index
+
+    def stored_logo(self, symbol: str) -> Logo | None:
+        return self._logos.get(symbol)
+
+    def save_logo(self, symbol: str, logo: Logo) -> None:
+        self._logos[symbol] = logo
 
     def close(self) -> None:
         """Nothing to release."""

@@ -17,6 +17,7 @@ from steady.domain import (
     Evidence,
     IndexList,
     IndexMember,
+    Logo,
     MarketPoint,
     Screen,
     ScreenRow,
@@ -163,3 +164,12 @@ def test_index_lists_are_saved_and_replaced(make):
         IndexList("Nifty 50", "Broad", first.members, NOW),
         later,
     ]
+
+
+def test_logos_are_saved_and_replaced_including_a_miss(make):
+    store = make()
+    assert store.stored_logo("KPITTECH") is None
+    store.save_logo("KPITTECH", Logo(None, None, "", NOW))
+    found = Logo("https://www.kpit.com", b"\x89PNG", "image/png", NOW + timedelta(days=7))
+    store.save_logo("KPITTECH", found)
+    assert store.stored_logo("KPITTECH") == found

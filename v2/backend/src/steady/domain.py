@@ -118,3 +118,13 @@ class IndexList:
     group: str
     members: tuple[IndexMember, ...]
     fetched_at: datetime
+
+
+@dataclass(frozen=True)
+class Logo:
+    """A company's website and its small icon; both None when not found."""
+
+    website: str | None
+    image: bytes | None
+    content_type: str
+    fetched_at: datetime

@@ -4,7 +4,7 @@ from datetime import date, datetime
 from typing import Protocol
 
 from steady.core.quality import Financials
-from steady.domain import Close, IndexList, IndexMember, Screen, StoredPrices
+from steady.domain import Close, IndexList, IndexMember, Logo, Screen, StoredPrices
 
 
 class PriceSourceError(Exception):
@@ -43,6 +43,20 @@ class IndexSource(Protocol):
         ...
 
 
+class LogoSourceError(Exception):
+    """The website or icon source could not be reached."""
+
+
+class LogoSource(Protocol):
+    def website(self, symbol: str) -> str | None:
+        """The company's website, or None if it has none listed. Raises LogoSourceError."""
+        ...
+
+    def icon(self, website: str) -> tuple[bytes, str] | None:
+        """The site's icon and its media type, or None. Raises LogoSourceError."""
+        ...
+
+
 class Store(Protocol):
     """Where screens, saved prices and annual results are kept."""
 
@@ -56,4 +70,6 @@ class Store(Protocol):
     ) -> None: ...
     def stored_indices(self) -> list[IndexList]: ...
     def save_index(self, index: IndexList) -> None: ...
+    def stored_logo(self, symbol: str) -> Logo | None: ...
+    def save_logo(self, symbol: str, logo: Logo) -> None: ...
     def close(self) -> None: ...

@@ -2,6 +2,7 @@
 
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
+from dataclasses import dataclass
 
 from fastapi import FastAPI
 
@@ -10,6 +11,7 @@ from steady.adapters.nse_indices import NseIndices
 from steady.adapters.seed import load_universe
 from steady.adapters.yahoo import YahooPriceSource, new_client
 from steady.adapters.yahoo_fundamentals import YahooFundamentals
+from steady.adapters.yahoo_logos import YahooLogos
 from steady.api import api_router
 from steady.clock import Clock, utc_now
 from steady.config import Settings
@@ -18,10 +20,11 @@ from steady.db.engine import make_engine
 from steady.db.migrate import upgrade
 from steady.db.store import SqlStore
 from steady.middleware import add_middleware
-from steady.ports import FundamentalsSource, IndexSource, PriceSource, Store
+from steady.ports import FundamentalsSource, IndexSource, LogoSource, PriceSource, Store
 from steady.scheduler import build_scheduler
 from steady.services.cache import CachedFundamentals, CachedPrices
 from steady.services.indices import IndexService
+from steady.services.logos import LogoService
 from steady.services.screener import ScreenerService, ScreenInputs
 from steady.web.spa import mount_interface
 
@@ -34,23 +37,28 @@ def make_store(settings: Settings) -> Store:
     return SqlStore(make_engine(url))
 
 
-def create_app(
-    settings: Settings,
-    clock: Clock = utc_now,
-    prices: PriceSource | None = None,
-    fundamentals: FundamentalsSource | None = None,
-    indices: IndexSource | None = None,
-) -> FastAPI:
-    source = prices or YahooPriceSource(new_client(), clock)
+@dataclass(frozen=True)
+class Sources:
+    """Outside data sources; any left as None uses the real one (tests pass fakes)."""
+
+    prices: PriceSource | None = None
+    fundamentals: FundamentalsSource | None = None
+    indices: IndexSource | None = None
+    logos: LogoSource | None = None
+
+
+def create_app(settings: Settings, clock: Clock = utc_now, sources: Sources = Sources()) -> FastAPI:
+    source = sources.prices or YahooPriceSource(new_client(), clock)
     store = make_store(settings)
-    results = fundamentals or YahooFundamentals(new_client(), clock)
+    results = sources.fundamentals or YahooFundamentals(new_client(), clock)
     inputs = ScreenInputs(
         load_universe(),
         CachedPrices(source, store, clock),
         CachedFundamentals(results, store, clock),
     )
     screener = ScreenerService(inputs, store, clock)
-    index_service = IndexService(indices or NseIndices(new_client()), store, clock)
+    index_service = IndexService(sources.indices or NseIndices(new_client()), store, clock)
+    logo_service = LogoService(sources.logos or YahooLogos(new_client()), store, clock)
 
     @asynccontextmanager
     async def lifespan(_: FastAPI) -> AsyncIterator[None]:
@@ -72,7 +80,7 @@ def create_app(
     )
     app.state.store, app.state.screener = store, screener
     add_middleware(app)
-    app.include_router(api_router(settings, clock, screener, index_service))
+    app.include_router(api_router(settings, clock, screener, index_service, logo_service))
     mount_interface(app, settings.static_dir)  # last: it answers every remaining address
     return app
 

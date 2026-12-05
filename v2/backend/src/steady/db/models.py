@@ -6,7 +6,7 @@ so no stored data is deleted."""
 from datetime import UTC, datetime
 from typing import Any
 
-from sqlalchemy import JSON, DateTime, Integer, String
+from sqlalchemy import JSON, DateTime, Integer, LargeBinary, String
 from sqlalchemy.engine import Dialect
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 from sqlalchemy.types import TypeDecorator
@@ -64,3 +64,15 @@ class IndexRecord(Base):
     group_name: Mapped[str] = mapped_column(String(32))
     fetched_at: Mapped[datetime] = mapped_column(UtcDateTime)
     members: Mapped[list[list[str]]] = mapped_column(JSON)  # [[symbol, company, industry, isin]]
+
+
+class LogoRecord(Base):
+    """A company's website and icon; empty when none was found (tried again later)."""
+
+    __tablename__ = "company_logos"
+
+    symbol: Mapped[str] = mapped_column(String(32), primary_key=True)
+    website: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    image: Mapped[bytes | None] = mapped_column(LargeBinary, nullable=True)
+    content_type: Mapped[str] = mapped_column(String(64))
+    fetched_at: Mapped[datetime] = mapped_column(UtcDateTime)

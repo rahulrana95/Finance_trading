@@ -3,7 +3,7 @@
 import time
 
 from tests.conftest import ClientFactory
-from tests.support import FakePrices, closes
+from tests.support import PNG, FakeLogos, FakePrices, closes
 
 FLAT = closes([100.0] * 400)
 FELL = closes([100.0] * 130 + [70.0] + [84.0] * 126 + [91.0] * 130 + [100.0] * 12 + [75.0])
@@ -106,6 +106,7 @@ def test_only_these_routes_are_published(make_client: ClientFactory):
         "/api/algos/drawdown-reversion",
         "/api/prices/{symbol}",
         "/api/indices",
+        "/api/logos/{symbol}",
     ]
 
 
@@ -148,3 +149,14 @@ def test_index_lists_with_members(make_client: ClientFactory):
             }
         ],
     }
+
+
+def test_a_logo_is_served_from_the_app_with_a_week_of_caching(make_client: ClientFactory):
+    client = make_client(None, logos=FakeLogos({"INFY": None}))
+    found = client.get("/api/logos/TITAN")
+    assert found.status_code == 200
+    assert found.content == PNG
+    assert found.headers["content-type"] == "image/png"
+    assert found.headers["cache-control"] == "public, max-age=604800"
+    assert client.get("/api/logos/INFY").status_code == 404  # no website
+    assert client.get("/api/logos/NOTASTOCK").status_code == 404

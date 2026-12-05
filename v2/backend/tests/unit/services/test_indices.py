@@ -33,6 +33,6 @@ def test_keeps_the_old_list_when_a_refresh_fails_and_skips_a_list_never_fetched(
     store = MemoryStore()
     old = IndexList("Nifty 50", "Broad", (INFY,), NOW - timedelta(days=30))
     store.save_index(old)
-    failing = {key: None for _, key, _ in INDEX_FILES}
+    failing: dict[str, list[IndexMember] | None] = {key: None for _, key, _ in INDEX_FILES}
     lists = IndexService(FakeIndices(failing), store, lambda: NOW).lists()
     assert lists == [old]

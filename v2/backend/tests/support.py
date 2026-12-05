@@ -4,7 +4,7 @@ from datetime import date, timedelta
 
 from steady.core.quality import Financials
 from steady.domain import Close, IndexMember
-from steady.ports import FundamentalsError, IndexSourceError, PriceSourceError
+from steady.ports import FundamentalsError, IndexSourceError, LogoSourceError, PriceSourceError
 
 
 def closes(prices: list[float], end: date = date(2026, 11, 17)) -> list[Close]:
@@ -83,3 +83,27 @@ class FakeIndices:
         if answer is None:
             raise IndexSourceError(f"no list for {key}")
         return answer
+
+
+PNG = b"\x89PNG fake icon"
+
+
+class FakeLogos:
+    """Websites by symbol (None: no website; "down": the source fails); icons for every site
+    except those containing "noicon"."""
+
+    def __init__(self, sites: dict[str, str | None] | None = None) -> None:
+        self.calls: list[str] = []
+        self._sites = sites or {}
+
+    def website(self, symbol: str) -> str | None:
+        self.calls.append(symbol)
+        site = self._sites.get(symbol, f"https://www.{symbol.lower()}.com")
+        if site == "down":
+            raise LogoSourceError("profile source is down")
+        return site
+
+    def icon(self, website: str) -> tuple[bytes, str] | None:
+        if "iconfail" in website:
+            raise LogoSourceError("icon source is down")
+        return None if "noicon" in website else (PNG, "image/png")

@@ -5,6 +5,7 @@ import { crores, price, rupees, shares } from '../../lib/format'
 import { demergerNote } from '../../lib/screen'
 import { filterRanked, firstDir, rank, reasonsOf, sortByRules, type Filters, type Ranked, type SortKey, type SortRule } from '../../lib/verdict'
 import { StockPanel } from './StockPanel'
+import { Logo } from '../Logo'
 
 const VERDICTS: Verdict[] = ['buy', 'watch', 'avoid']
 const SIZES: Exclude<Size, ''>[] = ['large', 'mid', 'small']
@@ -30,7 +31,7 @@ function Row({ screen, item, open, onToggle, indexNames }: { screen: Screen; ite
   return (
     <li className={open ? 'rec open' : 'rec'}>
       <button type="button" className="rec-row" aria-expanded={open} aria-label={`${row.name}, ${VERDICT_LABEL[verdict]}, score ${score.pct}`} onClick={onToggle}>
-        <span><b>{row.name}</b><span className="muted small block">{row.industry}</span></span>
+        <span className="rec-name"><Logo symbol={row.symbol} name={row.name} /><span><b>{row.name}</b><span className="muted small block">{row.industry}</span></span></span>
         <span><span className="down">▼ {row.belowPct.toFixed(1)}%</span><span className="muted small block">high {rupees(row.yearHigh)}</span></span>
         <span className="num">{price(row.lastPrice)}</span>
         <span className="num">{crores(row.marketCap)}{row.size && <span className="muted small block">{SIZE_LABEL[row.size]} cap</span>}</span>

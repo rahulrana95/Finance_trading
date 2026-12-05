@@ -9,8 +9,8 @@ from fastapi.testclient import TestClient
 from pydantic import SecretStr
 
 from steady.config import Settings
-from steady.main import create_app
-from tests.support import FakeFundamentals, FakeIndices, FakePrices, closes, results
+from steady.main import Sources, create_app
+from tests.support import FakeFundamentals, FakeIndices, FakeLogos, FakePrices, closes, results
 
 FIXED_NOW = datetime(2026, 11, 17, 10, 0, tzinfo=UTC)
 TEST_VERSION = "1.2.3"
@@ -43,6 +43,7 @@ def make_client() -> Iterator[ClientFactory]:
         database_url: str | None = None,
         fundamentals: FakeFundamentals | None = None,
         indices: FakeIndices | None = None,
+        logos: FakeLogos | None = None,
     ) -> TestClient:
         settings = Settings(
             static_dir=static,
@@ -56,9 +57,12 @@ def make_client() -> Iterator[ClientFactory]:
                 create_app(
                     settings,
                     clock=lambda: FIXED_NOW,
-                    prices=source,
-                    fundamentals=fundamentals or FakeFundamentals(default=results()),
-                    indices=indices or FakeIndices(),
+                    sources=Sources(
+                        prices=source,
+                        fundamentals=fundamentals or FakeFundamentals(default=results()),
+                        indices=indices or FakeIndices(),
+                        logos=logos or FakeLogos(),
+                    ),
                 )
             )
         )

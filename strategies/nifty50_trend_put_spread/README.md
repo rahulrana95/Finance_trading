@@ -1,68 +1,88 @@
 # Nifty 50 Trend Put Spread
 
-**Both signals, put side only. When Nifty's EMA 9 crosses above EMA 21, or the daily MACD
-histogram closes green after red, and Nifty is above its 50-day average: sell a bull put
-spread 1% below in the nearest weekly expiry, sized to the loss you accept.**
+**Both signals, put side only, with a 20-day trend check. When Nifty's EMA 9 crosses above
+EMA 21, or the daily MACD histogram closes green after red, and Nifty is above where it was
+20 trading days ago: sell a bull put spread 1% below in the nearest weekly expiry, 200
+points wide, and hold to expiry.**
+
+This is the best combination found in [../combo_search/](../combo_search/) (5,184
+combinations on real NSE option prices, 2019–2026). `backtest.py` runs this script's own
+decision code day by day and reproduces those results exactly (see below).
 
 Stage: **Research, paper candidate.** It suggests trades and sends no orders. Before paper
 trading, the owner must change AGENTS.md §1 in their own commit (see "Rule conflicts").
 
 ## Run it
 
-After 15:30 IST on a trading day, from the repo root:
+Once a day, **after 15:30 IST** (the signal uses the day's closing price), from the repo root:
 
 ```bash
-python3 strategies/nifty50_trend_put_spread/signal.py --risk 100000 --credit 20
+python3 strategies/nifty50_trend_put_spread/signal.py --units 7500 --credit 20
 ```
 
-| Option | Does |
+| Input | Does |
 |---|---|
-| `--risk 100000` | The most you accept to lose on this one trade, in rupees (default 50,000) |
-| `--credit 20` | The premium you will collect, in points, for exact sizing |
+| Nifty daily closes | Downloaded automatically (Yahoo), cached in `../nifty50_9_21_ema_cross_spread/data/` |
+| `--units 7500` | Units you trade (default 7,500 → 115 lots of 65) |
+| `--credit 20` | Premium you see in the option chain, in points: gives exact max profit / max loss |
 | `--offline` | Skip the download, use the cached data |
 | `--day 2026-11-02` | Replay a past day |
 | `--year 2025` | Every up signal in a year, and what the rules decided |
 
-Each live run adds one line to `logs/signal_log.csv` (append-only, never edit it).
+Each live run adds one line to `logs/signal_log_v2.csv` (append-only, never edit it).
+`logs/signal_log.csv` holds runs of the earlier 50-day-average version.
+
+## What it shows
+
+- **NO ENTRY** with the reasons (no signal, trend not up, position still open, stale data)
+  and **Watch** levels: the close that would make an EMA cross or a MACD green flip.
+- **ENTER: bull put spread** with the order: BUY the lower put (hedge) first, then SELL the
+  put 1% below, expiry date, lots and units, max profit and max loss for your credit, and
+  the event-week warnings.
 
 ## Rules
 
 1. **Signal** at the day's close: EMA 9/21 up cross, or MACD (12, 26, 9) histogram closes
-   green after red. Both on one day is one trade; at most one trade per expiry.
-2. **Only above the 50-day average.** Only the put side.
+   green after red. Both on one day is one trade.
+2. **Trend check:** close above the close 20 trading days earlier. Only the put side.
 3. **Trade:** sell the put 1% below the close (rounded down to 50), buy the put 200 points
-   lower, nearest weekly expiry, hold to expiry. The hedge is the stop.
-4. **Size:** lots = risk ÷ ((200 − credit) × 65).
-5. **No entry** on stale or missing data, or India VIX up more than 10% in 5 days.
+   lower, nearest weekly expiry, hold to expiry. The hedge caps the loss.
+4. **One position at a time:** no new entry until the open one expires.
+5. **No entry** on stale or missing data.
 6. Check Budget, RBI policy and election-result weeks yourself.
 
-## Past record (2016–2026, rough)
+## Check: the algo reproduces the tested results
 
-Index prices with 2026's average premiums (21.6 points at 1%), so a guide only:
+```bash
+uv run --project backend python strategies/nifty50_trend_put_spread/backtest.py --trades
+```
 
-| | Value |
-|---|---|
-| Trades a year | about 9.5 (6 to 13) |
-| Won | 97 of 104 (93%) |
-| Per lot per year | about ₹8,500 |
-| Worst year per lot | −₹1,036 (2022) |
-| Worst trade per lot | about −₹11,700 (21 Aug 2025) |
+Real NSE prices, fills at the worse of settle/close less a 2.5% half-spread and a tick, all
+charges, STT on exercise; 7,500 units on ₹50 L. Full output: `backtest_output.txt`.
 
-| Lots | Average a year | Return on ₹50 L | Worst single trade |
-|---|---|---|---|
-| 4 | ₹34K | 0.7% | ₹46K |
-| 20 | ₹1.7L | 3.4% | ₹2.3L |
-| 60 | ₹5.1L | 10% | ₹7L |
-| 117 | ₹10L | 20% | ₹13.6L |
+| Year | Trades | Won | ROI on ₹50 L | Combo search | Worst trade |
+|---|---|---|---|---|---|
+| 2019 | 8 | 8 | +20.2% | +20.2% ✔ | +₹5K |
+| 2020 | 12 | 12 | +43.0% | +43.0% ✔ | +₹15K |
+| 2021 | 9 | 8 | +27.9% | +27.9% ✔ | −₹63K |
+| 2022 | 6 | 5 | +6.4% | +6.4% ✔ | −₹5.54 L |
+| 2023 | 5 | 5 | +4.7% | +4.7% ✔ | +₹5K |
+| 2024 | 11 | 11 | +33.4% | +33.4% ✔ | +₹48K |
+| 2025 | 12 | 12 | +29.2% | +29.2% ✔ | +₹14K |
+| 2026 | 8 | 7 | +16.7% | +16.7% ✔ | −₹1.22 L |
 
-The 50-day rule was picked from 10 checks after looking at the data, so part of its effect
-may be luck. Details: [../portfolio_2026/](../portfolio_2026/). Not a guarantee.
+71 trades, 68 won. A full loss (Nifty below the hedge at expiry) is about −₹13–14 L at
+7,500 units; it did not happen in these 8 years, but it can.
+
+**Honest reading:** these settings were picked after seeing 2019–2026, so they look better
+than they will be. The walk-forward test in the combo search (choose on past years only,
+then trade the next year) gave about +7.6% a year, 0 of 6 years at 20%. Not a guarantee.
 
 ## Rule conflicts (AGENTS.md §1, as written today)
 
 - New entries need an expiry at least 6 days away. This setup uses 1 to 6.
 - Short delta must be 0.12 or less. 1% away is about 0.2 to 0.3.
-- Weekly loss limit ₹50K: sizes above about 4 lots can exceed it on one trade.
+- Weekly loss limit ₹50K, monthly 3%, yearly 5%: one losing trade at 7,500 units exceeds them.
 
 Only the owner can change these, in a commit they make. Then: paper first, 8 weeks.
 
@@ -70,5 +90,7 @@ Only the owner can change these, in a commit they make. Then: paper first, 8 wee
 
 | Path | What |
 |---|---|
-| `signal.py` | The runnable setup (uses the two strategy folders' signal code and data) |
-| `logs/signal_log.csv` | Every live run, append-only |
+| `signal.py` | The daily algo (uses the two strategy folders' signal code and data) |
+| `backtest.py` | Runs `signal.py`'s `decide()` on 2019–2026 real option prices and checks the results |
+| `backtest_output.txt` | Last backtest output, every trade |
+| `logs/` | Every live run, append-only |

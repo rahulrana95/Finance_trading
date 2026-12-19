@@ -1,32 +1,39 @@
-"""Nifty 50 Trend Put Spread: is it time to enter? (both signals, put side only)
+"""Nifty 50 Trend Put Spread: is it time to enter? (both signals, put side, 20-day trend)
 
 Run after 15:30 IST on a trading day, from the repo root:
-    python3 strategies/nifty50_trend_put_spread/signal.py                       refresh data, decide for today
-    python3 strategies/nifty50_trend_put_spread/signal.py --risk 100000 --credit 20
-    python3 strategies/nifty50_trend_put_spread/signal.py --day 2026-11-02 --offline   replay a past day
-    python3 strategies/nifty50_trend_put_spread/signal.py --year 2026 --offline        every signal in a year
+    python3 strategies/nifty50_trend_put_spread/signal.py                          decide for today
+    python3 strategies/nifty50_trend_put_spread/signal.py --units 7500 --credit 18 size and payoff for your order
+    python3 strategies/nifty50_trend_put_spread/signal.py --day 2025-08-21 --offline   replay a past day
+    python3 strategies/nifty50_trend_put_spread/signal.py --year 2025 --offline        every signal in a year
+To check the algo against real option prices (2019-2026), see backtest.py in this folder.
 
-It only suggests. It sends no orders. Every live run adds one line to logs/signal_log.csv
+It only suggests. It sends no orders. Every live run adds one line to logs/signal_log_v2.csv
 (append-only).
 
-THE RULES (strategies/portfolio_2026: README.md and loser_check.py):
-  1. Signal, at the day's close, either of:
-       - EMA 9 crosses above EMA 21 (Nifty 50 9-21 EMA Cross Spread), or
-       - the MACD (12, 26, 9) histogram closes green after red (Nifty 50 MACD Flip Spread).
-     Both on the same day still means ONE trade, and at most one trade per expiry.
-  2. Only when Nifty closes above its 50-day average. Only the put side: no call spreads.
+INPUTS
+  Data (automatic): Nifty 50 daily open/high/low/close, refreshed from Yahoo into
+  nifty50_9_21_ema_cross_spread/data/nifty50_daily.csv.
+  --units   units you will trade (default 7,500 = about 115 lots of 65)
+  --credit  premium you expect to collect, in points (optional: gives the exact payoff)
+  --day / --offline / --year for replays.
+
+THE RULES (the best combination in strategies/combo_search, real NSE prices 2019-2026)
+  1. Signal at the day's close, either of:
+       - EMA 9 crosses above EMA 21, or
+       - the MACD (12, 26, 9) histogram closes green after red.
+  2. Trend check: Nifty's close is above its close 20 trading days earlier.
   3. Trade: bull put spread in the nearest weekly expiry. Sell the put 1% below the close
      (rounded down to 50), buy the put 200 points lower. Hold to expiry.
-  4. Size: lots = --risk / ((200 - credit) x 65). --risk is the most you accept to lose on
-     this one trade (default Rs 50,000, the GOAL.md weekly limit).
-  5. NO ENTRY when the data is stale or missing, or India VIX jumped more than 10% in 5 days.
+  4. One position at a time: no new entry while the last one has not expired.
+  5. NO ENTRY when the data is stale or missing.
   6. Check Budget, RBI policy and election-result weeks yourself.
 
-Past record (2016-2026, index prices with 2026's average premiums, so rough): about 9.5
-trades a year, 97 of 104 won, about Rs 8,500 per lot per year, worst year -Rs 1,036 per lot,
-worst trade about -Rs 11,700 per lot (21 Aug 2025). Not a guarantee.
-Breaks AGENTS.md section 1 as written today (expiry under 6 days, short delta about 0.2 to
-0.3): needs the owner's rule change and 8 weeks of paper trading before real money.
+Backtest at 7,500 units on Rs 50 L (backtest.py, real option prices, all charges): 2019
++20.2%, 2020 +43.0%, 2021 +27.9%, 2022 +6.4%, 2023 +4.7%, 2024 +33.4%, 2025 +29.2%, 2026
++16.7%. Chosen from 5,184 combinations after seeing these years, so expect less in future
+(the honest walk-forward gave about +7.6% a year). A full loss is about -Rs 14 L at 7,500
+units. Not a guarantee. Breaks AGENTS.md section 1 as written today (expiry under 6 days,
+short delta above 0.12): needs the owner's rule change and 8 weeks of paper first.
 """
 
 from __future__ import annotations
@@ -40,7 +47,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-LOG = HERE / "logs" / "signal_log.csv"
+LOG = HERE / "logs" / "signal_log_v2.csv"  # 20-day trend version; signal_log.csv holds the old 50-day runs
 
 
 def _load(name: str, path: Path):
@@ -57,74 +64,97 @@ ema_sig = _load("ema_cross_signal", ROOT / "nifty50_9_21_ema_cross_spread" / "si
 macd_sig = _load("macd_flip_signal", ROOT / "nifty50_macd_flip_spread" / "signal.py")
 IST = ema_sig.IST
 PLAN_PCT = 1.0
+WIDTH = 200
+TREND_DAYS = 20
+LOT = 65
+DEFAULT_UNITS = 7_500
+CAPITAL = 5_000_000
 
 
-def entered_expiries() -> set[str]:
-    """Expiries this setup already said ENTER for, from the live log."""
+def open_until() -> dt.date | None:
+    """Expiry of the last ENTER in the live log (the position is open until then)."""
     if not LOG.exists():
-        return set()
+        return None
     with open(LOG) as f:
-        return {r["expiry"] for r in csv.DictReader(f) if r["action"].startswith("ENTER")}
+        ends = [dt.date.fromisoformat(r["expiry"]) for r in csv.DictReader(f) if r["action"].startswith("ENTER")]
+    return max(ends) if ends else None
 
 
-def decide(day: dt.date | None, *, now: dt.date, taken: set[str] | None = None) -> dict:
-    e = ema_sig.decide(day, now=now)
-    m = macd_sig.decide(day, now=now)
-    ema_up = e["crossed"] and e["trend"] == "up"
-    macd_green = m["flipped"] and m["colour"] == "green"
+def decide(day: dt.date | None, *, now: dt.date, busy_until: dt.date | None = None, bars=None) -> dict:
+    """The whole rule set for one day. Uses only data up to that day's close."""
+    bars = bars if bars is not None else ema_sig.load()
+    if day is not None:
+        bars = [b for b in bars if b.day <= day]
+    c = [b.c for b in bars]
+    i = len(bars) - 1
+    b = bars[i]
+    e9, e21 = ema_sig.ema(c, 9), ema_sig.ema(c, 21)
+    _, _, _, hist = macd_sig.macd(c)
+    ema_up = e9[i] > e21[i] and e9[i - 1] <= e21[i - 1]
+    macd_green = hist[i - 1] < 0 < hist[i]
+    trend_up = c[i] > c[i - TREND_DAYS]
     out = {
-        "day": e["day"], "close": e["close"], "sma50": e["sma50"], "vix": e["vix"], "vix_change": e["vix_change"],
-        "ema_up": ema_up, "macd_green": macd_green, "expiry": e["expiry"], "days_to_expiry": e["days_to_expiry"],
-        "hist": m["hist"], "trend": e["trend"], "reasons": [], "legs": [],
-        "watch": [],
+        "day": b.day, "close": b.c, "close_20": c[i - TREND_DAYS], "ema9": e9[i], "ema21": e21[i], "hist": hist[i],
+        "ema_up": ema_up, "macd_green": macd_green, "trend_up": trend_up, "reasons": [], "watch": [],
     }
-    stale = [r for r in e["reasons"] if r.startswith("data is stale") or r.startswith("no India VIX")]
-    out["reasons"] += stale
+    if day is None:
+        gap = (now - b.day).days
+        weekend_ok = now.weekday() >= 5 and b.day.weekday() == 4 and gap <= 3
+        if gap > 1 and not weekend_ok:
+            out["reasons"].append(f"data is stale: last bar {b.day}, today {now}")
     if not (ema_up or macd_green):
         out["reasons"].append("no up signal today (no EMA 9/21 up cross, no MACD green flip)")
-    if out["sma50"] is not None and out["close"] < out["sma50"]:
-        out["reasons"].append(f"Nifty {out['close']:,.0f} is below its 50-day average {out['sma50']:,.0f}")
-    if e["vix_change"] is not None and e["vix_change"] > ema_sig.VIX_JUMP_PCT:
-        out["reasons"].append(f"India VIX up {e['vix_change']:.1f}% in 5 days (limit {ema_sig.VIX_JUMP_PCT:g}%)")
-    if taken is None:
-        taken = entered_expiries() if day is None else set()
-    if str(out["expiry"]) in taken:
-        out["reasons"].append(f"already entered for the {out['expiry']:%d %b} expiry (one trade per expiry)")
+    if not trend_up:
+        out["reasons"].append(f"Nifty {b.c:,.0f} is not above its close {TREND_DAYS} days ago ({c[i - TREND_DAYS]:,.0f})")
+    if busy_until is None and day is None:
+        busy_until = open_until()
+    if busy_until is not None and b.day < busy_until:
+        out["reasons"].append(f"a position is still open until the {busy_until:%d %b} expiry (one at a time)")
     out["action"] = "NO ENTRY" if out["reasons"] else "ENTER: bull put spread"
-    short = ema_sig.round_down(out["close"] * (1 - PLAN_PCT / 100))
-    out["short"], out["hedge"] = short, short - ema_sig.HEDGE_POINTS
-    out["legs"] = [f"SELL {short} PE, BUY {short - ema_sig.HEDGE_POINTS} PE (short {PLAN_PCT:g}% below)"]
-    if e["trend"] == "down":
-        out["watch"].append(f"EMA: a close above about {e['cross_at']:,.0f} makes an UP cross")
-    if m["colour"] == "red":
-        out["watch"].append(f"MACD: a close above about {m['next_flip_at']:,.0f} turns the bar green")
+    out["expiry"] = ema_sig.next_expiry(b.day)
+    out["days_to_expiry"] = (out["expiry"] - b.day).days
+    out["short"] = ema_sig.round_down(b.c * (1 - PLAN_PCT / 100))
+    out["hedge"] = out["short"] - WIDTH
+    if e9[i] <= e21[i]:
+        out["watch"].append(f"EMA: a close above about {ema_sig.cross_price(e9[i], e21[i]):,.0f} makes an UP cross")
+    if hist[i] < 0:
+        e12, e26, sig, _ = macd_sig.macd(c)
+        out["watch"].append(f"MACD: a close above about {macd_sig.flip_price(e12[i], e26[i], sig[i]):,.0f} turns the bar green")
+    if not trend_up:
+        out["watch"].append(f"Trend: needs a close above {c[i - TREND_DAYS + 1]:,.0f} (the close 20 days before tomorrow)")
     return out
 
 
-def show(d: dict, risk: float, credit: float) -> None:
+def payoff(units: int, credit: float) -> dict:
+    lots = units // LOT
+    units = lots * LOT
+    return {"lots": lots, "units": units, "max_loss": (WIDTH - credit) * units, "max_profit": credit * units}
+
+
+def show(d: dict, units: int, credit: float) -> None:
     print(f"\nNifty 50 Trend Put Spread, {d['day']:%a %d %b %Y}\n")
-    avg = "n/a" if d["sma50"] is None else f"{d['sma50']:,.2f} ({'above' if d['close'] >= d['sma50'] else 'BELOW'})"
-    vc = "n/a" if d["vix_change"] is None else f"{d['vix_change']:+.1f}% over 5 days"
-    print(f"  Close {d['close']:,.2f}   50-day average {avg}")
-    print(f"  EMA 9/21 trend {d['trend'].upper()}{', UP CROSS today' if d['ema_up'] else ''}   "
-          f"MACD histogram {d['hist']:+.1f}{', GREEN FLIP today' if d['macd_green'] else ''}")
-    print(f"  India VIX {d['vix'] if d['vix'] is not None else 'n/a'} ({vc})")
+    print(f"  Close {d['close']:,.2f}   20 days ago {d['close_20']:,.2f} (trend {'UP' if d['trend_up'] else 'NOT UP'})")
+    print(f"  EMA 9 {d['ema9']:,.2f} / EMA 21 {d['ema21']:,.2f}{'  -> UP CROSS today' if d['ema_up'] else ''}")
+    print(f"  MACD histogram {d['hist']:+.1f}{'  -> GREEN FLIP today' if d['macd_green'] else ''}")
     print(f"\n  >>> {d['action']} <<<")
     for r in d["reasons"]:
         print(f"      - {r}")
     if d["action"].startswith("ENTER"):
-        print(f"\n  Expiry: {d['expiry']:%a %d %b %Y} ({d['days_to_expiry']} calendar days). Hold to expiry; the hedge caps the loss.")
-        for leg in d["legs"]:
-            print(f"    {leg}")
-        print()
-        for line in ema_sig.sizing_lines(ema_sig.size_lots(risk, credit), credit):
-            print(f"  {line}")
-        print("\n  Past record (2016-2026, rough): 97 of 104 won, about Rs 8,500 per lot a year, worst trade about -Rs 11,700 per lot.")
+        p = payoff(units, credit)
+        print(f"\n  ORDER (buy the hedge first, then sell the short; limit orders):")
+        print(f"    1. BUY  NIFTY {d['expiry']:%d %b %Y} {d['hedge']} PE   x {p['lots']} lots ({p['units']:,} units)")
+        print(f"    2. SELL NIFTY {d['expiry']:%d %b %Y} {d['short']} PE   x {p['lots']} lots ({p['units']:,} units)")
+        print(f"  Expiry {d['expiry']:%a %d %b} ({d['days_to_expiry']} calendar days). Hold to expiry; the hedge caps the loss.")
+        if credit:
+            print(f"\n  If you collect {credit:g} points: most it can make +Rs {p['max_profit']:,.0f}; "
+                  f"most it can lose -Rs {p['max_loss']:,.0f} ({p['max_loss'] / CAPITAL:.0%} of Rs 50 L).")
+        else:
+            print(f"\n  Most it can lose (before the premium): -Rs {WIDTH * p['units']:,.0f}. "
+                  "Add --credit POINTS for the exact payoff.")
         print("\n  Warnings:")
         print("    - Check the calendar: skip Budget, RBI policy, election-result and big-event weeks.")
         print(f"    - If {d['expiry']:%a %d %b} is a market holiday, expiry moves to the trading day before.")
-        print("    - Breaks AGENTS.md section 1 today (expiry under 6 days, short delta above 0.12): "
-              "owner's rule change and 8 weeks of paper first.")
+        print("    - Breaks AGENTS.md section 1 today: owner's rule change and 8 weeks of paper first.")
     elif d["watch"]:
         print()
         for w in d["watch"]:
@@ -132,36 +162,37 @@ def show(d: dict, risk: float, credit: float) -> None:
     print()
 
 
-def log(d: dict, risk: float, credit: float) -> None:
+def log(d: dict, units: int, credit: float) -> None:
     new = not LOG.exists()
     LOG.parent.mkdir(exist_ok=True)
-    z = ema_sig.size_lots(risk, credit)
+    enter = d["action"].startswith("ENTER")
     with open(LOG, "a", newline="") as f:
         w = csv.writer(f)
         if new:
-            w.writerow(["run_at", "bar_day", "close", "sma50", "ema_up_cross", "macd_green_flip", "vix", "action",
-                        "reasons", "short", "hedge", "expiry", "risk", "credit", "lots"])
-        enter = d["action"].startswith("ENTER")
-        w.writerow([dt.datetime.now(IST).isoformat(timespec="seconds"), d["day"], d["close"],
-                    None if d["sma50"] is None else round(d["sma50"], 2), d["ema_up"], d["macd_green"], d["vix"],
-                    d["action"], "; ".join(d["reasons"]), d["short"] if enter else "", d["hedge"] if enter else "",
-                    d["expiry"], risk, credit, z["lots"] if enter else 0])
+            w.writerow(["run_at", "bar_day", "close", "close_20", "ema_up_cross", "macd_green_flip", "trend_up",
+                        "action", "reasons", "short", "hedge", "expiry", "units", "credit"])
+        w.writerow([dt.datetime.now(IST).isoformat(timespec="seconds"), d["day"], d["close"], d["close_20"],
+                    d["ema_up"], d["macd_green"], d["trend_up"], d["action"], "; ".join(d["reasons"]),
+                    d["short"] if enter else "", d["hedge"] if enter else "", d["expiry"],
+                    payoff(units, credit)["units"] if enter else 0, credit])
 
 
 def year(y: int) -> None:
-    days = [b.day for b in ema_sig.load() if b.day.year == y]
-    print(f"\nNifty 50 Trend Put Spread, every up signal in {y} (price only)\n")
-    print(f"  {'Day':<12}{'Signal':<12}{'Close':>9}  {'Decision':<24}Why not")
-    taken: set[str] = set()
-    for day in days:
-        d = decide(day, now=day, taken=taken)
-        if d["action"].startswith("ENTER"):
-            taken.add(str(d["expiry"]))
+    bars = ema_sig.load()
+    print(f"\nNifty 50 Trend Put Spread, every up signal in {y} (price only, one position at a time)\n")
+    print(f"  {'Day':<12}{'Signal':<10}{'Close':>9}  {'Decision':<24}{'Sell/Buy':<14}{'Expiry':<8}Why not")
+    busy = None
+    for b in [x for x in bars if x.day.year == y]:
+        d = decide(b.day, now=b.day, busy_until=busy, bars=bars)
         if not (d["ema_up"] or d["macd_green"]):
             continue
+        if d["action"].startswith("ENTER"):
+            busy = d["expiry"]
         sig = "+".join(x for x, on in (("EMA", d["ema_up"]), ("MACD", d["macd_green"])) if on)
         why = "; ".join(r for r in d["reasons"] if not r.startswith("no up signal"))
-        print(f"  {day!s:<12}{sig:<12}{d['close']:>9,.0f}  {d['action']:<24}{why}")
+        legs = f"{d['short']}/{d['hedge']}" if d["action"].startswith("ENTER") else ""
+        print(f"  {b.day!s:<12}{sig:<10}{d['close']:>9,.0f}  {d['action']:<24}{legs:<14}"
+              f"{d['expiry']:%d %b}  {why}")
     print()
 
 
@@ -170,9 +201,8 @@ def main() -> None:
     p.add_argument("--day", type=dt.date.fromisoformat, help="decide as of this past day")
     p.add_argument("--offline", action="store_true", help="do not download, use the cached CSVs")
     p.add_argument("--year", type=int, help="list every up signal in this year and the decision")
-    p.add_argument("--risk", type=float, default=ema_sig.DEFAULT_RISK, metavar="RUPEES",
-                   help="most you accept to lose on this one trade (default 50000)")
-    p.add_argument("--credit", type=float, default=0.0, metavar="POINTS", help="premium you will collect, in points")
+    p.add_argument("--units", type=int, default=DEFAULT_UNITS, help="units to trade (default 7500)")
+    p.add_argument("--credit", type=float, default=0.0, metavar="POINTS", help="premium you expect, in points")
     a = p.parse_args()
     if not a.offline:
         try:
@@ -183,9 +213,9 @@ def main() -> None:
         year(a.year)
         return
     d = decide(a.day, now=dt.datetime.now(IST).date())
-    show(d, a.risk, a.credit)
+    show(d, a.units, a.credit)
     if a.day is None:
-        log(d, a.risk, a.credit)
+        log(d, a.units, a.credit)
 
 
 if __name__ == "__main__":

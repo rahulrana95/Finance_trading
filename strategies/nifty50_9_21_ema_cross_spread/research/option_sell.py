@@ -29,8 +29,9 @@ from __future__ import annotations
 
 import csv
 import datetime as dt
+import gzip
 import sys
-from dataclasses import dataclass
+from dataclasses import dataclass, fields
 from decimal import Decimal
 from pathlib import Path
 
@@ -64,12 +65,63 @@ def ema(values: list[float], n: int) -> list[float | None]:
     return out
 
 
-def load_options(root: Path) -> dict[dt.date, dict[OptionContract, DailyContractBar]]:
+CACHE = DATA / "nse_options"
+CACHE_BAND = 0.15  # keep strikes within 15% of Nifty's close
+CACHE_DAYS = 45  # and expiries at most 45 days away
+FIELDS = [f.name for f in fields(DailyContractBar)]
+
+
+def load_options(root: Path | None = None) -> dict[dt.date, dict[OptionContract, DailyContractBar]]:
+    """Nifty option bars for YEAR, keyed by day and contract.
+
+    Reads the small cache in data/nse_options/ (committed) when it exists; otherwise parses
+    the raw NSE files under root/YEAR (from fintrade.services.bhavcopy_download) and writes
+    the cache, so each year is downloaded and parsed only once.
+    """
+    path = CACHE / f"nifty_options_{YEAR}.csv.gz"
+    if path.exists():
+        return _read_cache(path)
+    if root is None:
+        raise FileNotFoundError(f"no cache {path} and no bhavcopy folder given")
+    spot = load_spot()
     out = {}
-    for path in sorted((root / YEAR).glob("*.csv.zip")):
-        day = dt.date.fromisoformat(path.name[:10])
-        bars = [b for b in parse_bhavcopy(path.read_bytes(), day) if b.kind is ContractKind.OPTION]
-        out[day] = {OptionContract(b.symbol, b.expiry, b.strike, b.option_type): b for b in bars}
+    for zp in sorted((root / YEAR).glob("*.csv.zip")):
+        day = dt.date.fromisoformat(zp.name[:10])
+        s = spot.get(day)
+        keep = []
+        for b in parse_bhavcopy(zp.read_bytes(), day):
+            if b.kind is not ContractKind.OPTION or (b.expiry - day).days > CACHE_DAYS:
+                continue
+            if s is not None and abs(float(b.strike) / s - 1) > CACHE_BAND:
+                continue
+            keep.append(b)
+        out[day] = {OptionContract(b.symbol, b.expiry, b.strike, b.option_type): b for b in keep}
+    _write_cache(path, out)
+    return out
+
+
+def _write_cache(path: Path, days: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with gzip.open(path, "wt", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(FIELDS)
+        for day in sorted(days):
+            for b in days[day].values():
+                w.writerow(["" if getattr(b, k) is None else getattr(b, k) for k in FIELDS])
+
+
+def _read_cache(path: Path) -> dict[dt.date, dict[OptionContract, DailyContractBar]]:
+    conv = {
+        "trade_date": dt.date.fromisoformat, "expiry": dt.date.fromisoformat, "symbol": str,
+        "kind": ContractKind, "option_type": OptionType, "contracts_traded": int, "open_interest": int,
+        "change_in_oi": int, "lot_size": int,
+    }
+    out: dict = {}
+    with gzip.open(path, "rt", newline="") as f:
+        for r in csv.DictReader(f):
+            vals = {k: (None if r[k] == "" else conv.get(k, Decimal)(r[k])) for k in FIELDS}
+            b = DailyContractBar(**vals)
+            out.setdefault(b.trade_date, {})[OptionContract(b.symbol, b.expiry, b.strike, b.option_type)] = b
     return out
 
 

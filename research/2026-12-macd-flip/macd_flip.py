@@ -62,6 +62,12 @@ class Trade:
 
 def main() -> None:
     year = int(sys.argv[1]) if len(sys.argv) > 1 else 2026
+    trades, last = trades_for(year)
+    write(year, trades, last)
+
+
+def trades_for(year: int) -> tuple[list[Trade], dt.date]:
+    """Every morning and close entry for one calendar year, plus the last data day."""
     bars = load()
     c = [b.c for b in bars]
     e12, e26 = ema(c, 12), ema(c, 26)
@@ -78,17 +84,22 @@ def main() -> None:
         trigger = (sig[i - 1] - (1 - A12) * e12[i - 1] + (1 - A26) * e26[i - 1]) / (A12 - A26)
         confirmed = (hist[i] > 0) if bull else (hist[i] < 0)
         reached = b.h >= trigger if bull else b.l <= trigger
+        # Next expiry after today. A holiday can move an expiry back onto today
+        # (or earlier); then the next week's expiry is the one we hold to.
         exp = expiry_on_or_after(b.day + dt.timedelta(days=1))
+        stop = max(j for j in range(len(bars)) if bars[j].day <= exp)
+        while stop <= i and exp <= bars[-1].day:
+            exp = expiry_on_or_after(exp + dt.timedelta(days=1))
+            stop = max(j for j in range(len(bars)) if bars[j].day <= exp)
         if exp > bars[-1].day:
             continue
-        stop = max(j for j in range(len(bars)) if bars[j].day <= exp)
         if reached:
             opened_past = b.o >= trigger if bull else b.o <= trigger
             entry = b.o if opened_past else trigger
             trades.append(make("morning", bull, bars, i, i, stop, entry, "open" if opened_past else "intraday", confirmed))
         if confirmed:
             trades.append(make("close", bull, bars, i, i + 1, stop, b.c, "close", True))
-    write(year, trades, bars[-1].day)
+    return trades, bars[-1].day
 
 
 def make(kind, bull, bars, i, first, stop, entry, how, confirmed) -> Trade:

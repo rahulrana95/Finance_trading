@@ -5,6 +5,7 @@ Run after 15:30 IST on a trading day (or around 15:15 with --at PRICE to check a
     python3 strategies/nifty50_macd_flip_spread/signal.py --offline    use the cached CSVs only
     python3 strategies/nifty50_macd_flip_spread/signal.py --day 2026-10-13 --offline   replay a past day
     python3 strategies/nifty50_macd_flip_spread/signal.py --history 10 --offline       last 10 flips and outcomes
+    python3 strategies/nifty50_macd_flip_spread/signal.py --risk 100000 --credit 20     size for a Rs 1 L worst case
 
 It only suggests. It sends no orders. Every live run adds one line to logs/signal_log.csv
 (append-only).
@@ -14,16 +15,22 @@ THE RULES (from the 2016-2026 tests in research/, see results/results_close_2016
      (red -> green flip). Act only at that day's close. Intraday flips are not enough:
      in 2026, 9 of 23 morning flips closed back (false starts).
   2. Green flip -> bull put spread, expiry = next weekly expiry.
-        Short put: 2% below the close (safer) or ATM (nearest 50).
+        Short put: 1% below the close (the plan from the sizing study in
+        strategies/portfolio_2026) or 2% below (safer).
         Hedge: buy the put HEDGE_POINTS further down.
      2016-2026: the 2% level was never touched in 97 of 103 flips (94%); the ATM put
      side finished on our side 65 of 103 (63%); worst move against 4.65% (31 Mar 2020).
+  2b. Only when Nifty closes ABOVE its 50-day average (SMA 50). In 2016-2026 put signals
+     below it lost far more often (2016-21: 32% vs 9%; 2022-26: 16% vs 9%); see
+     strategies/portfolio_2026/loser_check.py. Chosen from 10 checks, so weak evidence.
   3. Red flip (green -> red) -> NO ENTRY. Bear call spreads on red flips lost money in
      the tests: on our side only 50 of 104 (48%), average -0.23%, worst 9.25%
      (19 Sep 2019, corporate tax cut).
   4. NO ENTRY when the data is stale or missing (fail closed).
   5. Hold to expiry. The hedge is the stop: loss can never exceed the spread width minus
      the credit.
+  6. Size: lots = --risk (the most you accept to lose on this one trade, default Rs 50,000,
+     the GOAL.md weekly limit) / ((width - --credit) x lot size).
 Warnings it always shows: event weeks (Budget, RBI policy, elections) are not checked by
 code; ATM shorts and expiries under 6 days break AGENTS.md section 1 as it stands today,
 so live use needs the owner's rule change and 8 weeks of paper first.
@@ -61,6 +68,7 @@ def _ema_signal():
 shared = _ema_signal()
 
 DISTANCE_PCT = 2.0
+PLAN_PCT = 1.0
 HEDGE_POINTS = 200
 STRIKE_STEP = 50
 FIRST_YEAR = 2016
@@ -86,7 +94,7 @@ def flip_price(e12: float, e26: float, sig: float) -> float:
 
 
 # ---------- decision ----------
-def decide(day: dt.date | None, *, now: dt.date, at: float | None = None) -> dict:
+def decide(day: dt.date | None, *, now: dt.date, at: float | None = None) -> dict:  # noqa: C901
     bars = load()
     if day is not None:
         bars = [b for b in bars if b.day <= day]
@@ -107,6 +115,7 @@ def decide(day: dt.date | None, *, now: dt.date, at: float | None = None) -> dic
         "colour": "green" if green else "red", "flipped": green != green_before,
         "last_flip": bars[last].day, "days_since": i - last, "vix": vix.get(b.day),
         "next_flip_at": flip_price(e12[i], e26[i], sig[i]), "reasons": [], "warnings": [], "legs": [],
+        "sma50": shared.sma(c, shared.SMA_DAYS),
     }
     if day is None and at is None:
         gap = (now - b.day).days
@@ -118,15 +127,18 @@ def decide(day: dt.date | None, *, now: dt.date, at: float | None = None) -> dic
                               f"{out['days_since']} trading days ago)")
     elif not green:
         out["reasons"].append("red flip: not traded (bear call spreads on red flips lost money in 2016-2026)")
+    elif out["sma50"] is not None and b.c < out["sma50"]:
+        out["reasons"].append(f"Nifty {b.c:,.0f} is below its {shared.SMA_DAYS}-day average {out['sma50']:,.0f} "
+                              "(losers were twice as common)")
     out["action"] = "NO ENTRY" if out["reasons"] else "ENTER: bull put spread"
     expiry = shared.next_expiry(b.day)
     out["expiry"] = expiry
     out["days_to_expiry"] = (expiry - b.day).days
     far = shared.round_down(b.c * (1 - DISTANCE_PCT / 100))
-    atm = round(b.c / STRIKE_STEP) * STRIKE_STEP
+    plan = shared.round_down(b.c * (1 - PLAN_PCT / 100))
     out["legs"] = [
+        f"Plan:  SELL {plan} PE, BUY {plan - HEDGE_POINTS} PE (short {PLAN_PCT:g}% below, the sizing study)",
         f"Safer: SELL {far} PE, BUY {far - HEDGE_POINTS} PE (short {DISTANCE_PCT:g}% below)",
-        f"ATM:   SELL {atm} PE, BUY {atm - HEDGE_POINTS} PE",
     ]
     out["warnings"] = [
         "Check the calendar: skip Budget, RBI policy, election-result and big-event weeks (not checked by code).",
@@ -158,12 +170,15 @@ def history_stats() -> dict[str, str]:
 
 
 # ---------- output ----------
-def show(d: dict, stats: dict) -> None:
+def show(d: dict, stats: dict, risk: float = shared.DEFAULT_RISK, credit: float = 0.0) -> None:
     tag = "  (WHAT IF it closes here)" if d["what_if"] else ""
     print(f"\nNifty 50 MACD Flip Spread, {d['day']:%a %d %b %Y}{tag}\n")
     dot = "🟢" if d["colour"] == "green" else "🔴"
     print(f"  Close {d['close']:,.2f}   MACD histogram {d['hist']:+.1f} {dot} (yesterday {d['hist_before']:+.1f})")
     print(f"  India VIX {d['vix'] if d['vix'] is not None else 'n/a'}")
+    if d["sma50"] is not None:
+        side = "above" if d["close"] >= d["sma50"] else "BELOW"
+        print(f"  50-day average {d['sma50']:,.2f} (close is {side} it)")
     print(f"\n  >>> {d['action']} <<<")
     for r in d["reasons"]:
         print(f"      - {r}")
@@ -172,6 +187,9 @@ def show(d: dict, stats: dict) -> None:
               "Hold to expiry; the hedge caps the loss.")
         for leg in d["legs"]:
             print(f"    {leg}")
+        print()
+        for line in shared.sizing_lines(shared.size_lots(risk, credit), credit):
+            print(f"  {line}")
         print(f"\n  Past results ({stats['years']}, price only, flip close to next expiry):")
         print(f"    ATM put side: expiry close above the flip close {stats['atm']}")
         print(f"    Put {DISTANCE_PCT:g}% away never touched: {stats['far']}; worst move against {stats['worst']}")
@@ -181,7 +199,9 @@ def show(d: dict, stats: dict) -> None:
     else:
         p = d["next_flip_at"]
         move = (p / d["close"] - 1) * 100
-        if d["colour"] == "red":
+        if d["flipped"] and d["colour"] == "green":
+            print("\n  Green flip today, but blocked by the rule above.")
+        elif d["colour"] == "red":
             print(f"\n  Watch: a close above about {p:,.0f} ({move:+.1f}%) on the next trading day turns the bar GREEN (entry).")
         else:
             print(f"\n  Bar is green (no new flip). A close below about {p:,.0f} ({move:+.1f}%) turns it red (not traded).")
@@ -217,6 +237,9 @@ def main() -> None:
     p.add_argument("--at", type=float, metavar="PRICE", help="what if the day closes at PRICE (a 15:15 check; not logged)")
     p.add_argument("--offline", action="store_true", help="do not download, use the cached CSVs")
     p.add_argument("--history", type=int, metavar="N", help="show the last N green flips and outcomes")
+    p.add_argument("--risk", type=float, default=shared.DEFAULT_RISK, metavar="RUPEES",
+                   help="most you accept to lose on this one trade (default 50000)")
+    p.add_argument("--credit", type=float, default=0.0, metavar="POINTS", help="premium you will collect, in points")
     a = p.parse_args()
     if not a.offline:
         try:
@@ -227,7 +250,7 @@ def main() -> None:
         history(a.history)
         return
     d = decide(a.day, now=dt.datetime.now(IST).date(), at=a.at)
-    show(d, history_stats())
+    show(d, history_stats(), a.risk, a.credit)
     if a.day is None and a.at is None:
         log(d)
 

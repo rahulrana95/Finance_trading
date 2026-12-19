@@ -31,12 +31,13 @@ Each live run adds one line to `logs/signal_log.csv` (append-only, never edit it
    day is not enough (in 2026, 9 of 23 intraday flips closed back).
 2. **Green flip → bull put spread**, next weekly expiry.
    - Safer: sell the put 2% below the close.
-   - ATM: sell the at-the-money put.
+   - Plan: sell the put 1% below (the sizing study in `../portfolio_2026/`).
    - Hedge: buy the put 200 points further down.
-3. **Red flip → no entry.** Bear call spreads on red flips lost money in the tests.
-4. **No entry** if the data is stale or missing.
-5. **Hold to expiry.** The hedge is the stop.
-6. Check event weeks yourself (Budget, RBI policy, election results); the code does not.
+3. **Only above the 50-day average.** **Size:** `--risk RUPEES` and `--credit POINTS`.
+4. **Red flip → no entry.** Bear call spreads on red flips lost money in the tests.
+5. **No entry** if the data is stale or missing.
+6. **Hold to expiry.** The hedge is the stop.
+7. Check event weeks yourself (Budget, RBI policy, election results); the code does not.
 
 ## Past record (2016–2026, Nifty price only, flip close to next weekly expiry)
 

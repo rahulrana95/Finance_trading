@@ -27,13 +27,14 @@ Each live run adds one line to `logs/signal_log.csv` (append-only, never edit it
 1. **Signal:** EMA 9 crosses EMA 21 on Nifty 50's daily close. Act only on the cross day.
 2. **Up cross → bull put spread**, next weekly expiry.
    - Safer: sell the put 2.5% below the close.
-   - ATM: sell the at-the-money put.
+   - Plan: sell the put 1% below (the sizing study in `../portfolio_2026/`).
    - Hedge: buy the put 200 points further down.
-3. **Down cross → bear call spread**, next weekly expiry: sell the call 2.5% above the
-   close, buy one 200 points above that. **Never ATM calls.**
-4. **No entry** if India VIX rose more than 10% over 5 trading days, or data is stale or missing.
-5. **Hold to expiry.** The hedge is the stop.
-6. Check event weeks yourself (Budget, RBI policy, election results); the code does not.
+3. **Up cross only above the 50-day average.** **Down cross → no entry** by default (call
+   spreads lost money in 5 of 11 years); `--allow-calls` shows the old bear call spread.
+4. **Size:** `--risk RUPEES` (default 50,000) and `--credit POINTS` give the lot count.
+5. **No entry** if India VIX rose more than 10% over 5 trading days, or data is stale or missing.
+6. **Hold to expiry.** The hedge is the stop.
+7. Check event weeks yourself (Budget, RBI policy, election results); the code does not.
 
 ## Past record (2016–2026, Nifty price only, cross close to next weekly expiry)
 

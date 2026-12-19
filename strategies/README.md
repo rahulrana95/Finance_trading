@@ -11,5 +11,6 @@ full tests (ENGINEERING.md, TESTING.md). Nothing here sends orders.
 |---|---|---|
 | [Nifty 50 9-21 EMA Cross Spread](nifty50_9_21_ema_cross_spread/) | Nifty EMA 9/21 daily cross → hedged credit spread to the next weekly expiry | Research, paper candidate (needs an owner rule change) |
 | [Nifty 50 MACD Flip Spread](nifty50_macd_flip_spread/) | Nifty daily MACD histogram closes green after red → bull put spread to the next weekly expiry | Research, paper candidate (needs an owner rule change) |
+| [Nifty 50 Trend Put Spread](nifty50_trend_put_spread/) | Both signals, put side only, above the 50-day average → bull put spread 1% below, sized to the loss you accept | Research, paper candidate (needs an owner rule change) |
 
 Cross-strategy check on real option prices: [portfolio_2026/](portfolio_2026/).

@@ -5,6 +5,7 @@ Run after 15:30 IST on a trading day:
     python3 strategies/nifty50_9_21_ema_cross_spread/signal.py --offline    use the cached CSVs only
     python3 strategies/nifty50_9_21_ema_cross_spread/signal.py --day 2026-11-02 --offline   replay a past day
     python3 strategies/nifty50_9_21_ema_cross_spread/signal.py --history 10 --offline       last 10 signals and outcomes
+    python3 strategies/nifty50_9_21_ema_cross_spread/signal.py --risk 100000                size for a Rs 1 L worst case
 
 It only suggests. It sends no orders. Every run adds one line to signal_log.csv (append-only).
 
@@ -14,15 +15,21 @@ THE RULES (from the 2016-2026 tests in research/, see research/FINDINGS.md):
   2. Up cross   -> bull put spread, expiry = next weekly expiry.
         Short put: ATM (nearest 50) or the safer version 2.5% below the close.
         Hedge: buy the put HEDGE_POINTS further down.
-  3. Down cross -> bear call spread, expiry = next weekly expiry.
-        Short call 2.5% above the close only. Never ATM (won only 37% in the tests).
-        Hedge: buy the call HEDGE_POINTS further up.
+  2b. Up cross only when Nifty closes ABOVE its 50-day average (SMA 50). In 2016-2026 put
+     signals below it lost far more often (2016-21: 32% vs 9%; 2022-26: 16% vs 9%); see
+     strategies/portfolio_2026/loser_check.py. Chosen from 10 checks, so weak evidence.
+  3. Down cross -> NO ENTRY by default. Call spreads on down signals lost money in 5 of 11
+     years (strategies/portfolio_2026/README.md). --allow-calls shows the old bear call
+     spread: short call 2.5% above the close, hedge HEDGE_POINTS further up. Never ATM.
   4. Skip (NO ENTRY) when India VIX is up more than VIX_JUMP_PCT over 5 trading days,
      or when the data is stale or missing. Tested 2016-2026 (chosen after looking, so weak
      evidence): it skips 19 of 51 down crosses, including the +9.38% Budget-week touch, but 2
      of the 4 down-side touches still pass; on up crosses it skips only 2 of 51.
   5. Hold to expiry. The hedge is the stop: loss can never exceed the spread width minus
      the credit.
+  6. Size: lots = --risk (the most you accept to lose on this one trade, default Rs 50,000,
+     the GOAL.md weekly limit) / (spread width x lot size). With --credit PTS the credit is
+     taken off the width. Without it, the full width is used (a little safer).
 Warnings it always shows: event weeks (Budget, RBI policy, elections) are not checked by
 code; ATM shorts and expiries under 6 days break AGENTS.md section 1 as it stands today,
 so live use needs the owner's rule change and 8 weeks of paper first.
@@ -50,6 +57,10 @@ DISTANCE_PCT = 2.5
 HEDGE_POINTS = 200
 STRIKE_STEP = 50
 VIX_JUMP_PCT = 10.0
+PLAN_PCT = 1.0  # strike distance used in the sizing study (strategies/portfolio_2026)
+SMA_DAYS = 50
+LOT_SIZE = 65
+DEFAULT_RISK = 50_000
 LOG = HERE / "logs" / "signal_log.csv"
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 YAHOO = "https://query1.finance.yahoo.com/v8/finance/chart/{}?interval=1d&period1={}&period2={}"
@@ -106,6 +117,30 @@ def next_expiry(day: dt.date) -> dt.date:
     return expiry_on_or_after(day + dt.timedelta(days=1))
 
 
+def size_lots(risk: float, credit: float = 0.0, width: int = HEDGE_POINTS, lot: int = LOT_SIZE) -> dict:
+    """Lots so that a full loss (width minus credit, times units) stays within `risk` rupees."""
+    per_lot = max(width - credit, 1.0) * lot
+    lots = int(risk // per_lot)
+    return {"lots": lots, "units": lots * lot, "per_lot": per_lot, "worst": lots * per_lot,
+            "profit": lots * credit * lot}
+
+
+def sizing_lines(z: dict, credit: float) -> list[str]:
+    if z["lots"] == 0:
+        return [f"Size: 0 lots. One lot can lose Rs {z['per_lot']:,.0f}, more than your --risk."]
+    out = [f"Size: {z['lots']} lots ({z['units']:,} units). Worst case if Nifty ends past the hedge: "
+           f"-Rs {z['worst']:,.0f} (Rs {z['per_lot']:,.0f} per lot)."]
+    if credit:
+        out.append(f"      Most it can make: +Rs {z['profit']:,.0f} before charges ({credit:g} points collected).")
+    else:
+        out.append("      Add --credit POINTS (the premium you will collect) for an exact figure.")
+    return out
+
+
+def sma(values: list[float], n: int) -> float | None:
+    return sum(values[-n:]) / n if len(values) >= n else None
+
+
 def cross_price(e9: float, e21: float) -> float:
     """The close that would make EMA 9 equal EMA 21 on the next bar."""
     a9, a21 = 2 / 10, 2 / 22
@@ -137,7 +172,7 @@ def history_stats() -> dict[str, str]:
     }
 
 
-def decide(day: dt.date | None, *, now: dt.date) -> dict:
+def decide(day: dt.date | None, *, now: dt.date, allow_calls: bool = False) -> dict:
     bars = load()
     if day is not None:
         bars = [b for b in bars if b.day <= day]
@@ -155,6 +190,7 @@ def decide(day: dt.date | None, *, now: dt.date) -> dict:
         "day": b.day, "close": b.c, "ema9": e9[i], "ema21": e21[i], "trend": "up" if up_now else "down",
         "crossed": crossed, "last_cross": bars[last_cross].day, "days_since": i - last_cross,
         "cross_at": cross_price(e9[i], e21[i]), "vix": vix.get(b.day), "vix_change": vix_change,
+        "sma50": sma(c, SMA_DAYS),
         "reasons": [], "warnings": [],
     }
     # fail closed on stale or missing data (replays of past days are exempt)
@@ -167,6 +203,10 @@ def decide(day: dt.date | None, *, now: dt.date) -> dict:
         out["reasons"].append(f"no India VIX close for {b.day}")
     if not crossed:
         out["reasons"].append(f"no cross today (last cross {out['last_cross']}, {out['days_since']} trading days ago)")
+    if crossed and up_now and out["sma50"] is not None and b.c < out["sma50"]:
+        out["reasons"].append(f"Nifty {b.c:,.0f} is below its {SMA_DAYS}-day average {out['sma50']:,.0f} (losers were twice as common)")
+    if crossed and not up_now and not allow_calls:
+        out["reasons"].append("down cross: call spreads not traded (lost money in 5 of 11 years; --allow-calls to see one)")
     if vix_change is not None and vix_change > VIX_JUMP_PCT:
         out["reasons"].append(f"India VIX up {vix_change:.1f}% in 5 days (limit {VIX_JUMP_PCT:g}%)")
     out["action"] = "NO ENTRY" if out["reasons"] else ("ENTER: bull put spread" if up_now else "ENTER: bear call spread")
@@ -175,10 +215,10 @@ def decide(day: dt.date | None, *, now: dt.date) -> dict:
     out["days_to_expiry"] = (expiry - b.day).days
     if up_now:
         far = round_down(b.c * (1 - DISTANCE_PCT / 100))
-        atm = round(b.c / STRIKE_STEP) * STRIKE_STEP
+        plan = round_down(b.c * (1 - PLAN_PCT / 100))
         out["legs"] = [
+            f"Plan:  SELL {plan} PE, BUY {plan - HEDGE_POINTS} PE (short {PLAN_PCT:g}% below, the sizing study)",
             f"Safer: SELL {far} PE, BUY {far - HEDGE_POINTS} PE (short {DISTANCE_PCT}% below)",
-            f"ATM:   SELL {atm} PE, BUY {atm - HEDGE_POINTS} PE",
         ]
     else:
         far = round_up(b.c * (1 + DISTANCE_PCT / 100))
@@ -193,18 +233,24 @@ def decide(day: dt.date | None, *, now: dt.date) -> dict:
 
 
 # ---------- output ----------
-def show(d: dict, stats: dict) -> None:
+def show(d: dict, stats: dict, risk: float = DEFAULT_RISK, credit: float = 0.0) -> None:
     print(f"\nNifty 50 9-21 EMA Cross Spread, {d['day']:%a %d %b %Y}\n")
     print(f"  Close {d['close']:,.2f}   EMA 9 {d['ema9']:,.2f}   EMA 21 {d['ema21']:,.2f}   trend {d['trend'].upper()}")
     vc = "n/a" if d["vix_change"] is None else f"{d['vix_change']:+.1f}% over 5 days"
     print(f"  India VIX {d['vix'] if d['vix'] is not None else 'n/a'} ({vc})")
+    if d["sma50"] is not None:
+        side = "above" if d["close"] >= d["sma50"] else "BELOW"
+        print(f"  50-day average {d['sma50']:,.2f} (close is {side} it)")
     print(f"\n  >>> {d['action']} <<<")
     for r in d["reasons"]:
         print(f"      - {r}")
     if d["action"].startswith("ENTER"):
-        print(f"\n  Expiry: {d['expiry']:%a %d %b %Y} ({d['days_to_expiry']} calendar days). 1 lot. Hold to expiry; the hedge caps the loss.")
+        print(f"\n  Expiry: {d['expiry']:%a %d %b %Y} ({d['days_to_expiry']} calendar days). Hold to expiry; the hedge caps the loss.")
         for leg in d["legs"]:
             print(f"    {leg}")
+        print()
+        for line in sizing_lines(size_lots(risk, credit), credit):
+            print(f"  {line}")
         print(f"\n  Past results ({stats['years']}, price only, cross close to next expiry):")
         if d["trend"] == "up":
             print(f"    ATM put side: expiry close above the cross close {stats['up_atm']}")
@@ -255,6 +301,10 @@ def main() -> None:
     p.add_argument("--day", type=dt.date.fromisoformat, help="decide as of this past day")
     p.add_argument("--offline", action="store_true", help="do not download, use the cached CSVs")
     p.add_argument("--history", type=int, metavar="N", help="show the last N signals and outcomes")
+    p.add_argument("--risk", type=float, default=DEFAULT_RISK, metavar="RUPEES",
+                   help="most you accept to lose on this one trade (default 50000)")
+    p.add_argument("--credit", type=float, default=0.0, metavar="POINTS", help="premium you will collect, in points")
+    p.add_argument("--allow-calls", action="store_true", help="show a bear call spread on down crosses")
     a = p.parse_args()
     if not a.offline:
         try:
@@ -264,8 +314,8 @@ def main() -> None:
     if a.history:
         history(a.history)
         return
-    d = decide(a.day, now=dt.datetime.now(IST).date())
-    show(d, history_stats())
+    d = decide(a.day, now=dt.datetime.now(IST).date(), allow_calls=a.allow_calls)
+    show(d, history_stats(), a.risk, a.credit)
     if a.day is None:
         log(d)
 

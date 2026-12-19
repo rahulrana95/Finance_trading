@@ -7,7 +7,7 @@ bar really closes in the new colour, hold to the next weekly expiry close. Adds 
 Nifty weekly options began in Feb 2019; for 2016 to 2018 the Thursday expiry is a
 stand-in. Price only, no option prices or costs.
 
-Run:  python3 yearly.py            (writes results_close_2016_2026.md)
+Run:  python3 yearly.py            (writes ../results/results_close_2016_2026.md)
 """
 
 from __future__ import annotations
@@ -71,7 +71,7 @@ def main() -> None:
               "| Day | Side | Entry | Expiry | Expiry close | Result | Worst against | Best in favour |",
               "|---|---|---|---|---|---|---|---|"]
         o += [trade_cells(t) for t in by_year[y]]
-    (HERE / "results_close_2016_2026.md").write_text("\n".join(o) + "\n")
+    (HERE.parent / "results" / "results_close_2016_2026.md").write_text("\n".join(o) + "\n")
     print("\n".join(o[:40]))
 
 

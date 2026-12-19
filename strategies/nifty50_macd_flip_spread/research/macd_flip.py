@@ -1,6 +1,6 @@
 """Nifty 50 daily MACD (12, 26, 9) histogram flip, entered the same morning, held to expiry.
 
-Run:  python3 macd_flip.py [year]        writes results_<year>.md next to this file
+Run:  python3 macd_flip.py [year]        writes ../results/results_<year>.md
 
 Bullish flip: yesterday's histogram bar was red (below 0) and today's turns green.
 Bearish flip: yesterday green, today red.
@@ -29,8 +29,9 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
-HERE = Path(__file__).parent
-sys.path.insert(0, str(HERE.parent.parent / "strategies" / "nifty50_9_21_ema_cross_spread" / "research"))
+HERE = Path(__file__).resolve().parent
+OUT = HERE.parent / "results"
+sys.path.insert(0, str(HERE.parents[1] / "nifty50_9_21_ema_cross_spread" / "research"))  # shared Nifty data + helpers
 
 from ema_cross import ema, load  # noqa: E402
 from touch_check import expiry_on_or_after  # noqa: E402
@@ -143,7 +144,7 @@ def write(year: int, trades: list[Trade], last: dt.date) -> None:
             o.append(f"| {t.day:%d %b} | {'🟢 bull' if t.bull else '🔴 bear'} | {t.entry:,.0f} | {t.how} | {'yes' if t.confirmed else '**no, false start**'} | "
                      f"{t.expiry:%d %b} | {t.end:,.0f} | {'✅' if t.won else '❌'} {t.result:+.2f}% | {t.worst:.2f}% | {t.best:.2f}% |")
         o.append("")
-    (HERE / f"results_{year}.md").write_text("\n".join(o))
+    (OUT / f"results_{year}.md").write_text("\n".join(o))
     print("\n".join(o[:18]))
 
 

@@ -10,3 +10,4 @@ full tests (ENGINEERING.md, TESTING.md). Nothing here sends orders.
 | Strategy | What it does | Stage |
 |---|---|---|
 | [Nifty 50 9-21 EMA Cross Spread](nifty50_9_21_ema_cross_spread/) | Nifty EMA 9/21 daily cross → hedged credit spread to the next weekly expiry | Research, paper candidate (needs an owner rule change) |
+| [Nifty 50 MACD Flip Spread](nifty50_macd_flip_spread/) | Nifty daily MACD histogram closes green after red → bull put spread to the next weekly expiry | Research, paper candidate (needs an owner rule change) |

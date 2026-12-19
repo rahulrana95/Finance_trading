@@ -338,6 +338,23 @@ def report(years: list[int] | None = None) -> None:
                  f"{worst_dd(c.get(y, [])):+.1f}% | Rs {worst_trade(c, [y]) / 1e5:,.1f} L |")
     o.append(f"\n**Out-of-sample years {len(oos)}: 20%+ in {sum(r >= TARGET for r in oos)}, positive in "
              f"{sum(r > 0 for r in oos)}, average {st.mean(oos):+.1f}%, worst {min(oos):+.1f}%.**\n")
+    # the same, but only over the small family chosen BEFORE the 2019-2024 option prices
+    # were seen: put side, nearest expiry, hold, 200 wide, no hedge, 1-2% away
+    fam = [k for k in allc if k[0] in ("EMA_UP", "MACD_UP", "TREND_UP") and k[2] in ("1", "1.5", "2")
+           and k[3] == "200" and k[4] == "near" and k[5] == "hold" and k[6] == "none"]
+    o += [f"## Walk-forward inside the pre-chosen family ({len(fam)} combos: our 3 algos, put side, 1-2%, "
+          "nearest expiry, hold)\n",
+          "| Year | Chosen combo | Trades | ROI on Rs 50 L | Worst trade |", "|---|---|---|---|---|"]
+    fo = []
+    for y in years[2:]:
+        train = [t for t in years if t < y]
+        best = max(fam, key=lambda k: score(allc[k], train))
+        r = roi(allc[best], y)
+        fo.append(r)
+        o.append(f"| {y} | {', '.join(map(str, best[:3]))} | {len(allc[best].get(y, []))} | {r:+.1f}% | "
+                 f"Rs {worst_trade(allc[best], [y]) / 1e5:,.1f} L |")
+    o.append(f"\n**{len(fo)} years: 20%+ in {sum(r >= TARGET for r in fo)}, positive in {sum(r > 0 for r in fo)}, "
+             f"average {st.mean(fo):+.1f}%, worst {min(fo):+.1f}%.**\n")
     (HERE / "results.md").write_text("\n".join(o) + "\n")
     print("\n".join(o))
 

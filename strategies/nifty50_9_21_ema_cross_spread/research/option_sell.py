@@ -164,8 +164,26 @@ def build(day, bars, spot: float, up: bool, min_days: int) -> tuple[OpenTrade, D
     sym = next(iter(bars)).symbol
     leg = lambda k, side: Leg(OptionContract(sym, expiry, k, kind), side, 1)  # noqa: E731
     spread = CreditSpread(leg(short, Side.SELL), leg(hedge, Side.BUY))
-    lot = next(b.lot_size for b in bars.values() if b.lot_size)
+    lot = next((b.lot_size for b in bars.values() if b.lot_size), None) or infer_lot(bars, expiry)
     return open_trade(Ticket(0, spread, lot, Decimal(0)), day, bars, FILLS), short - hedge if up else hedge - short
+
+
+def infer_lot(bars, expiry) -> int:
+    """Lot size for files that do not state it (NSE's format before July 2024).
+
+    Open interest is in units and always a whole number of lots, so the greatest common
+    divisor of that expiry's open interest and its daily change is the lot (or, rarely, a
+    multiple of it). Results here are normalised per unit, so a multiple only shifts
+    charges slightly.
+    """
+    from math import gcd
+
+    g = 0
+    for c, b in bars.items():
+        if c.expiry == expiry:
+            for v in (b.open_interest, b.change_in_oi):
+                g = gcd(g, abs(v))
+    return g if g >= 15 else 75
 
 
 def settle(trade: OpenTrade, spot: float) -> Decimal:

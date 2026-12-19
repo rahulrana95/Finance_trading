@@ -2,11 +2,33 @@
 
 Task T4.9. Study only: no orders, no rules changed. Small sample (12 crosses in one year): read it as a description of 2026, not as odds.
 
-- Data: `nifty50_daily.csv`, Yahoo Finance daily bars (unofficial), 1 Jan 2025 to 18 Dec 2026. 2025 is only there to warm up the EMAs. The 27 Aug 2026 bar matches Groww's chart.
+- Data: `nifty50_daily.csv`, Yahoo Finance daily bars (unofficial), 2 Jan 2023 to 18 Dec 2026. The year before each studied year warms up the EMAs. The 27 Aug 2026 bar matches Groww's chart.
 - EMAs on closes, TradingView style. A cross is only known at that day's close, so two entries are tested: the cross day's close and the next day's open.
 - "Against" is the deepest move against the cross (below entry for an up cross, above it for a down cross). "With" is the best move in its favour. A positive "With" on a down cross means price never went below entry.
 - Window A ends at the next Tuesday's close (weekly expiry). Window B ends at the close of the day the EMAs cross back.
 - Rerun: `python3 ema_cross.py`. To refresh the data, download the bars again and overwrite the CSV.
+
+
+## Scripts
+
+- `ema_cross.py`: moves after each 2026 cross (below).
+- `touch_check.py [pct] [years]`: price only. Did Nifty touch a level pct% against the cross before expiry? Versions A (next weekly expiry), A6 (first expiry 6+ days away, today's rule) and B (reset at every expiry until the cross back). Weekly expiry is Thursday until 31 Aug 2025 and Tuesday after that. Results: `touch_2_5pct.md`.
+- `option_sell.py BHAV_ROOT`: the same trades as hedged spreads (sell 2.5% away, buy 200 points further, 1 lot) priced on NSE's daily F&O files with the engine's fills and all charges. 2026 only so far. Results: `option_sell_2026.md`. The NSE files are not committed; get them with `uv run --project backend python -m fintrade.services.bhavcopy_download --start 2026-01-01 --end 2026-12-18 --root <folder>`.
+
+## Findings (to 18 Dec 2026)
+
+Price only, 2.5% away:
+
+| Version | 2024 | 2025 | 2026 | All |
+|---|---|---|---|---|
+| A, next weekly expiry | 11 of 11 safe | 13 of 13 | 12 of 12 | **36 of 36** |
+| A6, expiry 6+ days away | 10 of 11 | 11 of 13 | 10 of 12 | 31 of 36 (86%) |
+| B, roll until cross back | 46 of 54 weeks | 54 of 58 | 51 of 58 | 151 of 170 (89%) |
+
+- A's closest calls: −2.40% (21 Aug 2025) and +2.42% (7 Apr 2025), just 0.1% short of 2.5%. At 2% away A is safe 32 of 36; at 1.5%, 29 of 36.
+- With real 2026 option prices, A won 12 of 12 for **₹3,922 per lot for the whole year** (about ₹327 a trade, credits of 1 to 23 points), while each trade could lose up to about ₹12,900. One week through the strike would wipe out more than three years of these wins.
+- A6 lost ₹17,311 per lot in 2026 (10 wins of about ₹600, 2 losses of about ₹11,600). B lost ₹3,768 per lot (46 of 58 weeks won).
+- A breaks AGENTS.md §1 today (new entries need an expiry 6+ days away). Only the owner can change that rule, in their own commit, and then it starts in paper for 8 weeks.
 
 # Nifty 50 daily, EMA 9 / EMA 21 crosses in 2026 (data to 2026-12-18)
 

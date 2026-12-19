@@ -1,4 +1,4 @@
-# EMA Cross Spread
+# Nifty 50 9-21 EMA Cross Spread
 
 **When Nifty's EMA 9 crosses EMA 21 on the daily close, sell a hedged option spread on the
 side the cross points to, in the next weekly expiry, and hold it to expiry.**
@@ -11,7 +11,7 @@ trading, the owner must change AGENTS.md §1 in their own commit (see "Rule conf
 After 15:30 IST on a trading day, from the repo root:
 
 ```bash
-python3 strategies/ema_cross_spread/signal.py
+python3 strategies/nifty50_9_21_ema_cross_spread/signal.py
 ```
 
 | Option | Does |

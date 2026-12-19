@@ -1,10 +1,10 @@
-"""EMA 9/21 cross expiry setup: is it time to enter? (Nifty 50, daily, price only)
+"""Nifty 50 9-21 EMA Cross Spread: is it time to enter? (Nifty 50, daily, price only)
 
 Run after 15:30 IST on a trading day:
-    python3 strategies/ema_cross_spread/signal.py              refresh data, decide for the latest day
-    python3 strategies/ema_cross_spread/signal.py --offline    use the cached CSVs only
-    python3 strategies/ema_cross_spread/signal.py --day 2026-11-02 --offline   replay a past day
-    python3 strategies/ema_cross_spread/signal.py --history 10 --offline       last 10 signals and outcomes
+    python3 strategies/nifty50_9_21_ema_cross_spread/signal.py              refresh data, decide for the latest day
+    python3 strategies/nifty50_9_21_ema_cross_spread/signal.py --offline    use the cached CSVs only
+    python3 strategies/nifty50_9_21_ema_cross_spread/signal.py --day 2026-11-02 --offline   replay a past day
+    python3 strategies/nifty50_9_21_ema_cross_spread/signal.py --history 10 --offline       last 10 signals and outcomes
 
 It only suggests. It sends no orders. Every run adds one line to signal_log.csv (append-only).
 
@@ -194,7 +194,7 @@ def decide(day: dt.date | None, *, now: dt.date) -> dict:
 
 # ---------- output ----------
 def show(d: dict, stats: dict) -> None:
-    print(f"\nEMA 9/21 cross expiry setup, Nifty 50, {d['day']:%a %d %b %Y}\n")
+    print(f"\nNifty 50 9-21 EMA Cross Spread, {d['day']:%a %d %b %Y}\n")
     print(f"  Close {d['close']:,.2f}   EMA 9 {d['ema9']:,.2f}   EMA 21 {d['ema21']:,.2f}   trend {d['trend'].upper()}")
     vc = "n/a" if d["vix_change"] is None else f"{d['vix_change']:+.1f}% over 5 days"
     print(f"  India VIX {d['vix'] if d['vix'] is not None else 'n/a'} ({vc})")

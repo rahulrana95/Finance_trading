@@ -95,7 +95,7 @@
 | T4.7e | Cross-check a few results against AlgoTest / Opstra | 3h | Claude | todo |
 | T4.7f | Run tracking (MLflow or run table): data hash, params, results | 4h | Claude | todo |
 | T4.8 | Research: what predicts Nifty's weekly move (calm score), train / validation / holdout, logged in `BACKTEST_RESULTS.md`; scripts in `research/2026-11-market-moves/` | 6h | Claude | review |
-| T4.9 | Research: Nifty daily EMA 9/21 crosses (2024 to 2026): move against entry till next expiry and till the cross back; price-only touch check at 2.5% (versions A, A6, B); 2026 hedged option-selling replay on NSE prices; now the EMA Cross Spread strategy with a runnable signal in `strategies/ema_cross_spread/` | 5h | Claude | review |
+| T4.9 | Research: Nifty daily EMA 9/21 crosses (2024 to 2026): move against entry till next expiry and till the cross back; price-only touch check at 2.5% (versions A, A6, B); 2026 hedged option-selling replay on NSE prices; now the Nifty 50 9-21 EMA Cross Spread strategy with a runnable signal in `strategies/nifty50_9_21_ema_cross_spread/` | 5h | Claude | review |
 | T4.7 | Baseline results vs go / no-go bar (`ARCHITECTURE.md` §12); approve parameter set | 2h | You | todo |
 
 ## M5. Live data (Dhan) and storage

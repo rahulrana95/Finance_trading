@@ -12,7 +12,7 @@
 
 | Task | Milestone | Branch / change | Owner |
 |---|---|---|---|
-| T4.10 MACD histogram flip study; T4.9 EMA 9/21 cross study; T4.8 Market-move research (calm score) | M4 | `claude/wizardly-shannon-w509vv` | Claude |
+| T4.11 Both strategies on real option prices; T4.10 MACD histogram flip study; T4.9 EMA 9/21 cross study; T4.8 Market-move research (calm score) | M4 | `claude/wizardly-shannon-w509vv` | Claude |
 | V2.30 live charts with indicators and recorded periods (review); V2.29 options paper agent (review); V2.28 v1 engine in the v2 image; V2.27 F&O tag with lot size; V2.26 company logos; V2.25 NSE index database and filter; V2.24 bounce check with support/resistance; V2.23 fall range filter; V2.22 priority sort and dropdown fix; V2.21 market cap, money traded, sortable columns, size filter, chart hover, "why it fell" (after V2.20 redesign); next V2.11 sign-in, then trades after decision D1 | v2 | `claude/wizardly-shannon-w509vv` | Claude |
 
 ---
@@ -97,6 +97,7 @@
 | T4.8 | Research: what predicts Nifty's weekly move (calm score), train / validation / holdout, logged in `BACKTEST_RESULTS.md`; scripts in `research/2026-11-market-moves/` | 6h | Claude | review |
 | T4.9 | Research: Nifty daily EMA 9/21 crosses (2024 to 2026): move against entry till next expiry and till the cross back; price-only touch check at 2.5% (versions A, A6, B); 2026 hedged option-selling replay on NSE prices; now the Nifty 50 9-21 EMA Cross Spread strategy with a runnable signal in `strategies/nifty50_9_21_ema_cross_spread/` | 5h | Claude | review |
 | T4.10 | Research: Nifty daily MACD (12,26,9) histogram flips in 2026, red→green and green→red, morning entry at the flip price and confirmed close entry, held to the next weekly expiry; finish side, worst move against, best move in favour; close entry for each year 2016 to 2026 with safe-at-X% check; now the Nifty 50 MACD Flip Spread strategy with a runnable signal in `strategies/nifty50_macd_flip_spread/` | 5h | Claude | review |
+| T4.11 | Research: replay the EMA Cross Spread and MACD Flip Spread on 2026 NSE option prices (distances 1–3%, nearest vs 6+ day expiry, hold vs stop/target exit) and size for a 20% yearly target (`strategies/portfolio_2026/`) | 3h | Claude | review |
 | T4.7 | Baseline results vs go / no-go bar (`ARCHITECTURE.md` §12); approve parameter set | 2h | You | todo |
 
 ## M5. Live data (Dhan) and storage

@@ -12,7 +12,7 @@
 
 | Task | Milestone | Branch / change | Owner |
 |---|---|---|---|
-| T4.15 Trend Put Spread = tested combo + reproducing backtest; T4.14 Combo search 2019–2026; T4.13 MACD flips on real option prices + option data cache; T4.12 Trend Put Spread + 50-day rule and sizing; T4.11 Both strategies on real option prices; T4.10 MACD histogram flip study; T4.9 EMA 9/21 cross study; T4.8 Market-move research (calm score) | M4 | `claude/wizardly-shannon-w509vv` | Claude |
+| T4.16 Trend Put Spread audit; T4.15 Trend Put Spread = tested combo + reproducing backtest; T4.14 Combo search 2019–2026; T4.13 MACD flips on real option prices + option data cache; T4.12 Trend Put Spread + 50-day rule and sizing; T4.11 Both strategies on real option prices; T4.10 MACD histogram flip study; T4.9 EMA 9/21 cross study; T4.8 Market-move research (calm score) | M4 | `claude/wizardly-shannon-w509vv` | Claude |
 | V2.30 live charts with indicators and recorded periods (review); V2.29 options paper agent (review); V2.28 v1 engine in the v2 image; V2.27 F&O tag with lot size; V2.26 company logos; V2.25 NSE index database and filter; V2.24 bounce check with support/resistance; V2.23 fall range filter; V2.22 priority sort and dropdown fix; V2.21 market cap, money traded, sortable columns, size filter, chart hover, "why it fell" (after V2.20 redesign); next V2.11 sign-in, then trades after decision D1 | v2 | `claude/wizardly-shannon-w509vv` | Claude |
 
 ---
@@ -102,6 +102,7 @@
 | T4.13 | Research: MACD green flips on real NSE option prices, year by year from 2026 back (`option_year.py`); small committed Nifty option cache in `data/nse_options/` (strikes within 15%, expiries up to 45 days, about 6.5 MB a year) so each year is downloaded once | 3h | Claude | review |
 | T4.14 | Research: search 5,184 option-selling combos (signals, filters, strike, width, expiry, exits, 3-week crash hedge) on real NSE option prices 2019–2026 at 7,500 units on ₹50 L, with in-sample ranking and walk-forward (`strategies/combo_search/`); option caches for 2019–2024 | 6h | Claude | review |
 | T4.15 | Research: make the Trend Put Spread the best tested combo (EMA up cross or MACD green flip, 20-day trend, 1% put, 200 wide, nearest expiry, hold, one at a time, `--units`); `backtest.py` runs its own `decide()` on 2019–2026 real option prices and matches the combo search every year | 3h | Claude | review |
+| T4.16 | Research: audit the Trend Put Spread backtest (look-ahead, strikes, slippage, liquidity, price checks, statistical luck) in `audit.py` | 2h | Claude | review |
 | T4.7 | Baseline results vs go / no-go bar (`ARCHITECTURE.md` §12); approve parameter set | 2h | You | todo |
 
 ## M5. Live data (Dhan) and storage

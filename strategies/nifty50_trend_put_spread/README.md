@@ -78,6 +78,18 @@ charges, STT on exercise; 7,500 units on ₹50 L. Full output: `backtest_output.
 than they will be. The walk-forward test in the combo search (choose on past years only,
 then trade the next year) gave about +7.6% a year, 0 of 6 years at 20%. Not a guarantee.
 
+## Audit (`audit.py`, output in `audit_output.txt`)
+
+**The code is correct.** It shows no look-ahead (`decide()` gives the same answer with or without later data), the strikes match the daily script on all 71 trades, the prices are valid (close vs settle within 20% on every short leg; the bhavcopy's underlying equals our Nifty close), and liquidity is fine (115 lots was under 5% of the short leg's day volume every time).
+
+**The results are biased upward:**
+
+1. **Picked with hindsight:** best of 5,184 combos on the same years. The walk-forward check gave about +7.6% a year.
+2. **Signal and fill use the same close:** in real life you trade at 15:20–15:25, before the close is known. One day late lost money in 3 of 8 years.
+3. **Too few losses to prove an edge:** 3 losses in 71 trades (4.2%; the 95% range is 1.4–11.7%). Break-even with full losses is about 9.7%, inside that range.
+4. **Slippage:** each extra point per leg costs about 1.4% a year (+22.7% → +20.0% at 1 point).
+5. **Thin margins:** 5 of 71 expiries closed below the short strike, and 3 more within 25 points above it.
+
 ## Rule conflicts (AGENTS.md §1, as written today)
 
 - New entries need an expiry at least 6 days away. This setup uses 1 to 6.
@@ -93,4 +105,5 @@ Only the owner can change these, in a commit they make. Then: paper first, 8 wee
 | `signal.py` | The daily algo (uses the two strategy folders' signal code and data) |
 | `backtest.py` | Runs `signal.py`'s `decide()` on 2019–2026 real option prices and checks the results |
 | `backtest_output.txt` | Last backtest output, every trade |
+| `audit.py`, `audit_output.txt` | Bias and robustness checks |
 | `logs/` | Every live run, append-only |

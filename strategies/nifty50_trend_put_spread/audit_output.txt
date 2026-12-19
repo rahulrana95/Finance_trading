@@ -1,0 +1,13 @@
+1. look-ahead: decide() result changes if future bars removed: 0 days
+2. strike = script's round_down(close*0.99): 71 of 71
+3. total Rs 9,077,373 on 71 trades
+   extra slippage 0.5 pt per leg: total Rs 8,544,873 (+21.4%/yr vs +22.7%)
+   extra slippage 1 pt per leg: total Rs 8,012,373 (+20.0%/yr vs +22.7%)
+   extra slippage 2 pt per leg: total Rs 6,947,373 (+17.4%/yr vs +22.7%)
+4. trades with credit < 8 pts: 15; their total Rs 430,104
+5. short-leg contracts traded that day: min 5059 median 650408  trades where 115 lots >5% of day volume: 0
+6. short leg close vs settle differ >20%: 0 of 71
+7. bhavcopy underlying - Yahoo close at entry: n=23 max abs 0.0 pts; at expiry n=23 max abs 0.0
+8. closest expiries (Nifty at expiry minus short strike): [(-111, '2022-07-08'), (-43, '2019-05-20'), (-32, '2021-09-24'), (-25, '2026-02-23'), (-8, '2019-02-04'), (18, '2024-02-07'), (18, '2019-11-28'), (24, '2026-06-17')]
+9. losses 3/71 = 4.2%, 95% range 1.4% to 11.7%; avg win Rs 144,345, full loss ~Rs 1,341,903; break-even loss rate if losses are full: 9.7%
+10. days to expiry at entry: [1, 2, 3, 5, 6, 7, 15, 24]

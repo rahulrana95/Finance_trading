@@ -12,6 +12,7 @@ Task T4.9. Study only: no orders, no rules changed. Small sample (12 crosses in 
 ## Scripts
 
 - `ema_cross.py`: moves after each 2026 cross (below).
+- `report.py [pct]`: the readable yearly report, `report.md` (Option A until the EMAs cross again, Option B until the next weekly expiry, with the move against for each).
 - `touch_check.py [pct] [years]`: price only. Did Nifty touch a level pct% against the cross before expiry? Versions A (next weekly expiry), A6 (first expiry 6+ days away, today's rule) and B (reset at every expiry until the cross back). Weekly expiry is Thursday until 31 Aug 2025 and Tuesday after that. Results: `touch_2_5pct.md`.
 - `option_sell.py BHAV_ROOT`: the same trades as hedged spreads (sell 2.5% away, buy 200 points further, 1 lot) priced on NSE's daily F&O files with the engine's fills and all charges. 2026 only so far. Results: `option_sell_2026.md`. The NSE files are not committed; get them with `uv run --project backend python -m fintrade.services.bhavcopy_download --start 2026-01-01 --end 2026-12-18 --root <folder>`.
 

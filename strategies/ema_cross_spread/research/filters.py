@@ -2,7 +2,7 @@
 warn of a move of more than BAD_PCT against the cross? And how often is the expiry close
 on the cross's side (what an ATM credit spread needs)?
 
-Run:  python3 filters.py        writes filters.md next to this file
+Run:  python3 filters.py        writes ../results/filters.md
 
 No look-ahead: every feature uses bars up to and including the cross day only.
 Rules are chosen on TRAIN years and then checked, unchanged, on TEST years.
@@ -19,6 +19,7 @@ from ema_cross import ema, load
 from touch_check import Study
 
 HERE = Path(__file__).parent
+DATA, RESULTS = HERE.parent / "data", HERE.parent / "results"
 BAD_PCT = 1.0
 TRAIN, TEST = range(2016, 2022), range(2022, 2027)
 
@@ -53,7 +54,7 @@ def build() -> list[Row]:
     bars = load()
     s = Study(bars, BAD_PCT)
     c = [b.c for b in bars]
-    vix = {r["day"]: float(r["close"]) for r in csv.DictReader(open(HERE / "india_vix_daily.csv"))}
+    vix = {r["day"]: float(r["close"]) for r in csv.DictReader(open(DATA / "india_vix_daily.csv"))}
     e9, e21, e12, e26 = ema(c, 9), ema(c, 21), ema(c, 12), ema(c, 26)
     macd = [None if e26[i] is None else e12[i] - e26[i] for i in range(len(c))]
     sig_src = [m for m in macd if m is not None]
@@ -170,7 +171,7 @@ def main() -> None:
     }
     for name, keep in combos.items():
         o.append(f"| {name} | {stats([r for r in train if keep(r)])} | {stats([r for r in test if keep(r)])} |")
-    (HERE / "filters.md").write_text("\n".join(o) + "\n")
+    (RESULTS / "filters.md").write_text("\n".join(o) + "\n")
     print("\n".join(o))
 
 

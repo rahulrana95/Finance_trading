@@ -1,0 +1,12 @@
+# Strategies
+
+One folder per trading setup that has left pure research and can be run to give a signal.
+Each folder holds the rules, the runnable signal, its data, its run log, and the research
+behind it.
+
+Stages: **Research** → **Paper** (8+ weeks, AGENTS.md §3) → **Live, manual** → app code with
+full tests (ENGINEERING.md, TESTING.md). Nothing here sends orders.
+
+| Strategy | What it does | Stage |
+|---|---|---|
+| [EMA Cross Spread](ema_cross_spread/) | Nifty EMA 9/21 daily cross → hedged credit spread to the next weekly expiry | Research, paper candidate (needs an owner rule change) |

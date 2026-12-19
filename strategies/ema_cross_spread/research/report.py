@@ -1,6 +1,6 @@
 """Readable yearly report for the EMA 9/21 cross on Nifty 50 (price only).
 
-Run:  python3 report.py [distance_pct]      writes report.md next to this file
+Run:  python3 report.py [distance_pct]      writes ../results/report.md
 
 Option A: from the cross day's close until the EMAs cross again.
 Option B: from the cross day's close until the next weekly expiry
@@ -19,6 +19,7 @@ from touch_check import Study
 from ema_cross import load
 
 HERE = Path(__file__).parent
+RESULTS = HERE.parent / "results"
 FIRST, LAST = 2016, 2026
 
 
@@ -69,7 +70,7 @@ def main() -> None:
             bv = f"{mark(b)} {b.worst:+.2f}%" if b else "not yet"
             out.append(f"| {a.cross:%d %b} | {'⬆ up' if a.up else '⬇ down'} | {a.entry:,.0f} | {av} | {'still open' if a.ends_by == 'so far' else f'{a.end:%d %b %Y}'} | {bv} | {f'{b.end:%d %b}' if b else ''} |")
         out.append("")
-    (HERE / "report.md").write_text("\n".join(out))
+    (RESULTS / "report.md").write_text("\n".join(out))
 
 
 def mark(w) -> str:

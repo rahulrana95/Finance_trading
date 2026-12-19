@@ -1,6 +1,6 @@
 """Nifty 50 daily: what happens after EMA 9 crosses EMA 21 (2026).
 
-Run:  python3 ema_cross.py            (reads nifty50_daily.csv next to this file)
+Run:  python3 ema_cross.py            (reads ../data/nifty50_daily.csv)
 
 No look-ahead: a cross is known only at the close of the day it happens, so the
 two entries tested are that day's close and the next day's open. EMAs are the
@@ -21,6 +21,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 HERE = Path(__file__).parent
+DATA = HERE.parent / "data"
 YEAR = "2026"
 
 
@@ -34,7 +35,7 @@ class Bar:
 
 
 def load() -> list[Bar]:
-    with open(HERE / "nifty50_daily.csv") as f:
+    with open(DATA / "nifty50_daily.csv") as f:
         return [Bar(dt.date.fromisoformat(r["day"]), float(r["open"]), float(r["high"]), float(r["low"]), float(r["close"])) for r in csv.DictReader(f)]
 
 

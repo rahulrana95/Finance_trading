@@ -1,7 +1,7 @@
 """Option-selling replay of the EMA 9 / 21 cross on Nifty, with real NSE option prices.
 
 Run from the repo root (uses the v1 engine for fills and charges):
-    uv run --project backend python research/2026-12-ema-cross/option_sell.py BHAV_ROOT
+    uv run --project backend python strategies/ema_cross_spread/research/option_sell.py BHAV_ROOT
 
 BHAV_ROOT is a folder filled by `fintrade.services.bhavcopy_download` (NSE F&O daily files).
 
@@ -41,6 +41,7 @@ from fintrade.core.bars import ContractKind, DailyContractBar, OptionType
 from fintrade.core.instruments import CreditSpread, Leg, OptionContract, Side
 
 HERE = Path(__file__).parent
+DATA = HERE.parent / "data"
 DISTANCE_PCT = Decimal("2.5")
 HEDGE_POINTS = Decimal(200)
 EXERCISE_STT = Decimal("0.00125")
@@ -49,7 +50,7 @@ FILLS = BarFillModel(FillConfig(), ProportionalSpread())
 
 
 def load_spot() -> dict[dt.date, float]:
-    with open(HERE / "nifty50_daily.csv") as f:
+    with open(DATA / "nifty50_daily.csv") as f:
         return {dt.date.fromisoformat(r["day"]): float(r["close"]) for r in csv.DictReader(f)}
 
 

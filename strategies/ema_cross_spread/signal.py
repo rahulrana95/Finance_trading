@@ -1,14 +1,14 @@
 """EMA 9/21 cross expiry setup: is it time to enter? (Nifty 50, daily, price only)
 
 Run after 15:30 IST on a trading day:
-    python3 research/2026-12-ema-cross/signal.py              refresh data, decide for the latest day
-    python3 research/2026-12-ema-cross/signal.py --offline    use the cached CSVs only
-    python3 research/2026-12-ema-cross/signal.py --day 2026-11-02 --offline   replay a past day
-    python3 research/2026-12-ema-cross/signal.py --history 10 --offline       last 10 signals and outcomes
+    python3 strategies/ema_cross_spread/signal.py              refresh data, decide for the latest day
+    python3 strategies/ema_cross_spread/signal.py --offline    use the cached CSVs only
+    python3 strategies/ema_cross_spread/signal.py --day 2026-11-02 --offline   replay a past day
+    python3 strategies/ema_cross_spread/signal.py --history 10 --offline       last 10 signals and outcomes
 
 It only suggests. It sends no orders. Every run adds one line to signal_log.csv (append-only).
 
-THE RULES (from the 2016-2026 tests in this folder, see README.md):
+THE RULES (from the 2016-2026 tests in research/, see research/FINDINGS.md):
   1. Signal: EMA 9 crosses EMA 21 on Nifty's daily close. Act only on the cross day
      (at the close, or at the next morning's open).
   2. Up cross   -> bull put spread, expiry = next weekly expiry.
@@ -38,18 +38,19 @@ import sys
 import urllib.request
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).parent))
+sys.path.insert(0, str(Path(__file__).parent / "research"))
 
 from ema_cross import ema, load  # noqa: E402
 from filters import build  # noqa: E402
 from touch_check import Study, expiry_on_or_after  # noqa: E402
 
 HERE = Path(__file__).parent
+DATA = HERE / "data"
 DISTANCE_PCT = 2.5
 HEDGE_POINTS = 200
 STRIKE_STEP = 50
 VIX_JUMP_PCT = 10.0
-LOG = HERE / "signal_log.csv"
+LOG = HERE / "logs" / "signal_log.csv"
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 YAHOO = "https://query1.finance.yahoo.com/v8/finance/chart/{}?interval=1d&period1={}&period2={}"
 
@@ -74,7 +75,7 @@ def refresh() -> None:
     """Add the latest bars to the cached CSVs. Keeps old rows; today's bar may be replaced."""
     since = dt.date.today() - dt.timedelta(days=20)
     nifty, vix = fetch("%5ENSEI", since), fetch("%5EINDIAVIX", since)
-    for path, new, cols in ((HERE / "nifty50_daily.csv", nifty, None), (HERE / "india_vix_daily.csv", vix, 3)):
+    for path, new, cols in ((DATA / "nifty50_daily.csv", nifty, None), (DATA / "india_vix_daily.csv", vix, 3)):
         with open(path) as f:
             reader = csv.reader(f)
             head = next(reader)
@@ -88,7 +89,7 @@ def refresh() -> None:
 
 
 def load_vix() -> dict[dt.date, float]:
-    with open(HERE / "india_vix_daily.csv") as f:
+    with open(DATA / "india_vix_daily.csv") as f:
         return {dt.date.fromisoformat(r["day"]): float(r["close"]) for r in csv.DictReader(f)}
 
 

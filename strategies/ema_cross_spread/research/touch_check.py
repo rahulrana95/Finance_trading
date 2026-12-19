@@ -3,7 +3,7 @@ DISTANCE_PCT away against the cross (below for an up cross, above for a down cro
 
 Run:  python3 touch_check.py [distance_pct] [year ...]     e.g.  python3 touch_check.py 2.5 2024 2025 2026
 
-Uses nifty50_daily.csv only (no option prices). Bars from the year before warm up the EMAs.
+Uses ../data/nifty50_daily.csv only (no option prices). Bars from the year before warm up the EMAs.
 "Touch" = a day's low (up cross) or high (down cross) reached the level, checked from the
 day after the entry close. The idea behind it: sell an option at that level, and it is
 safe if price never gets there.

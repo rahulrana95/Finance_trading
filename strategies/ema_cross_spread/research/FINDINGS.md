@@ -1,8 +1,8 @@
-# EMA 9 / 21 crosses on Nifty 50 daily, 2026
+# EMA Cross Spread: research findings
 
 Task T4.9. Study only: no orders, no rules changed. Small sample (12 crosses in one year): read it as a description of 2026, not as odds.
 
-- Data: `nifty50_daily.csv`, Yahoo Finance daily bars (unofficial), 2 Jan 2015 to 18 Dec 2026. The year before each studied year warms up the EMAs. The 27 Aug 2026 bar matches Groww's chart.
+- Data: `../data/nifty50_daily.csv`, Yahoo Finance daily bars (unofficial), 2 Jan 2015 to 18 Dec 2026. The year before each studied year warms up the EMAs. The 27 Aug 2026 bar matches Groww's chart.
 - EMAs on closes, TradingView style. A cross is only known at that day's close, so two entries are tested: the cross day's close and the next day's open.
 - "Against" is the deepest move against the cross (below entry for an up cross, above it for a down cross). "With" is the best move in its favour. A positive "With" on a down cross means price never went below entry.
 - Window A ends at the next Tuesday's close (weekly expiry). Window B ends at the close of the day the EMAs cross back.
@@ -12,11 +12,11 @@ Task T4.9. Study only: no orders, no rules changed. Small sample (12 crosses in 
 ## Scripts
 
 - `ema_cross.py`: moves after each 2026 cross (below).
-- `report.py [pct]`: the readable yearly report, `report.md` (Option A until the EMAs cross again, Option B until the next weekly expiry, with the move against for each).
-- `signal.py`: **the runnable setup.** Refreshes Nifty and India VIX from Yahoo, then says ENTER or NO ENTRY for the latest day with strikes, expiry and the past record. Rules are in its header. `--offline`, `--day YYYY-MM-DD` to replay, `--history N` for recent signals. Every live run adds a line to `signal_log.csv` (append-only). Suggests only, sends no orders.
-- `filters.py`: Option B warning signs (moves over 1% against) and direction at expiry for an ATM spread, rules picked on 2016–2021 and checked on 2022–2026. Results: `filters.md`. Uses `india_vix_daily.csv` (Yahoo).
-- `touch_check.py [pct] [years]`: price only. Did Nifty touch a level pct% against the cross before expiry? Versions A (next weekly expiry), A6 (first expiry 6+ days away, today's rule) and B (reset at every expiry until the cross back). Weekly expiry is Thursday until 31 Aug 2025 and Tuesday after that. Results: `touch_2_5pct.md`.
-- `option_sell.py BHAV_ROOT`: the same trades as hedged spreads (sell 2.5% away, buy 200 points further, 1 lot) priced on NSE's daily F&O files with the engine's fills and all charges. 2026 only so far. Results: `option_sell_2026.md`. The NSE files are not committed; get them with `uv run --project backend python -m fintrade.services.bhavcopy_download --start 2026-01-01 --end 2026-12-18 --root <folder>`.
+- `report.py [pct]`: the readable yearly report, `../results/report.md` (Option A until the EMAs cross again, Option B until the next weekly expiry, with the move against for each).
+- `../signal.py`: **the runnable setup.** Refreshes Nifty and India VIX from Yahoo, then says ENTER or NO ENTRY for the latest day with strikes, expiry and the past record. Rules are in its header. `--offline`, `--day YYYY-MM-DD` to replay, `--history N` for recent signals. Every live run adds a line to `../logs/signal_log.csv` (append-only). Suggests only, sends no orders.
+- `filters.py`: Option B warning signs (moves over 1% against) and direction at expiry for an ATM spread, rules picked on 2016–2021 and checked on 2022–2026. Results: `../results/filters.md`. Uses `../data/india_vix_daily.csv` (Yahoo).
+- `touch_check.py [pct] [years]`: price only. Did Nifty touch a level pct% against the cross before expiry? Versions A (next weekly expiry), A6 (first expiry 6+ days away, today's rule) and B (reset at every expiry until the cross back). Weekly expiry is Thursday until 31 Aug 2025 and Tuesday after that. Results: `../results/touch_2_5pct.md`.
+- `option_sell.py BHAV_ROOT`: the same trades as hedged spreads (sell 2.5% away, buy 200 points further, 1 lot) priced on NSE's daily F&O files with the engine's fills and all charges. 2026 only so far. Results: `../results/option_sell_2026.md`. The NSE files are not committed; get them with `uv run --project backend python -m fintrade.services.bhavcopy_download --start 2026-01-01 --end 2026-12-18 --root <folder>`.
 
 ## Findings, price only, 2.5% away (data to 18 Dec 2026)
 
@@ -40,7 +40,7 @@ Each year counts the crosses that happened in it. 2015 bars only warm up the EMA
 - A touched 8 times: 23 May 2016 (+4.55%), 29 Sep 2016 (+2.51%), 15 Dec 2017 (−2.50%), 18 May 2020 (+4.03%), 29 Jan 2021 (+9.38%, Budget week), 29 Apr 2021 (−3.21%), 21 Apr 2022 (−2.90%), 16 Feb 2023 (−3.22%).
 - 2024 to 2026 (36 of 36) was the best stretch in eleven years, not the usual.
 - Worst moves against, all years: A up −3.22%, down +9.38%; B up −7.54%, down +10.64%.
-- The 2026 option-price replay (`option_sell_2026.md`): A won 12 of 12 but earned ₹3,922 per lot for the year against about ₹12,900 of risk per trade; A6 lost ₹17,311; B lost ₹3,768.
+- The 2026 option-price replay (`../results/option_sell_2026.md`): A won 12 of 12 but earned ₹3,922 per lot for the year against about ₹12,900 of risk per trade; A6 lost ₹17,311; B lost ₹3,768.
 - A breaks AGENTS.md §1 today (new entries need an expiry 6+ days away). Only the owner can change that rule, in their own commit, and then it starts in paper for 8 weeks.
 
 # Nifty 50 daily, EMA 9 / EMA 21 crosses in 2026 (data to 2026-12-18)

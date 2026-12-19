@@ -1,2 +1,3 @@
 run_at,bar_day,close,ema9,ema21,trend,crossed,vix,vix_change_5d,action,reasons,legs,expiry
 2026-12-19T10:44:39+05:30,2026-12-18,25728.55,25772.49,25588.51,up,False,13.39,-9.83,NO ENTRY,"no cross today (last cross 2026-11-02, 32 trading days ago)",,2026-12-22
+2026-12-19T10:45:48+05:30,2026-12-18,25728.55,25772.49,25588.51,up,False,13.39,-9.83,NO ENTRY,"no cross today (last cross 2026-11-02, 32 trading days ago)",,2026-12-22

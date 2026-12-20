@@ -24,7 +24,9 @@ from fintrade.adapters.nse import bhavcopy_parser as P  # noqa: E402
 from fintrade.core.bars import ContractKind  # noqa: E402
 from fintrade.core.instruments import OptionContract  # noqa: E402
 
-SYMBOLS = ["NIFTY", "BANKNIFTY", "RELIANCE", "HDFCBANK", "ICICIBANK", "INFY", "TCS", "ITC", "HINDUNILVR", "BHARTIARTL"]
+import os  # noqa: E402
+
+SYMBOLS = os.environ.get("EXTRACT_SYMBOLS", "").split(",") if os.environ.get("EXTRACT_SYMBOLS") else ["NIFTY", "BANKNIFTY", "RELIANCE", "HDFCBANK", "ICICIBANK", "INFY", "TCS", "ITC", "HINDUNILVR", "BHARTIARTL"]
 OLD = {"OPTIDX": ContractKind.OPTION, "OPTSTK": ContractKind.OPTION, "FUTIDX": ContractKind.FUTURE, "FUTSTK": ContractKind.FUTURE}
 NEW = {"IDO": ContractKind.OPTION, "STO": ContractKind.OPTION, "IDF": ContractKind.FUTURE, "STF": ContractKind.FUTURE}
 

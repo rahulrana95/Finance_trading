@@ -1,0 +1,89 @@
+
+=== NIFTY: 2019-2026 (8 years), 252 combos ===
+15 combos with no losing year and at least 2 trades a year. Best 10 by average:
+signal       side filter  dist |   2019   2020   2021   2022   2023   2024   2025   2026 |    avg | trades won | worst trade
+ema|macd|rsi both ret20   1.0% |   +7.6  +33.9  +15.8   +7.6   +9.6   +4.1  +72.1  +52.1 | +25.3% |   156 132 | Rs -1,299,182
+ema|macd     up   ret20   1.0% |  +20.2  +43.0  +27.9   +6.4   +4.7  +33.4  +29.2  +16.7 | +22.7% |    71  68 | Rs -553,846
+ema|macd|rsi both ret20   1.5% |   +6.5  +41.4  +14.5  +13.4   +6.9  +19.1  +44.8  +33.5 | +22.5% |   156 141 | Rs -1,361,989
+rsi          both ret20   1.5% |  +34.2  +24.5  +44.9   +2.3   +3.7   +5.1   +9.4  +17.7 | +17.7% |    97  88 | Rs -1,249,969
+ema|macd     up   ret20   1.5% |  +21.6  +32.5  +22.8  +13.5   +2.2  +19.3  +16.3  +11.0 | +17.4% |    71  69 | Rs -747
+macd         up   ret20   1.0% |  +19.0  +29.6  +12.6   +4.1   +4.7  +23.3  +22.2   +3.6 | +14.9% |    51  50 | Rs -62,667
+macd         up   sma50   1.0% |  +19.0  +29.4  +11.1   +4.1   +6.5  +23.3  +20.6   +3.6 | +14.7% |    51  50 | Rs -62,667
+ema|macd     up   ret20   2.0% |  +16.5  +26.9  +15.5  +10.2   +0.8  +10.5   +9.0   +6.6 | +12.0% |    71  64 | Rs -4,360
+ema          both ret20   1.0% |  +10.9   +2.7   +2.8  +10.0   +3.6  +13.1  +24.2  +26.7 | +11.8% |    55  47 | Rs -1,147,341
+macd         up   ret20   1.5% |  +20.8  +21.6  +11.1   +2.0   +2.2  +13.4  +13.5   +1.3 | +10.7% |    51  48 | Rs -6,318
+Trend Rider combo here: +20.2 +43.0 +27.9 +6.4 +4.7 +33.4 +29.2 +16.7 | avg +22.7% | 71 trades | worst Rs -553,846
+Walk-forward (combo chosen on earlier years only):
+  2021: ema|macd|rsi/up/sma50/0.5 (past avg +42.4%) -> +16.5%
+  2022: brk20/up/none/1.0 (past avg +53.0%) -> -3.2%
+  2023: ema|macd|rsi/up/sma50/1.5 (past avg +30.8%) -> +6.3%
+  2024: ema|macd|rsi/up/sma50/1.5 (past avg +25.9%) -> +36.2%
+  2025: ema|macd|rsi/up/sma50/1.0 (past avg +28.3%) -> -22.9%
+  2026: ema|macd/up/ret20/1.0 (past avg +23.5%) -> +16.7%
+  walk-forward average +8.3% a year over 6 years
+
+=== BANKNIFTY: 2019-2026 (8 years), 252 combos ===
+1 combos with no losing year and at least 2 trades a year. Best 10 by average:
+signal       side filter  dist |   2019   2020   2021   2022   2023   2024   2025   2026 |    avg | trades won | worst trade
+rsi          up   sma50   1.5% |   +1.6   +0.3  +22.9  +20.6   +2.9  +34.7  +24.1   +2.6 | +13.7% |    57  52 | Rs -1,221,113
+Trend Rider combo here: -8.8 +23.1 +1.9 -11.7 -25.4 -28.8 -11.0 -6.3 | avg -8.4% | 60 trades | worst Rs -1,492,521
+Walk-forward (combo chosen on earlier years only):
+  2021: macd/both/sma50/1.5 (past avg +19.9%) -> +7.2%
+  2022: brk20/both/none/1.5 (past avg +24.9%) -> +68.8%
+  2023: brk20/both/none/1.5 (past avg +35.9%) -> +66.0%
+  2024: brk20/both/none/1.5 (past avg +41.9%) -> -132.3%
+  2025: sma50/up/none/1.0 (past avg +15.2%) -> -16.2%
+  2026: rsi/up/sma50/1.5 (past avg +15.3%) -> +2.6%
+  walk-forward average -0.6% a year over 6 years
+
+=== FINNIFTY: 2021-2026 (6 years), 252 combos ===
+4 combos with no losing year and at least 2 trades a year. Best 10 by average:
+signal       side filter  dist |   2021   2022   2023   2024   2025   2026 |    avg | trades won | worst trade
+macd         down none    2.0% |   +7.0   +2.3   +6.5  +18.2  +14.2  +11.4 | +10.0% |    42  36 | Rs -1,307,316
+sma50        down none    2.0% |  +11.4   +7.4   +4.1   +7.1   +6.7  +13.4 |  +8.3% |    43  38 | Rs -1,335,649
+sma50        down sma50   2.0% |  +11.4   +7.4   +4.1   +7.1   +6.7  +13.4 |  +8.3% |    43  38 | Rs -1,335,649
+macd         down ret20   2.0% |   +0.3   +1.1   +3.1   +5.1   +0.2   +5.1 |  +2.5% |    16  15 | Rs -1,307,316
+Trend Rider combo here: +29.4 -10.9 +12.6 -35.9 -12.1 -48.3 | avg -10.9% | 38 trades | worst Rs -1,864,789
+Walk-forward (combo chosen on earlier years only):
+  2023: brk20/up/none/0.5 (past avg +78.6%) -> +42.4%
+  2024: brk20/up/none/0.5 (past avg +66.5%) -> -110.7%
+  2025: macd/both/none/1.0 (past avg +37.2%) -> -18.3%
+  2026: macd/both/sma50/2.0 (past avg +10.6%) -> -47.2%
+  walk-forward average -33.5% a year over 4 years
+
+=== MIDCPNIFTY: 2023-2026 (4 years), 252 combos ===
+14 combos with no losing year and at least 2 trades a year. Best 10 by average:
+signal       side filter  dist |   2023   2024   2025   2026 |    avg | trades won | worst trade
+ema|macd|rsi down sma50   0.5% |  +10.6   +0.3  +14.4  +59.3 | +21.2% |    22  18 | Rs -1,162,247
+ema          down sma50   0.5% |   +6.8  +16.7  +15.1  +34.7 | +18.3% |    11  10 | Rs -990,459
+ema|macd     down sma50   0.5% |   +6.8  +15.3   +9.4  +40.5 | +18.0% |    16  13 | Rs -990,459
+ema          down ret20   0.5% |   +6.8  +16.7  +15.4  +24.9 | +15.9% |     9   8 | Rs -990,459
+ema          down none    0.5% |   +6.8  +16.7  +23.7  +14.1 | +15.3% |    12  10 | Rs -1,028,647
+ema|macd     down sma50   1.0% |   +5.8   +2.5  +15.2  +33.0 | +14.1% |    16  14 | Rs -1,090,706
+ema          down ret20   1.5% |   +5.5   +8.1  +22.4  +18.6 | +13.6% |     8   8 | Rs 79,642
+ema          down sma50   1.5% |   +5.5   +8.1  +17.0  +21.6 | +13.0% |    10  10 | Rs 7,155
+ema          down sma50   1.0% |   +5.8  +12.3   +4.3  +26.9 | +12.3% |    11  10 | Rs -991,367
+ema          down ret20   1.0% |   +5.8  +12.3   +8.7  +21.4 | +12.0% |     9   8 | Rs -991,367
+Trend Rider combo here: +0.9 -14.3 -58.5 -61.0 | avg -33.2% | 24 trades | worst Rs -1,512,623
+Walk-forward (combo chosen on earlier years only):
+  2025: brk20/both/none/1.0 (past avg +48.8%) -> -15.6%
+  2026: ema/down/none/0.5 (past avg +15.7%) -> +14.1%
+  walk-forward average -0.8% a year over 2 years
+
+=== SENSEX: 2024-2026 (3 years), 252 combos ===
+43 combos with no losing year and at least 2 trades a year. Best 10 by average:
+signal       side filter  dist |   2024   2025   2026 |    avg | trades won | worst trade
+ema|macd|rsi both none    1.5% |  +76.7   +8.6  +35.2 | +40.2% |    91  83 | Rs -1,380,769
+ema|macd|rsi both none    1.0% |  +78.4   +1.5  +30.0 | +36.6% |    91  80 | Rs -1,554,760
+rsi          both none    0.5% |  +72.7   +2.9  +27.7 | +34.4% |    59  48 | Rs -1,580,539
+ema|macd|rsi both sma50   1.0% |  +94.8   +2.1   +2.8 | +33.2% |    64  59 | Rs -1,554,760
+ema|macd|rsi both none    2.0% |  +58.5   +3.4  +36.5 | +32.8% |    90  83 | Rs -1,442,048
+ema|macd|rsi both sma50   1.5% |  +61.0  +25.0   +9.5 | +31.9% |    64  59 | Rs -1,268,334
+rsi          both none    1.5% |  +40.4   +0.6  +51.6 | +30.8% |    59  54 | Rs -1,380,769
+ema|macd|rsi up   none    1.5% |  +48.4   +1.3  +33.7 | +27.8% |    59  54 | Rs -1,380,769
+ema|macd|rsi both none    0.5% |  +48.4   +4.4  +24.2 | +25.7% |    91  68 | Rs -1,623,512
+rsi          both sma50   0.5% |  +40.7   +6.8  +28.2 | +25.2% |    38  30 | Rs -1,580,539
+Trend Rider combo here: +45.3 -22.2 -15.2 | avg +2.6% | 32 trades | worst Rs -1,554,760
+Walk-forward (combo chosen on earlier years only):
+  2026: ema|macd|rsi/both/sma50/1.0 (past avg +48.4%) -> +2.8%
+  walk-forward average +2.8% a year over 1 years

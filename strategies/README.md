@@ -16,3 +16,5 @@ full tests (ENGINEERING.md, TESTING.md). Nothing here sends orders.
 | [Up Pilot: Nifty 50 EMA Up Spread](nifty50_ema_up_spread_up_pilot/) | Swing Pilot with puts only | Research |
 
 Cross-strategy check on real option prices: [portfolio_2026/](portfolio_2026/).
+
+- `index_search/`: research, 252 simple signal combos on 5 indices. Only Nifty holds up (walk-forward +8.3%/yr).

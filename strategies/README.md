@@ -12,5 +12,7 @@ full tests (ENGINEERING.md, TESTING.md). Nothing here sends orders.
 | [Cross Pilot: Nifty 50 9-21 EMA Cross Spread](nifty50_9_21_ema_cross_spread_cross_pilot/) | Nifty EMA 9/21 daily cross → hedged credit spread to the next weekly expiry | Research, paper candidate (needs an owner rule change) |
 | [Green Flip: Nifty 50 MACD Flip Spread](nifty50_macd_flip_spread_green_flip/) | Nifty daily MACD histogram closes green after red → bull put spread to the next weekly expiry | Research, paper candidate (needs an owner rule change) |
 | [Trend Rider: Nifty 50 Trend Put Spread](nifty50_trend_put_spread_trend_rider/) | Both signals, put side only, Nifty above its close 20 days ago → bull put spread 1% below, 200 wide, nearest expiry; `backtest.py` reproduces the combo search | Research, paper candidate (needs an owner rule change) |
+| [Swing Pilot: Nifty 50 EMA Two-Way Spread](nifty50_ema_two_way_spread_swing_pilot/) | EMA 9/21 cross both ways with the 20-day trend: up → bull put spread 1% below, down → bear call spread 1% above; `backtest.py` reproduces the test | Research |
+| [Up Pilot: Nifty 50 EMA Up Spread](nifty50_ema_up_spread_up_pilot/) | Swing Pilot with puts only | Research |
 
 Cross-strategy check on real option prices: [portfolio_2026/](portfolio_2026/).

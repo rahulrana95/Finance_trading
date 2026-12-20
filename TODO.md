@@ -12,7 +12,7 @@
 
 | Task | Milestone | Branch / change | Owner |
 |---|---|---|---|
-| T4.19 Crosses traded both ways (puts + calls); T4.18 Names + folder suffixes: Cross Pilot, Green Flip, Trend Rider; T4.17 Trend Put Spread on Bank Nifty + stocks; T4.16 Trend Put Spread audit; T4.15 Trend Put Spread = tested combo + reproducing backtest; T4.14 Combo search 2019–2026; T4.13 MACD flips on real option prices + option data cache; T4.12 Trend Put Spread + 50-day rule and sizing; T4.11 Both strategies on real option prices; T4.10 MACD histogram flip study; T4.9 EMA 9/21 cross study; T4.8 Market-move research (calm score) | M4 | `claude/wizardly-shannon-w509vv` | Claude |
+| T4.20 Swing Pilot + Up Pilot; T4.19 Crosses traded both ways (puts + calls); T4.18 Names + folder suffixes: Cross Pilot, Green Flip, Trend Rider; T4.17 Trend Put Spread on Bank Nifty + stocks; T4.16 Trend Put Spread audit; T4.15 Trend Put Spread = tested combo + reproducing backtest; T4.14 Combo search 2019–2026; T4.13 MACD flips on real option prices + option data cache; T4.12 Trend Put Spread + 50-day rule and sizing; T4.11 Both strategies on real option prices; T4.10 MACD histogram flip study; T4.9 EMA 9/21 cross study; T4.8 Market-move research (calm score) | M4 | `claude/wizardly-shannon-w509vv` | Claude |
 | V2.30 live charts with indicators and recorded periods (review); V2.29 options paper agent (review); V2.28 v1 engine in the v2 image; V2.27 F&O tag with lot size; V2.26 company logos; V2.25 NSE index database and filter; V2.24 bounce check with support/resistance; V2.23 fall range filter; V2.22 priority sort and dropdown fix; V2.21 market cap, money traded, sortable columns, size filter, chart hover, "why it fell" (after V2.20 redesign); next V2.11 sign-in, then trades after decision D1 | v2 | `claude/wizardly-shannon-w509vv` | Claude |
 
 ---
@@ -106,6 +106,7 @@
 | T4.17 | Research: same Trend Put Spread rules on Bank Nifty and 8 large-cap stocks on real NSE option prices (`strategies/multi_underlying/`) | 4h | Claude | review |
 | T4.18 | Docs: name the three strategies Cross Pilot (EMA 9/21 cross), Green Flip (MACD flip) and Trend Rider (Trend Put Spread) in scripts, READMEs, the index and folder names (`_cross_pilot`, `_green_flip`, `_trend_rider`) | 0.5h | Claude | review |
 | T4.19 | Research: trade EMA / MACD crosses both ways (up → put spread, down → call spread) on the priced 2019–2026 trades, with and without the 20-day trend filter (`strategies/combo_search/both_ways.py`) | 1h | Claude | review |
+| T4.20 | Research: Swing Pilot (EMA both ways) and Up Pilot (EMA puts only) as runnable signals with backtests that run their own `decide()` and match `both_ways.md` | 2h | Claude | review |
 | T4.7 | Baseline results vs go / no-go bar (`ARCHITECTURE.md` §12); approve parameter set | 2h | You | todo |
 
 ## M5. Live data (Dhan) and storage

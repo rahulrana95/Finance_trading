@@ -1,4 +1,4 @@
-"""Nifty 50 Trend Put Spread: is it time to enter? (both signals, put side, 20-day trend)
+"""Trend Rider (Nifty 50 Trend Put Spread): is it time to enter? (both signals, put side, 20-day trend)
 
 Run after 15:30 IST on a trading day, from the repo root:
     python3 strategies/nifty50_trend_put_spread/signal.py                          decide for today
@@ -132,7 +132,7 @@ def payoff(units: int, credit: float) -> dict:
 
 
 def show(d: dict, units: int, credit: float) -> None:
-    print(f"\nNifty 50 Trend Put Spread, {d['day']:%a %d %b %Y}\n")
+    print(f"\nTrend Rider (Nifty 50 Trend Put Spread), {d['day']:%a %d %b %Y}\n")
     print(f"  Close {d['close']:,.2f}   20 days ago {d['close_20']:,.2f} (trend {'UP' if d['trend_up'] else 'NOT UP'})")
     print(f"  EMA 9 {d['ema9']:,.2f} / EMA 21 {d['ema21']:,.2f}{'  -> UP CROSS today' if d['ema_up'] else ''}")
     print(f"  MACD histogram {d['hist']:+.1f}{'  -> GREEN FLIP today' if d['macd_green'] else ''}")
@@ -179,7 +179,7 @@ def log(d: dict, units: int, credit: float) -> None:
 
 def year(y: int) -> None:
     bars = ema_sig.load()
-    print(f"\nNifty 50 Trend Put Spread, every up signal in {y} (price only, one position at a time)\n")
+    print(f"\nTrend Rider (Nifty 50 Trend Put Spread), every up signal in {y} (price only, one position at a time)\n")
     print(f"  {'Day':<12}{'Signal':<10}{'Close':>9}  {'Decision':<24}{'Sell/Buy':<14}{'Expiry':<8}Why not")
     busy = None
     for b in [x for x in bars if x.day.year == y]:

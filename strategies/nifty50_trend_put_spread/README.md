@@ -1,4 +1,6 @@
-# Nifty 50 Trend Put Spread
+# Trend Rider
+
+*Nifty 50 Trend Put Spread*
 
 **Both signals, put side only, with a 20-day trend check. When Nifty's EMA 9 crosses above
 EMA 21, or the daily MACD histogram closes green after red, and Nifty is above where it was

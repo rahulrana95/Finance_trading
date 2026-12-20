@@ -1,4 +1,4 @@
-"""The Trend Put Spread rules on Bank Nifty and large-cap stocks, on real NSE option prices.
+"""The Trend Rider (Trend Put Spread) rules on Bank Nifty and large-cap stocks, on real NSE option prices.
 
     uv run --project backend python strategies/multi_underlying/run.py CACHE_DIR [SYMBOL ...]
     uv run --project backend python strategies/multi_underlying/run.py CACHE_DIR --check

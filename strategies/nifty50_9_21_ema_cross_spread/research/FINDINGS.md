@@ -1,4 +1,4 @@
-# Nifty 50 9-21 EMA Cross Spread: research findings
+# Cross Pilot (Nifty 50 9-21 EMA Cross Spread): research findings
 
 Task T4.9. Study only: no orders, no rules changed. Small sample (12 crosses in one year): read it as a description of 2026, not as odds.
 

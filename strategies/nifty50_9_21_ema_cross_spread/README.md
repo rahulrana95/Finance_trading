@@ -1,4 +1,6 @@
-# Nifty 50 9-21 EMA Cross Spread
+# Cross Pilot
+
+*Nifty 50 9-21 EMA Cross Spread*
 
 **When Nifty's EMA 9 crosses EMA 21 on the daily close, sell a hedged option spread on the
 side the cross points to, in the next weekly expiry, and hold it to expiry.**

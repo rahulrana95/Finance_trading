@@ -1,4 +1,4 @@
-"""Nifty 50 MACD Flip Spread: is it time to enter? (Nifty 50, daily, price only)
+"""Green Flip (Nifty 50 MACD Flip Spread): is it time to enter? (Nifty 50, daily, price only)
 
 Run after 15:30 IST on a trading day (or around 15:15 with --at PRICE to check a likely close):
     python3 strategies/nifty50_macd_flip_spread/signal.py              refresh data, decide for the latest day
@@ -172,7 +172,7 @@ def history_stats() -> dict[str, str]:
 # ---------- output ----------
 def show(d: dict, stats: dict, risk: float = shared.DEFAULT_RISK, credit: float = 0.0) -> None:
     tag = "  (WHAT IF it closes here)" if d["what_if"] else ""
-    print(f"\nNifty 50 MACD Flip Spread, {d['day']:%a %d %b %Y}{tag}\n")
+    print(f"\nGreen Flip (Nifty 50 MACD Flip Spread), {d['day']:%a %d %b %Y}{tag}\n")
     dot = "🟢" if d["colour"] == "green" else "🔴"
     print(f"  Close {d['close']:,.2f}   MACD histogram {d['hist']:+.1f} {dot} (yesterday {d['hist_before']:+.1f})")
     print(f"  India VIX {d['vix'] if d['vix'] is not None else 'n/a'}")

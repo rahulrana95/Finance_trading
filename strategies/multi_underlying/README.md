@@ -1,4 +1,4 @@
-# Trend Put Spread on other underlyings (research, in progress)
+# Trend Rider (Trend Put Spread) on other underlyings (research)
 
 The same `decide()` as [../nifty50_trend_put_spread/](../nifty50_trend_put_spread/), run on
 Bank Nifty and 8 large-cap stocks with real NSE option prices for 2019–2026.

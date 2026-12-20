@@ -1,4 +1,6 @@
-# Nifty 50 MACD Flip Spread
+# Green Flip
+
+*Nifty 50 MACD Flip Spread*
 
 **When Nifty's daily MACD histogram closes green after red, sell a hedged bull put spread in
 the next weekly expiry and hold it to expiry. Red flips are not traded.**

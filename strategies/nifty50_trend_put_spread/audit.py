@@ -1,4 +1,4 @@
-"""Audit of the Trend Put Spread backtest: look-ahead, strikes, slippage, liquidity, price checks, luck.
+"""Audit of the Trend Rider (Trend Put Spread) backtest: look-ahead, strikes, slippage, liquidity, price checks, luck.
 
     uv run --project backend python strategies/nifty50_trend_put_spread/audit.py
 Output saved in audit_output.txt. See README "Audit".

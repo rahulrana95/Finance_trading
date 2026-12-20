@@ -1,4 +1,4 @@
-"""Nifty 50 9-21 EMA Cross Spread: is it time to enter? (Nifty 50, daily, price only)
+"""Cross Pilot (Nifty 50 9-21 EMA Cross Spread): is it time to enter? (Nifty 50, daily, price only)
 
 Run after 15:30 IST on a trading day:
     python3 strategies/nifty50_9_21_ema_cross_spread/signal.py              refresh data, decide for the latest day
@@ -234,7 +234,7 @@ def decide(day: dt.date | None, *, now: dt.date, allow_calls: bool = False) -> d
 
 # ---------- output ----------
 def show(d: dict, stats: dict, risk: float = DEFAULT_RISK, credit: float = 0.0) -> None:
-    print(f"\nNifty 50 9-21 EMA Cross Spread, {d['day']:%a %d %b %Y}\n")
+    print(f"\nCross Pilot (Nifty 50 9-21 EMA Cross Spread), {d['day']:%a %d %b %Y}\n")
     print(f"  Close {d['close']:,.2f}   EMA 9 {d['ema9']:,.2f}   EMA 21 {d['ema21']:,.2f}   trend {d['trend'].upper()}")
     vc = "n/a" if d["vix_change"] is None else f"{d['vix_change']:+.1f}% over 5 days"
     print(f"  India VIX {d['vix'] if d['vix'] is not None else 'n/a'} ({vc})")

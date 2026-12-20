@@ -1,7 +1,7 @@
 """Option-selling replay of the EMA 9 / 21 cross on Nifty, with real NSE option prices.
 
 Run from the repo root (uses the v1 engine for fills and charges):
-    uv run --project backend python strategies/nifty50_9_21_ema_cross_spread/research/option_sell.py BHAV_ROOT
+    uv run --project backend python strategies/nifty50_9_21_ema_cross_spread_cross_pilot/research/option_sell.py BHAV_ROOT
 
 BHAV_ROOT is a folder filled by `fintrade.services.bhavcopy_download` (NSE F&O daily files).
 

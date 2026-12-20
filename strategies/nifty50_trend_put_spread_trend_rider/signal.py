@@ -1,10 +1,10 @@
 """Trend Rider (Nifty 50 Trend Put Spread): is it time to enter? (both signals, put side, 20-day trend)
 
 Run after 15:30 IST on a trading day, from the repo root:
-    python3 strategies/nifty50_trend_put_spread/signal.py                          decide for today
-    python3 strategies/nifty50_trend_put_spread/signal.py --units 7500 --credit 18 size and payoff for your order
-    python3 strategies/nifty50_trend_put_spread/signal.py --day 2025-08-21 --offline   replay a past day
-    python3 strategies/nifty50_trend_put_spread/signal.py --year 2025 --offline        every signal in a year
+    python3 strategies/nifty50_trend_put_spread_trend_rider/signal.py                          decide for today
+    python3 strategies/nifty50_trend_put_spread_trend_rider/signal.py --units 7500 --credit 18 size and payoff for your order
+    python3 strategies/nifty50_trend_put_spread_trend_rider/signal.py --day 2025-08-21 --offline   replay a past day
+    python3 strategies/nifty50_trend_put_spread_trend_rider/signal.py --year 2025 --offline        every signal in a year
 To check the algo against real option prices (2019-2026), see backtest.py in this folder.
 
 It only suggests. It sends no orders. Every live run adds one line to logs/signal_log_v2.csv
@@ -12,7 +12,7 @@ It only suggests. It sends no orders. Every live run adds one line to logs/signa
 
 INPUTS
   Data (automatic): Nifty 50 daily open/high/low/close, refreshed from Yahoo into
-  nifty50_9_21_ema_cross_spread/data/nifty50_daily.csv.
+  nifty50_9_21_ema_cross_spread_cross_pilot/data/nifty50_daily.csv.
   --units   units you will trade (default 7,500 = about 115 lots of 65)
   --credit  premium you expect to collect, in points (optional: gives the exact payoff)
   --day / --offline / --year for replays.
@@ -60,8 +60,8 @@ def _load(name: str, path: Path):
     return mod
 
 
-ema_sig = _load("ema_cross_signal", ROOT / "nifty50_9_21_ema_cross_spread" / "signal.py")
-macd_sig = _load("macd_flip_signal", ROOT / "nifty50_macd_flip_spread" / "signal.py")
+ema_sig = _load("ema_cross_signal", ROOT / "nifty50_9_21_ema_cross_spread_cross_pilot" / "signal.py")
+macd_sig = _load("macd_flip_signal", ROOT / "nifty50_macd_flip_spread_green_flip" / "signal.py")
 IST = ema_sig.IST
 PLAN_PCT = 1.0
 WIDTH = 200

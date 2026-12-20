@@ -13,7 +13,7 @@ trading, the owner must change AGENTS.md §1 in their own commit (see "Rule conf
 After 15:30 IST on a trading day, from the repo root:
 
 ```bash
-python3 strategies/nifty50_macd_flip_spread/signal.py
+python3 strategies/nifty50_macd_flip_spread_green_flip/signal.py
 ```
 
 | Option | Does |
@@ -74,5 +74,5 @@ Only the owner can change these, in a commit they make. Then: paper first, 8 wee
 | `research/yearly.py` | Close entries, each year 2016–2026, safe-at-X% check |
 | `results/` | Study outputs |
 
-Data and helpers are shared with [../nifty50_9_21_ema_cross_spread/](../nifty50_9_21_ema_cross_spread/)
+Data and helpers are shared with [../nifty50_9_21_ema_cross_spread_cross_pilot/](../nifty50_9_21_ema_cross_spread_cross_pilot/)
 (its `data/` CSVs, download and expiry calendar).

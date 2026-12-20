@@ -1,12 +1,12 @@
 """Check the algo: run signal.py's own decide() day by day on real NSE option prices.
 
 From the repo root:
-    uv run --project backend python strategies/nifty50_trend_put_spread/backtest.py
-    uv run --project backend python strategies/nifty50_trend_put_spread/backtest.py --years 2025 2026 --trades
+    uv run --project backend python strategies/nifty50_trend_put_spread_trend_rider/backtest.py
+    uv run --project backend python strategies/nifty50_trend_put_spread_trend_rider/backtest.py --years 2025 2026 --trades
 
 For every trading day 2019-2026 it asks decide() (the same function the daily script uses,
 fed only the closes up to that day). On ENTER it prices the spread from that day's NSE
-bhavcopy (committed cache in nifty50_9_21_ema_cross_spread/data/nse_options): sell the
+bhavcopy (committed cache in nifty50_9_21_ema_cross_spread_cross_pilot/data/nse_options): sell the
 highest traded put at or below close - 1%, buy the put 200 points lower, nearest expiry.
 Fills are the worse of settle/close less a 2.5% half-spread and a tick, with all charges
 (v1 engine). Held to expiry and settled at intrinsic value, with STT on exercise.
@@ -25,7 +25,7 @@ from decimal import Decimal
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent / "nifty50_9_21_ema_cross_spread" / "research"))
+sys.path.insert(0, str(HERE.parent / "nifty50_9_21_ema_cross_spread_cross_pilot" / "research"))
 
 import importlib.util  # noqa: E402
 

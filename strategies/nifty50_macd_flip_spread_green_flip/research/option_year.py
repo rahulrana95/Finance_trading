@@ -1,11 +1,11 @@
 """MACD green flips in one year, replayed on real NSE option prices.
 
 Run from the repo root (v1 engine for fills and charges):
-    uv run --project backend python strategies/nifty50_macd_flip_spread/research/option_year.py 2025 [BHAV_ROOT]
+    uv run --project backend python strategies/nifty50_macd_flip_spread_green_flip/research/option_year.py 2025 [BHAV_ROOT]
 
 Entry at the flip day's close: bull put spread, short put 1% (and 2%) below, hedge 200
 points lower, nearest weekly expiry, held to expiry. Option prices come from the cache in
-nifty50_9_21_ema_cross_spread/data/nse_options/ (built from BHAV_ROOT the first time).
+nifty50_9_21_ema_cross_spread_cross_pilot/data/nse_options/ (built from BHAV_ROOT the first time).
 Rupees are per 65 units (today's lot) so years with other lot sizes compare fairly.
 Writes ../results/option_prices_<year>.md.
 """

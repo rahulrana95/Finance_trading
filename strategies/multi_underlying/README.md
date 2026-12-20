@@ -1,6 +1,6 @@
 # Trend Rider (Trend Put Spread) on other underlyings (research)
 
-The same `decide()` as [../nifty50_trend_put_spread/](../nifty50_trend_put_spread/), run on
+The same `decide()` as [../nifty50_trend_put_spread_trend_rider/](../nifty50_trend_put_spread_trend_rider/), run on
 Bank Nifty and 8 large-cap stocks with real NSE option prices for 2019–2026.
 
 - `extract.py`: pulls the option and future bars out of the raw NSE files.

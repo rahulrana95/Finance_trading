@@ -13,7 +13,7 @@ trading, the owner must change AGENTS.md §1 in their own commit (see "Rule conf
 After 15:30 IST on a trading day, from the repo root:
 
 ```bash
-python3 strategies/nifty50_9_21_ema_cross_spread/signal.py
+python3 strategies/nifty50_9_21_ema_cross_spread_cross_pilot/signal.py
 ```
 
 | Option | Does |

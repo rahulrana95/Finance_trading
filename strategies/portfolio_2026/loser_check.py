@@ -11,11 +11,11 @@ Run:  python3 strategies/portfolio_2026/loser_check.py
 from pathlib import Path
 import csv, datetime as dt, sys, statistics as st
 S=Path(__file__).resolve().parents[1]
-sys.path.insert(0,str(S/'nifty50_macd_flip_spread'/'research')); sys.path.insert(0,str(S/'nifty50_9_21_ema_cross_spread'/'research'))
+sys.path.insert(0,str(S/'nifty50_macd_flip_spread_green_flip'/'research')); sys.path.insert(0,str(S/'nifty50_9_21_ema_cross_spread_cross_pilot'/'research'))
 from ema_cross import load, ema
 from touch_check import expiry_on_or_after
 bars=load(); c=[b.c for b in bars]; n=len(bars)
-vix={dt.date.fromisoformat(r['day']):float(r['close']) for r in csv.DictReader(open(S/'nifty50_9_21_ema_cross_spread'/'data'/'india_vix_daily.csv'))}
+vix={dt.date.fromisoformat(r['day']):float(r['close']) for r in csv.DictReader(open(S/'nifty50_9_21_ema_cross_spread_cross_pilot'/'data'/'india_vix_daily.csv'))}
 e9,e21=ema(c,9),ema(c,21); e12,e26=ema(c,12),ema(c,26)
 line=[None if e26[i] is None else e12[i]-e26[i] for i in range(n)]; k=next(i for i,v in enumerate(line) if v is not None)
 sig=[None]*k+ema(line[k:],9); hist=[None if sig[i] is None else line[i]-sig[i] for i in range(n)]

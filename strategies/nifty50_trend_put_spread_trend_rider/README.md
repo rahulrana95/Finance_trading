@@ -19,12 +19,12 @@ trading, the owner must change AGENTS.md §1 in their own commit (see "Rule conf
 Once a day, **after 15:30 IST** (the signal uses the day's closing price), from the repo root:
 
 ```bash
-python3 strategies/nifty50_trend_put_spread/signal.py --units 7500 --credit 20
+python3 strategies/nifty50_trend_put_spread_trend_rider/signal.py --units 7500 --credit 20
 ```
 
 | Input | Does |
 |---|---|
-| Nifty daily closes | Downloaded automatically (Yahoo), cached in `../nifty50_9_21_ema_cross_spread/data/` |
+| Nifty daily closes | Downloaded automatically (Yahoo), cached in `../nifty50_9_21_ema_cross_spread_cross_pilot/data/` |
 | `--units 7500` | Units you trade (default 7,500 → 115 lots of 65) |
 | `--credit 20` | Premium you see in the option chain, in points: gives exact max profit / max loss |
 | `--offline` | Skip the download, use the cached data |
@@ -56,7 +56,7 @@ Each live run adds one line to `logs/signal_log_v2.csv` (append-only, never edit
 ## Check: the algo reproduces the tested results
 
 ```bash
-uv run --project backend python strategies/nifty50_trend_put_spread/backtest.py --trades
+uv run --project backend python strategies/nifty50_trend_put_spread_trend_rider/backtest.py --trades
 ```
 
 Real NSE prices, fills at the worse of settle/close less a 2.5% half-spread and a tick, all

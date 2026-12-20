@@ -4,7 +4,7 @@ Run from the repo root (v1 engine for fills and charges):
     uv run --project backend python strategies/combo_search/search.py simulate   # trades for every combo, every year
     uv run --project backend python strategies/combo_search/search.py report     # walk-forward + ranking -> results.md
 
-Data: Nifty daily closes and India VIX (nifty50_9_21_ema_cross_spread/data) and the Nifty
+Data: Nifty daily closes and India VIX (nifty50_9_21_ema_cross_spread_cross_pilot/data) and the Nifty
 option cache data/nse_options/nifty_options_<year>.csv.gz (built from NSE bhavcopies).
 
 A combo is signal x filter x distance x width x expiry x exit x crash hedge:
@@ -52,7 +52,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-sys.path.insert(0, str(ROOT / "strategies" / "nifty50_9_21_ema_cross_spread" / "research"))
+sys.path.insert(0, str(ROOT / "strategies" / "nifty50_9_21_ema_cross_spread_cross_pilot" / "research"))
 
 import option_sell as O  # noqa: E402
 from fintrade.backtest.trades import close_trade, open_trade  # noqa: E402

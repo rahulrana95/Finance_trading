@@ -1,11 +1,11 @@
 """Cross Pilot (Nifty 50 9-21 EMA Cross Spread): is it time to enter? (Nifty 50, daily, price only)
 
 Run after 15:30 IST on a trading day:
-    python3 strategies/nifty50_9_21_ema_cross_spread/signal.py              refresh data, decide for the latest day
-    python3 strategies/nifty50_9_21_ema_cross_spread/signal.py --offline    use the cached CSVs only
-    python3 strategies/nifty50_9_21_ema_cross_spread/signal.py --day 2026-11-02 --offline   replay a past day
-    python3 strategies/nifty50_9_21_ema_cross_spread/signal.py --history 10 --offline       last 10 signals and outcomes
-    python3 strategies/nifty50_9_21_ema_cross_spread/signal.py --risk 100000                size for a Rs 1 L worst case
+    python3 strategies/nifty50_9_21_ema_cross_spread_cross_pilot/signal.py              refresh data, decide for the latest day
+    python3 strategies/nifty50_9_21_ema_cross_spread_cross_pilot/signal.py --offline    use the cached CSVs only
+    python3 strategies/nifty50_9_21_ema_cross_spread_cross_pilot/signal.py --day 2026-11-02 --offline   replay a past day
+    python3 strategies/nifty50_9_21_ema_cross_spread_cross_pilot/signal.py --history 10 --offline       last 10 signals and outcomes
+    python3 strategies/nifty50_9_21_ema_cross_spread_cross_pilot/signal.py --risk 100000                size for a Rs 1 L worst case
 
 It only suggests. It sends no orders. Every run adds one line to signal_log.csv (append-only).
 

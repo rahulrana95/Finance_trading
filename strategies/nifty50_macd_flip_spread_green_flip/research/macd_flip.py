@@ -31,7 +31,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE.parent / "results"
-sys.path.insert(0, str(HERE.parents[1] / "nifty50_9_21_ema_cross_spread" / "research"))  # shared Nifty data + helpers
+sys.path.insert(0, str(HERE.parents[1] / "nifty50_9_21_ema_cross_spread_cross_pilot" / "research"))  # shared Nifty data + helpers
 
 from ema_cross import ema, load  # noqa: E402
 from touch_check import expiry_on_or_after  # noqa: E402

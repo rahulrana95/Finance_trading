@@ -1,13 +1,13 @@
 """Audit of the Trend Rider (Trend Put Spread) backtest: look-ahead, strikes, slippage, liquidity, price checks, luck.
 
-    uv run --project backend python strategies/nifty50_trend_put_spread/audit.py
+    uv run --project backend python strategies/nifty50_trend_put_spread_trend_rider/audit.py
 Output saved in audit_output.txt. See README "Audit".
 """
 import sys, importlib.util, math
 from decimal import Decimal
 from pathlib import Path
-H=Path("strategies/nifty50_trend_put_spread").resolve()
-sys.path.insert(0,str(H.parent/"nifty50_9_21_ema_cross_spread"/"research"))
+H=Path("strategies/nifty50_trend_put_spread_trend_rider").resolve()
+sys.path.insert(0,str(H.parent/"nifty50_9_21_ema_cross_spread_cross_pilot"/"research"))
 import option_sell as O
 sp=importlib.util.spec_from_file_location("tps",H/"signal.py"); A=importlib.util.module_from_spec(sp); sys.modules["tps"]=A; sp.loader.exec_module(A)
 O.DISTANCE_PCT=Decimal("1"); O.HEDGE_POINTS=Decimal(200)

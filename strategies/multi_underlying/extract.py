@@ -17,7 +17,7 @@ from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "strategies" / "nifty50_9_21_ema_cross_spread" / "research"))
+sys.path.insert(0, str(ROOT / "strategies" / "nifty50_9_21_ema_cross_spread_cross_pilot" / "research"))
 
 import option_sell as O  # noqa: E402
 from fintrade.adapters.nse import bhavcopy_parser as P  # noqa: E402

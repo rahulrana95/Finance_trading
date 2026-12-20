@@ -31,8 +31,8 @@ from decimal import Decimal
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "strategies" / "nifty50_9_21_ema_cross_spread" / "research"))
-sys.path.insert(0, str(ROOT / "strategies" / "nifty50_macd_flip_spread" / "research"))
+sys.path.insert(0, str(ROOT / "strategies" / "nifty50_9_21_ema_cross_spread_cross_pilot" / "research"))
+sys.path.insert(0, str(ROOT / "strategies" / "nifty50_macd_flip_spread_green_flip" / "research"))
 
 from fintrade.backtest.trades import close_trade, leg_bar  # noqa: E402
 from option_sell import FILLS, build, ema, load_options, load_spot, settle, usable  # noqa: E402

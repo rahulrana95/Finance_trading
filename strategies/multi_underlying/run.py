@@ -3,7 +3,7 @@
     uv run --project backend python strategies/multi_underlying/run.py CACHE_DIR [SYMBOL ...]
     uv run --project backend python strategies/multi_underlying/run.py CACHE_DIR --check
 
-CACHE_DIR comes from extract.py. Same decide() as strategies/nifty50_trend_put_spread
+CACHE_DIR comes from extract.py. Same decide() as strategies/nifty50_trend_put_spread_trend_rider
 (EMA 9/21 up cross or MACD green flip, close above the close 20 days ago, one position at a
 time). Same trade, scaled to the underlying: sell the highest traded put at or below
 close - 1%, buy the highest put at least 0.85% lower (200 points is 0.85% of Nifty at about
@@ -34,13 +34,13 @@ from decimal import Decimal
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "strategies" / "nifty50_9_21_ema_cross_spread" / "research"))
+sys.path.insert(0, str(ROOT / "strategies" / "nifty50_9_21_ema_cross_spread_cross_pilot" / "research"))
 
 import option_sell as O  # noqa: E402
 from fintrade.core.bars import ContractKind, DailyContractBar, OptionType  # noqa: E402
 from fintrade.core.instruments import OptionContract  # noqa: E402
 
-_spec = importlib.util.spec_from_file_location("trend_put_signal", ROOT / "strategies" / "nifty50_trend_put_spread" / "signal.py")
+_spec = importlib.util.spec_from_file_location("trend_put_signal", ROOT / "strategies" / "nifty50_trend_put_spread_trend_rider" / "signal.py")
 algo = importlib.util.module_from_spec(_spec)
 sys.modules["trend_put_signal"] = algo
 _spec.loader.exec_module(algo)
@@ -53,7 +53,7 @@ NIFTY_UNITS = 7_500
 INDICES = {"NIFTY", "BANKNIFTY"}
 HERE = Path(__file__).resolve().parent
 YAHOO_FILES = {  # exact index closes; stocks use NSE's figure or put-call parity
-    "NIFTY": ROOT / "strategies" / "nifty50_9_21_ema_cross_spread" / "data" / "nifty50_daily.csv",
+    "NIFTY": ROOT / "strategies" / "nifty50_9_21_ema_cross_spread_cross_pilot" / "data" / "nifty50_daily.csv",
     "BANKNIFTY": HERE / "data" / "banknifty_daily.csv",
 }
 Bar = namedtuple("Bar", "day c")

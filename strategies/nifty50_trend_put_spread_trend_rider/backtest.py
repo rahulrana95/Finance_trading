@@ -10,7 +10,9 @@ bhavcopy (committed cache in nifty50_9_21_ema_cross_spread_cross_pilot/data/nse_
 highest traded put at or below close - 1%, buy the put 200 points lower, nearest expiry.
 Fills are the worse of settle/close less a 2.5% half-spread and a tick, with all charges
 (v1 engine). Held to expiry and settled at intrinsic value, with STT on exercise.
-No new entry until that expiry (one position at a time).
+No new entry until that expiry (one position at a time). Rule 5: a trade whose credit is
+under 10 points (signal.MIN_CREDIT) is skipped and leaves no position open.
+--no-credit-rule turns rule 5 off and must reproduce the combo search exactly.
 
 Money is shown for 7,500 units (about 115 lots of 65) on Rs 50 L, the owner's size, and
 compared with the combo search (strategies/combo_search/results.md). Matching numbers
@@ -40,10 +42,15 @@ UNITS_REF = 65
 SIZE = 7_500
 CAPITAL = 5_000_000
 # combo_search results.md: TREND_UP, ret20, 1%, 200 wide, nearest expiry, hold, no hedge
-EXPECTED = {2019: 20.2, 2020: 43.0, 2021: 27.9, 2022: 6.4, 2023: 4.7, 2024: 33.4, 2025: 29.2, 2026: 16.7}
+EXPECTED_NO_RULE = {2019: 20.2, 2020: 43.0, 2021: 27.9, 2022: 6.4, 2023: 4.7, 2024: 33.4, 2025: 29.2, 2026: 16.7}
 
 
-def run(years: list[int], show_trades: bool) -> None:
+# With rule 5 (skip credit under 10 points): 54 trades, 52 won (2026-12-20)
+EXPECTED = {2019: 18.5, 2020: 41.3, 2021: 27.3, 2022: 6.4, 2023: 3.4, 2024: 32.4, 2025: 28.0, 2026: 16.7}
+
+
+def run(years: list[int], show_trades: bool, credit_rule: bool = True) -> None:
+    expected = EXPECTED if credit_rule else EXPECTED_NO_RULE
     O.DISTANCE_PCT = Decimal(str(algo.PLAN_PCT))
     O.HEDGE_POINTS = Decimal(algo.WIDTH)
     bars = algo.ema_sig.load()
@@ -72,6 +79,8 @@ def run(years: list[int], show_trades: bool) -> None:
                 continue  # expiry not in the data yet (still open)
             legs = trade.position.legs
             credit = trade.entry_prices[legs[0].contract] - trade.entry_prices[legs[1].contract]
+            if credit_rule and float(credit) < algo.MIN_CREDIT:
+                continue  # rule 5: skipped, no position, the next signal may enter
             net = O.settle(trade, spot[exp])
             per65 = float(net) * UNITS_REF / trade.lot_size
             rows.append({
@@ -90,13 +99,13 @@ def run(years: list[int], show_trades: bool) -> None:
             print(f"{r['day']!s:<12}{r['signal']:<10}{r['close']:>8,.0f}{r['short']:>7}{r['hedge']:>7}  {r['expiry']!s:<12}"
                   f"{r['spot_exp']:>13,.0f}{r['credit']:>8.1f}{r['rupees']:>17,.0f}")
 
-    print(f"\nYear   Trades  Won  ROI on Rs 50 L  Combo search  Check   Worst trade")
+    print(f"\nYear   Trades  Won  ROI on Rs 50 L      Expected  Check   Worst trade")
     ok = True
     for y in years:
         ys = [r for r in rows if r["year"] == y]
         roi = sum(r["rupees"] for r in ys) / CAPITAL * 100
         worst = min((r["rupees"] for r in ys), default=0)
-        exp = EXPECTED.get(y)
+        exp = expected.get(y)
         same = exp is not None and abs(roi - exp) < 0.05
         ok &= same or exp is None
         print(f"{y}   {len(ys):>6}  {sum(r['rupees'] > 0 for r in ys):>3}  {roi:>+13.1f}%  "
@@ -104,7 +113,7 @@ def run(years: list[int], show_trades: bool) -> None:
     worst = min(rows, key=lambda r: r["rupees"])
     print(f"\nAll: {len(rows)} trades, {sum(r['rupees'] > 0 for r in rows)} won. "
           f"Worst trade {worst['day']}: Rs {worst['rupees']:,.0f} at 7,500 units.")
-    print("RESULT: the daily algo reproduces the tested results." if ok else
+    print("RESULT: the daily algo reproduces the tested results" + ("." if credit_rule else " (combo search, no credit rule).") if ok else
           "RESULT: some years differ from the combo search (see DIFF).")
     print("Past results on hindsight-chosen settings; not a guarantee.\n")
 
@@ -113,8 +122,9 @@ def main() -> None:
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     p.add_argument("--years", type=int, nargs="+", default=list(EXPECTED))
     p.add_argument("--trades", action="store_true", help="print every trade")
+    p.add_argument("--no-credit-rule", action="store_true", help="trade every signal (the original combo search)")
     a = p.parse_args()
-    run(a.years, a.trades)
+    run(a.years, a.trades, not a.no_credit_rule)
 
 
 if __name__ == "__main__":

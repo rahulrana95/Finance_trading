@@ -25,12 +25,14 @@ THE RULES (the best combination in strategies/combo_search, real NSE prices 2019
   3. Trade: bull put spread in the nearest weekly expiry. Sell the put 1% below the close
      (rounded down to 50), buy the put 200 points lower. Hold to expiry.
   4. One position at a time: no new entry while the last one has not expired.
-  5. NO ENTRY when the data is stale or missing.
-  6. Check Budget, RBI policy and election-result weeks yourself.
+  5. Skip the trade if the credit (sold put minus bought put) is under 10 points. Such trades
+     (mostly entries the day before expiry) made about Rs 22 K each for about Rs 13 L at risk.
+  6. NO ENTRY when the data is stale or missing.
+  7. Check Budget, RBI policy and election-result weeks yourself.
 
-Backtest at 7,500 units on Rs 50 L (backtest.py, real option prices, all charges): 2019
-+20.2%, 2020 +43.0%, 2021 +27.9%, 2022 +6.4%, 2023 +4.7%, 2024 +33.4%, 2025 +29.2%, 2026
-+16.7%. Chosen from 5,184 combinations after seeing these years, so expect less in future
+Backtest at 7,500 units on Rs 50 L (backtest.py, real option prices, all charges), with
+rule 5: 2019 +18.5%, 2020 +41.3%, 2021 +27.3%, 2022 +6.4%, 2023 +3.4%, 2024 +32.4%, 2025
++28.0%, 2026 +16.7% (54 trades, 52 won; without rule 5: 71 trades, +22.7% a year). Chosen from 5,184 combinations after seeing these years, so expect less in future
 (the honest walk-forward gave about +7.6% a year). A full loss is about -Rs 14 L at 7,500
 units. Not a guarantee. Breaks AGENTS.md section 1 as written today (expiry under 6 days,
 short delta above 0.12): needs the owner's rule change and 8 weeks of paper first.
@@ -66,6 +68,7 @@ IST = ema_sig.IST
 PLAN_PCT = 1.0
 WIDTH = 200
 TREND_DAYS = 20
+MIN_CREDIT = 10.0  # points; below this the trade is skipped (rule 5)
 LOT = 65
 DEFAULT_UNITS = 7_500
 CAPITAL = 5_000_000
@@ -125,6 +128,14 @@ def decide(day: dt.date | None, *, now: dt.date, busy_until: dt.date | None = No
     return out
 
 
+def apply_credit(d: dict, credit: float) -> dict:
+    """Rule 5: an ENTER becomes NO ENTRY when the credit you can get is under MIN_CREDIT points."""
+    if d["action"].startswith("ENTER") and 0 < credit < MIN_CREDIT:
+        d["reasons"].append(f"credit {credit:g} points is under {MIN_CREDIT:g}: too little premium for the risk, skip")
+        d["action"] = "NO ENTRY"
+    return d
+
+
 def payoff(units: int, credit: float) -> dict:
     lots = units // LOT
     units = lots * LOT
@@ -151,6 +162,7 @@ def show(d: dict, units: int, credit: float) -> None:
         else:
             print(f"\n  Most it can lose (before the premium): -Rs {WIDTH * p['units']:,.0f}. "
                   "Add --credit POINTS for the exact payoff.")
+            print(f"  Enter only if the credit (SELL put price - BUY put price) is at least {MIN_CREDIT:g} points.")
         print("\n  Warnings:")
         print("    - Check the calendar: skip Budget, RBI policy, election-result and big-event weeks.")
         print(f"    - If {d['expiry']:%a %d %b} is a market holiday, expiry moves to the trading day before.")
@@ -212,7 +224,7 @@ def main() -> None:
     if a.year:
         year(a.year)
         return
-    d = decide(a.day, now=dt.datetime.now(IST).date())
+    d = apply_credit(decide(a.day, now=dt.datetime.now(IST).date()), a.credit)
     show(d, a.units, a.credit)
     if a.day is None:
         log(d, a.units, a.credit)

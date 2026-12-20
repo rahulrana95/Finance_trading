@@ -50,8 +50,12 @@ Each live run adds one line to `logs/signal_log_v2.csv` (append-only, never edit
 3. **Trade:** sell the put 1% below the close (rounded down to 50), buy the put 200 points
    lower, nearest weekly expiry, hold to expiry. The hedge caps the loss.
 4. **One position at a time:** no new entry until the open one expires.
-5. **No entry** on stale or missing data.
-6. Check Budget, RBI policy and election-result weeks yourself.
+5. **Minimum credit (added 2026-12-20):** skip the trade if the credit (sold put price minus
+   bought put price) is under **10 points**. These are mostly entries the day before expiry:
+   17 such trades in 2019–2026 made about ₹22K each while risking about ₹13 L each.
+   Pass `--credit` with the live credit and the script says NO ENTRY when it is under 10.
+6. **No entry** on stale or missing data.
+7. Check Budget, RBI policy and election-result weeks yourself.
 
 ## Check: the algo reproduces the tested results
 
@@ -62,19 +66,25 @@ uv run --project backend python strategies/nifty50_trend_put_spread_trend_rider/
 Real NSE prices, fills at the worse of settle/close less a 2.5% half-spread and a tick, all
 charges, STT on exercise; 7,500 units on ₹50 L. Full output: `backtest_output.txt`.
 
-| Year | Trades | Won | ROI on ₹50 L | Combo search | Worst trade |
-|---|---|---|---|---|---|
-| 2019 | 8 | 8 | +20.2% | +20.2% ✔ | +₹5K |
-| 2020 | 12 | 12 | +43.0% | +43.0% ✔ | +₹15K |
-| 2021 | 9 | 8 | +27.9% | +27.9% ✔ | −₹63K |
-| 2022 | 6 | 5 | +6.4% | +6.4% ✔ | −₹5.54 L |
-| 2023 | 5 | 5 | +4.7% | +4.7% ✔ | +₹5K |
-| 2024 | 11 | 11 | +33.4% | +33.4% ✔ | +₹48K |
-| 2025 | 12 | 12 | +29.2% | +29.2% ✔ | +₹14K |
-| 2026 | 8 | 7 | +16.7% | +16.7% ✔ | −₹1.22 L |
+With rule 5 (the default):
 
-71 trades, 68 won. A full loss (Nifty below the hedge at expiry) is about −₹13–14 L at
-7,500 units; it did not happen in these 8 years, but it can.
+| Year | Trades | Won | ROI on ₹50 L | Worst trade |
+|---|---|---|---|---|
+| 2019 | 5 | 5 | +18.5% | +₹95K |
+| 2020 | 9 | 9 | +41.3% | +₹85K |
+| 2021 | 8 | 7 | +27.3% | −₹63K |
+| 2022 | 6 | 5 | +6.4% | −₹5.54 L |
+| 2023 | 2 | 2 | +3.4% | +₹83K |
+| 2024 | 10 | 10 | +32.4% | +₹85K |
+| 2025 | 10 | 10 | +28.0% | +₹78K |
+| 2026 | 4 | 4 | +16.7% | +₹1.50 L |
+
+54 trades, 52 won, +21.8% a year on average (vs 71 trades, +22.7% without rule 5).
+`--no-credit-rule` reproduces the combo search exactly (2019 +20.2%, 2020 +43.0%, 2021
++27.9%, 2022 +6.4%, 2023 +4.7%, 2024 +33.4%, 2025 +29.2%, 2026 +16.7%; 71 trades, 68 won).
+A full loss (Nifty below the hedge at expiry) is about −₹13–14 L at 7,500 units; it did
+not happen in these 8 years, but it can. The rule-5 threshold was set after looking at
+these trades, so treat it as a risk choice, not extra proof.
 
 **Honest reading:** these settings were picked after seeing 2019–2026, so they look better
 than they will be. The walk-forward test in the combo search (choose on past years only,

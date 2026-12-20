@@ -85,6 +85,7 @@ def message(d: dict, price: float, when: dt.datetime, units: int) -> tuple[str, 
         p = algo.payoff(units, 0)
         lines += [f"Order (limit, buy hedge first): BUY {d['hedge']} PE, then SELL {d['short']} PE",
                   f"Expiry {d['expiry']:%a %d %b}, {p['lots']} lots ({p['units']:,} units). Hold to expiry.",
+                  f"Skip if the credit (SELL {d['short']} PE price - BUY {d['hedge']} PE price) is under {algo.MIN_CREDIT:g} points.",
                   "Enter 15:20-15:25 only if still ENTER. Skip if a position is open or it is an event week.",
                   "Paper first; breaks AGENTS.md 1 as written today."]
     else:

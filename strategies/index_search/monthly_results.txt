@@ -1,0 +1,35 @@
+
+=== NIFTY 2019-2026 ===  2019  2020  2021  2022  2023  2024  2025  2026
+nearest expiry (as tested), 1%     +20.2  +43.0  +27.9   +6.4   +4.7  +33.4  +29.2  +16.7 | avg  +22.7% | lose yrs 0 |  71 tr  68 won | worst Rs   -5.5 L | avg  4.3 days, credit 0.14% of spot
+monthly, 1% away                   +37.2   -3.3  +17.3  -76.7  -15.8  +16.1  -13.9   -2.1 | avg   -5.2% | lose yrs 5 |  57 tr  43 won | worst Rs  -13.5 L | avg 18.1 days, credit 0.22% of spot
+monthly, 2% away                   +26.5   -0.1  +22.9  -55.1  -21.8   -1.1  -32.7  -10.7 | avg   -9.0% | lose yrs 6 |  57 tr  47 won | worst Rs  -14.5 L | avg 18.1 days, credit 0.16% of spot
+monthly, 3% away                   +18.6  +14.2  +16.1  -41.1  -13.1  +19.1  -13.6  -14.5 | avg   -1.8% | lose yrs 4 |  57 tr  50 won | worst Rs  -13.6 L | avg 18.1 days, credit 0.11% of spot
+monthly, 2% away, >=14 days        +27.3  -24.9  +26.2  -65.3  -21.8   -0.7  -34.3  -38.1 | avg  -16.4% | lose yrs 6 |  48 tr  36 won | worst Rs  -16.1 L | avg 26.6 days, credit 0.20% of spot
+
+=== BANKNIFTY 2019-2026 ===  2019  2020  2021  2022  2023  2024  2025  2026
+nearest expiry (as tested), 1%      -8.8  +23.1   +1.9  -11.7  -25.4  -28.8  -11.0   -6.3 | avg   -8.4% | lose yrs 6 |  60 tr  45 won | worst Rs  -14.9 L | avg  8.2 days, credit 0.17% of spot
+monthly, 1% away                   +20.3   -8.4   -5.2  -46.3  -57.7  -28.4  -11.0   -6.3 | avg  -17.9% | lose yrs 7 |  52 tr  34 won | worst Rs  -13.5 L | avg 18.5 days, credit 0.22% of spot
+monthly, 2% away                   +21.4  -10.5   -7.7  -33.4  -33.5  +28.1   -1.9  +36.7 | avg   -0.1% | lose yrs 5 |  52 tr  43 won | worst Rs  -14.6 L | avg 18.5 days, credit 0.16% of spot
+monthly, 3% away                   +15.7  -14.3   +3.2  -38.7  -22.3  +20.2  +19.3  +26.0 | avg   +1.1% | lose yrs 3 |  52 tr  44 won | worst Rs  -13.9 L | avg 18.4 days, credit 0.12% of spot
+monthly, 2% away, >=14 days         +8.3  +14.8   -7.7  -28.5  -38.1  +24.3   -4.2  +31.5 | avg   +0.0% | lose yrs 4 |  43 tr  35 won | worst Rs  -14.6 L | avg 27.2 days, credit 0.19% of spot
+
+=== FINNIFTY 2021-2026 ===  2021  2022  2023  2024  2025  2026
+nearest expiry (as tested), 1%     +29.4  -10.9  +12.6  -35.9  -12.1  -48.3 | avg  -10.9% | lose yrs 4 |  38 tr  29 won | worst Rs  -18.6 L | avg  9.9 days, credit 0.18% of spot
+monthly, 1% away                    +4.4   +0.0   +7.0   -4.5  -12.1  -48.3 | avg   -8.9% | lose yrs 3 |  23 tr  16 won | worst Rs  -17.1 L | avg 16.4 days, credit 0.20% of spot
+monthly, 2% away                    +4.4   +0.0  +15.1   +6.4  +33.0   -4.0 | avg   +9.2% | lose yrs 1 |  22 tr  19 won | worst Rs  -14.9 L | avg 18.2 days, credit 0.16% of spot
+monthly, 3% away                    +4.4   +0.0  +15.2   +7.6  +34.0  +25.3 | avg  +14.4% | lose yrs 0 |  21 tr  20 won | worst Rs   -0.0 L | avg 18.5 days, credit 0.13% of spot
+monthly, 2% away, >=14 days         +4.4   +0.0  +15.1   +3.2  +27.7  -12.5 | avg   +6.3% | lose yrs 1 |  15 tr  13 won | worst Rs  -14.9 L | avg 24.0 days, credit 0.21% of spot
+
+=== MIDCPNIFTY 2023-2026 ===  2023  2024  2025  2026
+nearest expiry (as tested), 1%      +0.9  -14.3  -58.5  -61.0 | avg  -33.2% | lose yrs 3 |  24 tr  15 won | worst Rs  -15.1 L | avg 13.9 days, credit 0.18% of spot
+monthly, 1% away                    +0.0  +57.4  -58.5  -61.0 | avg  -15.5% | lose yrs 2 |  21 tr  14 won | worst Rs  -14.8 L | avg 18.6 days, credit 0.23% of spot
+monthly, 2% away                    +0.0  +68.2  -62.1  -23.7 | avg   -4.4% | lose yrs 2 |  21 tr  16 won | worst Rs  -17.0 L | avg 18.8 days, credit 0.21% of spot
+monthly, 3% away                    +0.0  +20.1  +11.6  -14.1 | avg   +4.4% | lose yrs 1 |  20 tr  16 won | worst Rs  -19.0 L | avg 17.1 days, credit 0.11% of spot
+monthly, 2% away, >=14 days         +0.0  +55.7  -91.2   +6.1 | avg   -7.3% | lose yrs 1 |  15 tr  11 won | worst Rs  -18.1 L | avg 25.4 days, credit 0.24% of spot
+
+=== SENSEX 2024-2026 ===  2024  2025  2026
+nearest expiry (as tested), 1%     +45.3  -22.2  -15.2 | avg   +2.6% | lose yrs 2 |  32 tr  27 won | worst Rs  -15.5 L | avg  4.0 days, credit 0.09% of spot
+monthly, 1% away                   +29.1   -1.9  -57.0 | avg  -10.0% | lose yrs 2 |  23 tr  17 won | worst Rs  -15.5 L | avg 13.5 days, credit 0.16% of spot
+monthly, 2% away                   +15.6  -37.5  -26.1 | avg  -16.0% | lose yrs 2 |  21 tr  16 won | worst Rs  -16.8 L | avg 13.8 days, credit 0.09% of spot
+monthly, 3% away                    +4.8   +6.4  -11.9 | avg   -0.2% | lose yrs 1 |  14 tr  11 won | worst Rs  -12.3 L | avg 10.9 days, credit 0.05% of spot
+monthly, 2% away, >=14 days         +3.3  -32.2  -22.8 | avg  -17.2% | lose yrs 2 |  13 tr   9 won | worst Rs  -16.8 L | avg 26.2 days, credit 0.13% of spot

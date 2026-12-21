@@ -48,3 +48,20 @@ bhavcopies), Sensex 2024–2026 (BSE publishes its F&O bhavcopy only from Jan 20
 - Many "no losing year" rows still have a worst trade of −₹10 L to −₹16 L at this size.
 
 Conclusion: keep Trend Rider on Nifty. Nothing here earns a place next to it.
+
+## Trend Rider with the nearest monthly expiry (`monthly.py`, `monthly_results.txt`, 2026-12-21)
+
+Same signal (EMA 9/21 up cross or MACD green flip, close above 20 days ago), put spread,
+hedge 0.85% further (200 points on Nifty), held to the nearest **monthly** expiry.
+
+| Index | Weekly/nearest, 1% (as tested) | Monthly 1% | Monthly 2% | Monthly 3% |
+|---|---|---|---|---|
+| Nifty | **+22.7%, 0 losing yrs** | −5.2%, 5 | −9.0%, 6 | −1.8%, 4 |
+| Bank Nifty | −8.4%, 6 | −17.9%, 7 | −0.1%, 5 | +1.1%, 3 |
+| Fin Nifty (2021–) | −10.9%, 4 | −8.9%, 3 | +9.2%, 1 | +14.4%, 0 (21 trades) |
+| Midcap (2023–) | −33.2%, 3 | −15.5%, 2 | −4.4%, 2 | +4.4%, 1 |
+| Sensex (2024–) | +2.6%, 2 | −10.0%, 2 | −16.0%, 2 | −0.2%, 1 |
+
+Monthly holding gives the market three to four weeks to fall through the strike; the
+extra premium does not pay for it. Fin Nifty 3% is one good cell out of 25 tried, on 21
+trades: likely luck, not a strategy.

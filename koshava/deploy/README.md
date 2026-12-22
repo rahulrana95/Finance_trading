@@ -33,7 +33,7 @@ ssh root@<droplet-ip> 'curl -fsSL https://raw.githubusercontent.com/rahulrana95/
 2. Google Cloud Console → APIs & Services → Credentials → Create OAuth client ID →
    Web application. Authorized JavaScript origin: `https://<SITE_ADDRESS>`. Copy the client ID.
 3. On the droplet: `nano ~/Finance_trading/koshava/deploy/.env` and set `SITE_ADDRESS`
-   (e.g. `162-243-100-81.sslip.io` style for an IP), `KOSHAVA_GOOGLE_CLIENT_ID` and
+   (e.g. `203-0-113-10.sslip.io` style for an IP), `KOSHAVA_GOOGLE_CLIENT_ID` and
    `KOSHAVA_ALLOWED_EMAILS`.
 4. Run the command again.
 

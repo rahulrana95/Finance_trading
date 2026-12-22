@@ -7,7 +7,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from koshava.constants import MIN_CREDIT_POINTS, SPREAD_WIDTH_POINTS, Stage
+from koshava.constants import MIN_CREDIT_POINTS, SPREAD_WIDTH_POINTS, WALK_FORWARD_PCT, Stage
 
 
 @dataclass(frozen=True)
@@ -24,6 +24,7 @@ class Algo:
     rules: tuple[str, ...]
     signal_kwargs: dict[str, Any] = field(default_factory=dict)
     has_backtest: bool = True
+    walk_forward_pct: float | None = None
 
 
 SPREAD = (
@@ -43,6 +44,7 @@ ALGOS: tuple[Algo, ...] = (
         folder="nifty50_trend_put_spread_trend_rider",
         signal_folder="nifty50_trend_put_spread_trend_rider",
         stage=Stage.PAPER_CANDIDATE,
+        walk_forward_pct=WALK_FORWARD_PCT,
         rules=(
             "Signal at the close: EMA 9 crosses above EMA 21, or the MACD (12, 26, 9) "
             "histogram turns green after red.",

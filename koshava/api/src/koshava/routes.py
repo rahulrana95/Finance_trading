@@ -23,6 +23,7 @@ def _card(algo: Algo, service: DecisionService, res: dict[str, Any] | None) -> d
         "trade": algo.trade,
         "stage": algo.stage.value,
         "hasBacktest": res is not None,
+        "walkForwardPct": algo.walk_forward_pct,
         "summary": summary_line(res),
         "today": service.today(algo).to_json(),
     }

@@ -39,6 +39,8 @@ def test_list_has_every_algo_with_today(tmp_path):
     assert tr["hasBacktest"] is True
     assert tr["summary"] == "backtest +21.8% a year"
     assert tr["stage"] == "paper_candidate"
+    assert tr["walkForwardPct"] == 7.6
+    assert body["algos"][1]["walkForwardPct"] is None
     assert body["algos"][3]["summary"] == "no backtest yet"
 
 

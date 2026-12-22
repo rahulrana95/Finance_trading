@@ -256,6 +256,6 @@ broker keys. Folder `koshava/` (`api/`, `web/`, `contract/enums.json` = shared n
 | ID | Task | Est. | Owner | Status |
 |---|---|---|---|---|
 | K1.1 | API: Google ID-token check, signed cookie (30 days idle, renewed after 12 h, 180-day cap), invite list, CSRF header, algo list + detail from `strategies/*/signal.py` (5-min cache), results.json, static app serving, security headers; 100% coverage | 5h | Claude | review |
-| K1.2 | Web: Angular 22 + PrimeNG; landing, sign-in, algo list + tabs (Overview, Trades, Alerts, Rules), entry ticket, all states, dark mode, phone/tablet; 100% coverage | 6h | Claude | doing |
-| K1.3 | End-to-end tests (Playwright) on the real server, faking only Google and the strategy code | 3h | Claude | todo |
-| K1.4 | One Docker image, Railway service; owner sets the Google client ID, invite list and session secret | 2h | Claude + You | todo |
+| K1.2 | Web: Angular 21 + PrimeNG 21 (MIT; 22 needs a license key); landing, sign-in, algo list + tabs (Overview, Trades, Alerts, Rules), entry ticket, all states, dark mode, phone/tablet; 100% coverage | 6h | Claude | review |
+| K1.3 | End-to-end tests (Playwright) on the real server, faking only Google and the strategy code | 3h | Claude | review |
+| K1.4 | One Docker image, Railway service; owner sets the Google client ID, invite list and session secret | 2h | Claude + You | doing |

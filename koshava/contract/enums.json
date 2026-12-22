@@ -48,6 +48,7 @@
     "DEFAULT_LOTS": 115,
     "CAPITAL_RUPEES": 5000000,
     "WALK_FORWARD_PCT": 7.6,
-    "CSRF_HEADER": "X-Koshava"
+    "CSRF_HEADER": "X-Koshava",
+    "IST_OFFSET_MINUTES": 330
   }
 }

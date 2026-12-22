@@ -1,0 +1,37 @@
+:host { display: flex; flex-direction: column; gap: 14px; height: 100%; min-height: 0; padding: 20px 24px 0; }
+.back { display: none; font-size: 14px; font-weight: 600; text-decoration: none; min-height: 44px; align-items: center; color: var(--k-ink2); }
+.head { display: grid; gap: 2px; }
+.title { display: flex; align-items: center; gap: 10px; min-width: 0; }
+h1 { font-size: 24px; letter-spacing: -0.03em; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sub { margin: 0; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.tabs { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+.panels { flex: 1; min-height: 0; overflow: auto; padding: 16px 0 24px; background: transparent; }
+:host ::ng-deep .p-tablist-tab-list,
+:host ::ng-deep .p-tablist-content,
+:host ::ng-deep .p-tablist-nav-button { background: var(--k-bg); }
+:host ::ng-deep .p-tab { font-size: 14px; padding: 10px 14px; }
+:host ::ng-deep .p-tabpanels { padding: 16px 0 24px; background: transparent; }
+:host ::ng-deep .p-tabpanel.fill { height: 100%; }
+.count { margin-left: 6px; font-size: 11px; padding: 1px 6px; border-radius: 999px; background: var(--k-chip); color: var(--k-ink2); font-variant-numeric: tabular-nums; }
+
+.alerts { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.alerts li { padding: 12px 14px; border-radius: 10px; border: 1px solid var(--k-line); background: var(--k-card); font-size: 14px; box-shadow: inset 3px 0 0 var(--k-muted); }
+.alerts .go { box-shadow: inset 3px 0 0 var(--k-pos); }
+.alerts .warn, .alerts .bad { box-shadow: inset 3px 0 0 var(--k-neg); }
+.alerts .bad { color: var(--k-neg); font-weight: 600; }
+.alerts .none { color: var(--k-muted); box-shadow: none; border-style: dashed; }
+.rules { margin: 0; padding-left: 20px; display: grid; gap: 8px; line-height: 1.5; font-size: 14px; color: var(--k-ink2); }
+.fine { font-size: 12px; margin-top: 16px; }
+
+.state { margin: 15vh auto 0; max-width: 420px; text-align: center; }
+.state h1 { white-space: normal; margin-bottom: 8px; }
+.btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid var(--k-line); background: var(--k-card); color: var(--k-ink); font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; }
+.loading { display: grid; gap: 12px; }
+
+@media (max-width: 720px) {
+  :host { padding: 8px 16px 0; height: auto; }
+  .back { display: inline-flex; }
+  .tabs { min-height: auto; }
+  .panels { overflow: visible; }
+}

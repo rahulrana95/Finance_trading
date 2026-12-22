@@ -1,0 +1,61 @@
+<p-dialog
+  [header]="'Entry ticket · ' + algoName()"
+  [visible]="visible()"
+  (visibleChange)="visible.set($event)"
+  [modal]="true"
+  [draggable]="false"
+  [dismissableMask]="true"
+  [breakpoints]="{ '640px': '100vw' }"
+  [style]="{ width: '560px' }"
+>
+  <ol class="legs">
+    @for (l of legs(); track l.name) {
+      <li>
+        <span class="step">{{ l.step }}</span>
+        <span class="verb">{{ l.verb }}</span>
+        <k-copy [text]="l.name" />
+      </li>
+    } @empty {
+      <li class="muted">No strikes today.</li>
+    }
+  </ol>
+  <p class="muted note">Limit orders only. Buy the hedge before you sell.</p>
+
+  <div class="inputs">
+    <label class="field">
+      <span>Lots <b class="num">{{ lots() }}</b>&nbsp;<span class="muted">· {{ result().units }} units, max {{ C.DEFAULT_LOTS }}</span></span>
+      <p-slider [ngModel]="lots()" (ngModelChange)="setLots($event)" [min]="1" [max]="C.DEFAULT_LOTS" ariaLabel="Lots" />
+    </label>
+    <label class="field">
+      <span>Credit you see at the broker (points)</span>
+      <p-inputnumber
+        [ngModel]="credit()"
+        (ngModelChange)="credit.set($event)"
+        [min]="0"
+        [max]="width()"
+        [minFractionDigits]="0"
+        [maxFractionDigits]="2"
+        inputId="credit"
+        placeholder="e.g. 14.5"
+        ariaLabel="Credit in points"
+      />
+    </label>
+  </div>
+
+  <div class="payoff">
+    <div><span class="muted">Most you can make</span><b class="num pos">{{ fmt.rupees(result().maxProfit) }}</b></div>
+    <div><span class="muted">Most you can lose</span><b class="num neg">{{ fmt.rupees(-result().maxLoss) }}</b></div>
+    <div><span class="muted">Loss as share of capital</span><b class="num">{{ fmt.percent(result().lossPctOfCapital, false) }}</b></div>
+  </div>
+
+  <ul class="checks" aria-label="Checks before entry">
+    @for (c of checks(); track c.text) {
+      <li [class.ok]="c.ok">
+        <span class="mark" aria-hidden="true">{{ c.ok ? '✓' : '✕' }}</span>
+        <span>{{ c.text }}</span>
+        <span class="sr-only">{{ c.ok ? 'passes' : 'fails' }}</span>
+      </li>
+    }
+  </ul>
+  <p class="verdict" [class.go]="allOk()" role="status">{{ verdict() }}</p>
+</p-dialog>

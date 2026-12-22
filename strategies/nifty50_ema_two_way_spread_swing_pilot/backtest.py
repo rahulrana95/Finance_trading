@@ -37,7 +37,7 @@ EXPECTED = {
 }
 
 
-def run(calls: bool, name: str, show_trades: bool) -> None:
+def run(calls: bool, name: str, show_trades: bool) -> list[dict]:
     O.DISTANCE_PCT = Decimal(str(algo.PLAN_PCT))
     O.HEDGE_POINTS = Decimal(algo.WIDTH)
     bars = algo.ema_sig.load()
@@ -96,6 +96,7 @@ def run(calls: bool, name: str, show_trades: bool) -> None:
           f"{sum(r['rupees'] for r in rows) / CAPITAL * 100 / len(YEARS):+.1f}% a year. Worst trade {worst['day']}: Rs {worst['rupees']:,.0f}.")
     print("RESULT: the daily algo reproduces the tested results." if ok else "RESULT: some years differ from the test (see DIFF).")
     print("Past results on hindsight-chosen settings; not a guarantee.\n")
+    return rows
 
 
 def main(calls: bool = True, name: str = algo.NAME) -> None:

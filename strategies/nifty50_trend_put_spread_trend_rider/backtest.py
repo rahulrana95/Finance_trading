@@ -49,7 +49,7 @@ EXPECTED_NO_RULE = {2019: 20.2, 2020: 43.0, 2021: 27.9, 2022: 6.4, 2023: 4.7, 20
 EXPECTED = {2019: 18.5, 2020: 41.3, 2021: 27.3, 2022: 6.4, 2023: 3.4, 2024: 32.4, 2025: 28.0, 2026: 16.7}
 
 
-def run(years: list[int], show_trades: bool, credit_rule: bool = True) -> None:
+def run(years: list[int], show_trades: bool, credit_rule: bool = True) -> list[dict]:
     expected = EXPECTED if credit_rule else EXPECTED_NO_RULE
     O.DISTANCE_PCT = Decimal(str(algo.PLAN_PCT))
     O.HEDGE_POINTS = Decimal(algo.WIDTH)
@@ -116,6 +116,7 @@ def run(years: list[int], show_trades: bool, credit_rule: bool = True) -> None:
     print("RESULT: the daily algo reproduces the tested results" + ("." if credit_rule else " (combo search, no credit rule).") if ok else
           "RESULT: some years differ from the combo search (see DIFF).")
     print("Past results on hindsight-chosen settings; not a guarantee.\n")
+    return rows
 
 
 def main() -> None:

@@ -1,0 +1,73 @@
+<header class="top">
+  <a routerLink="/" class="brand" aria-label="Koshava home"><k-logo class="animated" /></a>
+  <nav>
+    <k-theme-toggle />
+    <a routerLink="/signin" class="btn ghost">Sign in</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="copy">
+      <p class="eyebrow">For Nifty option sellers</p>
+      <h1>Know by {{ C.CHECK_END }} whether today is a trade.</h1>
+      <p class="lede">
+        Koshava watches a handful of tested Nifty credit-spread algos and tells you, in plain words, what each one says
+        today: enter or wait, which strikes, and the most you could lose.
+      </p>
+      <div class="cta">
+        <a routerLink="/signin" class="btn primary">Continue with Google</a>
+        <span class="muted small">Invite only · suggestions, never orders</span>
+      </div>
+    </div>
+
+    <div class="preview card" aria-hidden="true">
+      <div class="pv-head">
+        <span class="pv-name">Today</span>
+        <span class="chip enter">Enter</span>
+      </div>
+      <k-rising-chart />
+      <div class="pv-legs">
+        <div><span class="muted">1 · Buy hedge</span><b>NIFTY 29 DEC 25250 PE</b></div>
+        <div><span class="muted">2 · Sell</span><b>NIFTY 29 DEC 25450 PE</b></div>
+      </div>
+      <div class="pv-foot muted">Next check in {{ C.CHECK_EVERY_MINUTES }} min</div>
+    </div>
+  </section>
+
+  <section class="steps" aria-label="How it works">
+    @for (s of steps; track s.title; let i = $index) {
+      <article class="step" [style.animation-delay.ms]="120 * i">
+        <span class="ico" aria-hidden="true">
+          @switch (s.icon) {
+            @case ('clock') {
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></svg>
+            }
+            @case ('legs') {
+              <svg viewBox="0 0 24 24"><path d="M4 17h16M4 7h16M8 4v6M16 14v6" /></svg>
+            }
+            @default {
+              <svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3Z" /><path d="M9 12l2 2 4-4" /></svg>
+            }
+          }
+        </span>
+        <h2>{{ s.title }}</h2>
+        <p>{{ s.body }}</p>
+      </article>
+    }
+  </section>
+
+  <section class="promises">
+    @for (p of promises; track p[0]) {
+      <div>
+        <h3>{{ p[0] }}</h3>
+        <p class="muted">{{ p[1] }}</p>
+      </div>
+    }
+  </section>
+</main>
+
+<footer class="foot muted">
+  <k-logo [size]="20" />
+  <p>Backtests are not promises. Every algo has losing trades; the worst one is always shown next to the return.</p>
+</footer>

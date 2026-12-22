@@ -1,0 +1,57 @@
+Stocks in today's Nifty 100 with full 2016-2026 history: 77 of 100
+
+MOST STABLE 25 (lower score = steadier). CAGR is 2016-2026 incl. dividends.
+stock       industry                            CAGR   vol  maxDD worst yr lose yrs  beta
+PIDILITIND  Chemicals                          18.0%   24%   -28%       3%     0/11  0.71
+HDFCBANK    Financial Services                 12.3%   23%   -41%     -10%     1/11  1.03
+NESTLEIND   Fast Moving Consumer Goods         16.2%   22%   -24%     -18%     1/11  0.53
+POWERGRID   Power                              16.7%   25%   -30%     -11%     2/11  0.64
+ULTRACEMCO  Construction Materials             14.9%   26%   -37%      -8%     2/11  1.03
+TORNTPHARM  Healthcare                         21.2%   27%   -31%      -8%     2/11  0.48
+BAJAJ-AUTO  Automobile and Auto Components     16.7%   25%   -42%     -17%     2/11  0.81
+LT          Construction                       17.6%   27%   -54%      -9%     1/11  1.12
+KOTAKBANK   Financial Services                 12.4%   26%   -36%     -10%     3/11  1.00
+NTPC        Power                              13.5%   26%   -47%     -13%     2/11  0.76
+TITAN       Consumer Durables                  27.1%   29%   -42%     -11%     2/11  0.92
+ICICIBANK   Financial Services                 20.0%   30%   -48%      -1%     2/11  1.30
+HINDUNILVR  Fast Moving Consumer Goods         10.7%   22%   -38%     -11%     4/11  0.61
+RELIANCE    Oil Gas & Consumable Fuels         17.2%   27%   -45%     -20%     2/11  1.08
+SOLARINDS   Chemicals                          35.8%   32%   -34%      -7%     3/11  0.60
+BRITANNIA   Fast Moving Consumer Goods         13.0%   23%   -38%     -17%     4/11  0.64
+HCLTECH     Information Technology             15.2%   27%   -45%     -17%     3/11  0.74
+CIPLA       Healthcare                          9.2%   25%   -43%     -14%     4/11  0.49
+ADANIPORTS  Services                           19.8%   37%   -53%      -6%     2/11  1.27
+ASIANPAINT  Consumer Durables                  11.1%   24%   -39%     -32%     3/11  0.74
+BAJAJHLDNG  Financial Services                 21.4%   31%   -60%      -9%     2/11  0.78
+SIEMENS     Capital Goods                      17.8%   30%   -42%     -20%     3/11  0.96
+APOLLOHOSP  Healthcare                         19.2%   31%   -39%     -19%     3/11  0.69
+JSWSTEEL    Metals & Mining                    27.6%   32%   -66%     -11%     1/11  1.23
+TCS         Information Technology              9.6%   24%   -53%     -19%     4/11  0.70
+
+Nifty 50: CAGR 11.3%, vol 16%, maxDD -38%
+Median of the 77: CAGR 16.7%, vol 31%, losing years 3/11
+
+YEARLY RETURNS (after 0.2% cost per buy/sell; cash earns 6% when out; before income tax)
+strategy                                        2016  2017  2018  2019  2020  2021  2022  2023  2024  2025  2026   CAGR  maxDD worst mo lose
+Nifty 50 buy and hold (no costs)                 +3%  +29%   +3%  +12%  +15%  +24%   +4%  +20%   +9%  +11%   -2%  11.6%   -38%     -23%    1
+Equal weight, all                               +12%  +49%   -2%   +9%  +31%  +56%  +20%  +50%  +25%  +15%   +6%  24.0%   -37%     -23%    1
+Low volatility 20                                +4%  +32%   +9%   +6%  +36%  +30%   +9%  +32%  +12%  +12%   -1%  16.3%   -28%     -12%    1
+Momentum 20                                     +13%  +71%   +2%  +20%  +22%  +64%  +28%  +57%  +26%   +8%   -4%  26.5%   -40%     -27%    1
+Momentum 10                                     +10%  +81%   -4%  +19%  +32%  +55%  +39%  +80%  +49%   +7%   -2%  31.1%   -43%     -27%    2
+Stable momentum 20                              +10%  +54%   +2%  +12%  +20%  +51%   +3%  +50%  +25%   +6%   +4%  20.6%   -32%     -19%    0
+Each stock above its 200-day avg                 +8%  +34%   -2%   +9%  +21%  +49%  +14%  +41%  +26%   +7%   -1%  18.0%   -16%      -9%    2
+Low volatility 20 + Nifty above 200-day avg      +3%  +28%   -5%   -0%  +22%  +30%   +2%  +23%  +12%   +9%   +2%  11.2%   -14%      -8%    2
+Momentum 20 + Nifty above 200-day avg           +15%  +52%   -9%   +8%  +33%  +64%  +21%  +44%  +26%  +13%  +10%  24.2%   -20%     -10%    1
+Stable momentum 20 + Nifty above 200-day avg    +10%  +40%   -8%   +5%  +21%  +51%   +0%  +42%  +25%  +13%   +4%  17.5%   -15%      -8%    1
+
+WALK-FORWARD (strategy picked each January using earlier years only):
+  2019: Momentum 20                                    -> +20.1%
+  2020: Momentum 20                                    -> +21.6%
+  2021: Momentum 10                                    -> +54.8%
+  2022: Momentum 20                                    -> +28.0%
+  2023: Momentum 10                                    -> +79.6%
+  2024: Momentum 10                                    -> +49.0%
+  2025: Momentum 10                                    -> +7.2%
+  2026: Momentum 10                                    -> -1.7%
+  walk-forward CAGR +30.0% over 8 years, losing years 1
+  Nifty 50 same years: CAGR +11.4%

@@ -2,6 +2,47 @@
 
 Owner decisions, newest first. Each one is reflected in the doc named.
 
+## 2026-11-17: v2 build order
+
+Owner decision, in conversation: start coding v2 with the **interface first, on mock
+data, and deploy it**; then build the backend routes one at a time and switch each screen
+from mock to live as its route lands. This reorders the tasks in `v2/docs/DESIGN.md`
+section 8 (V2.12 and V2.13 before V2.1 to V2.11). The interface talks only to the `Api`
+interface in `v2/ui/src/api/`, so each route replaces one mock method.
+
+The mock places no orders and connects to no broker. Decision D1 in `v2/docs/PRD.md`
+(the `AGENTS.md` rule limiting the project to Nifty 50 options) is still the owner's to
+make before any v2 trading code, paper included, is written in the backend.
+
+## 2026-11-17: app stack and hosting
+
+Owner decision, in conversation:
+
+- **One app on Railway.** A single always-on Python service runs the API, the scheduler
+  (5-minute loop, daily backfill, quarterly screen) and serves the built interface. No
+  separate Vercel deployment and no server-side rendering.
+- **Backend:** typed Python (FastAPI, Pydantic, mypy strict).
+- **Interface:** React with TypeScript, built as a single-page app and served by the
+  Python service.
+- **One algo at a time (owner decision, 2026-12-05):** the app now holds only Drawdown
+  Reversion, at `/algos/drawdown-reversion`; each later algo gets its own page under `/algos/`.
+  The stock list, ideas, trades, algo runs and settings pages were removed. Their database
+  tables (runs, ideas) are left in place, unused, so no stored data was deleted.
+- **Database:** Railway Postgres, in the same project as the app (owner decision, 2026-11-19;
+  replaces Supabase for v2). Plain Postgres, so moving later is a copy. Sign-in is still to
+  be chosen: it no longer comes with the database.
+
+This replaces the earlier "UI on Vercel with same-domain `/api` proxy" line below.
+`ARCHITECTURE.md` still describes the Vercel layout and needs updating when the UI
+milestone (M8) starts.
+
+Still open, owner to decide:
+
+- **Broker** for data and orders (Zerodha Kite Connect, or Dhan + Groww as decided earlier).
+- **Instruments.** `AGENTS.md` section 1 locks trading to Nifty 50 index options. The
+  share-plus-futures research in `research/2026-11-market-moves/` is research only until
+  the owner changes that rule in their own commit.
+
 ## 2026-10-24: backtest engine (T4.0)
 
 Own small replay engine for the daily backtest, not NautilusTrader. Reasons: NautilusTrader

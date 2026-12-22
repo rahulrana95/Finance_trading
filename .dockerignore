@@ -1,0 +1,21 @@
+# Build context is the repository root (v2/Dockerfile). Keep it small.
+.git
+research
+**/node_modules
+**/.venv
+**/__pycache__
+v2/ui/dist
+v2/ui/coverage
+backend/tests
+backend/data
+v2/backend/tests
+koshava/web/node_modules
+koshava/web/dist
+koshava/web/test-results
+koshava/api/tests
+strategies/stocks_nifty100
+strategies/combo_search
+strategies/index_search
+strategies/multi_underlying
+strategies/portfolio_2026
+strategies/*/research

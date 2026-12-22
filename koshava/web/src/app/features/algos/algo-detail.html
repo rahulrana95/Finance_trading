@@ -1,0 +1,79 @@
+<a routerLink="/algos" class="back">← All algos</a>
+
+@if (algo(); as a) {
+  <header class="head">
+    <div class="title">
+      <h1>{{ a.name }}</h1>
+      <span class="chip">{{ stage() }}</span>
+    </div>
+    <p class="muted sub">{{ a.fullName }} · {{ a.trade }}</p>
+  </header>
+
+  @let d = fresher() ?? a.today;
+  <k-today-card [decision]="d" (openTicket)="ticketOpen.set(true)" />
+  <k-entry-ticket [decision]="d" [algoName]="a.name" [visible]="ticketOpen()" (visibleChange)="ticketOpen.set($event)" />
+
+  <p-tabs [value]="tab()" (valueChange)="setTab($event)" class="tabs" scrollable>
+    <p-tablist>
+      <p-tab [value]="TABS.OVERVIEW">Overview</p-tab>
+      <p-tab [value]="TABS.TRADES" [disabled]="!a.results">
+        Trades<span class="count">{{ a.results?.trades?.length ?? 0 }}</span>
+      </p-tab>
+      <p-tab [value]="TABS.ALERTS">
+        Alerts
+        @if (alerts().length) {
+          <span class="count">{{ alerts().length }}</span>
+        }
+      </p-tab>
+      <p-tab [value]="TABS.RULES">Rules</p-tab>
+    </p-tablist>
+    <p-tabpanels class="panels">
+      <p-tabpanel [value]="TABS.OVERVIEW"><k-overview-tab [algo]="a" /></p-tabpanel>
+      <p-tabpanel [value]="TABS.TRADES" class="fill">
+        @if (a.results; as r) {
+          <k-trades-tab [results]="r" />
+        }
+      </p-tabpanel>
+      <p-tabpanel [value]="TABS.ALERTS">
+        <ul class="alerts">
+          @for (al of alerts(); track al.text) {
+            <li [class]="al.level">{{ al.text }}</li>
+          } @empty {
+            <li class="none">Nothing needs your attention. Checks run {{ C.CHECK_START }}–{{ C.CHECK_END }} IST on market days.</li>
+          }
+        </ul>
+      </p-tabpanel>
+      <p-tabpanel [value]="TABS.RULES">
+        <ol class="rules">
+          @for (r of a.rules; track $index) {
+            <li>{{ r }}</li>
+          }
+        </ol>
+        <p class="muted fine">
+          Every trade is a defined-risk spread on Nifty: the hedge is bought before the short is sold, and the position is
+          closed before expiry day. Koshava only suggests; you place orders yourself.
+        </p>
+      </p-tabpanel>
+    </p-tabpanels>
+  </p-tabs>
+} @else if (notFound()) {
+  <div class="state">
+    <h1>No algo with that name</h1>
+    <p class="muted">It may have been renamed. Pick one from the list.</p>
+    <a routerLink="/algos" class="btn">See all algos</a>
+  </div>
+} @else if (detail.error()) {
+  <div class="state" role="alert">
+    <h1>Could not load this algo</h1>
+    <p class="muted">The server did not answer. Your session is fine; try again.</p>
+    <button type="button" class="btn" (click)="retry()">Try again</button>
+  </div>
+} @else {
+  <div class="loading" aria-busy="true" aria-label="Loading">
+    <p-skeleton width="40%" height="28px" />
+    <p-skeleton width="25%" height="14px" />
+    <p-skeleton height="150px" borderRadius="12px" />
+    <p-skeleton height="36px" />
+    <p-skeleton height="220px" borderRadius="12px" />
+  </div>
+}

@@ -1,0 +1,39 @@
+:host { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: 100dvh; background: var(--k-bg); }
+
+.brand-side {
+  display: flex; flex-direction: column; justify-content: space-between; padding: 32px 48px 48px;
+  background: var(--k-panel); border-right: 1px solid var(--k-line);
+}
+.home { text-decoration: none; }
+.story { max-width: 460px; }
+.story ul { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 14px; font-size: 15px; color: var(--k-ink2); }
+.story li { display: flex; gap: 12px; animation: up 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.story li:nth-child(2) { animation-delay: 100ms; }
+.story li:nth-child(3) { animation-delay: 200ms; }
+.story b { color: var(--k-ink); min-width: 104px; font-variant-numeric: tabular-nums; }
+
+.form-side { display: grid; place-items: center; padding: 32px 24px; }
+.panel { width: 100%; max-width: 380px; animation: up 600ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.mobile-logo { display: none; margin-bottom: 28px; text-decoration: none; }
+h1 { font-size: 30px; letter-spacing: -0.03em; margin: 0 0 6px; }
+.panel > p { margin: 0 0 28px; }
+.gbtn { min-height: 44px; }
+.gbtn.hidden { visibility: hidden; height: 0; min-height: 0; overflow: hidden; }
+.placeholder {
+  height: 44px; border-radius: 6px; border: 1px solid var(--k-line); display: grid; place-items: center;
+  color: var(--k-muted); font-size: 14px; background: linear-gradient(90deg, var(--k-card), var(--k-panel), var(--k-card));
+  background-size: 200% 100%; animation: shimmer 1.4s linear infinite;
+}
+.status { margin: 14px 0 0; color: var(--k-ink2); }
+.error { margin: 14px 0 0; padding: 10px 12px; border-radius: 8px; color: var(--k-neg); border: 1px solid currentColor; font-size: 14px; }
+.facts { margin: 32px 0 0; padding: 20px 0 0; border-top: 1px solid var(--k-line); list-style: none; display: grid; gap: 8px; font-size: 13px; }
+
+@keyframes up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes shimmer { to { background-position: -200% 0; } }
+
+@media (max-width: 860px) {
+  :host { grid-template-columns: 1fr; }
+  .brand-side { display: none; }
+  .mobile-logo { display: inline-flex; }
+  .form-side { place-items: start center; padding-top: 48px; }
+}

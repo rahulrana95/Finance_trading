@@ -1,0 +1,54 @@
+{
+  "$comment": "Single source of truth for names and numbers shared by koshava/api (Python) and koshava/web (Angular). Change values here only; both sides read this file and a test on each side fails if they drift.",
+  "enums": {
+    "Action": {
+      "ENTER": "enter",
+      "NO_ENTRY": "no_entry",
+      "ERROR": "error"
+    },
+    "Freshness": {
+      "FRESH": "fresh",
+      "STALE": "stale"
+    },
+    "Market": {
+      "OPEN": "open",
+      "CLOSED": "closed"
+    },
+    "Stage": {
+      "PAPER_CANDIDATE": "paper_candidate",
+      "RESEARCH": "research"
+    },
+    "Side": {
+      "BUY": "buy",
+      "SELL": "sell"
+    },
+    "OptionType": {
+      "PUT": "PE",
+      "CALL": "CE"
+    },
+    "Mode": {
+      "PAPER": "paper",
+      "LIVE": "live"
+    }
+  },
+  "constants": {
+    "SESSION_IDLE_DAYS": 30,
+    "SESSION_RENEW_HOURS": 12,
+    "SESSION_HARD_LIMIT_DAYS": 180,
+    "STALE_AFTER_MINUTES": 5,
+    "CHECK_START": "15:00",
+    "CHECK_END": "15:25",
+    "CHECK_EVERY_MINUTES": 5,
+    "MARKET_OPEN": "09:15",
+    "MARKET_CLOSE": "15:30",
+    "TIMEZONE": "Asia/Kolkata",
+    "MIN_CREDIT_POINTS": 10,
+    "SPREAD_WIDTH_POINTS": 200,
+    "LOT_SIZE": 65,
+    "DEFAULT_LOTS": 115,
+    "CAPITAL_RUPEES": 5000000,
+    "WALK_FORWARD_PCT": 7.6,
+    "CSRF_HEADER": "X-Koshava",
+    "IST_OFFSET_MINUTES": 330
+  }
+}

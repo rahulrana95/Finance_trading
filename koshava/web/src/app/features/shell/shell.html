@@ -1,0 +1,61 @@
+<header class="bar">
+  <a routerLink="/algos" class="brand" aria-label="Koshava, all algos"><k-logo /></a>
+  <nav aria-label="Main">
+    <a routerLink="/algos" routerLinkActive="on" class="nav">Algos</a>
+  </nav>
+  <div class="status">
+    @if (paper()) {
+      <span class="badge paper" title="Paper mode: nothing real is traded">Paper</span>
+    }
+    <span class="badge quiet" title="Koshava never places orders">Orders off</span>
+    @if (store.market() !== null) {
+      <span class="market" [class.open]="marketOpen()"><i aria-hidden="true"></i>Market {{ marketOpen() ? 'open' : 'closed' }}</span>
+    }
+  </div>
+  <div class="right">
+    <k-theme-toggle />
+    <button type="button" class="avatar" (click)="account.toggle($event)" aria-haspopup="menu" [attr.aria-label]="'Account ' + email()">
+      {{ initial() }}
+    </button>
+    <p-menu #account [model]="menu()" [popup]="true" appendTo="body" />
+  </div>
+</header>
+
+<div class="body" [class.detail]="detailOpen()">
+  <aside class="list" aria-label="Algos">
+    <h2 class="list-h">Algos</h2>
+    @if (store.error(); as e) {
+      <div class="banner" role="alert">
+        <span>{{ e }}</span>
+        <button type="button" (click)="store.load()">Retry</button>
+      </div>
+    }
+    @if (store.data() === null && !store.error()) {
+      <ul class="rows" aria-busy="true">
+        @for (p of placeholders; track p) {
+          <li class="row ph"><p-skeleton width="55%" height="14px" /><p-skeleton width="80%" height="12px" /></li>
+        }
+      </ul>
+    } @else {
+      <ul class="rows">
+        @for (a of store.algos(); track a.id) {
+          <li>
+            <a class="row" [routerLink]="['/algos', a.id]" routerLinkActive="sel" ariaCurrentWhenActive="page">
+              <span class="top">
+                <b class="name">{{ a.name }}</b>
+                <k-action-chip [action]="a.today.action" />
+              </span>
+              <span class="sub">{{ a.trade }}</span>
+              <span class="sub muted">{{ note(a) }}</span>
+            </a>
+          </li>
+        } @empty {
+          <li class="empty muted">No algos yet. Add one under strategies/ and it shows here.</li>
+        }
+      </ul>
+    }
+  </aside>
+  <main class="detail-pane">
+    <router-outlet />
+  </main>
+</div>

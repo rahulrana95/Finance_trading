@@ -1,0 +1,21 @@
+.legs { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.legs li { display: grid; grid-template-columns: 24px 96px minmax(0, 1fr); align-items: center; gap: 8px; }
+.step { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; background: var(--k-chip); }
+.verb { font-weight: 600; font-size: 14px; }
+.note { font-size: 13px; margin: 10px 0 18px; }
+.inputs { display: grid; gap: 18px; }
+.field { display: grid; gap: 10px; font-size: 14px; }
+.payoff { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 20px 0 16px; }
+.payoff div { display: grid; gap: 4px; padding: 10px 12px; background: var(--k-panel); border: 1px solid var(--k-line2); border-radius: 8px; font-size: 12px; }
+.payoff b { font-size: 16px; }
+.checks { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; font-size: 14px; }
+.checks li { display: flex; gap: 10px; align-items: center; color: var(--k-ink2); }
+.mark { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; color: var(--k-neg); box-shadow: inset 0 0 0 1.5px currentColor; }
+.ok .mark { color: var(--k-pos); }
+.verdict { margin: 16px 0 0; padding: 12px; border-radius: 8px; font-weight: 600; color: var(--k-neg); border: 1px solid currentColor; }
+.verdict.go { color: var(--k-pos); }
+@media (max-width: 520px) {
+  .payoff { grid-template-columns: 1fr; }
+  .legs li { grid-template-columns: 24px minmax(0, 1fr); }
+  .legs k-copy { grid-column: 2; }
+}

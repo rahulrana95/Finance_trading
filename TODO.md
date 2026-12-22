@@ -12,7 +12,9 @@
 
 | Task | Milestone | Branch / change | Owner |
 |---|---|---|---|
-| T4.6c First walk-forward results | M4 | `T4.6c-first-walk-forward-results` | Claude |
+| T4.25 Backtest results to JSON for the Algos app; T4.24 Nifty 100 stocks: stability + long-only strategies (point-in-time); T4.23 Trend Rider minimum-credit rule (skip under 10 points); T4.22 Index search: 252 signal combos on Nifty, Bank Nifty, Fin Nifty, Midcap, Sensex; T4.21 Trend Rider pre-close alert (email + WhatsApp, DigitalOcean); T4.20 Swing Pilot + Up Pilot; T4.19 Crosses traded both ways (puts + calls); T4.18 Names + folder suffixes: Cross Pilot, Green Flip, Trend Rider; T4.17 Trend Put Spread on Bank Nifty + stocks; T4.16 Trend Put Spread audit; T4.15 Trend Put Spread = tested combo + reproducing backtest; T4.14 Combo search 2019–2026; T4.13 MACD flips on real option prices + option data cache; T4.12 Trend Put Spread + 50-day rule and sizing; T4.11 Both strategies on real option prices; T4.10 MACD histogram flip study; T4.9 EMA 9/21 cross study; T4.8 Market-move research (calm score) | M4 | `claude/wizardly-shannon-w509vv` | Claude |
+| K1.1 Koshava API (Google sign-in, 30-day sliding session, algo decisions + results); K1.2 Koshava web (Angular + PrimeNG); K1.3 end-to-end tests; K1.4 one image + Railway | K1 | `claude/wizardly-shannon-w509vv` | Claude |
+| V2.30 live charts with indicators and recorded periods (review); V2.29 options paper agent (review); V2.28 v1 engine in the v2 image; V2.27 F&O tag with lot size; V2.26 company logos; V2.25 NSE index database and filter; V2.24 bounce check with support/resistance; V2.23 fall range filter; V2.22 priority sort and dropdown fix; V2.21 market cap, money traded, sortable columns, size filter, chart hover, "why it fell" (after V2.20 redesign); next V2.11 sign-in, then trades after decision D1 | v2 | `claude/wizardly-shannon-w509vv` | Claude |
 
 ---
 
@@ -93,6 +95,24 @@
 | T4.7d | Overfitting statistics: deflated Sharpe, CSCV, bootstrap intervals | 5h | Claude | todo |
 | T4.7e | Cross-check a few results against AlgoTest / Opstra | 3h | Claude | todo |
 | T4.7f | Run tracking (MLflow or run table): data hash, params, results | 4h | Claude | todo |
+| T4.8 | Research: what predicts Nifty's weekly move (calm score), train / validation / holdout, logged in `BACKTEST_RESULTS.md`; scripts in `research/2026-11-market-moves/` | 6h | Claude | review |
+| T4.9 | Research: Nifty daily EMA 9/21 crosses (2024 to 2026): move against entry till next expiry and till the cross back; price-only touch check at 2.5% (versions A, A6, B); 2026 hedged option-selling replay on NSE prices; now the Nifty 50 9-21 EMA Cross Spread strategy with a runnable signal in `strategies/nifty50_9_21_ema_cross_spread_cross_pilot/` | 5h | Claude | review |
+| T4.10 | Research: Nifty daily MACD (12,26,9) histogram flips in 2026, red→green and green→red, morning entry at the flip price and confirmed close entry, held to the next weekly expiry; finish side, worst move against, best move in favour; close entry for each year 2016 to 2026 with safe-at-X% check; now the Nifty 50 MACD Flip Spread strategy with a runnable signal in `strategies/nifty50_macd_flip_spread_green_flip/` | 5h | Claude | review |
+| T4.11 | Research: replay the EMA Cross Spread and MACD Flip Spread on 2026 NSE option prices (distances 1–3%, nearest vs 6+ day expiry, hold vs stop/target exit), size for a 20% yearly target, and check what the losing put trades had in common (50-day average filter) (`strategies/portfolio_2026/`) | 3h | Claude | review |
+| T4.12 | Add the 50-day average rule and lot sizing (`--risk`, `--credit`) to both signal scripts; EMA down crosses no entry by default; new Nifty 50 Trend Put Spread (both signals, put side only, 1% below, one trade per expiry) in `strategies/nifty50_trend_put_spread_trend_rider/` | 4h | Claude | review |
+| T4.13 | Research: MACD green flips on real NSE option prices, year by year from 2026 back (`option_year.py`); small committed Nifty option cache in `data/nse_options/` (strikes within 15%, expiries up to 45 days, about 6.5 MB a year) so each year is downloaded once | 3h | Claude | review |
+| T4.14 | Research: search 5,184 option-selling combos (signals, filters, strike, width, expiry, exits, 3-week crash hedge) on real NSE option prices 2019–2026 at 7,500 units on ₹50 L, with in-sample ranking and walk-forward (`strategies/combo_search/`); option caches for 2019–2024 | 6h | Claude | review |
+| T4.15 | Research: make the Trend Put Spread the best tested combo (EMA up cross or MACD green flip, 20-day trend, 1% put, 200 wide, nearest expiry, hold, one at a time, `--units`); `backtest.py` runs its own `decide()` on 2019–2026 real option prices and matches the combo search every year | 3h | Claude | review |
+| T4.16 | Research: audit the Trend Put Spread backtest (look-ahead, strikes, slippage, liquidity, price checks, statistical luck) in `audit.py` | 2h | Claude | review |
+| T4.17 | Research: same Trend Put Spread rules on Bank Nifty and 8 large-cap stocks on real NSE option prices (`strategies/multi_underlying/`) | 4h | Claude | review |
+| T4.18 | Docs: name the three strategies Cross Pilot (EMA 9/21 cross), Green Flip (MACD flip) and Trend Rider (Trend Put Spread) in scripts, READMEs, the index and folder names (`_cross_pilot`, `_green_flip`, `_trend_rider`) | 0.5h | Claude | review |
+| T4.19 | Research: trade EMA / MACD crosses both ways (up → put spread, down → call spread) on the priced 2019–2026 trades, with and without the 20-day trend filter (`strategies/combo_search/both_ways.py`) | 1h | Claude | review |
+| T4.20 | Research: Swing Pilot (EMA both ways) and Up Pilot (EMA puts only) as runnable signals with backtests that run their own `decide()` and match `both_ways.md` | 2h | Claude | review |
+| T4.21 | Alerts: Trend Rider pre-close alert 15:00–15:30 IST every 5 min, email (Resend/SendGrid) + WhatsApp (Twilio), Dockerfile and DigitalOcean steps (`deploy/trend_rider_alert/`); suggestion only, no orders | 3h | Claude | review |
+| T4.22 | Research: index search, 7 signals x 3 sides x 3 filters x 4 distances on Nifty, Bank Nifty, Fin Nifty, Midcap Select (NSE) and Sensex (BSE), real option prices, walk-forward (`strategies/index_search/`); research only | 3h | Claude | review |
+| T4.23 | Trend Rider rule 5: skip a trade whose credit is under 10 points (signal.py --credit, alert text, backtest default; --no-credit-rule reproduces the combo search) | 1h | Claude | review |
+| T4.24 | Research: Nifty 100 stability ranking 2016–2026 and 9 long-only monthly strategies on a point-in-time universe (top 100 F&O stocks by turnover) 2019–2026, with survivorship check and walk-forward (`strategies/stocks_nifty100/`); research only | 3h | Claude | review |
+| T4.25 | Backtests return their trade rows; `strategies/export_results.py` writes `results.json` (yearly table + every trade) for Trend Rider, Swing Pilot and Up Pilot, for the planned Algos app (v3); research only | 1h | Claude | in progress |
 | T4.7 | Baseline results vs go / no-go bar (`ARCHITECTURE.md` §12); approve parameter set | 2h | You | todo |
 
 ## M5. Live data (Dhan) and storage
@@ -187,3 +207,55 @@
 | T12.1 | Live with small size, owner approval | — | You | todo |
 | T12.2 | Bandit / RL (`RL.md`), after L2 proven | split later | Claude | todo |
 | T12.3 | Auto-exit (after 3 months live, `AGENTS.md` §3) | split later | Claude | todo |
+
+## v2. Stock screener and dip-buying assistant (small first build)
+
+Design in `v2/docs/`. Build starts only after the owner approves the documents and makes
+the decisions in `v2/docs/PRD.md` section 8.
+
+| ID | Task | Est. | Owner | Status |
+|---|---|---|---|---|
+| V2.0 | PRD, architecture, design and test plan for owner approval | 4h | Claude | review |
+| V2.0b | Approve the documents; decide D1 to D7 (`v2/docs/PRD.md` section 8). Owner said "start coding, frontend first" on 2026-11-17; D1 (the `AGENTS.md` instrument rule) is still open | — | You | doing |
+| V2.1 | Scaffold `v2/backend` and `v2/ui`, tooling, health endpoint, one container serving both (CI job for v2 still to add) | 5h | Claude | review |
+| V2.2 | Metrics: reference high, falls, recovery, drawdown | 4h | Claude | review |
+| V2.3 | Financial checks, stability and evidence scores, "needs data" | 5h | Claude | review |
+| V2.4 | Zones and stepped plan, cash / future / combo | 5h | Claude | review |
+| V2.5 | Risk check, charges, profit or loss | 5h | Claude | blocked |
+| V2.6 | Database: Railway Postgres, migrations, store for runs and ideas (trade tables wait for decision D1) | 5h | Claude | review |
+| V2.7 | Price adapter (done: public source) and financials adapter (still a seed file) | 5h | Claude | doing |
+| V2.8 | Stock table service and read-only API (done, live); status changes wait for sign-in | 5h | Claude | doing |
+| V2.15 | Market-fall screener over about 500 stocks: odds table from past falls, stocks in a deep fall today, daily run, Screener page (rules from the research logged 2026-11-20) | 6h | Claude | review |
+| V2.20 | Multi-algo layout (sidebar, All algos page) and Drawdown Reversion redesign: last scanned + Scan now, today's call with Nifty meter, track record, tabs, Buy/Watch/Avoid with score, row opens stock vs Nifty chart with recovery periods shaded, plan, evidence, 3/5/10-year recovery tables, how it moves with Nifty, suggested basket (owner approved mocks, 2026-12-05) | 6h | Claude | review |
+| V2.21 | Recommendations: market cap (shares × price, large/mid/small by rank) and money traded a day in crores/lakhs, sortable column headings (press again to reverse), size filter; chart hover shows date, stock price and Nifty; "why it fell" from public numbers, no AI (Nifty and industry median over the same days, latest quarter revenue/profit vs a year earlier, biggest one-day drops with volume, links to NSE and Screener) | 6h | Claude | review |
+| V2.22 | Sort by several columns in priority (chips: "Score high first, then Size large first", reverse, remove, reset; heading press sorts by that column alone); Size sort; dropdown arrows drawn inside the box; heading arrows kept next to their label | 2h | Claude | review |
+| V2.23 | Fall filter is a range (any % from 20 to 100, two sliders plus presets 20%+, 25%+, 30–50%, 40%+, 50%+) on the exact fall, not the 5-point level; next: owner to approve the audit plan (support levels, reversion odds, red-flag checks, honest backtest) | 1h | Claude | review |
+| V2.24 | Research: survivorship (collapsed names added), 5-10 buys a year, support levels, reversion timing and volume, upside by room to old high (BACKTEST_RESULTS.md 2026-12-05). App: daily volume in the price feed; Bounce check per stock (confidence from measured odds of +10% within 3 months, room to old high), support and resistance zones from 2-year turning points drawn on the chart, busiest price band by volume, turning signs shown as information | 6h | Claude | review |
+| V2.25 | NSE index database: 28 indices (broad, size, sector, theme) from the official NSE archive files, table index_lists (migration 0004), refreshed weekly, old list kept if NSE fails; GET /api/indices; Index filter on the list and index tags on each stock. Trading (buy/sell, paper P&L page) waits for owner decision D1 (AGENTS.md section 1); logos not started (no official free source) | 4h | Claude | review |
+| V2.26 | Company logos: website from Yahoo's company profile, 64px icon from Google's favicon service, stored in the database (table company_logos, migration 0005), kept 30 days, a miss retried after 7 days, old icon kept if a fetch fails; GET /api/logos/{symbol} with a week of browser caching; logo or initials on each recommendation row. Can move to Cloudflare R2 later behind the same Store methods | 3h | Claude | review |
+| V2.27 | F&O on each stock: NSE's F&O lot-size file (nsearchives fo_mktlots.csv) kept as one more list ("F&O stocks", group Derivatives) with this month's lot; each row says "F&O · lot N" or "No F&O", and the Index filter can show F&O stocks only. Information only; no orders | 2h | Claude | review |
+| V2.28 | The v2 image includes the v1 engine package (fintrade) as a path dependency, so the options agent reuses the tested rule gate, entries, exits, charges and replay engine instead of copying them. Image now builds from the repo root (Railway root /, Dockerfile v2/Dockerfile) | 1h | Claude | review |
+| V2.29 | Options paper agent on daily NSE data: conviction (expected move, OI walls, change in OI, credit, liquidity), v1 replay engine for limits/fills/costs, append-only journal, scheduler, kill switch, dashboard, trade detail, learning, data and chat pages (chat without an LLM). Dhan intraday data later | 6h | Claude | review |
+| V2.30 | Live charts (KLineChart, Apache-2.0) for Nifty indices and Nifty 500 stocks, 1 min to weekly, with Yahoo history (delayed; Dhan real-time later); 14 indicators with editable settings; Record mode: drag to pick several periods, every indicator value and its settings per bar, CSV, saved recordings (chart_snapshots table) and analysis (compare one value across periods, crossings through 0, rising share, move and worst dip). Study only, sends no orders | 6h | Claude | review |
+| V2.19 | One algo only: Drawdown Reversion at /algos/drawdown-reversion; stock list, ideas, trades, algo runs and settings removed (owner's request, 2026-12-05) | 4h | Claude | review |
+| V2.18 | Screener odds for any fall depth (5-40% rises, 1-12 months, 95% ranges), past signals with outcomes, market and stock charts | 6h | Claude | review |
+| V2.17 | Screener business check (4 years of results), 4- and 12-month odds, saved prices and results for fast scans | 6h | Claude | review |
+| V2.16 | Screener confidence (high / medium / low) with plain-word evidence; page notes on every page; click-to-sort table columns | 5h | Claude | review |
+| V2.9 | Algo run service, run log, API (read-only ideas, no orders) | 6h | Claude | review |
+| V2.10 | Paper broker, trading and portfolio services, API | 6h | Claude | blocked |
+| V2.11 | Sign-in and settings API | 4h | Claude | blocked |
+| V2.12 | Interface: sign in, stocks, stock detail (built first, on mock data, at the owner's request) | 6h | Claude | review |
+| V2.13 | Interface: ideas, trades, algo runs, settings (on mock data) | 6h | Claude | review |
+| V2.14 | Scheduler, end-to-end journeys, deploy | 5h | Claude | blocked |
+
+## K1. Koshava app (Angular + PrimeNG web, Python API, one server)
+
+Design mocks approved by the owner on 2026-12-22. Suggests only: sends no orders, holds no
+broker keys. Folder `koshava/` (`api/`, `web/`, `contract/enums.json` = shared names and numbers).
+
+| ID | Task | Est. | Owner | Status |
+|---|---|---|---|---|
+| K1.1 | API: Google ID-token check, signed cookie (30 days idle, renewed after 12 h, 180-day cap), invite list, CSRF header, algo list + detail from `strategies/*/signal.py` (5-min cache), results.json, static app serving, security headers; 100% coverage | 5h | Claude | review |
+| K1.2 | Web: Angular 21 + PrimeNG 21 (MIT; 22 needs a license key); landing, sign-in, algo list + tabs (Overview, Trades, Alerts, Rules), entry ticket, all states, dark mode, phone/tablet; 100% coverage | 6h | Claude | review |
+| K1.3 | End-to-end tests (Playwright) on the real server, faking only Google and the strategy code | 3h | Claude | review |
+| K1.4 | One Docker image; DigitalOcean droplet deploy (`koshava/deploy/`: Compose + Caddy HTTPS + `deploy.sh`), Railway trial expired; owner sets the Google client ID, invite list and session secret | 2h | Claude + You | doing |

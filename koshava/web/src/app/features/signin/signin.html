@@ -1,0 +1,35 @@
+<section class="brand-side" aria-hidden="true">
+  <a routerLink="/" class="home" tabindex="-1"><k-logo class="animated" /></a>
+  <div class="story">
+    <k-rising-chart />
+    <ul>
+      <li><b>{{ C.CHECK_START }}–{{ C.CHECK_END }}</b> each algo checks the day's bar</li>
+      <li><b>Hedge first</b> both legs, ready to copy</li>
+      <li><b>Worst case</b> in rupees before you place anything</li>
+    </ul>
+  </div>
+</section>
+
+<main class="form-side">
+  <div class="panel">
+    <a routerLink="/" class="mobile-logo" aria-label="Koshava home"><k-logo /></a>
+    <h1>Sign in</h1>
+    <p class="muted">Use the Google account you were invited with.</p>
+
+    <div class="gbtn" #slot [class.hidden]="!ready()" [attr.aria-busy]="busy()"></div>
+    @if (!ready() && !error()) {
+      <div class="placeholder" role="status">Loading Google sign-in…</div>
+    }
+    @if (busy()) {
+      <p class="status" role="status">Signing you in…</p>
+    }
+    @if (error(); as e) {
+      <p class="error" role="alert">{{ e }}</p>
+    }
+
+    <ul class="facts muted">
+      <li>You stay signed in for {{ C.SESSION_IDLE_DAYS }} days from your last visit.</li>
+      <li>Koshava suggests trades. It never places orders.</li>
+    </ul>
+  </div>
+</main>

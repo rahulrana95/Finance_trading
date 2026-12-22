@@ -1,0 +1,57 @@
+148 put signals; losers(expiry < -1%): 19 big moves (>=2.5% against): 9
+
+Losers:
+2016-01-29 MACD      res -2.11 worst 2.82 vix  17.2 vixchg -17.2 >200 False >50 False rng 2.29 ret5 +3.94 ret20 -4.21 dte 6 both False
+2016-02-22 MACD      res -3.65 worst 3.78 vix  21.0 vixchg  -6.1 >200 False >50 False rng 0.71 ret5 +1.00 ret20 -2.53 dte 3 both False
+2016-10-24 MACD      res -1.08 worst 1.82 vix  14.3 vixchg  -8.5 >200 True  >50 False rng 0.61 ret5 +2.21 ret20 -1.79 dte 3 both False
+2017-11-27 MACD      res -1.66 worst 1.81 vix  13.0 vixchg  -3.0 >200 True  >50 True  rng 0.64 ret5 +0.98 ret20 +0.35 dte 3 both True
+2017-12-15 EMA+MACD  res +1.04 worst 2.50 vix  14.9 vixchg  +9.3 >200 True  >50 True  rng 0.52 ret5 +0.66 ret20 +0.48 dte 6 both True
+2019-05-20 MACD      res -1.45 worst 1.81 vix  23.7 vixchg -13.5 >200 True  >50 True  rng 2.14 ret5 +6.10 ret20 +0.35 dte 3 both False
+2019-08-14 MACD      res -2.61 worst 2.82 vix  16.4 vixchg  +1.5 >200 False >50 False rng 1.29 ret5 +0.74 ret20 -5.43 dte 8 both False
+2019-11-28 MACD      res -1.09 worst 1.78 vix  14.0 vixchg  -6.6 >200 True  >50 True  rng 0.48 ret5 +1.53 ret20 +2.59 dte 7 both True
+2020-03-31 MACD      res -4.00 worst 4.65 vix  64.4 vixchg -23.0 >200 False >50 False rng 3.73 ret5 +10.21 ret20 -22.77 dte 1 both False
+2021-04-29 EMA+      res -1.14 worst 3.21 vix  23.3 vixchg  +1.2 >200 True  >50 True  rng 1.54 ret5 +3.39 ret20 +2.67 dte 7 both True
+2021-09-24 MACD      res -1.32 worst 1.55 vix  16.9 vixchg +11.1 >200 True  >50 True  rng 0.72 ret5 +1.52 ret20 +7.31 dte 6 both True
+2021-12-09 MACD      res -1.53 worst 1.89 vix  16.6 vixchg  -8.2 >200 True  >50 False rng 0.93 ret5 +0.66 ret20 -2.78 dte 7 both False
+2022-04-21 EMA+      res -0.85 worst 2.90 vix  17.9 vixchg  -1.7 >200 True  >50 True  rng 1.15 ret5 -0.79 ret20 +0.45 dte 7 both False
+2022-07-08 EMA+      res -1.74 worst 2.23 vix  18.4 vixchg -13.4 >200 False >50 True  rng 0.73 ret5 +2.97 ret20 +0.12 dte 6 both True
+2022-09-13 MACD      res -1.07 worst 1.65 vix  17.5 vixchg -10.5 >200 True  >50 True  rng 0.40 ret5 +2.35 ret20 +2.10 dte 2 both True
+2023-02-16 EMA+      res -2.91 worst 3.22 vix  12.9 vixchg  -1.2 >200 True  >50 False rng 0.74 ret5 +0.80 ret20 -0.71 dte 7 both True
+2024-11-11 MACD      res -2.52 worst 2.72 vix  14.3 vixchg -14.5 >200 True  >50 False rng 1.38 ret5 +0.61 ret20 -3.93 dte 3 both False
+2024-11-25 MACD      res -1.27 worst 1.44 vix  15.3 vixchg  +3.5 >200 True  >50 False rng 0.89 ret5 +2.93 ret20 -0.73 dte 3 both False
+2025-08-21 EMA+      res -2.32 worst 2.40 vix  11.4 vixchg  -6.3 >200 True  >50 True  rng 0.39 ret5 +1.89 ret20 -0.54 dte 7 both True
+2026-02-23 EMA+      res -1.12 worst 1.50 vix  14.2 vixchg  +6.3 >200 True  >50 False rng 0.63 ret5 +0.12 ret20 +2.65 dte 1 both True
+2026-06-17 EMA+      res -1.09 worst 1.25 vix  13.2 vixchg -15.6 >200 False >50 True  rng 0.58 ret5 +3.75 ret20 +1.98 dte 6 both True
+VIX>18           train 16-21: flagged  24 signals, losers  4 (17%), big 3 | rest  53 signals, losers  7 (13%), big 3
+VIX>18           test 22-26: flagged  12 signals, losers  1 (8%), big 0 | rest  59 signals, losers  7 (12%), big 3
+VIX up>10% 5d    train 16-21: flagged   2 signals, losers  1 (50%), big 0 | rest  75 signals, losers 10 (13%), big 6
+VIX up>10% 5d    test 22-26: flagged   2 signals, losers  0 (0%), big 0 | rest  69 signals, losers  8 (12%), big 3
+below SMA200     train 16-21: flagged  18 signals, losers  4 (22%), big 4 | rest  59 signals, losers  7 (12%), big 2
+below SMA200     test 22-26: flagged  20 signals, losers  2 (10%), big 0 | rest  51 signals, losers  6 (12%), big 3
+below SMA50      train 16-21: flagged  19 signals, losers  6 (32%), big 4 | rest  58 signals, losers  5 (9%), big 2
+below SMA50      test 22-26: flagged  25 signals, losers  4 (16%), big 2 | rest  46 signals, losers  4 (9%), big 1
+range>1.5%       train 16-21: flagged  18 signals, losers  4 (22%), big 3 | rest  59 signals, losers  7 (12%), big 3
+range>1.5%       test 22-26: flagged   8 signals, losers  0 (0%), big 0 | rest  63 signals, losers  8 (13%), big 3
+ret20<-3%        train 16-21: flagged   6 signals, losers  3 (50%), big 3 | rest  71 signals, losers  8 (11%), big 3
+ret20<-3%        test 22-26: flagged   5 signals, losers  1 (20%), big 1 | rest  66 signals, losers  7 (11%), big 2
+ret5<-2%         train 16-21: flagged   0 signals, losers  0 (0%), big 0 | rest  77 signals, losers 11 (14%), big 6
+ret5<-2%         test 22-26: flagged   0 signals, losers  0 (0%), big 0 | rest  71 signals, losers  8 (11%), big 3
+dte<=2           train 16-21: flagged  38 signals, losers  1 (3%), big 1 | rest  39 signals, losers 10 (26%), big 5
+dte<=2           test 22-26: flagged  22 signals, losers  2 (9%), big 0 | rest  49 signals, losers  6 (12%), big 3
+not both agree   train 16-21: flagged  29 signals, losers  7 (24%), big 4 | rest  48 signals, losers  4 (8%), big 2
+not both agree   test 22-26: flagged  28 signals, losers  2 (7%), big 2 | rest  43 signals, losers  6 (14%), big 1
+Feb              train 16-21: flagged   8 signals, losers  1 (12%), big 1 | rest  69 signals, losers 10 (14%), big 5
+Feb              test 22-26: flagged   8 signals, losers  2 (25%), big 1 | rest  63 signals, losers  6 (10%), big 2
+
+1.0% all signals       2016-21: n= 77 won= 68 total/lot=  33,898 worst= -11,746 losing yrs=1/6 worst yr= -3,290
+1.0% all signals       2022-26: n= 71 won= 64 total/lot=  33,837 worst= -11,746 losing yrs=0/5 worst yr=  1,550
+1.0% all signals       all: n=148 won=132 total/lot=  67,735 worst= -11,746 losing yrs=1/11 worst yr= -3,290
+1.0% only above SMA50  2016-21: n= 58 won= 54 total/lot=  59,028 worst=  -3,231 losing yrs=0/6 worst yr=  4,984
+1.0% only above SMA50  2022-26: n= 46 won= 43 total/lot=  34,776 worst= -11,746 losing yrs=1/5 worst yr= -1,036
+1.0% only above SMA50  all: n=104 won= 97 total/lot=  93,804 worst= -11,746 losing yrs=1/11 worst yr= -1,036
+1.5% all signals       2016-21: n= 77 won= 72 total/lot=  17,470 worst= -12,312 losing yrs=2/6 worst yr= -4,837
+1.5% all signals       2022-26: n= 71 won= 67 total/lot=   7,372 worst= -12,312 losing yrs=3/5 worst yr= -3,361
+1.5% all signals       all: n=148 won=139 total/lot=  24,842 worst= -12,312 losing yrs=5/11 worst yr= -4,837
+1.5% only above SMA50  2016-21: n= 58 won= 57 total/lot=  38,828 worst=    -417 losing yrs=0/6 worst yr=  4,131
+1.5% only above SMA50  2022-26: n= 46 won= 44 total/lot=  16,159 worst= -12,312 losing yrs=1/5 worst yr= -4,738
+1.5% only above SMA50  all: n=104 won=101 total/lot=  54,987 worst= -12,312 losing yrs=1/11 worst yr= -4,738

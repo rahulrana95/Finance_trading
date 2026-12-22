@@ -1,0 +1,34 @@
+# Koshava on one droplet: the app container behind Caddy, which gets and renews the HTTPS
+# certificate by itself. Settings come from .env next to this file (never committed).
+services:
+  koshava:
+    build:
+      context: ../..
+      dockerfile: koshava/Dockerfile
+    env_file: .env
+    environment:
+      PORT: "8000"
+    expose:
+      - "8000"
+    restart: unless-stopped
+    mem_limit: 512m
+    logging:
+      options: { max-size: "10m", max-file: "3" }
+
+  caddy:
+    image: caddy:2.10-alpine
+    depends_on: [koshava]
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:?set SITE_ADDRESS in .env}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    restart: unless-stopped
+
+volumes:
+  caddy_data:
+  caddy_config:

@@ -12,8 +12,9 @@ One project, one server (a modular monolith):
 | `contract/enums.json` | The single source of truth for names and numbers both sides use |
 | `e2e/server.py` | The real server for end-to-end tests, faking only Google and the strategy code; the Playwright tests are in `web/e2e/` |
 | `Dockerfile` | One image: builds the web app, serves it and the API from one process |
+| `deploy/` | Droplet deploy: Compose with Caddy (HTTPS) and a one-command `deploy.sh` |
 
-## Settings (environment variables, set in Railway, never committed)
+## Settings (environment variables, set in `deploy/.env` on the server, never committed)
 
 | Name | What |
 |---|---|

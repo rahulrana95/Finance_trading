@@ -1,0 +1,4 @@
+*.npy
+combos.json
+picks_*.json
+__pycache__/

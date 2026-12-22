@@ -13,6 +13,7 @@
 | Task | Milestone | Branch / change | Owner |
 |---|---|---|---|
 | T4.25 Backtest results to JSON for the Algos app; T4.24 Nifty 100 stocks: stability + long-only strategies (point-in-time); T4.23 Trend Rider minimum-credit rule (skip under 10 points); T4.22 Index search: 252 signal combos on Nifty, Bank Nifty, Fin Nifty, Midcap, Sensex; T4.21 Trend Rider pre-close alert (email + WhatsApp, DigitalOcean); T4.20 Swing Pilot + Up Pilot; T4.19 Crosses traded both ways (puts + calls); T4.18 Names + folder suffixes: Cross Pilot, Green Flip, Trend Rider; T4.17 Trend Put Spread on Bank Nifty + stocks; T4.16 Trend Put Spread audit; T4.15 Trend Put Spread = tested combo + reproducing backtest; T4.14 Combo search 2019–2026; T4.13 MACD flips on real option prices + option data cache; T4.12 Trend Put Spread + 50-day rule and sizing; T4.11 Both strategies on real option prices; T4.10 MACD histogram flip study; T4.9 EMA 9/21 cross study; T4.8 Market-move research (calm score) | M4 | `claude/wizardly-shannon-w509vv` | Claude |
+| K1.1 Koshava API (Google sign-in, 30-day sliding session, algo decisions + results); K1.2 Koshava web (Angular + PrimeNG); K1.3 end-to-end tests; K1.4 one image + Railway | K1 | `claude/wizardly-shannon-w509vv` | Claude |
 | V2.30 live charts with indicators and recorded periods (review); V2.29 options paper agent (review); V2.28 v1 engine in the v2 image; V2.27 F&O tag with lot size; V2.26 company logos; V2.25 NSE index database and filter; V2.24 bounce check with support/resistance; V2.23 fall range filter; V2.22 priority sort and dropdown fix; V2.21 market cap, money traded, sortable columns, size filter, chart hover, "why it fell" (after V2.20 redesign); next V2.11 sign-in, then trades after decision D1 | v2 | `claude/wizardly-shannon-w509vv` | Claude |
 
 ---
@@ -246,3 +247,15 @@ the decisions in `v2/docs/PRD.md` section 8.
 | V2.12 | Interface: sign in, stocks, stock detail (built first, on mock data, at the owner's request) | 6h | Claude | review |
 | V2.13 | Interface: ideas, trades, algo runs, settings (on mock data) | 6h | Claude | review |
 | V2.14 | Scheduler, end-to-end journeys, deploy | 5h | Claude | blocked |
+
+## K1. Koshava app (Angular + PrimeNG web, Python API, one server)
+
+Design mocks approved by the owner on 2026-12-22. Suggests only: sends no orders, holds no
+broker keys. Folder `koshava/` (`api/`, `web/`, `contract/enums.json` = shared names and numbers).
+
+| ID | Task | Est. | Owner | Status |
+|---|---|---|---|---|
+| K1.1 | API: Google ID-token check, signed cookie (30 days idle, renewed after 12 h, 180-day cap), invite list, CSRF header, algo list + detail from `strategies/*/signal.py` (5-min cache), results.json, static app serving, security headers; 100% coverage | 5h | Claude | review |
+| K1.2 | Web: Angular 22 + PrimeNG; landing, sign-in, algo list + tabs (Overview, Trades, Alerts, Rules), entry ticket, all states, dark mode, phone/tablet; 100% coverage | 6h | Claude | doing |
+| K1.3 | End-to-end tests (Playwright) on the real server, faking only Google and the strategy code | 3h | Claude | todo |
+| K1.4 | One Docker image, Railway service; owner sets the Google client ID, invite list and session secret | 2h | Claude + You | todo |

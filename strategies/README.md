@@ -20,5 +20,6 @@ Cross-strategy check on real option prices: [portfolio_2026/](portfolio_2026/).
 - `large_cap_combos/`: research, 352 rule combos on large caps. Momentum top 5 on the reliable 20 made about 22%/yr in 2021–26 (hindsight); the walk-forward rule made 6.4%.
 - `pattern_study/`: research, 12 chart setups on the Nifty 500 vs a random baseline (train 2013–20, test 2021–26). Only buy-the-dip in an uptrend (RSI 2 < 10 above the 200-day) beat it in both halves (+0.45%/trade); breakouts lost as 10-day trades; per-stock "favourite patterns" did not persist; sector leaders 22.3%/yr vs 25.3% for all stocks.
 - `single_stock/`: research, 759 pattern combinations on one stock (ICICI Bank). The only 90%+ win rates come from a tiny target with a wide stop, which also wins 87% on random days and loses money; 9 EMA rules had no edge.
+- `momentum_rotation/`: research, monthly top-20 momentum (≤2 per industry, ≤6-month hold, cash when Nifty < 200-day): 20%/yr on 200 liquid stocks, 10–15% on the 100 largest (less survivorship bias), worst fall about −25%.
 - `intraday_search/`: research, 130,815 intraday option-selling combos on 1-min prices. Walk-forward picks earn about +1%/yr; expiry-day momentum spreads (+4%/yr at 1% risk, found with hindsight) need a forward test.
 - `index_search/`: research, 252 simple signal combos on 5 indices. Only Nifty holds up (walk-forward +8.3%/yr).

@@ -21,3 +21,18 @@ large-cap pool, where that bias is smaller, gives 10–17% a year. Expect roughl
 a year over a long run, with losing years (−8% to −12%) and falls of about 25%. It is
 the most reliable long-only edge in this repo, not a guarantee. Paper first for 8 weeks
 (AGENTS.md section 3), within ₹20 L paper capital, 5% per stock, 2 per industry.
+
+## Low-loss variants (`steady.py`, results in `steady_results.md`)
+
+Goal from the owner: at least 10% a year, high reliability, small losses. Half the money
+in the momentum rotation and half in a liquid fund (6%), rebalanced monthly:
+
+| 2015–2026 | Return per year | Worst fall | Worst year | Years up | 12-month periods that lost |
+|---|---|---|---|---|---|
+| 50% rotation (200 liquid stocks) + 50% liquid fund | 13.1% | −10.7% | −0.6% | 11/12 | 5% |
+| 50% rotation (100 largest) + 50% liquid fund | 8.5% | −9.1% | −3.3% | 9/12 | 17% |
+
+The truth is probably between the two rows (the first is lifted by survivorship bias):
+**about 10% a year, worst fall about −10%**. Ranking by "steady risers" (return per unit
+of swing) changed little. A liquid fund alone gives about 6–7% with almost no loss;
+each step above that costs some risk.

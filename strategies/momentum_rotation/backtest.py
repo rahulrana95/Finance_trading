@@ -30,11 +30,14 @@ CASH_DAILY = 1.06 ** (1 / 252) - 1
 MAX_HOLD = 126
 
 
-def run(top_n: int, market_filter: bool, start: str = "2015-01-01") -> pd.Series:
+def run(top_n: int, market_filter: bool, start: str = "2015-01-01", pool_size: int = 200,
+        steady: bool = False) -> pd.Series:
     days = C.index
     month_end = days[(days.to_series().dt.month != days.to_series().shift(-1).dt.month).to_numpy()]
     liq = V.rolling(252, min_periods=200).median()
     mom = C.shift(21) / C.shift(126) - 1
+    if steady:  # return per unit of daily swing: favours smooth risers
+        mom = mom / (C.pct_change().rolling(126).std() * np.sqrt(126))
     up = nifty > nifty.rolling(200).mean()
     ret = O.shift(-1) / O - 1  # open t -> open t+1
     held: dict[str, int] = {}  # symbol -> day index bought
@@ -48,7 +51,7 @@ def run(top_n: int, market_filter: bool, start: str = "2015-01-01") -> pd.Series
         r = ret.iloc[i + 1] if i + 1 < len(days) else None
         if day in rebal or any(i - b >= MAX_HOLD for b in held.values()):
             if day in rebal:
-                pool = liq.loc[day].dropna().nlargest(200).index
+                pool = liq.loc[day].dropna().nlargest(pool_size).index
                 score = mom.loc[day, pool].dropna().sort_values(ascending=False)
                 keep_zone = set(score.index[: 2 * top_n])
                 for s in list(held):
@@ -90,7 +93,24 @@ def stats(eq: pd.Series) -> dict:
     return {"CAGR%": 100 * (eq.iloc[-1] ** (1 / yrs) - 1),
             "worst fall%": 100 * (eq / eq.cummax() - 1).min(),
             "worst year%": 100 * yearly.min(), "years up": f"{(yearly > 0).sum()}/{len(yearly)}",
-            "months up%": 100 * (monthly > 0).mean(), "worst month%": 100 * monthly.min()}
+            "months up%": 100 * (monthly > 0).mean(), "worst month%": 100 * monthly.min(),
+            "12m periods lost%": 100 * (eq.pct_change(252).dropna() < 0).mean(),
+            "worst 12m%": 100 * eq.pct_change(252).min()}
+
+
+def blend(eq: pd.Series, share: float) -> pd.Series:
+    """`share` in the strategy, the rest in cash at 6%, rebalanced monthly."""
+    r = eq.pct_change().fillna(0)
+    month = r.index.to_series().dt.to_period("M")
+    out, value = [], 1.0
+    for _, g in r.groupby(month):
+        a, b = value * share, value * (1 - share)
+        for x in g:
+            a *= 1 + x
+            b *= 1 + CASH_DAILY
+            out.append(a + b)
+        value = a + b
+    return pd.Series(out, index=r.index)
 
 
 if __name__ == "__main__":

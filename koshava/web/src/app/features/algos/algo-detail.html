@@ -10,8 +10,12 @@
   </header>
 
   @let d = fresher() ?? a.today;
-  <k-today-card [decision]="d" (openTicket)="ticketOpen.set(true)" />
-  <k-entry-ticket [decision]="d" [algoName]="a.name" [visible]="ticketOpen()" (visibleChange)="ticketOpen.set($event)" />
+  @if (a.kind === STOCKS) {
+    <k-stock-card [decision]="d" />
+  } @else {
+    <k-today-card [decision]="d" (openTicket)="ticketOpen.set(true)" />
+    <k-entry-ticket [decision]="d" [algoName]="a.name" [visible]="ticketOpen()" (visibleChange)="ticketOpen.set($event)" />
+  }
 
   <p-tabs [value]="tab()" (valueChange)="setTab($event)" class="tabs" scrollable>
     <p-tablist>
@@ -49,10 +53,17 @@
             <li>{{ r }}</li>
           }
         </ol>
-        <p class="muted fine">
-          Every trade is a defined-risk spread on Nifty: the hedge is bought before the short is sold, and the position is
-          closed before expiry day. Koshava only suggests; you place orders yourself.
-        </p>
+        @if (a.kind === STOCKS) {
+          <p class="muted fine">
+            Nifty 500 shares only, delivery, long only: at most 2.5% of capital a stock and 2 stocks an industry.
+            Koshava only suggests; you place orders yourself.
+          </p>
+        } @else {
+          <p class="muted fine">
+            Every trade is a defined-risk spread on Nifty: the hedge is bought before the short is sold, and the position is
+            closed before expiry day. Koshava only suggests; you place orders yourself.
+          </p>
+        }
       </p-tabpanel>
     </p-tabpanels>
   </p-tabs>

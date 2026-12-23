@@ -1,4 +1,4 @@
-import { Action, Freshness, Market, Mode, OptionType, Side, Stage } from './contract';
+import { Action, AlgoKind, Freshness, Market, Mode, OptionType, Side, Stage } from './contract';
 
 export interface AppConfig {
   googleClientId: string;
@@ -16,6 +16,16 @@ export interface Leg {
   option: OptionType;
 }
 
+/** One stock on a stock algo's list (a suggestion; Koshava sends no orders). */
+export interface StockPick {
+  symbol: string;
+  industry: string;
+  rank: number;
+  momentumPct: number;
+  price: number;
+  shares: number;
+}
+
 export interface Decision {
   action: Action;
   freshness: Freshness;
@@ -28,6 +38,9 @@ export interface Decision {
   close: number | null;
   expiry: string | null;
   daysToExpiry: number | null;
+  stocks: StockPick[];
+  /** Stock algos: the next monthly check (yyyy-mm-dd). */
+  nextCheck: string | null;
 }
 
 export interface AlgoCard {
@@ -36,6 +49,7 @@ export interface AlgoCard {
   fullName: string;
   trade: string;
   stage: Stage;
+  kind: AlgoKind;
   hasBacktest: boolean;
   walkForwardPct: number | null;
   summary: string;

@@ -45,6 +45,28 @@ class Leg:
 
 
 @dataclass(frozen=True)
+class StockPick:
+    """One stock on a stock algo's list (suggestion only)."""
+
+    symbol: str
+    industry: str
+    rank: int
+    momentum_pct: float
+    price: float
+    shares: int
+
+    def to_json(self) -> dict[str, Any]:
+        return {
+            "symbol": self.symbol,
+            "industry": self.industry,
+            "rank": self.rank,
+            "momentumPct": self.momentum_pct,
+            "price": self.price,
+            "shares": self.shares,
+        }
+
+
+@dataclass(frozen=True)
 class Decision:
     """What an algo says now, in one shape for every algo."""
 
@@ -59,6 +81,8 @@ class Decision:
     close: float | None = None
     expiry: str | None = None
     days_to_expiry: int | None = None
+    stocks: tuple[StockPick, ...] = ()
+    next_check: str | None = None
 
     def to_json(self) -> dict[str, Any]:
         return {
@@ -73,6 +97,8 @@ class Decision:
             "close": self.close,
             "expiry": self.expiry,
             "daysToExpiry": self.days_to_expiry,
+            "stocks": [p.to_json() for p in self.stocks],
+            "nextCheck": self.next_check,
         }
 
 
@@ -93,6 +119,20 @@ def _legs(raw: dict[str, Any]) -> tuple[Leg, ...]:
                 Leg(Side.SELL, int(short), OptionType(s_type)),
             )
     return ()
+
+
+def _stocks(raw: dict[str, Any]) -> tuple[StockPick, ...]:
+    return tuple(
+        StockPick(
+            symbol=str(r["symbol"]),
+            industry=str(r["industry"]),
+            rank=int(r["rank"]),
+            momentum_pct=round(float(r["momentumPct"]), 1),
+            price=round(float(r["price"]), 2),
+            shares=int(r["shares"]),
+        )
+        for r in raw.get("stocks") or ()
+    )
 
 
 def _texts(raw: dict[str, Any], key: str) -> tuple[str, ...]:
@@ -122,6 +162,8 @@ def normalize(raw: dict[str, Any], checked_at: datetime) -> Decision:
         close=None if close is None else round(float(close), 2),
         expiry=_opt_str(raw.get("expiry")),
         days_to_expiry=None if days is None else int(days),
+        stocks=_stocks(raw),
+        next_check=_opt_str(raw.get("next_rebalance")),
     )
 
 

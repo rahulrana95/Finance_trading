@@ -1,4 +1,5 @@
-"""The five Nifty algos: what each one trades, its rules, and its saved backtest results."""
+"""The algos: five Nifty option spreads and one stock rotation; what each one trades, its rules,
+and its saved backtest results."""
 
 from __future__ import annotations
 
@@ -7,7 +8,13 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from koshava.constants import MIN_CREDIT_POINTS, SPREAD_WIDTH_POINTS, WALK_FORWARD_PCT, Stage
+from koshava.constants import (
+    MIN_CREDIT_POINTS,
+    SPREAD_WIDTH_POINTS,
+    WALK_FORWARD_PCT,
+    AlgoKind,
+    Stage,
+)
 
 
 @dataclass(frozen=True)
@@ -25,6 +32,8 @@ class Algo:
     signal_kwargs: dict[str, Any] = field(default_factory=dict)
     has_backtest: bool = True
     walk_forward_pct: float | None = None
+    kind: AlgoKind = AlgoKind.OPTIONS
+    summary_text: str | None = None  # for algos whose backtest is not in results.json form
 
 
 SPREAD = (
@@ -132,6 +141,33 @@ ALGOS: tuple[Algo, ...] = (
         ),
     ),
 )
+
+MOMENTUM_RIDER = Algo(
+    id="momentum-rider",
+    name="Momentum Rider",
+    full_name="Nifty 500 momentum rotation",
+    trade="Stocks, delivery",
+    folder="stocks_momentum_rotation_momentum_rider",
+    signal_folder="stocks_momentum_rotation_momentum_rider",
+    stage=Stage.PAPER_CANDIDATE,
+    kind=AlgoKind.STOCKS,
+    has_backtest=False,
+    summary_text="backtest +13.1% a year, worst fall -10.7% (expect about 10%)",
+    rules=(
+        "Universe: the 200 most traded Nifty 500 stocks (median daily value, past year).",
+        "Score: return over the last 6 months, skipping the most recent month.",
+        "Invest only while Nifty closes above its 200-day average; below it, sell all and "
+        "keep the money in a liquid fund.",
+        "Hold the top 20, at most 2 per industry, 2.5% of capital each: half the capital in "
+        "stocks, half in a liquid fund.",
+        "Sell a stock when it leaves the top 40, or before it has been held 6 months.",
+        "Trade once a month: the last trading day's close decides; place limit orders the "
+        "next morning. Delivery only, long only.",
+        "No new buys when the price data is stale or missing.",
+    ),
+)
+
+ALGOS = (*ALGOS, MOMENTUM_RIDER)
 
 BY_ID = {a.id: a for a in ALGOS}
 

@@ -2,7 +2,7 @@ from datetime import timedelta
 
 from koshava.algos import BY_ID
 from koshava.constants import Action, Freshness, OptionType, Side
-from koshava.decisions import DecisionService, Leg, failed, normalize
+from koshava.decisions import DecisionService, Leg, StockPick, failed, normalize
 from tests.support.fakes import T0, Clock, FakeSignals, enter, no_entry
 
 TR = BY_ID["trend-rider"]
@@ -48,6 +48,39 @@ def test_plan_lines_are_parsed_for_algos_without_short_and_hedge():
     )
 
 
+def test_stock_list_and_next_check_are_kept():
+    raw = {
+        "action": "ENTER",
+        "kind": "stocks",
+        "stocks": [
+            {
+                "symbol": "TITAN",
+                "industry": "Consumer Durables",
+                "rank": 1,
+                "momentumPct": 41.234,
+                "price": 3501.255,
+                "shares": 14,
+                "held": False,
+            }
+        ],
+        "next_rebalance": "2026-12-31",
+    }
+    d = normalize(raw, T0)
+    assert d.action is Action.ENTER
+    assert d.legs == ()
+    assert d.stocks == (StockPick("TITAN", "Consumer Durables", 1, 41.2, 3501.26, 14),)
+    j = d.to_json()
+    assert j["stocks"][0] == {
+        "symbol": "TITAN",
+        "industry": "Consumer Durables",
+        "rank": 1,
+        "momentumPct": 41.2,
+        "price": 3501.26,
+        "shares": 14,
+    }
+    assert j["nextCheck"] == "2026-12-31"
+
+
 def test_empty_answer_is_a_safe_no_entry():
     d = normalize({}, T0)
     assert d.action is Action.NO_ENTRY
@@ -56,6 +89,8 @@ def test_empty_answer_is_a_safe_no_entry():
     assert d.expiry is None
     assert d.days_to_expiry is None
     assert d.day is None
+    assert d.stocks == ()
+    assert d.to_json()["nextCheck"] is None
 
 
 def test_failed_is_an_error_and_stale():
@@ -87,7 +122,7 @@ def test_one_download_serves_every_algo_in_the_window():
     svc = service(sig, Clock())
     svc.warm()
     assert sig.refreshes == 1
-    assert len(sig.calls) == 5
+    assert len(sig.calls) == 6
 
 
 def test_download_failure_still_decides_on_cached_data():

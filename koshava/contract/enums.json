@@ -29,6 +29,10 @@
     "Mode": {
       "PAPER": "paper",
       "LIVE": "live"
+    },
+    "AlgoKind": {
+      "OPTIONS": "options",
+      "STOCKS": "stocks"
     }
   },
   "constants": {

@@ -1,5 +1,5 @@
 import { card, decision, detail, results, trade } from '../../../testing/fixtures';
-import { Action, C, Freshness, Market } from '../../core/contract';
+import { Action, C, Freshness, Market, AlgoKind } from '../../core/contract';
 import { alerts, averageCredit, couldLose, kpis, listNote, newestFirst, unitsFor } from './insights';
 
 describe('insights', () => {
@@ -19,6 +19,13 @@ describe('insights', () => {
       const out = alerts(decision({ freshness: Freshness.STALE, warnings: ['Budget day'] }), Market.CLOSED);
       expect(out.map((a) => a.level)).toEqual(['warn', 'warn', 'info']);
       expect(out[1].text).toBe('Budget day');
+    });
+
+    it('tells a stock algo to match its holdings on the monthly check, not to place legs', () => {
+      const [a] = alerts(decision({ action: Action.ENTER }), Market.OPEN, AlgoKind.STOCKS);
+      expect(a.level).toBe('go');
+      expect(a.text).toContain('Monthly check today');
+      expect(a.text).not.toContain('hedge');
     });
 
     it('shows one clear message for an error, not a stale warning too', () => {

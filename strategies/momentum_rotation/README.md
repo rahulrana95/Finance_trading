@@ -36,3 +36,14 @@ The truth is probably between the two rows (the first is lifted by survivorship 
 **about 10% a year, worst fall about −10%**. Ranking by "steady risers" (return per unit
 of swing) changed little. A liquid fund alone gives about 6–7% with almost no loss;
 each step above that costs some risk.
+
+## Trade daily, weekly or monthly? (owner question, same rules, 2015–2026)
+
+| Trade | All in stocks | Half stocks, half liquid fund |
+|---|---|---|
+| Monthly (chosen) | 20.0%/yr, worst fall −24% | 13.1%/yr, worst fall −10.7%, 12-month losses 5% of the time |
+| Weekly | 15.7%/yr, worst fall −36% | 11.2%/yr, worst fall −16% |
+| Daily | 14.8%/yr, worst fall −32% | 10.8%/yr, worst fall −14.5%, 12-month losses 24% of the time |
+
+Trading more often whipsaws in and out (the 200-day switch flips back and forth) and pays
+more costs. So Koshava checks every day after 15:00, but the list is acted on once a month.

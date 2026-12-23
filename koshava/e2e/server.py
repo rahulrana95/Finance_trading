@@ -66,6 +66,33 @@ ANSWERS: dict[str, dict[str, Any]] = {
         "legs": ["Plan: SELL 25000 PE, BUY 24800 PE"],
         "warnings": ["Budget day this week: wider moves are likely"],
     },
+    "momentum-rider": {
+        "day": "2026-12-22",
+        "close": 25313.25,
+        "action": "NO ENTRY",
+        "kind": "stocks",
+        "reasons": ["Nifty 25,313 vs its 200-day average 24,013: above, so stay invested."],
+        "watch": ["Next monthly check: 2026-12-31 after the close."],
+        "stocks": [
+            {
+                "symbol": "ATHERENERG",
+                "industry": "Automobile and Auto Components",
+                "rank": 1,
+                "momentumPct": 106.0,
+                "price": 2145.2,
+                "shares": 23,
+            },
+            {
+                "symbol": "CUPID",
+                "industry": "Fast Moving Consumer Goods",
+                "rank": 2,
+                "momentumPct": 101.4,
+                "price": 408.45,
+                "shares": 122,
+            },
+        ],
+        "next_rebalance": "2026-12-31",
+    },
 }
 
 

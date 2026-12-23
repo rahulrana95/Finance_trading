@@ -3,7 +3,7 @@ import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 
-import { card, decision, detail } from '../../../testing/fixtures';
+import { card, decision, detail, stockDetail } from '../../../testing/fixtures';
 import { fixedClock } from '../../../testing/clock';
 import { render, text } from '../../../testing/render';
 import { AlgoStore } from '../../core/algo.store';
@@ -39,6 +39,21 @@ describe('AlgoDetailPage', () => {
     expect(t).toContain('Trades 2');
     expect(el.querySelector('k-today-card')).not.toBeNull();
     expect(el.querySelector('k-overview-tab')).not.toBeNull();
+  });
+
+  it('shows the stock list instead of strikes for a stock algo', async () => {
+    const { el, f, c, http } = await page('momentum-rider');
+    http.expectOne('/api/algos/momentum-rider').flush(stockDetail());
+    await f.whenStable();
+    f.detectChanges();
+    expect(el.querySelector('k-stock-card')).not.toBeNull();
+    expect(el.querySelector('k-today-card')).toBeNull();
+    expect(el.querySelector('k-entry-ticket')).toBeNull();
+    expect(text(el)).toContain('Alerts 1');
+    c.setTab(TABS.RULES);
+    f.detectChanges();
+    await f.whenStable();
+    expect(text(el)).toContain('delivery, long only');
   });
 
   it("prefers the list's fresher answer for today", async () => {

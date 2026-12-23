@@ -14,7 +14,7 @@ def test_start_up_warms_every_algo_off_the_request_path(tmp_path):
         deadline = time.monotonic() + 5
         while len(sig.calls) < 5 and time.monotonic() < deadline:
             time.sleep(0.01)
-    assert len(sig.calls) == 5
+    assert len(sig.calls) == 6
     assert not [t for t in threading.enumerate() if t.name == "warm-decisions" and t.is_alive()]
 
 

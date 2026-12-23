@@ -1,4 +1,4 @@
-import { detail } from '../../../testing/fixtures';
+import { detail, stockDetail } from '../../../testing/fixtures';
 import { render, text } from '../../../testing/render';
 import { Stage } from '../../core/contract';
 import { OverviewTab } from './overview-tab';
@@ -17,5 +17,13 @@ describe('OverviewTab', () => {
     expect(text(el)).toContain('No backtest yet');
     expect(text(el)).toContain('Research algo');
     expect(el.querySelector('k-year-chart')).toBeNull();
+  });
+
+  it('shows the stock backtest summary with its caveat', () => {
+    const { el } = render(OverviewTab, { algo: stockDetail() });
+    expect(text(el)).toContain('Backtest 2015–2026');
+    expect(text(el)).toContain('+13.1% a year');
+    expect(text(el)).toContain('Not a guarantee');
+    expect(text(el)).not.toContain('No backtest yet');
   });
 });

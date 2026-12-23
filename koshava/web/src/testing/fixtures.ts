@@ -1,6 +1,6 @@
 /** Test data shaped like the API's answers. */
 import { AlgoCard, AlgoDetail, AlgoList, Decision, Results, Trade } from '../app/core/api.types';
-import { Action, Freshness, Market, Mode, OptionType, Side, Stage } from '../app/core/contract';
+import { Action, AlgoKind, Freshness, Market, Mode, OptionType, Side, Stage } from '../app/core/contract';
 
 /** 15:20 IST, Tuesday 22 Dec 2026. */
 export const NOW = new Date('2026-12-22T09:50:00Z');
@@ -21,6 +21,8 @@ export function decision(extra: Partial<Decision> = {}): Decision {
     close: 25313.25,
     expiry: '2026-12-29',
     daysToExpiry: 7,
+    stocks: [],
+    nextCheck: null,
     ...extra,
   };
 }
@@ -72,6 +74,7 @@ export function card(extra: Partial<AlgoCard> = {}): AlgoCard {
     fullName: 'Nifty 50 trend put spread',
     trade: 'Bull put spread',
     stage: Stage.PAPER_CANDIDATE,
+    kind: AlgoKind.OPTIONS,
     hasBacktest: true,
     walkForwardPct: 7.6,
     summary: 'backtest +21.8% a year',
@@ -82,6 +85,42 @@ export function card(extra: Partial<AlgoCard> = {}): AlgoCard {
 
 export function detail(extra: Partial<AlgoDetail> = {}): AlgoDetail {
   return { ...card(), rules: ['Sell the put 200 points below.'], results: results(), ...extra };
+}
+
+/** Momentum Rider's answer on a monthly check day. */
+export function stockDecision(extra: Partial<Decision> = {}): Decision {
+  return decision({
+    action: Action.ENTER,
+    reasons: ['Nifty 25,458 vs its 200-day average 24,013: above, so stay invested.'],
+    watch: [],
+    legs: [],
+    expiry: null,
+    daysToExpiry: null,
+    close: 25458.05,
+    stocks: [
+      { symbol: 'ATHERENERG', industry: 'Automobile and Auto Components', rank: 1, momentumPct: 106, price: 2145.2, shares: 23 },
+      { symbol: 'CUPID', industry: 'Fast Moving Consumer Goods', rank: 2, momentumPct: 101.4, price: 408.45, shares: 122 },
+    ],
+    nextCheck: '2026-12-31',
+    ...extra,
+  });
+}
+
+export function stockDetail(extra: Partial<AlgoDetail> = {}): AlgoDetail {
+  return detail({
+    id: 'momentum-rider',
+    name: 'Momentum Rider',
+    fullName: 'Nifty 500 momentum rotation',
+    trade: 'Stocks, delivery',
+    kind: AlgoKind.STOCKS,
+    hasBacktest: false,
+    walkForwardPct: null,
+    summary: 'backtest +13.1% a year, worst fall -10.7% (expect about 10%)',
+    today: stockDecision(),
+    rules: ['Hold the top 20.'],
+    results: null,
+    ...extra,
+  });
 }
 
 export function list(extra: Partial<AlgoList> = {}): AlgoList {

@@ -1,22 +1,33 @@
 from koshava.algos import ALGOS, BY_ID, results, summary_line
 from koshava.config import REPO_ROOT
-from koshava.constants import MIN_CREDIT_POINTS, SPREAD_WIDTH_POINTS, Stage
+from koshava.constants import MIN_CREDIT_POINTS, SPREAD_WIDTH_POINTS, AlgoKind, Stage
 from tests.support.fakes import write_results
 
 STRATEGIES = REPO_ROOT / "strategies"
 
 
-def test_five_algos_with_unique_ids_and_real_folders():
-    assert len(ALGOS) == 5
-    assert len(BY_ID) == 5
+def test_six_algos_with_unique_ids_and_real_folders():
+    assert len(ALGOS) == 6
+    assert len(BY_ID) == 6
     for a in ALGOS:
         assert (STRATEGIES / a.folder).is_dir(), a.folder
         assert (STRATEGIES / a.signal_folder / "signal.py").is_file(), a.signal_folder
         assert a.rules
 
 
-def test_only_trend_rider_is_a_paper_candidate():
-    assert [a.id for a in ALGOS if a.stage is Stage.PAPER_CANDIDATE] == ["trend-rider"]
+def test_paper_candidates_are_trend_rider_and_momentum_rider():
+    assert [a.id for a in ALGOS if a.stage is Stage.PAPER_CANDIDATE] == [
+        "trend-rider",
+        "momentum-rider",
+    ]
+
+
+def test_momentum_rider_is_the_only_stock_algo():
+    assert [a.id for a in ALGOS if a.kind is AlgoKind.STOCKS] == ["momentum-rider"]
+    mr = BY_ID["momentum-rider"]
+    assert mr.summary_text
+    assert not mr.has_backtest
+    assert (STRATEGIES / mr.folder / "universe.json").is_file()
 
 
 def test_rules_use_the_shared_constants():

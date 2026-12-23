@@ -7,10 +7,11 @@ import { Tab, TabList, TabPanel, TabPanels, Tabs } from 'primeng/tabs';
 import { AlgoStore } from '../../core/algo.store';
 import { API } from '../../core/api.service';
 import { AlgoDetail } from '../../core/api.types';
-import { C } from '../../core/contract';
+import { AlgoKind, C } from '../../core/contract';
 import { EntryTicket } from './entry-ticket';
 import { STAGE_LABEL, alerts } from './insights';
 import { OverviewTab } from './overview-tab';
+import { StockCard } from './stock-card';
 import { TodayCard } from './today-card';
 import { TradesTab } from './trades-tab';
 
@@ -19,7 +20,7 @@ export const NOT_FOUND = 404;
 
 @Component({
   selector: 'k-algo-detail',
-  imports: [RouterLink, Skeleton, Tabs, TabList, Tab, TabPanels, TabPanel, TodayCard, OverviewTab, TradesTab, EntryTicket],
+  imports: [RouterLink, Skeleton, Tabs, TabList, Tab, TabPanels, TabPanel, TodayCard, StockCard, OverviewTab, TradesTab, EntryTicket],
   templateUrl: './algo-detail.html',
   styleUrl: './algo-detail.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -31,6 +32,7 @@ export class AlgoDetailPage {
 
   protected readonly TABS = TABS;
   protected readonly C = C;
+  protected readonly STOCKS = AlgoKind.STOCKS;
   protected readonly tab = signal<string>(TABS.OVERVIEW);
   protected readonly ticketOpen = signal(false);
 
@@ -41,7 +43,8 @@ export class AlgoDetailPage {
   protected readonly fresher = computed(() => this.store.byId(this.id())?.today);
   protected readonly alerts = computed(() => {
     const d = this.fresher() ?? this.algo()?.today;
-    return d ? alerts(d, this.store.market()) : [];
+    const kind = this.algo()?.kind;
+    return d ? alerts(d, this.store.market(), kind) : [];
   });
   protected readonly notFound = computed(() => {
     const e = this.detail.error() as { status?: number } | undefined;

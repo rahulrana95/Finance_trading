@@ -27,7 +27,10 @@ export type OptionType = Values<typeof OptionType>;
 export const Mode = { PAPER: 'paper', LIVE: 'live' } as const;
 export type Mode = Values<typeof Mode>;
 
-export const ENUMS = { Action, Freshness, Market, Stage, Side, OptionType, Mode } as const;
+export const AlgoKind = { OPTIONS: 'options', STOCKS: 'stocks' } as const;
+export type AlgoKind = Values<typeof AlgoKind>;
+
+export const ENUMS = { Action, Freshness, Market, Stage, Side, OptionType, Mode, AlgoKind } as const;
 
 /** Every shared number, read straight from the contract file. */
 export const C = contract.constants;

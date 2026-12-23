@@ -39,6 +39,11 @@ class OptionType(StrEnum):
     CALL = "CE"
 
 
+class AlgoKind(StrEnum):
+    OPTIONS = "options"
+    STOCKS = "stocks"
+
+
 class Mode(StrEnum):
     PAPER = "paper"
     LIVE = "live"
@@ -78,4 +83,5 @@ ENUMS: dict[str, type[StrEnum]] = {
     "Side": Side,
     "OptionType": OptionType,
     "Mode": Mode,
+    "AlgoKind": AlgoKind,
 }

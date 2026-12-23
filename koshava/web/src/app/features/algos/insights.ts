@@ -1,6 +1,6 @@
 /** Pure helpers that turn API answers into what the detail page shows. */
 import { AlgoCard, AlgoDetail, Decision, Results, Trade } from '../../core/api.types';
-import { Action, C, Freshness, Market, Stage } from '../../core/contract';
+import { Action, AlgoKind, C, Freshness, Market, Stage } from '../../core/contract';
 import { clock, day, lakhs, percent, points } from '../../core/format';
 import { payoff } from '../../core/payoff';
 
@@ -22,7 +22,14 @@ export interface Alert {
   text: string;
 }
 
-export function alerts(d: Decision, market: Market | null): Alert[] {
+/** Stock algos: what the monthly check day means. */
+export const STOCK_HEADLINE: Record<Action, string> = {
+  [Action.ENTER]: 'Monthly check today',
+  [Action.NO_ENTRY]: 'Hold until the monthly check',
+  [Action.ERROR]: 'No answer, so no new buys',
+};
+
+export function alerts(d: Decision, market: Market | null, kind: AlgoKind = AlgoKind.OPTIONS): Alert[] {
   const out: Alert[] = [];
   if (d.action === Action.ERROR) {
     out.push({ level: 'bad', text: 'This algo did not answer. Treat it as no entry.' });
@@ -30,7 +37,12 @@ export function alerts(d: Decision, market: Market | null): Alert[] {
   if (d.freshness === Freshness.STALE && d.action !== Action.ERROR) {
     out.push({ level: 'warn', text: 'Price data is old. No entry until it refreshes.' });
   }
-  if (d.action === Action.ENTER) {
+  if (d.action === Action.ENTER && kind === AlgoKind.STOCKS) {
+    out.push({
+      level: 'go',
+      text: 'Monthly check today. Match your holdings to the list with limit orders at tomorrow\'s open.',
+    });
+  } else if (d.action === Action.ENTER) {
     out.push({
       level: 'go',
       text: `Entry signal at ${clock(new Date(d.checkedAt))}. Place both legs by ${C.CHECK_END}, hedge first.`,

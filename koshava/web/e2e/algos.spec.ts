@@ -8,7 +8,7 @@ test.describe('algos', () => {
   test('shows every algo with today’s answer', async ({ page, isMobile }) => {
     await page.goto('/algos');
     const list = page.getByRole('complementary', { name: 'Algos' });
-    for (const name of ['Trend Rider', 'Swing Pilot', 'Up Pilot', 'Cross Pilot', 'Green Flip']) {
+    for (const name of ['Trend Rider', 'Swing Pilot', 'Up Pilot', 'Cross Pilot', 'Green Flip', 'Momentum Rider']) {
       await expect(list.getByText(name, { exact: true })).toBeVisible();
     }
     await expect(list.getByRole('link', { name: /Trend Rider/ })).toContainText('Enter');
@@ -18,6 +18,17 @@ test.describe('algos', () => {
       // Two panes: the first algo opens beside the list.
       await expect(page).toHaveURL(/\/algos\/trend-rider$/);
     }
+  });
+
+  test('Momentum Rider shows the stocks to hold and the next monthly check', async ({ page }) => {
+    await page.goto('/algos/momentum-rider');
+    const card = page.locator('k-stock-card');
+    await expect(card).toContainText('Hold until the monthly check');
+    await expect(card.locator('tbody tr')).toHaveCount(2);
+    await expect(card.locator('tbody tr').first()).toContainText('ATHERENERG');
+    await expect(card).toContainText('31 Dec 2026');
+    await expect(page.locator('k-today-card')).toHaveCount(0);
+    await expect(page.getByText('Backtest 2015–2026')).toBeVisible();
   });
 
   test('an entry day shows both legs, hedge first, and timing', async ({ page }) => {

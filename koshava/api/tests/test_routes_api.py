@@ -42,6 +42,11 @@ def test_list_has_every_algo_with_today(tmp_path):
     assert tr["walkForwardPct"] == 7.6
     assert body["algos"][1]["walkForwardPct"] is None
     assert body["algos"][3]["summary"] == "no backtest yet"
+    assert tr["kind"] == "options"
+    mr = body["algos"][-1]
+    assert (mr["id"], mr["kind"]) == ("momentum-rider", "stocks")
+    assert mr["summary"].startswith("backtest +13.1% a year")
+    assert mr["hasBacktest"] is False
 
 
 def test_market_closed_at_night(tmp_path):
@@ -76,4 +81,4 @@ def test_list_is_served_from_cache_on_repeat(tmp_path):
     c.get("/api/algos")
     c.get("/api/algos")
     c.get("/api/algos/trend-rider")
-    assert len(sig.calls) == 5
+    assert len(sig.calls) == 6

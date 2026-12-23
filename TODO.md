@@ -123,6 +123,7 @@
 | T4.33 | Momentum Rider in Koshava: `AlgoKind` (options/stocks) in the contract, stock list and next check in each decision, stock card in the web app, pandas-free `rider.py` with background price download; API, web unit and e2e tests | 5h | Claude | review |
 | T4.34 | Momentum Rider backtest of every entry and exit signal (`backtest.py`, `trades.csv`, `results.json`), shown in Koshava's Overview and Trades tabs | 3h | Claude | review |
 | T4.35 | Nifty 50 breakout study: 17 conditions, train 2015–20 / test 2021–26, 24 definition checks (`strategies/nifty50_breakout_study`) | 3h | Claude | review |
+| T4.36 | Nifty index breakout / support-break study 2008–2026: hold, follow-through and 20-day outcome, 10 conditions, train 2008–16 / test 2017–26 (`strategies/nifty_index_breaks`) | 2h | Claude | review |
 | T4.7 | Baseline results vs go / no-go bar (`ARCHITECTURE.md` §12); approve parameter set | 2h | You | todo |
 
 ## M5. Live data (Dhan) and storage

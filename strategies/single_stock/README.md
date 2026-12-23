@@ -29,3 +29,11 @@ Results: `ICICIBANK_results.md` (summary) and `ICICIBANK_all.csv` (every combina
 A 90–100% accurate backtest over 10 years almost always means the exit hides big losses,
 the test saw the answer (look-ahead or tuning on the test years), or too few trades.
 Past results are not a guarantee.
+
+## Yearly return of whole strategies (`cagr.py`, results in `ICICIBANK_cagr.md`)
+
+2015–2026, after costs, standard settings (not tuned): **buy and hold made 15.7% a year**
+(worst fall −51%, 10 of 12 years up). No timing rule beat it. The best mix, "hold while
+above the 200-day average, plus buy lower-Bollinger dips", made 12.9% with a −31% worst
+fall. 9 EMA over 21 EMA made 1.5%. Short selling (sell first, buy back) lost 10–16% a
+year, because ICICI mostly rose. No rule won every year.

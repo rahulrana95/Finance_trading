@@ -6,12 +6,13 @@ import { Tab, TabList, TabPanel, TabPanels, Tabs } from 'primeng/tabs';
 
 import { AlgoStore } from '../../core/algo.store';
 import { API } from '../../core/api.service';
-import { AlgoDetail } from '../../core/api.types';
+import { AlgoDetail, Results } from '../../core/api.types';
 import { AlgoKind, C } from '../../core/contract';
 import { EntryTicket } from './entry-ticket';
-import { STAGE_LABEL, alerts } from './insights';
+import { STAGE_LABEL, alerts, isStockResults } from './insights';
 import { OverviewTab } from './overview-tab';
 import { StockCard } from './stock-card';
+import { StockTradesTab } from './stock-trades-tab';
 import { TodayCard } from './today-card';
 import { TradesTab } from './trades-tab';
 
@@ -20,7 +21,7 @@ export const NOT_FOUND = 404;
 
 @Component({
   selector: 'k-algo-detail',
-  imports: [RouterLink, Skeleton, Tabs, TabList, Tab, TabPanels, TabPanel, TodayCard, StockCard, OverviewTab, TradesTab, EntryTicket],
+  imports: [RouterLink, Skeleton, Tabs, TabList, Tab, TabPanels, TabPanel, TodayCard, StockCard, OverviewTab, TradesTab, StockTradesTab, EntryTicket],
   templateUrl: './algo-detail.html',
   styleUrl: './algo-detail.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -50,6 +51,10 @@ export class AlgoDetailPage {
     const e = this.detail.error() as { status?: number } | undefined;
     return e?.status === NOT_FOUND;
   });
+  /** Backtest trades split by kind, so each table gets the shape it reads. */
+  protected readonly stockResults = (a: AlgoDetail) => (isStockResults(a.results) ? a.results : null);
+  /** Only asked after stockResults() said no, so what is left is an options backtest. */
+  protected readonly optionResults = (a: AlgoDetail) => a.results as Results | null;
   protected readonly stage = computed(() => {
     const a = this.algo();
     return a ? STAGE_LABEL[a.stage] : '';

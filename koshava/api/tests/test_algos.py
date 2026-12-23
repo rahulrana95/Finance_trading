@@ -25,8 +25,11 @@ def test_paper_candidates_are_trend_rider_and_momentum_rider():
 def test_momentum_rider_is_the_only_stock_algo():
     assert [a.id for a in ALGOS if a.kind is AlgoKind.STOCKS] == ["momentum-rider"]
     mr = BY_ID["momentum-rider"]
-    assert mr.summary_text
-    assert not mr.has_backtest
+    assert mr.has_backtest
+    res = results(STRATEGIES, mr)
+    assert res is not None
+    assert res["kind"] == "stocks"
+    assert res["summary"]["trades"] == len([t for t in res["trades"] if t["exit"]])
     assert (STRATEGIES / mr.folder / "universe.json").is_file()
 
 

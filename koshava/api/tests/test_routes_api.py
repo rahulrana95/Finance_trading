@@ -45,8 +45,7 @@ def test_list_has_every_algo_with_today(tmp_path):
     assert tr["kind"] == "options"
     mr = body["algos"][-1]
     assert (mr["id"], mr["kind"]) == ("momentum-rider", "stocks")
-    assert mr["summary"].startswith("backtest +13.1% a year")
-    assert mr["hasBacktest"] is False
+    assert mr["summary"] == "no backtest yet"  # tmp strategies folder has no results.json
 
 
 def test_market_closed_at_night(tmp_path):

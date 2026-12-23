@@ -33,7 +33,6 @@ class Algo:
     has_backtest: bool = True
     walk_forward_pct: float | None = None
     kind: AlgoKind = AlgoKind.OPTIONS
-    summary_text: str | None = None  # for algos whose backtest is not in results.json form
 
 
 SPREAD = (
@@ -151,8 +150,6 @@ MOMENTUM_RIDER = Algo(
     signal_folder="stocks_momentum_rotation_momentum_rider",
     stage=Stage.PAPER_CANDIDATE,
     kind=AlgoKind.STOCKS,
-    has_backtest=False,
-    summary_text="backtest +13.1% a year, worst fall -10.7% (expect about 10%)",
     rules=(
         "Universe: the 200 most traded Nifty 500 stocks (median daily value, past year).",
         "Score: return over the last 6 months, skipping the most recent month.",

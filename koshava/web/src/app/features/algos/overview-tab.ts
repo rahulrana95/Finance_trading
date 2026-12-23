@@ -21,16 +21,23 @@ import { STAGE_LABEL, kpis } from './insights';
     @if (algo().results; as r) {
       <h3>Return by year</h3>
       <k-year-chart [years]="r.summary.years" />
-      <p class="fine muted">
-        Backtest on daily Nifty data with all costs. Results came from the past and can be beaten by a bad week; the
-        worst trade is shown above.
-      </p>
+      @if (isStocks()) {
+        <p class="fine muted">
+          Every entry and exit came from the live rules at each month-end, filled at the next open with all costs.
+          Tested on today's Nifty 500 list, so stocks that fell out are missing: expect less. Not a guarantee.
+        </p>
+      } @else {
+        <p class="fine muted">
+          Backtest on daily Nifty data with all costs. Results came from the past and can be beaten by a bad week; the
+          worst trade is shown above.
+        </p>
+      }
     } @else if (isStocks()) {
       <div class="empty">
         <h3>Backtest 2015–2026</h3>
         <p class="muted">
-          {{ algo().summary }}. Tested on today's Nifty 500 list, so stocks that fell out are missing: expect less, with
-          losing months. Not a guarantee.
+          Run backtest.py in the algo's folder to see every entry and exit. Tested on today's Nifty 500 list, so
+          stocks that fell out are missing: expect less, with losing months. Not a guarantee.
         </p>
       </div>
     } @else {

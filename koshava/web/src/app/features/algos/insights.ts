@@ -1,5 +1,5 @@
 /** Pure helpers that turn API answers into what the detail page shows. */
-import { AlgoCard, AlgoDetail, Decision, Results, Trade } from '../../core/api.types';
+import { AlgoCard, AlgoDetail, Decision, Results, StockResults, Trade } from '../../core/api.types';
 import { Action, AlgoKind, C, Freshness, Market, Stage } from '../../core/contract';
 import { clock, day, lakhs, percent, points } from '../../core/format';
 import { payoff } from '../../core/payoff';
@@ -71,6 +71,40 @@ export function averageCredit(trades: Trade[]): number {
   return trades.length ? trades.reduce((s, t) => s + t.credit, 0) / trades.length : 0;
 }
 
+export function isStockResults(r: Results | StockResults | null): r is StockResults {
+  return (r as StockResults | null)?.kind === 'stocks';
+}
+
+/** Momentum Rider: yearly return, worst fall, hit rate, worst trade and how long trades last. */
+export function stockKpis(r: StockResults): Kpi[] {
+  const s = r.summary;
+  const exits = Object.entries(s.exitReasons)
+    .sort((a, b) => b[1] - a[1])
+    .map(([why, n]) => `${n} ${why}`)
+    .join(' · ');
+  return [
+    {
+      label: 'Backtest',
+      value: percent(s.cagrPct),
+      note: `a year on ${lakhs(r.capital)} · ${s.losingYears} losing ${s.losingYears === 1 ? 'year' : 'years'}`,
+      tone: s.cagrPct >= 0 ? 'pos' : 'neg',
+    },
+    { label: 'Worst fall', value: percent(s.maxDrawdownPct), note: 'whole account, peak to low', tone: 'neg' },
+    {
+      label: 'Trades won',
+      value: `${s.won} of ${s.trades}`,
+      note: `average ${percent(s.avgReturnPct)} a trade`,
+    },
+    {
+      label: 'Worst trade',
+      value: lakhs(s.worstTrade.rupees, true),
+      note: `${s.worstTrade.symbol} · ${day(s.worstTrade.day)}`,
+      tone: s.worstTrade.rupees < 0 ? 'neg' : 'pos',
+    },
+    { label: 'Average hold', value: `${s.avgDays} days`, note: exits },
+  ];
+}
+
 /** Walk-forward first (when there is one), then the backtest, then the risk beside it. */
 export function kpis(algo: AlgoDetail): Kpi[] {
   const out: Kpi[] = [];
@@ -85,6 +119,9 @@ export function kpis(algo: AlgoDetail): Kpi[] {
   const r = algo.results;
   if (!r) {
     return out;
+  }
+  if (isStockResults(r)) {
+    return [...out, ...stockKpis(r)];
   }
   const s = r.summary;
   const credit = averageCredit(r.trades);

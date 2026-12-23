@@ -1,5 +1,5 @@
 /** Test data shaped like the API's answers. */
-import { AlgoCard, AlgoDetail, AlgoList, Decision, Results, Trade } from '../app/core/api.types';
+import { AlgoCard, AlgoDetail, AlgoList, Decision, Results, StockResults, StockTrade, Trade } from '../app/core/api.types';
 import { Action, AlgoKind, Freshness, Market, Mode, OptionType, Side, Stage } from '../app/core/contract';
 
 /** 15:20 IST, Tuesday 22 Dec 2026. */
@@ -104,6 +104,55 @@ export function stockDecision(extra: Partial<Decision> = {}): Decision {
     nextCheck: '2026-12-31',
     ...extra,
   });
+}
+
+export function stockTrade(extra: Partial<StockTrade> = {}): StockTrade {
+  return {
+    symbol: 'TITAN',
+    industry: 'Consumer Durables',
+    entry: '2026-06-01',
+    entryPrice: 3400,
+    signal: 'rank 3, 6-1 month return +40.0%',
+    exit: '2026-08-03',
+    exitPrice: 3700,
+    reason: 'rank 52, outside the top 40',
+    shares: 14,
+    rupees: 4100,
+    returnPct: 8.6,
+    days: 63,
+    ...extra,
+  };
+}
+
+export function stockResults(extra: Partial<StockResults> = {}): StockResults {
+  return {
+    generated: '2026-12-23',
+    kind: 'stocks',
+    capital: 2000000,
+    notes: [],
+    summary: {
+      years: [{ year: 2026, trades: 3, won: 2, roiPct: 1.2, worstTrade: -9000 }],
+      avgRoiPct: 13.9,
+      cagrPct: 13.9,
+      maxDrawdownPct: -10,
+      losingYears: 1,
+      trades: 3,
+      won: 2,
+      avgReturnPct: 6.3,
+      avgDays: 77,
+      worstTrade: { day: '2024-11-01', rupees: -92532, symbol: 'COCHINSHIP' },
+      totalRupees: 7523633,
+      exitReasons: { 'out of top 40': 2, 'market below 200-day': 1 },
+      openNow: 1,
+    },
+    trades: [
+      stockTrade({ exit: null, reason: 'still held', symbol: 'CUPID' }),
+      stockTrade(),
+      stockTrade({ symbol: 'SBIN', reason: 'Nifty 22,000 is below its 200-day average 23,000', rupees: -9000, returnPct: -4.2 }),
+      stockTrade({ symbol: 'LT', reason: 'held 110 trading days; would pass 6 months before the next check' }),
+    ],
+    ...extra,
+  };
 }
 
 export function stockDetail(extra: Partial<AlgoDetail> = {}): AlgoDetail {

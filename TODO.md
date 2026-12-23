@@ -121,6 +121,7 @@
 | T4.31 | Momentum rotation backtest (`strategies/momentum_rotation/`): top 10/20 by 6-1 month momentum among the 100/200 most traded stocks, ≤2 per industry, ≤6-month hold, optional Nifty 200-day filter, 2015-26 with costs. Research only | 3h | Claude | review |
 | T4.32 | Momentum Rider (`strategies/stocks_momentum_rotation_momentum_rider/`): fixed-rule monthly signal for the momentum rotation (half capital, cash below Nifty's 200-day, ≤6-month hold), SELL/KEEP/BUY list, append-only log. Suggests only | 3h | Claude | review |
 | T4.33 | Momentum Rider in Koshava: `AlgoKind` (options/stocks) in the contract, stock list and next check in each decision, stock card in the web app, pandas-free `rider.py` with background price download; API, web unit and e2e tests | 5h | Claude | review |
+| T4.34 | Momentum Rider backtest of every entry and exit signal (`backtest.py`, `trades.csv`, `results.json`), shown in Koshava's Overview and Trades tabs | 3h | Claude | review |
 | T4.7 | Baseline results vs go / no-go bar (`ARCHITECTURE.md` §12); approve parameter set | 2h | You | todo |
 
 ## M5. Live data (Dhan) and storage

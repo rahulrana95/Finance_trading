@@ -101,7 +101,47 @@ export interface Results {
   trades: Trade[];
 }
 
+/** One Momentum Rider backtest trade: the entry signal, the exit signal and the result. */
+export interface StockTrade {
+  symbol: string;
+  industry: string;
+  entry: string;
+  entryPrice: number;
+  signal: string;
+  /** Null while still held at the end of the backtest. */
+  exit: string | null;
+  exitPrice: number;
+  reason: string;
+  shares: number;
+  rupees: number;
+  returnPct: number;
+  days: number;
+}
+
+export interface StockResults {
+  generated: string;
+  kind: 'stocks';
+  capital: number;
+  notes: string[];
+  summary: {
+    years: YearResult[];
+    avgRoiPct: number;
+    cagrPct: number;
+    maxDrawdownPct: number;
+    losingYears: number;
+    trades: number;
+    won: number;
+    avgReturnPct: number;
+    avgDays: number;
+    worstTrade: { day: string; rupees: number; symbol: string };
+    totalRupees: number;
+    exitReasons: Record<string, number>;
+    openNow: number;
+  };
+  trades: StockTrade[];
+}
+
 export interface AlgoDetail extends AlgoCard {
   rules: string[];
-  results: Results | null;
+  results: Results | StockResults | null;
 }

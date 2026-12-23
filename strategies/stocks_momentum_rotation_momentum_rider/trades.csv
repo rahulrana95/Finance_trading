@@ -1,0 +1,820 @@
+symbol,industry,entry,entryPrice,signal,exit,exitPrice,reason,shares,rupees,returnPct,days
+BERGEPAINT,Consumer Durables,2015-02-02,125.06,"rank 36, 6-1 month return +37.7%",2015-03-02,124.9,"rank 52, outside the top 40",401,-290,-0.58,28
+CASTROLIND,Oil Gas & Consumable Fuels,2015-02-02,147.11,"rank 17, 6-1 month return +54.5%",2015-03-02,144.81,"rank 45, outside the top 40",341,-1010,-2.01,28
+HINDPETRO,Oil Gas & Consumable Fuels,2015-02-02,55.14,"rank 25, 6-1 month return +47.1%",2015-03-02,53.77,"rank 59, outside the top 40",911,-1470,-2.92,28
+MANAPPURAM,Financial Services,2015-02-02,24.3,"rank 19, 6-1 month return +52.0%",2015-03-02,26.51,"rank 68, outside the top 40",2067,4332,8.6,28
+PERSISTENT,Information Technology,2015-02-02,371.44,"rank 46, 6-1 month return +32.8%",2015-03-02,401.72,"rank 50, outside the top 40",135,3853,7.67,28
+REDINGTON,Services,2015-02-02,41.91,"rank 33, 6-1 month return +39.4%",2015-03-02,42.15,"rank 94, outside the top 40",1198,55,0.11,28
+ASIANPAINT,Consumer Durables,2015-03-02,744.94,"rank 31, 6-1 month return +49.0%",2015-04-01,732.46,"rank 69, outside the top 40",68,-1074,-2.12,30
+BSOFT,Information Technology,2015-03-02,105.92,"rank 38, 6-1 month return +43.1%",2015-04-01,94.25,"rank 50, outside the top 40",479,-5807,-11.42,30
+INDUSTOWER,Telecommunication,2015-03-02,246.38,"rank 36, 6-1 month return +45.0%",2015-04-01,259.14,"rank 84, outside the top 40",205,2383,4.71,30
+JKTYRE,Automobile and Auto Components,2015-02-02,102.69,"rank 2, 6-1 month return +110.6%",2015-04-01,88.71,"rank 90, outside the top 40",489,-7047,-14.0,58
+NBCC,Construction,2015-02-02,34.45,"rank 4, 6-1 month return +81.3%",2015-04-01,37.56,"rank 45, outside the top 40",1458,4294,8.53,58
+SRF,Chemicals,2015-02-02,178.15,"rank 18, 6-1 month return +53.3%",2015-04-01,186.31,"rank 55, outside the top 40",281,2062,4.11,58
+TORNTPHARM,Healthcare,2015-02-02,472.54,"rank 9, 6-1 month return +62.2%",2015-04-01,504.31,"rank 60, outside the top 40",106,3135,6.24,58
+ADANIENT,Metals & Mining,2015-04-01,87.88,"rank 22, 6-1 month return +43.8%",2015-05-04,97.87,"Nifty 8,182 is below its 200-day average 8,252",595,5694,10.86,33
+AJANTPHARM,Healthcare,2015-04-01,737.4,"rank 9, 6-1 month return +57.2%",2015-05-04,763.05,"Nifty 8,182 is below its 200-day average 8,252",70,1559,3.01,33
+ASHOKLEY,Capital Goods,2015-02-02,26.6,"rank 15, 6-1 month return +54.8%",2015-05-04,28.38,"Nifty 8,182 is below its 200-day average 8,252",1888,3136,6.23,91
+BAJFINANCE,Financial Services,2015-02-02,39.3,"rank 14, 6-1 month return +56.1%",2015-05-04,38.87,"Nifty 8,182 is below its 200-day average 8,252",1278,-768,-1.53,91
+BEL,Capital Goods,2015-02-02,27.88,"rank 10, 6-1 month return +61.2%",2015-05-04,25.96,"Nifty 8,182 is below its 200-day average 8,252",1801,-3682,-7.32,91
+BOSCHLTD,Automobile and Auto Components,2015-04-01,1137.43,"rank 2, 6-1 month return +79.3%",2015-05-04,1016.58,"Nifty 8,182 is below its 200-day average 8,252",46,-5782,-11.03,33
+BRITANNIA,Fast Moving Consumer Goods,2015-02-02,807.16,"rank 5, 6-1 month return +78.9%",2015-05-04,943.47,"Nifty 8,182 is below its 200-day average 8,252",62,8207,16.36,91
+CCL,Fast Moving Consumer Goods,2015-02-02,167.86,"rank 1, 6-1 month return +135.5%",2015-05-04,168.96,"Nifty 8,182 is below its 200-day average 8,252",299,102,0.2,91
+EICHERMOT,Automobile and Auto Components,2015-02-02,1499.49,"rank 6, 6-1 month return +76.6%",2015-05-04,1416.56,"Nifty 8,182 is below its 200-day average 8,252",33,-2953,-5.95,91
+JSWENERGY,Power,2015-03-02,102.09,"rank 33, 6-1 month return +46.4%",2015-05-04,100.77,"Nifty 8,182 is below its 200-day average 8,252",497,-885,-1.74,63
+JUBLFOOD,Consumer Services,2015-04-01,144.55,"rank 34, 6-1 month return +33.0%",2015-05-04,145.71,"Nifty 8,182 is below its 200-day average 8,252",362,185,0.35,33
+KPIL,Construction,2015-04-01,207.57,"rank 23, 6-1 month return +42.3%",2015-05-04,204.34,"Nifty 8,182 is below its 200-day average 8,252",252,-1047,-2.0,33
+LICHSGFIN,Financial Services,2015-03-02,399.28,"rank 12, 6-1 month return +64.6%",2015-05-04,358.12,"Nifty 8,182 is below its 200-day average 8,252",127,-5444,-10.71,63
+NCC,Construction,2015-02-02,65.28,"rank 3, 6-1 month return +84.9%",2015-05-04,79.79,"Nifty 8,182 is below its 200-day average 8,252",769,10904,21.67,91
+OBEROIRLTY,Realty,2015-04-01,268.48,"rank 41, 6-1 month return +29.6%",2015-05-04,267.53,"Nifty 8,182 is below its 200-day average 8,252",194,-419,-0.8,33
+PAGEIND,Textiles,2015-02-02,10422.85,"rank 23, 6-1 month return +47.7%",2015-05-04,12119.64,"Nifty 8,182 is below its 200-day average 8,252",4,6584,15.76,91
+PIDILITIND,Chemicals,2015-02-02,266.18,"rank 16, 6-1 month return +54.5%",2015-05-04,267.36,"Nifty 8,182 is below its 200-day average 8,252",188,-4,-0.01,91
+TATAELXSI,Information Technology,2015-04-01,504.58,"rank 7, 6-1 month return +58.4%",2015-05-04,484.69,"Nifty 8,182 is below its 200-day average 8,252",103,-2278,-4.37,33
+WHIRLPOOL,Consumer Durables,2015-03-02,663.74,"rank 19, 6-1 month return +58.4%",2015-05-04,692.27,"Nifty 8,182 is below its 200-day average 8,252",76,1937,3.83,63
+WOCKPHARMA,Healthcare,2015-02-02,1082.45,"rank 11, 6-1 month return +61.1%",2015-05-04,1182.3,"Nifty 8,182 is below its 200-day average 8,252",46,4359,8.73,91
+CCL,Fast Moving Consumer Goods,2015-06-01,159.46,"rank 21, 6-1 month return +31.8%",2015-07-01,159.99,"rank 83, outside the top 40",322,-60,-0.12,30
+CENTRALBK,Financial Services,2015-06-01,101.57,"rank 12, 6-1 month return +37.1%",2015-07-01,99.27,"rank 51, outside the top 40",505,-1387,-2.7,30
+JSWENERGY,Power,2015-06-01,99.35,"rank 27, 6-1 month return +26.8%",2015-07-01,87.15,"rank 69, outside the top 40",517,-6523,-12.67,30
+KPIL,Construction,2015-06-01,198.87,"rank 15, 6-1 month return +33.5%",2015-07-01,231.37,"rank 84, outside the top 40",258,8135,15.82,30
+NCC,Construction,2015-06-01,71.62,"rank 6, 6-1 month return +45.0%",2015-07-01,68.32,"rank 114, outside the top 40",717,-2592,-5.04,30
+ADANIENT,Metals & Mining,2015-06-01,102.34,"rank 10, 6-1 month return +40.5%",2015-08-03,46.36,"rank 198, outside the top 40",502,-28271,-54.91,63
+BHARATFORG,Automobile and Auto Components,2015-06-01,562.61,"rank 17, 6-1 month return +32.9%",2015-08-03,531.64,"rank 50, outside the top 40",91,-3042,-5.93,63
+INTELLECT,Information Technology,2015-07-01,94.34,"rank 16, 6-1 month return +44.4%",2015-08-03,128.55,"rank 128, outside the top 40",532,17935,35.65,33
+KAJARIACER,Consumer Durables,2015-06-01,386.03,"rank 28, 6-1 month return +26.5%",2015-08-03,340.61,"rank 83, outside the top 40",133,-6258,-12.16,63
+SAMMAANCAP,Financial Services,2015-06-01,391.94,"rank 18, 6-1 month return +32.8%",2015-08-03,491.87,"rank 46, outside the top 40",131,12831,24.93,63
+ABREL,Realty,2015-06-01,630.97,"rank 26, 6-1 month return +29.0%",2015-09-01,512.74,"Nifty 7,971 is below its 200-day average 8,443",81,-9785,-19.1,92
+BRITANNIA,Fast Moving Consumer Goods,2015-06-01,1093.87,"rank 25, 6-1 month return +30.2%",2015-09-01,1246.04,"Nifty 7,971 is below its 200-day average 8,443",46,6758,13.4,92
+CHENNPETRO,Oil Gas & Consumable Fuels,2015-07-01,123.27,"rank 7, 6-1 month return +59.7%",2015-09-01,165.25,"Nifty 7,971 is below its 200-day average 8,443",407,16824,33.46,62
+CONCOR,Services,2015-07-01,469.44,"rank 24, 6-1 month return +35.5%",2015-09-01,401.25,"Nifty 7,971 is below its 200-day average 8,443",107,-7506,-14.91,62
+EICHERMOT,Automobile and Auto Components,2015-08-03,1788.86,"rank 20, 6-1 month return +30.5%",2015-09-01,1732.9,"Nifty 7,971 is below its 200-day average 8,443",29,-1853,-3.56,29
+EMAMILTD,Fast Moving Consumer Goods,2015-07-01,487.22,"rank 14, 6-1 month return +45.7%",2015-09-01,495.7,"Nifty 7,971 is below its 200-day average 8,443",103,646,1.28,62
+HINDPETRO,Oil Gas & Consumable Fuels,2015-08-03,79.97,"rank 18, 6-1 month return +30.7%",2015-09-01,71.85,"Nifty 7,971 is below its 200-day average 8,443",656,-5548,-10.55,29
+INDUSTOWER,Telecommunication,2015-06-01,309.51,"rank 20, 6-1 month return +31.9%",2015-09-01,271.86,"Nifty 7,971 is below its 200-day average 8,443",166,-6466,-12.56,92
+JUBLFOOD,Consumer Services,2015-08-03,179.73,"rank 15, 6-1 month return +32.3%",2015-09-01,161.24,"Nifty 7,971 is below its 200-day average 8,443",292,-5624,-10.69,29
+KEC,Construction,2015-08-03,133.72,"rank 7, 6-1 month return +45.7%",2015-09-01,117.27,"Nifty 7,971 is below its 200-day average 8,443",392,-6669,-12.69,29
+NATCOPHARM,Healthcare,2015-06-01,408.45,"rank 4, 6-1 month return +58.9%",2015-09-01,412.12,"Nifty 7,971 is below its 200-day average 8,443",125,228,0.44,92
+PAGEIND,Textiles,2015-06-01,14418.84,"rank 7, 6-1 month return +44.6%",2015-09-01,12597.0,"Nifty 7,971 is below its 200-day average 8,443",3,-5648,-13.03,92
+PIIND,Chemicals,2015-06-01,658.18,"rank 11, 6-1 month return +37.3%",2015-09-01,679.41,"Nifty 7,971 is below its 200-day average 8,443",78,1422,2.76,92
+STLTECH,Telecommunication,2015-08-03,93.73,"rank 17, 6-1 month return +31.6%",2015-09-01,69.85,"Nifty 7,971 is below its 200-day average 8,443",560,-13580,-25.81,29
+SUZLON,Capital Goods,2015-06-01,21.85,"rank 2, 6-1 month return +61.3%",2015-09-01,20.02,"Nifty 7,971 is below its 200-day average 8,443",2351,-4531,-8.8,92
+TATAELXSI,Information Technology,2015-06-01,551.58,"rank 1, 6-1 month return +87.0%",2015-09-01,797.93,"Nifty 7,971 is below its 200-day average 8,443",93,22628,44.01,92
+TITAGARH,Capital Goods,2015-06-01,94.24,"rank 3, 6-1 month return +61.1%",2015-09-01,102.14,"Nifty 7,971 is below its 200-day average 8,443",545,4066,7.9,92
+UPL,Chemicals,2015-06-01,317.24,"rank 19, 6-1 month return +32.1%",2015-09-01,298.01,"Nifty 7,971 is below its 200-day average 8,443",161,-3319,-6.48,92
+VOLTAS,Consumer Durables,2015-07-01,295.4,"rank 17, 6-1 month return +43.9%",2015-09-01,254.57,"Nifty 7,971 is below its 200-day average 8,443",170,-7152,-14.21,62
+WOCKPHARMA,Healthcare,2015-06-01,1322.62,"rank 5, 6-1 month return +52.1%",2015-09-01,1204.04,"Nifty 7,971 is below its 200-day average 8,443",38,-4722,-9.37,92
+BATAINDIA,Consumer Durables,2016-06-01,502.85,"rank 23, 6-1 month return +19.1%",2016-07-01,478.4,"rank 46, outside the top 40",105,-2799,-5.29,30
+EICHERMOT,Automobile and Auto Components,2016-06-01,1706.42,"rank 21, 6-1 month return +19.9%",2016-07-01,1773.02,"rank 43, outside the top 40",31,1822,3.44,30
+IGL,Oil Gas & Consumable Fuels,2016-06-01,47.87,"rank 20, 6-1 month return +21.3%",2016-07-01,54.38,"rank 75, outside the top 40",1106,6946,13.09,30
+MARICO,Fast Moving Consumer Goods,2016-06-01,216.11,"rank 14, 6-1 month return +24.9%",2016-07-01,228.9,"rank 42, outside the top 40",245,2889,5.44,30
+MRPL,Oil Gas & Consumable Fuels,2016-06-01,56.54,"rank 28, 6-1 month return +16.1%",2016-07-01,55.84,"rank 84, outside the top 40",936,-889,-1.68,30
+SUNPHARMA,Healthcare,2016-06-01,702.94,"rank 32, 6-1 month return +15.0%",2016-07-01,704.72,"rank 126, outside the top 40",75,-104,-0.2,30
+TORNTPOWER,Power,2016-06-01,148.7,"rank 10, 6-1 month return +29.4%",2016-07-01,140.71,"rank 80, outside the top 40",356,-3078,-5.8,30
+ASHOKLEY,Capital Goods,2016-07-01,40.41,"rank 26, 6-1 month return +17.4%",2016-08-01,39.69,"rank 92, outside the top 40",1342,-1210,-2.23,31
+ASIANPAINT,Consumer Durables,2016-07-01,919.3,"rank 28, 6-1 month return +16.0%",2016-08-01,1026.38,"rank 94, outside the top 40",58,5957,11.15,31
+HAVELLS,Consumer Durables,2016-06-01,332.79,"rank 26, 6-1 month return +16.7%",2016-08-01,366.5,"rank 59, outside the top 40",159,5109,9.63,61
+INFY,Information Technology,2016-06-01,455.08,"rank 30, 6-1 month return +15.4%",2016-08-01,395.89,"rank 132, outside the top 40",116,-7089,-13.4,61
+TATASTEEL,Metals & Mining,2016-06-01,24.21,"rank 2, 6-1 month return +54.6%",2016-08-01,26.24,"rank 51, outside the top 40",2187,4199,7.91,61
+WELSPUNLIV,Textiles,2016-06-01,97.2,"rank 22, 6-1 month return +19.7%",2016-08-01,95.16,"rank 41, outside the top 40",544,-1345,-2.54,61
+CESC,Power,2016-08-01,37.67,"rank 14, 6-1 month return +38.8%",2016-09-01,40.78,"rank 55, outside the top 40",1484,4350,7.76,31
+LT,Construction,2016-08-01,880.41,"rank 24, 6-1 month return +33.1%",2016-09-01,864.91,"rank 76, outside the top 40",63,-1224,-2.2,31
+NHPC,Power,2016-06-01,14.08,"rank 27, 6-1 month return +16.4%",2016-09-01,17.19,"rank 111, outside the top 40",3761,11419,21.52,92
+PIDILITIND,Chemicals,2016-07-01,341.06,"rank 13, 6-1 month return +30.2%",2016-09-01,331.81,"rank 125, outside the top 40",159,-1712,-3.15,62
+SUPREMEIND,Capital Goods,2016-07-01,820.89,"rank 5, 6-1 month return +37.7%",2016-09-01,868.17,"rank 62, outside the top 40",66,2870,5.28,62
+ABREL,Realty,2016-09-01,686.38,"rank 23, 6-1 month return +65.8%",2016-10-03,908.81,"rank 54, outside the top 40",83,18164,31.81,32
+BALRAMCHIN,Fast Moving Consumer Goods,2016-06-01,94.35,"rank 5, 6-1 month return +40.1%",2016-10-03,97.17,"rank 142, outside the top 40",561,1342,2.53,124
+BOSCHLTD,Automobile and Auto Components,2016-07-01,1020.31,"rank 19, 6-1 month return +20.9%",2016-10-03,1030.65,"rank 107, outside the top 40",53,304,0.56,94
+BPCL,Oil Gas & Consumable Fuels,2016-09-01,109.85,"rank 29, 6-1 month return +58.7%",2016-10-03,112.72,"rank 46, outside the top 40",518,1227,2.15,32
+EIDPARRY,Fast Moving Consumer Goods,2016-07-01,231.98,"rank 16, 6-1 month return +24.3%",2016-10-03,222.37,"rank 74, outside the top 40",233,-2477,-4.57,94
+SHREECEM,Construction Materials,2016-07-01,13950.95,"rank 18, 6-1 month return +21.0%",2016-10-03,16350.8,"rank 47, outside the top 40",3,6995,16.68,94
+TMPV,Automobile and Auto Components,2016-08-01,493.74,"rank 20, 6-1 month return +34.5%",2016-10-03,525.5,"rank 45, outside the top 40",113,3330,5.95,63
+UPL,Chemicals,2016-06-01,358.0,"rank 6, 6-1 month return +36.1%",2016-10-03,407.81,"rank 42, outside the top 40",147,7069,13.4,124
+BERGEPAINT,Consumer Durables,2016-10-03,208.95,"rank 21, 6-1 month return +56.9%",2016-12-01,182.1,"rank 71, outside the top 40",276,-7653,-13.24,59
+BIOCON,Healthcare,2016-06-01,117.45,"rank 7, 6-1 month return +34.8%",2016-12-01,150.7,"rank 44, outside the top 40",450,14690,27.73,183
+CGPOWER,Capital Goods,2016-09-01,83.42,"rank 12, 6-1 month return +82.3%",2016-12-01,77.15,"rank 73, outside the top 40",683,-4529,-7.93,91
+DLF,Realty,2016-06-01,118.44,"rank 19, 6-1 month return +22.2%",2016-12-01,105.36,"rank 102, outside the top 40",447,-6071,-11.44,183
+JSWSTEEL,Metals & Mining,2016-06-01,124.65,"rank 3, 6-1 month return +53.9%",2016-12-01,155.17,"rank 75, outside the top 40",424,12675,23.93,183
+M&MFIN,Financial Services,2016-06-01,169.47,"rank 9, 6-1 month return +31.0%",2016-12-01,158.92,"rank 114, outside the top 40",312,-3522,-6.65,183
+MANAPPURAM,Financial Services,2016-06-01,44.24,"rank 1, 6-1 month return +83.8%",2016-12-01,65.6,held 122 trading days; would pass 6 months before the next check,1197,25272,47.62,183
+NATCOPHARM,Healthcare,2016-10-03,556.19,"rank 9, 6-1 month return +74.6%",2016-12-01,555.27,"rank 78, outside the top 40",103,-352,-0.61,59
+RAMCOCEM,Construction Materials,2016-06-01,476.82,"rank 18, 6-1 month return +22.3%",2016-12-01,585.34,"rank 81, outside the top 40",111,11781,22.21,183
+TATACHEM,Chemicals,2016-10-03,175.89,"rank 19, 6-1 month return +58.7%",2016-12-01,160.9,"rank 63, outside the top 40",328,-5165,-8.93,59
+VOLTAS,Consumer Durables,2016-09-01,371.76,"rank 22, 6-1 month return +66.0%",2016-12-01,301.91,"rank 112, outside the top 40",153,-10918,-19.15,91
+ABREL,Realty,2016-12-01,773.25,"rank 27, 6-1 month return +47.9%",2017-01-02,762.94,"Nifty 8,186 is below its 200-day average 8,250",72,-991,-1.78,32
+ADANIENSOL,Power,2016-12-01,58.9,"rank 30, 6-1 month return +47.6%",2017-01-02,57.0,"Nifty 8,186 is below its 200-day average 8,250",954,-2061,-3.66,32
+ADANIPORTS,Services,2016-12-01,265.34,"rank 14, 6-1 month return +66.1%",2017-01-02,255.68,"Nifty 8,186 is below its 200-day average 8,250",211,-2286,-4.07,32
+ANANTRAJ,Realty,2016-10-03,22.41,"rank 10, 6-1 month return +74.5%",2017-01-02,16.38,"Nifty 8,186 is below its 200-day average 8,250",2579,-15780,-27.24,91
+CHENNPETRO,Oil Gas & Consumable Fuels,2016-10-03,213.3,"rank 30, 6-1 month return +49.0%",2017-01-02,199.32,"Nifty 8,186 is below its 200-day average 8,250",271,-4040,-6.97,91
+ENGINERSIN,Construction,2016-10-03,91.62,"rank 16, 6-1 month return +63.3%",2017-01-02,111.1,"Nifty 8,186 is below its 200-day average 8,250",630,11985,20.72,91
+ESCORTS,Capital Goods,2016-08-01,249.86,"rank 3, 6-1 month return +66.9%",2017-01-02,282.93,"Nifty 8,186 is below its 200-day average 8,250",223,7106,12.73,154
+GODFRYPHLP,Fast Moving Consumer Goods,2016-12-01,263.46,"rank 11, 6-1 month return +68.0%",2017-01-02,286.98,"Nifty 8,186 is below its 200-day average 8,250",213,4745,8.44,32
+HINDALCO,Metals & Mining,2016-12-01,166.1,"rank 13, 6-1 month return +66.8%",2017-01-02,146.42,"Nifty 8,186 is below its 200-day average 8,250",338,-6891,-12.25,32
+HINDPETRO,Oil Gas & Consumable Fuels,2016-09-01,112.85,"rank 6, 6-1 month return +102.0%",2017-01-02,121.81,"Nifty 8,186 is below its 200-day average 8,250",504,4249,7.45,123
+INDIACEM,Construction Materials,2016-10-03,140.02,"rank 7, 6-1 month return +81.5%",2017-01-02,114.41,"Nifty 8,186 is below its 200-day average 8,250",412,-10788,-18.66,91
+INDIANB,Financial Services,2016-12-01,211.9,"rank 1, 6-1 month return +163.0%",2017-01-02,182.98,"Nifty 8,186 is below its 200-day average 8,250",265,-7899,-14.03,32
+JKTYRE,Automobile and Auto Components,2016-10-03,132.26,"rank 15, 6-1 month return +63.7%",2017-01-02,100.08,"Nifty 8,186 is below its 200-day average 8,250",437,-14292,-24.67,91
+MANAPPURAM,Financial Services,2016-12-01,65.6,"rank 3, 6-1 month return +97.2%",2017-01-02,56.85,"Nifty 8,186 is below its 200-day average 8,250",857,-7732,-13.72,32
+MRF,Automobile and Auto Components,2016-12-01,50059.91,"rank 29, 6-1 month return +47.7%",2017-01-02,48286.18,"Nifty 8,186 is below its 200-day average 8,250",1,-1995,-3.98,32
+PVRINOX,Media Entertainment & Publication,2016-08-01,1122.92,"rank 34, 6-1 month return +29.0%",2017-01-02,1120.53,"Nifty 8,186 is below its 200-day average 8,250",49,-365,-0.66,154
+SRF,Chemicals,2016-12-01,302.86,"rank 28, 6-1 month return +47.9%",2017-01-02,296.85,"Nifty 8,186 is below its 200-day average 8,250",185,-1361,-2.42,32
+SUNTV,Media Entertainment & Publication,2016-12-01,357.03,"rank 35, 6-1 month return +44.7%",2017-01-02,376.83,"Nifty 8,186 is below its 200-day average 8,250",157,2849,5.07,32
+SYNGENE,Healthcare,2016-12-01,289.41,"rank 18, 6-1 month return +57.7%",2017-01-02,277.22,"Nifty 8,186 is below its 200-day average 8,250",194,-2611,-4.64,32
+VEDL,Metals & Mining,2016-08-01,53.1,"rank 2, 6-1 month return +97.7%",2017-01-02,71.05,"Nifty 8,186 is below its 200-day average 8,250",1053,18611,33.21,154
+ADANIPORTS,Services,2017-02-01,280.08,"rank 30, 6-1 month return +17.4%",2017-03-01,287.09,"rank 61, outside the top 40",198,1136,2.04,28
+AIAENG,Capital Goods,2017-02-01,1282.66,"rank 13, 6-1 month return +25.3%",2017-03-01,1405.88,"rank 47, outside the top 40",43,5038,9.11,28
+BIOCON,Healthcare,2017-02-01,165.6,"rank 27, 6-1 month return +17.6%",2017-03-01,184.77,"rank 51, outside the top 40",335,6157,11.07,28
+HCLTECH,Information Technology,2017-02-01,302.84,"rank 38, 6-1 month return +11.5%",2017-03-01,317.13,"rank 79, outside the top 40",183,2361,4.25,28
+INDIANB,Financial Services,2017-02-01,224.91,"rank 3, 6-1 month return +44.3%",2017-03-01,239.49,"rank 43, outside the top 40",247,3343,6.0,28
+SUNTV,Media Entertainment & Publication,2017-02-01,405.11,"rank 37, 6-1 month return +14.1%",2017-03-01,552.39,"rank 50, outside the top 40",137,19883,35.74,28
+TATACHEM,Chemicals,2017-02-01,182.82,"rank 33, 6-1 month return +15.3%",2017-03-01,187.74,"rank 133, outside the top 40",304,1241,2.23,28
+TITAGARH,Capital Goods,2017-02-01,111.81,"rank 18, 6-1 month return +23.1%",2017-03-01,100.6,"rank 62, outside the top 40",497,-5810,-10.43,28
+ABREL,Realty,2017-02-01,804.76,"rank 35, 6-1 month return +14.8%",2017-04-03,1010.0,"rank 115, outside the top 40",69,13880,24.94,61
+CEATLTD,Automobile and Auto Components,2017-02-01,1060.38,"rank 9, 6-1 month return +32.0%",2017-04-03,1202.67,"rank 131, outside the top 40",52,7134,12.91,61
+ENGINERSIN,Construction,2017-02-01,108.36,"rank 7, 6-1 month return +33.2%",2017-04-03,107.24,"rank 47, outside the top 40",513,-825,-1.48,61
+MRF,Automobile and Auto Components,2017-02-01,50652.21,"rank 4, 6-1 month return +44.1%",2017-04-03,60050.87,"rank 63, outside the top 40",1,9150,18.02,61
+PCBL,Chemicals,2017-03-01,22.54,"rank 16, 6-1 month return +30.6%",2017-04-03,25.17,"rank 90, outside the top 40",2530,6386,11.17,33
+SYNGENE,Healthcare,2017-02-01,266.96,"rank 6, 6-1 month return +35.2%",2017-04-03,257.21,"rank 113, outside the top 40",208,-2274,-4.09,61
+CANFINHOME,Financial Services,2017-02-01,346.84,"rank 22, 6-1 month return +21.4%",2017-05-02,487.3,"rank 65, outside the top 40",160,22173,39.86,90
+COROMANDEL,Chemicals,2017-02-01,279.43,"rank 17, 6-1 month return +23.2%",2017-05-02,314.54,"rank 60, outside the top 40",198,6687,12.06,90
+CROMPTON,Consumer Durables,2017-04-03,200.66,"rank 40, 6-1 month return +20.7%",2017-05-02,202.13,"rank 102, outside the top 40",291,165,0.28,29
+MGL,Oil Gas & Consumable Fuels,2017-02-01,669.79,"rank 1, 6-1 month return +62.7%",2017-05-02,814.11,"rank 42, outside the top 40",83,11701,21.0,90
+STLTECH,Telecommunication,2017-03-01,121.33,"rank 7, 6-1 month return +39.9%",2017-05-02,138.62,"rank 41, outside the top 40",470,7852,13.74,62
+TATACOMM,Telecommunication,2017-02-01,388.55,"rank 5, 6-1 month return +38.7%",2017-05-02,398.86,"rank 79, outside the top 40",143,1220,2.19,90
+TVSMOTOR,Automobile and Auto Components,2017-04-03,410.56,"rank 36, 6-1 month return +22.6%",2017-05-02,471.27,"rank 94, outside the top 40",142,8339,14.27,29
+ADANIENSOL,Power,2017-03-01,62.1,"rank 1, 6-1 month return +69.4%",2017-06-01,121.8,"rank 107, outside the top 40",918,54425,95.25,92
+ADANIPOWER,Power,2017-03-01,7.75,"rank 17, 6-1 month return +30.5%",2017-06-01,5.55,"rank 113, outside the top 40",7359,-16410,-28.71,92
+AEGISLOG,Oil Gas & Consumable Fuels,2017-05-02,176.7,"rank 15, 6-1 month return +31.5%",2017-06-01,195.33,"rank 59, outside the top 40",342,6086,10.05,30
+ALKEM,Healthcare,2017-05-02,1809.72,"rank 11, 6-1 month return +33.1%",2017-06-01,1764.07,"rank 120, outside the top 40",33,-1772,-2.96,30
+BALRAMCHIN,Fast Moving Consumer Goods,2017-03-01,137.09,"rank 15, 6-1 month return +30.7%",2017-06-01,139.56,"rank 60, outside the top 40",416,767,1.34,92
+HINDZINC,Metals & Mining,2017-02-01,136.01,"rank 16, 6-1 month return +23.5%",2017-06-01,118.31,"rank 168, outside the top 40",408,-7453,-13.4,120
+IGL,Oil Gas & Consumable Fuels,2017-02-01,81.8,"rank 2, 6-1 month return +48.2%",2017-06-01,93.07,"rank 88, outside the top 40",679,7386,13.27,120
+VEDL,Metals & Mining,2017-02-01,83.67,"rank 10, 6-1 month return +29.4%",2017-06-01,84.21,"rank 139, outside the top 40",664,106,0.19,120
+BALKRISIND,Automobile and Auto Components,2017-05-02,701.55,"rank 17, 6-1 month return +30.9%",2017-07-03,757.54,"rank 55, outside the top 40",86,4533,7.5,62
+BEML,Capital Goods,2017-04-03,532.45,"rank 8, 6-1 month return +47.1%",2017-07-03,600.46,"rank 108, outside the top 40",109,7135,12.27,91
+GMRAIRPORT,Services,2017-05-02,15.63,"rank 27, 6-1 month return +25.0%",2017-07-03,17.88,"rank 82, outside the top 40",3877,8444,13.9,62
+IOC,Oil Gas & Consumable Fuels,2017-06-01,78.89,"rank 22, 6-1 month return +54.7%",2017-07-03,70.93,"rank 47, outside the top 40",770,-6385,-10.49,32
+TRIDENT,Textiles,2017-03-01,5.77,"rank 4, 6-1 month return +47.4%",2017-07-03,5.88,"rank 41, outside the top 40",9880,782,1.37,124
+WELSPUNLIV,Textiles,2017-03-01,82.82,"rank 19, 6-1 month return +28.7%",2017-07-03,75.8,"rank 112, outside the top 40",688,-5076,-8.89,124
+CESC,Power,2017-06-01,56.69,"rank 12, 6-1 month return +65.8%",2017-08-01,58.26,"rank 70, outside the top 40",1071,1403,2.31,61
+COROMANDEL,Chemicals,2017-07-03,376.02,"rank 31, 6-1 month return +52.0%",2017-08-01,405.97,"rank 49, outside the top 40",165,4652,7.48,29
+KAJARIACER,Consumer Durables,2017-07-03,603.4,"rank 23, 6-1 month return +58.9%",2017-08-01,623.76,"rank 92, outside the top 40",102,1795,2.91,29
+RBLBANK,Financial Services,2017-05-02,547.8,"rank 8, 6-1 month return +41.2%",2017-08-01,518.67,"rank 41, outside the top 40",110,-3469,-5.74,91
+RECLTD,Financial Services,2017-03-01,56.66,"rank 22, 6-1 month return +28.4%",2017-08-01,65.08,"rank 60, outside the top 40",1006,8194,14.34,153
+STLTECH,Telecommunication,2017-06-01,142.4,"rank 15, 6-1 month return +63.3%",2017-08-01,199.52,"rank 64, outside the top 40",426,24006,39.48,61
+ANANTRAJ,Realty,2017-06-01,24.27,"rank 11, 6-1 month return +66.0%",2017-09-01,22.53,"rank not in pool, outside the top 40",2503,-4617,-7.58,92
+ENDURANCE,Automobile and Auto Components,2017-07-03,846.49,"rank 27, 6-1 month return +53.4%",2017-09-01,962.92,"rank 51, outside the top 40",73,8202,13.24,60
+GMRAIRPORT,Services,2017-08-01,17.07,"rank 13, 6-1 month return +54.1%",2017-09-01,15.54,"rank 68, outside the top 40",3764,-6031,-9.37,31
+INDIACEM,Construction Materials,2017-06-01,197.42,"rank 4, 6-1 month return +78.6%",2017-09-01,172.39,"rank 57, outside the top 40",307,-7941,-13.07,92
+JINDALSTEL,Metals & Mining,2017-06-01,119.84,"rank 17, 6-1 month return +60.0%",2017-09-01,135.83,"rank 65, outside the top 40",506,7802,12.84,92
+NATCOPHARM,Healthcare,2017-04-03,792.01,"rank 28, 6-1 month return +28.1%",2017-09-01,667.23,"rank 84, outside the top 40",73,-9349,-16.13,151
+SUNTV,Media Entertainment & Publication,2017-04-03,613.63,"rank 7, 6-1 month return +47.4%",2017-09-01,552.19,"rank 114, outside the top 40",95,-6086,-10.42,151
+TITAN,Consumer Durables,2017-05-02,454.67,"rank 29, 6-1 month return +21.5%",2017-09-01,599.74,"rank 52, outside the top 40",133,18979,31.31,122
+ZYDUSLIFE,Healthcare,2017-08-01,504.21,"rank 19, 6-1 month return +48.0%",2017-09-01,467.99,"rank 54, outside the top 40",127,-4878,-7.6,31
+ADANIPORTS,Services,2017-09-01,375.51,"rank 33, 6-1 month return +33.9%",2017-10-03,358.97,"rank 59, outside the top 40",169,-3075,-4.83,32
+DLF,Realty,2017-06-01,164.58,"rank 9, 6-1 month return +67.3%",2017-10-03,155.44,"rank 50, outside the top 40",369,-3639,-5.98,124
+ESCORTS,Capital Goods,2017-04-03,515.88,"rank 41, 6-1 month return +20.5%",2017-10-03,631.71,"rank 64, outside the top 40",113,12797,21.9,183
+GODREJIND,Diversified,2017-08-01,661.53,"rank 17, 6-1 month return +49.2%",2017-10-03,591.78,"rank 66, outside the top 40",97,-7039,-10.95,63
+INDIGO,Services,2017-09-01,1216.15,"rank 12, 6-1 month return +49.1%",2017-10-03,1082.27,"rank 55, outside the top 40",52,-7231,-11.41,32
+PCBL,Chemicals,2017-05-02,32.33,"rank 20, 6-1 month return +26.9%",2017-10-03,61.98,held 106 trading days; would pass 6 months before the next check,1874,55171,90.86,154
+ADANIENT,Metals & Mining,2017-06-01,62.53,"rank 7, 6-1 month return +71.9%",2017-11-01,71.22,"rank 83, outside the top 40",971,8144,13.38,153
+CANFINHOME,Financial Services,2017-08-01,580.69,"rank 4, 6-1 month return +86.8%",2017-11-01,452.32,"rank 105, outside the top 40",110,-14376,-22.46,92
+CEATLTD,Automobile and Auto Components,2017-09-01,1555.72,"rank 8, 6-1 month return +61.4%",2017-11-01,1535.66,"rank 57, outside the top 40",41,-1108,-1.73,61
+HINDPETRO,Oil Gas & Consumable Fuels,2017-10-03,189.73,"rank 18, 6-1 month return +41.2%",2017-11-01,196.98,"rank 45, outside the top 40",340,2170,3.36,29
+MRPL,Oil Gas & Consumable Fuels,2017-10-03,113.46,"rank 13, 6-1 month return +47.6%",2017-11-01,130.57,"rank 108, outside the top 40",568,9404,14.56,29
+ADANIENSOL,Power,2017-07-03,124.7,"rank 2, 6-1 month return +120.0%",2017-12-01,180.7,held 105 trading days; would pass 6 months before the next check,498,27546,44.26,151
+CHAMBLFERT,Chemicals,2017-09-01,119.16,"rank 6, 6-1 month return +64.1%",2017-12-01,116.65,"rank 65, outside the top 40",535,-1626,-2.55,91
+HINDUNILVR,Fast Moving Consumer Goods,2017-09-01,1043.73,"rank 31, 6-1 month return +34.6%",2017-12-01,1099.06,"rank 76, outside the top 40",61,3081,4.83,91
+KEC,Construction,2017-07-03,242.13,"rank 5, 6-1 month return +92.9%",2017-12-01,301.04,"rank 85, outside the top 40",256,14768,23.77,151
+MOTILALOFS,Financial Services,2017-08-01,1032.73,"rank 2, 6-1 month return +102.8%",2017-12-01,1256.77,"rank 42, outside the top 40",62,13571,21.15,122
+TVSMOTOR,Automobile and Auto Components,2017-07-03,525.88,"rank 26, 6-1 month return +53.5%",2017-12-01,692.04,"rank 46, outside the top 40",118,19284,31.01,151
+VOLTAS,Consumer Durables,2017-08-01,479.85,"rank 26, 6-1 month return +40.2%",2017-12-01,603.02,"rank 92, outside the top 40",133,16057,25.1,122
+GRASIM,Construction Materials,2017-09-01,1141.72,"rank 27, 6-1 month return +35.7%",2018-01-02,1088.63,"rank 55, outside the top 40",55,-3196,-5.08,123
+JSWSTEEL,Metals & Mining,2017-10-03,228.71,"rank 19, 6-1 month return +40.3%",2018-01-02,242.32,"rank 56, outside the top 40",282,3540,5.48,91
+LTF,Financial Services,2017-11-01,171.57,"rank 5, 6-1 month return +49.9%",2018-01-02,146.74,"rank 64, outside the top 40",394,-10063,-14.85,62
+ASHOKLEY,Capital Goods,2017-11-01,55.11,"rank 10, 6-1 month return +38.8%",2018-02-01,53.08,"rank 105, outside the top 40",1228,-2790,-4.11,92
+DMART,Consumer Services,2017-10-03,1095.45,"rank 6, 6-1 month return +65.5%",2018-02-01,1185.0,"rank 47, outside the top 40",58,4896,7.69,121
+INDIANB,Financial Services,2018-01-02,316.69,"rank 18, 6-1 month return +44.5%",2018-02-01,304.69,"rank 63, outside the top 40",218,-2920,-4.22,30
+TATASTEEL,Metals & Mining,2017-11-01,53.52,"rank 6, 6-1 month return +47.2%",2018-02-01,55.73,"rank 46, outside the top 40",1265,2489,3.67,92
+VOLTAS,Consumer Durables,2018-01-02,619.21,"rank 21, 6-1 month return +42.8%",2018-02-01,576.34,"rank 41, outside the top 40",111,-5057,-7.34,30
+GODREJPROP,Realty,2017-09-01,577.21,"rank 17, 6-1 month return +42.9%",2018-03-01,777.24,held 123 trading days; would pass 6 months before the next check,110,21668,34.05,181
+IGL,Oil Gas & Consumable Fuels,2017-11-01,139.09,"rank 11, 6-1 month return +38.4%",2018-03-01,132.15,"rank 56, outside the top 40",486,-3668,-5.41,120
+ITI,Telecommunication,2017-09-01,100.9,"rank 1, 6-1 month return +124.9%",2018-03-01,116.7,"rank 61, outside the top 40",632,9676,15.14,181
+PAGEIND,Textiles,2018-02-01,19368.92,"rank 13, 6-1 month return +54.4%",2018-03-01,19666.51,"rank 52, outside the top 40",3,629,1.08,28
+STLTECH,Telecommunication,2017-09-01,208.65,"rank 5, 6-1 month return +65.6%",2018-03-01,336.24,held 123 trading days; would pass 6 months before the next check,305,38540,60.42,181
+ADANIENSOL,Power,2017-12-01,180.7,"rank 10, 6-1 month return +69.0%",2018-05-02,170.95,"rank 152, outside the top 40",376,-3963,-5.82,152
+AVANTIFEED,Fast Moving Consumer Goods,2017-12-01,786.42,"rank 5, 6-1 month return +99.9%",2018-05-02,751.98,"rank 164, outside the top 40",86,-3259,-4.81,152
+DIVISLAB,Healthcare,2017-11-01,833.26,"rank 13, 6-1 month return +37.3%",2018-05-02,1134.32,held 122 trading days; would pass 6 months before the next check,81,24027,35.52,182
+HFCL,Telecommunication,2018-03-01,29.54,"rank 13, 6-1 month return +74.1%",2018-05-02,27.48,"rank 120, outside the top 40",2382,-5206,-7.38,62
+HSCL,Chemicals,2017-12-01,163.69,"rank 2, 6-1 month return +184.3%",2018-05-02,145.59,"rank 136, outside the top 40",415,-7799,-11.46,152
+NCC,Construction,2018-02-01,109.44,"rank 17, 6-1 month return +48.4%",2018-05-02,119.16,"rank 56, outside the top 40",647,5958,8.4,90
+PCBL,Chemicals,2017-10-03,61.98,"rank 1, 6-1 month return +122.3%",2018-05-02,99.35,held 142 trading days; would pass 6 months before the next check,1040,38486,59.57,211
+SOBHA,Realty,2018-02-01,527.88,"rank 15, 6-1 month return +51.9%",2018-05-02,508.56,"rank 86, outside the top 40",134,-2901,-4.09,90
+TITAN,Consumer Durables,2017-10-03,569.8,"rank 22, 6-1 month return +36.3%",2018-05-02,951.55,held 142 trading days; would pass 6 months before the next check,113,42751,66.25,211
+TORNTPOWER,Power,2017-12-01,229.47,"rank 15, 6-1 month return +50.1%",2018-05-02,199.86,"rank 137, outside the top 40",296,-9049,-13.29,152
+ADANIENT,Metals & Mining,2018-03-01,109.16,"rank 10, 6-1 month return +79.4%",2018-06-01,76.41,"rank 98, outside the top 40",644,-21361,-30.32,92
+DIXON,Consumer Durables,2018-05-02,715.94,"rank 21, 6-1 month return +19.5%",2018-06-01,658.16,"rank 74, outside the top 40",101,-6148,-8.48,30
+GRAPHITE,Capital Goods,2017-12-01,470.2,"rank 1, 6-1 month return +356.0%",2018-06-01,665.16,held 122 trading days; would pass 6 months before the next check,144,27706,40.83,182
+JUBLFOOD,Consumer Services,2017-12-01,174.85,"rank 8, 6-1 month return +78.1%",2018-06-01,246.85,held 122 trading days; would pass 6 months before the next check,389,27640,40.55,182
+RADICO,Fast Moving Consumer Goods,2017-12-01,280.43,"rank 7, 6-1 month return +80.2%",2018-06-01,444.17,held 122 trading days; would pass 6 months before the next check,242,39230,57.68,182
+TATACONSUM,Fast Moving Consumer Goods,2018-05-02,276.07,"rank 17, 6-1 month return +23.3%",2018-06-01,250.35,"rank 78, outside the top 40",263,-7075,-9.72,30
+WOCKPHARMA,Healthcare,2018-02-01,750.83,"rank 14, 6-1 month return +52.3%",2018-06-01,633.94,"rank 45, outside the top 40",94,-11280,-15.95,120
+BALKRISIND,Automobile and Auto Components,2018-05-02,1181.88,"rank 11, 6-1 month return +31.4%",2018-07-02,968.51,"rank 76, outside the top 40",61,-13311,-18.42,61
+BSOFT,Information Technology,2018-01-02,100.62,"rank 19, 6-1 month return +43.4%",2018-07-02,145.58,held 123 trading days; would pass 6 months before the next check,688,30548,44.03,181
+KEC,Construction,2018-05-02,381.5,"rank 10, 6-1 month return +32.9%",2018-07-02,313.26,"rank 69, outside the top 40",190,-13263,-18.26,61
+SHRIRAMFIN,Financial Services,2018-05-02,276.21,"rank 15, 6-1 month return +29.2%",2018-07-02,223.65,"rank 64, outside the top 40",263,-14120,-19.39,61
+SRF,Chemicals,2018-05-02,466.53,"rank 22, 6-1 month return +19.4%",2018-07-02,331.16,"rank 68, outside the top 40",155,-21260,-29.33,61
+TITAN,Consumer Durables,2018-05-02,951.55,"rank 4, 6-1 month return +61.2%",2018-07-02,855.76,"rank 48, outside the top 40",76,-7589,-10.47,61
+BIOCON,Healthcare,2018-05-02,329.05,"rank 3, 6-1 month return +61.3%",2018-08-01,289.54,"rank 46, outside the top 40",220,-8998,-12.4,91
+COALINDIA,Oil Gas & Consumable Fuels,2018-07-02,130.43,"rank 25, 6-1 month return +19.5%",2018-08-01,129.86,"rank 83, outside the top 40",538,-623,-0.89,30
+COFORGE,Information Technology,2018-03-01,151.81,"rank 11, 6-1 month return +78.3%",2018-08-01,222.5,held 105 trading days; would pass 6 months before the next check,463,32338,45.9,153
+HEGAM,Capital Goods,2018-02-01,467.31,"rank 1, 6-1 month return +390.6%",2018-08-01,744.02,held 124 trading days; would pass 6 months before the next check,151,41371,58.5,181
+JINDALSTEL,Metals & Mining,2018-03-01,248.54,"rank 5, 6-1 month return +102.5%",2018-08-01,204.34,"rank 140, outside the top 40",283,-12797,-18.15,153
+PCBL,Chemicals,2018-07-02,83.22,"rank 23, 6-1 month return +20.7%",2018-08-01,97.84,"rank 114, outside the top 40",844,11999,17.05,30
+STLTECH,Telecommunication,2018-03-01,336.24,"rank 12, 6-1 month return +78.3%",2018-08-01,325.5,"rank 163, outside the top 40",209,-2556,-3.63,153
+CHOLAFIN,Financial Services,2018-05-02,338.99,"rank 12, 6-1 month return +30.7%",2018-09-03,292.23,"rank 93, outside the top 40",214,-10311,-14.18,124
+CIPLA,Healthcare,2018-08-01,598.93,"rank 43, 6-1 month return +0.3%",2018-09-03,624.84,"rank 54, outside the top 40",121,2803,3.86,33
+ESCORTS,Capital Goods,2018-06-01,892.33,"rank 7, 6-1 month return +42.7%",2018-09-03,825.21,"rank 71, outside the top 40",80,-5679,-7.94,94
+JSWSTEEL,Metals & Mining,2018-06-01,301.41,"rank 25, 6-1 month return +21.7%",2018-09-03,366.17,"rank 61, outside the top 40",238,15056,20.94,94
+TORNTPHARM,Healthcare,2018-08-01,693.01,"rank 38, 6-1 month return +3.9%",2018-09-03,828.45,"rank 43, outside the top 40",105,13861,19.01,33
+DMART,Consumer Services,2018-06-01,1538.7,"rank 13, 6-1 month return +32.4%",2018-10-01,1390.0,"rank 52, outside the top 40",46,-7143,-10.07,122
+GODREJIND,Diversified,2018-09-03,646.36,"rank 34, 6-1 month return +17.6%",2018-10-01,515.69,"rank 59, outside the top 40",116,-15461,-20.57,28
+KOTAKBANK,Financial Services,2018-07-02,267.9,"rank 12, 6-1 month return +31.6%",2018-10-01,216.6,"rank 43, outside the top 40",262,-13726,-19.51,91
+ADANIENT,Metals & Mining,2018-09-03,143.15,"rank 40, 6-1 month return +13.4%",2018-11-01,168.86,"Nifty 10,387 is below its 200-day average 10,767",525,13129,17.43,59
+ADANIPOWER,Power,2018-10-01,4.7,"rank 19, 6-1 month return +38.3%",2018-11-01,9.16,"Nifty 10,387 is below its 200-day average 10,767",14867,65843,94.02,31
+BAJFINANCE,Financial Services,2018-09-03,279.26,"rank 1, 6-1 month return +64.8%",2018-11-01,231.89,"Nifty 10,387 is below its 200-day average 10,767",269,-13053,-17.34,59
+BANDHANBNK,Financial Services,2018-10-01,456.51,"rank 10, 6-1 month return +46.6%",2018-11-01,379.19,"Nifty 10,387 is below its 200-day average 10,767",153,-12118,-17.31,31
+BATAINDIA,Consumer Durables,2018-08-01,811.52,"rank 18, 6-1 month return +17.4%",2018-11-01,869.01,"Nifty 10,387 is below its 200-day average 10,767",89,4780,6.6,92
+BERGEPAINT,Consumer Durables,2018-08-01,252.84,"rank 25, 6-1 month return +14.4%",2018-11-01,224.81,"Nifty 10,387 is below its 200-day average 10,767",287,-8353,-11.49,92
+BSOFT,Information Technology,2018-07-02,145.58,"rank 5, 6-1 month return +61.1%",2018-11-01,120.79,"Nifty 10,387 is below its 200-day average 10,767",482,-12239,-17.4,122
+EXIDEIND,Automobile and Auto Components,2018-07-02,239.75,"rank 30, 6-1 month return +18.6%",2018-11-01,246.01,"Nifty 10,387 is below its 200-day average 10,767",293,1514,2.15,122
+FSL,Services,2018-05-02,49.68,"rank 14, 6-1 month return +29.9%",2018-11-01,48.61,"Nifty 10,387 is below its 200-day average 10,767",1462,-1883,-2.59,183
+GRAPHITE,Capital Goods,2018-09-03,830.75,"rank 3, 6-1 month return +52.2%",2018-11-01,795.7,"Nifty 10,387 is below its 200-day average 10,767",90,-3484,-4.65,59
+HEGAM,Capital Goods,2018-08-01,744.02,"rank 14, 6-1 month return +19.1%",2018-11-01,760.95,"Nifty 10,387 is below its 200-day average 10,767",97,1314,1.82,92
+JUBLFOOD,Consumer Services,2018-06-01,246.85,"rank 8, 6-1 month return +41.7%",2018-11-01,213.58,"Nifty 10,387 is below its 200-day average 10,767",291,-9983,-13.87,153
+LTM,Information Technology,2018-08-01,1647.81,"rank 9, 6-1 month return +28.9%",2018-11-01,1586.12,"Nifty 10,387 is below its 200-day average 10,767",44,-3034,-4.18,92
+M&M,Automobile and Auto Components,2018-07-02,834.12,"rank 21, 6-1 month return +23.6%",2018-11-01,714.35,"Nifty 10,387 is below its 200-day average 10,767",84,-10354,-14.74,122
+NESTLEIND,Fast Moving Consumer Goods,2018-06-01,435.4,"rank 22, 6-1 month return +23.3%",2018-11-01,461.91,"Nifty 10,387 is below its 200-day average 10,767",165,4041,5.61,153
+PAGEIND,Textiles,2018-08-01,26216.3,"rank 7, 6-1 month return +29.9%",2018-11-01,26591.51,"Nifty 10,387 is below its 200-day average 10,767",2,513,0.98,92
+PIDILITIND,Chemicals,2018-06-01,550.34,"rank 14, 6-1 month return +31.9%",2018-11-01,462.6,"Nifty 10,387 is below its 200-day average 10,767",130,-11703,-16.32,153
+RADICO,Fast Moving Consumer Goods,2018-06-01,444.17,"rank 4, 6-1 month return +47.5%",2018-11-01,387.68,"Nifty 10,387 is below its 200-day average 10,767",161,-9396,-13.11,153
+RELIANCE,Oil Gas & Consumable Fuels,2018-09-03,551.08,"rank 25, 6-1 month return +25.1%",2018-11-01,472.69,"Nifty 10,387 is below its 200-day average 10,767",136,-10974,-14.61,59
+TORNTPHARM,Healthcare,2018-10-01,742.84,"rank 14, 6-1 month return +41.1%",2018-11-01,758.67,"Nifty 10,387 is below its 200-day average 10,767",94,1170,1.67,31
+BOSCHLTD,Automobile and Auto Components,2018-12-03,865.59,"rank 31, 6-1 month return +9.7%",2019-01-02,888.16,"rank 61, outside the top 40",83,1545,2.15,30
+GAIL,Oil Gas & Consumable Fuels,2018-12-03,79.3,"rank 34, 6-1 month return +7.5%",2019-01-02,83.85,"rank 79, outside the top 40",910,3805,5.26,30
+PAGEIND,Textiles,2018-12-03,24501.43,"rank 14, 6-1 month return +20.3%",2019-01-02,22550.23,"rank 127, outside the top 40",2,-4114,-8.38,30
+ADANIENSOL,Power,2018-12-03,226.8,"rank 16, 6-1 month return +17.0%",2019-02-01,213.75,"Nifty 10,831 is below its 200-day average 10,841",318,-4465,-6.18,60
+ADANIENT,Metals & Mining,2018-12-03,163.92,"rank 2, 6-1 month return +103.8%",2019-02-01,135.2,"Nifty 10,831 is below its 200-day average 10,841",440,-12934,-17.89,60
+ADANIPOWER,Power,2018-12-03,11.27,"rank 1, 6-1 month return +121.0%",2019-02-01,9.27,"Nifty 10,831 is below its 200-day average 10,841",6409,-13114,-18.12,60
+BALRAMCHIN,Fast Moving Consumer Goods,2018-12-03,92.53,"rank 3, 6-1 month return +47.1%",2019-02-01,93.21,"Nifty 10,831 is below its 200-day average 10,841",780,206,0.28,60
+BATAINDIA,Consumer Durables,2018-12-03,932.56,"rank 12, 6-1 month return +21.5%",2019-02-01,994.37,"Nifty 10,831 is below its 200-day average 10,841",77,4426,6.15,60
+DIVISLAB,Healthcare,2018-12-03,1351.8,"rank 4, 6-1 month return +37.1%",2019-02-01,1433.88,"Nifty 10,831 is below its 200-day average 10,841",53,4018,5.6,60
+DRREDDY,Healthcare,2018-12-03,520.06,"rank 6, 6-1 month return +31.2%",2019-02-01,516.09,"Nifty 10,831 is below its 200-day average 10,841",138,-869,-1.21,60
+GRAPHITE,Capital Goods,2018-12-03,760.01,"rank 17, 6-1 month return +17.0%",2019-02-01,499.33,"Nifty 10,831 is below its 200-day average 10,841",95,-25034,-34.59,60
+HAVELLS,Consumer Durables,2018-12-03,653.03,"rank 24, 6-1 month return +13.5%",2019-02-01,679.2,"Nifty 10,831 is below its 200-day average 10,841",110,2549,3.54,60
+HEGAM,Capital Goods,2018-12-03,722.11,"rank 9, 6-1 month return +25.7%",2019-02-01,453.48,"Nifty 10,831 is below its 200-day average 10,841",100,-27128,-37.48,60
+ICICIBANK,Financial Services,2018-12-03,343.38,"rank 18, 6-1 month return +16.0%",2019-02-01,348.74,"Nifty 10,831 is below its 200-day average 10,841",210,799,1.11,60
+LT,Construction,2019-01-02,1282.21,"rank 28, 6-1 month return +13.6%",2019-02-01,1170.54,"Nifty 10,831 is below its 200-day average 10,841",55,-6446,-9.12,30
+LTTS,Information Technology,2018-12-03,1419.91,"rank 7, 6-1 month return +28.2%",2019-02-01,1435.61,"Nifty 10,831 is below its 200-day average 10,841",50,464,0.65,60
+NAUKRI,Consumer Services,2018-12-03,302.38,"rank 5, 6-1 month return +35.4%",2019-02-01,339.66,"Nifty 10,831 is below its 200-day average 10,841",238,8530,11.83,60
+PFC,Financial Services,2018-12-03,42.05,"rank 23, 6-1 month return +13.7%",2019-02-01,50.68,"Nifty 10,831 is below its 200-day average 10,841",1717,14468,19.99,60
+RELIANCE,Oil Gas & Consumable Fuels,2018-12-03,520.05,"rank 19, 6-1 month return +15.6%",2019-02-01,546.21,"Nifty 10,831 is below its 200-day average 10,841",138,3280,4.56,60
+SRF,Chemicals,2019-01-02,386.06,"rank 9, 6-1 month return +30.1%",2019-02-01,391.87,"Nifty 10,831 is below its 200-day average 10,841",185,751,1.05,30
+STLTECH,Telecommunication,2018-12-03,332.06,"rank 20, 6-1 month return +15.6%",2019-02-01,233.52,"Nifty 10,831 is below its 200-day average 10,841",217,-21659,-29.99,60
+UPL,Chemicals,2019-01-02,461.52,"rank 12, 6-1 month return +24.3%",2019-02-01,492.14,"Nifty 10,831 is below its 200-day average 10,841",155,4413,6.16,30
+WIPRO,Information Technology,2018-12-03,110.32,"rank 10, 6-1 month return +24.4%",2019-02-01,125.98,"Nifty 10,831 is below its 200-day average 10,841",654,9897,13.69,60
+ADANIPOWER,Power,2019-05-02,8.98,"rank 18, 6-1 month return +43.3%",2019-06-03,10.09,"rank 150, outside the top 40",8029,8568,11.86,32
+BEML,Capital Goods,2019-05-02,346.12,"rank 2, 6-1 month return +73.0%",2019-06-03,389.09,"rank 46, outside the top 40",208,8594,11.91,32
+DIVISLAB,Healthcare,2019-05-02,1652.3,"rank 33, 6-1 month return +32.2%",2019-06-03,1515.53,"rank 67, outside the top 40",43,-6188,-8.69,32
+ESCORTS,Capital Goods,2019-05-02,678.32,"rank 22, 6-1 month return +40.3%",2019-06-03,565.67,"rank 108, outside the top 40",106,-12238,-16.98,32
+NCC,Construction,2019-05-02,89.32,"rank 5, 6-1 month return +69.3%",2019-06-03,87.31,"rank 66, outside the top 40",807,-1944,-2.69,32
+TATACOMM,Telecommunication,2019-05-02,316.31,"rank 30, 6-1 month return +33.4%",2019-06-03,303.38,"rank 84, outside the top 40",227,-3252,-4.52,32
+BPCL,Oil Gas & Consumable Fuels,2019-05-02,119.03,"rank 14, 6-1 month return +46.3%",2019-07-01,122.45,"rank 60, outside the top 40",605,1738,2.41,60
+GODFRYPHLP,Fast Moving Consumer Goods,2019-05-02,314.62,"rank 8, 6-1 month return +55.7%",2019-07-01,239.16,"rank 61, outside the top 40",229,-17565,-24.33,60
+PVRINOX,Media Entertainment & Publication,2019-06-03,1748.18,"rank 16, 6-1 month return +27.5%",2019-07-01,1645.73,"rank 68, outside the top 40",41,-4513,-6.28,28
+WIPRO,Information Technology,2019-06-03,130.94,"rank 15, 6-1 month return +27.9%",2019-07-01,127.81,"rank 47, outside the top 40",558,-2071,-2.83,28
+ATGL,Oil Gas & Consumable Fuels,2019-07-01,168.75,"rank 1, 6-1 month return +63.2%",2019-08-01,148.96,"Nifty 11,118 is below its 200-day average 11,136",433,-8879,-12.12,31
+BALRAMCHIN,Fast Moving Consumer Goods,2019-05-02,140.17,"rank 21, 6-1 month return +40.5%",2019-08-01,131.66,"Nifty 11,118 is below its 200-day average 11,136",514,-4691,-6.5,91
+BATAINDIA,Consumer Durables,2019-05-02,1295.94,"rank 9, 6-1 month return +55.0%",2019-08-01,1162.78,"Nifty 11,118 is below its 200-day average 11,136",55,-7628,-10.68,91
+BEL,Capital Goods,2019-07-01,32.97,"rank 20, 6-1 month return +25.7%",2019-08-01,29.51,"Nifty 11,118 is below its 200-day average 11,136",2220,-7999,-10.9,31
+GODREJPROP,Realty,2019-05-02,830.88,"rank 6, 6-1 month return +59.1%",2019-08-01,946.92,"Nifty 11,118 is below its 200-day average 11,136",86,9636,13.45,91
+GRANULES,Healthcare,2019-07-01,94.01,"rank 22, 6-1 month return +25.1%",2019-08-01,88.83,"Nifty 11,118 is below its 200-day average 11,136",778,-4351,-5.94,31
+HINDPETRO,Oil Gas & Consumable Fuels,2019-05-02,137.05,"rank 27, 6-1 month return +35.3%",2019-08-01,128.03,"Nifty 11,118 is below its 200-day average 11,136",526,-5057,-7.0,91
+INDIGO,Services,2019-05-02,1505.68,"rank 1, 6-1 month return +76.5%",2019-08-01,1543.55,"Nifty 11,118 is below its 200-day average 11,136",47,1457,2.05,91
+IPCALAB,Healthcare,2019-05-02,463.99,"rank 23, 6-1 month return +40.1%",2019-08-01,459.52,"Nifty 11,118 is below its 200-day average 11,136",155,-1014,-1.41,91
+KAJARIACER,Consumer Durables,2019-05-02,546.76,"rank 3, 6-1 month return +69.9%",2019-08-01,433.81,"Nifty 11,118 is below its 200-day average 11,136",131,-15086,-21.02,91
+MANAPPURAM,Financial Services,2019-05-02,102.72,"rank 4, 6-1 month return +69.5%",2019-08-01,98.96,"Nifty 11,118 is below its 200-day average 11,136",701,-2953,-4.09,91
+NAUKRI,Consumer Services,2019-06-03,399.4,"rank 4, 6-1 month return +40.3%",2019-08-01,435.9,"Nifty 11,118 is below its 200-day average 11,136",183,6336,8.65,59
+NCC,Construction,2019-07-01,87.53,"rank 16, 6-1 month return +27.4%",2019-08-01,64.98,"Nifty 11,118 is below its 200-day average 11,136",836,-19139,-26.1,31
+OBEROIRLTY,Realty,2019-05-02,495.15,"rank 26, 6-1 month return +37.0%",2019-08-01,534.27,"Nifty 11,118 is below its 200-day average 11,136",145,5337,7.42,91
+RAMCOCEM,Construction Materials,2019-06-03,796.61,"rank 22, 6-1 month return +25.4%",2019-08-01,724.97,"Nifty 11,118 is below its 200-day average 11,136",91,-6831,-9.4,59
+RECLTD,Financial Services,2019-05-02,64.42,"rank 7, 6-1 month return +58.8%",2019-08-01,60.89,"Nifty 11,118 is below its 200-day average 11,136",1119,-4261,-5.9,91
+SHREECEM,Construction Materials,2019-06-03,20981.52,"rank 20, 6-1 month return +26.7%",2019-08-01,19516.86,"Nifty 11,118 is below its 200-day average 11,136",3,-4667,-7.4,59
+SIEMENS,Capital Goods,2019-06-03,718.5,"rank 19, 6-1 month return +26.8%",2019-08-01,643.51,"Nifty 11,118 is below its 200-day average 11,136",101,-7884,-10.84,59
+SRF,Chemicals,2019-05-02,498.71,"rank 16, 6-1 month return +45.1%",2019-08-01,523.28,"Nifty 11,118 is below its 200-day average 11,136",144,3207,4.46,91
+UPL,Chemicals,2019-05-02,595.06,"rank 19, 6-1 month return +42.6%",2019-08-01,534.67,"Nifty 11,118 is below its 200-day average 11,136",121,-7615,-10.55,91
+ATGL,Oil Gas & Consumable Fuels,2019-10-01,130.3,"rank 7, 6-1 month return +26.8%",2019-11-01,146.77,"rank 130, outside the top 40",541,8572,12.13,31
+BHARTIARTL,Telecommunication,2019-10-01,349.29,"rank 22, 6-1 month return +13.6%",2019-11-01,343.01,"rank 57, outside the top 40",201,-1574,-2.24,31
+COFORGE,Information Technology,2019-10-01,259.94,"rank 21, 6-1 month return +14.8%",2019-11-01,285.29,"rank 61, outside the top 40",271,6538,9.26,31
+SOBHA,Realty,2019-10-01,464.26,"rank 19, 6-1 month return +15.6%",2019-11-01,405.21,"rank 65, outside the top 40",151,-9211,-13.11,31
+SRF,Chemicals,2019-10-01,536.05,"rank 23, 6-1 month return +13.4%",2019-11-01,565.45,"rank 49, outside the top 40",131,3527,5.01,31
+TCS,Information Technology,2019-10-01,1722.49,"rank 24, 6-1 month return +12.8%",2019-11-01,1902.43,"rank 99, outside the top 40",40,6871,9.95,31
+BEL,Capital Goods,2019-10-01,32.18,"rank 17, 6-1 month return +16.8%",2019-12-02,30.61,"rank 59, outside the top 40",2190,-3755,-5.32,62
+GODREJPROP,Realty,2019-11-01,995.09,"rank 28, 6-1 month return +19.0%",2019-12-02,904.63,"rank 43, outside the top 40",72,-6821,-9.5,31
+INDIGO,Services,2019-10-01,1874.83,"rank 18, 6-1 month return +16.6%",2019-12-02,1455.54,"rank 125, outside the top 40",37,-15791,-22.71,62
+PIDILITIND,Chemicals,2019-10-01,699.73,"rank 16, 6-1 month return +16.9%",2019-12-02,632.06,"rank 50, outside the top 40",100,-7066,-10.08,62
+APOLLOHOSP,Healthcare,2019-10-01,1373.62,"rank 5, 6-1 month return +32.2%",2020-01-01,1414.89,"rank 74, outside the top 40",51,1785,2.54,92
+BATAINDIA,Consumer Durables,2019-10-01,1544.8,"rank 28, 6-1 month return +11.3%",2020-01-01,1568.72,"rank 51, outside the top 40",45,761,1.09,92
+COFORGE,Information Technology,2019-12-02,273.81,"rank 21, 6-1 month return +24.4%",2020-01-01,293.95,"rank 64, outside the top 40",259,4884,6.87,30
+CONCOR,Services,2019-11-01,536.77,"rank 27, 6-1 month return +19.1%",2020-01-01,526.04,"rank 93, outside the top 40",134,-1758,-2.44,61
+MRF,Automobile and Auto Components,2019-11-01,65204.79,"rank 37, 6-1 month return +12.8%",2020-01-01,65414.41,"rank 55, outside the top 40",1,-84,-0.13,61
+PETRONET,Oil Gas & Consumable Fuels,2019-10-01,188.66,"rank 32, 6-1 month return +9.6%",2020-01-01,197.86,"rank 49, outside the top 40",373,3107,4.41,92
+SIEMENS,Capital Goods,2019-10-01,857.39,"rank 26, 6-1 month return +12.3%",2020-01-01,844.85,"rank 42, outside the top 40",82,-1342,-1.9,92
+TORNTPOWER,Power,2019-10-01,243.43,"rank 25, 6-1 month return +12.4%",2020-01-01,238.97,"rank 100, outside the top 40",289,-1602,-2.27,92
+ADANIPOWER,Power,2019-10-01,12.96,"rank 10, 6-1 month return +22.9%",2020-02-03,12.0,"rank 122, outside the top 40",5439,-5527,-7.82,125
+ARE&M,Automobile and Auto Components,2020-01-01,673.13,"rank 29, 6-1 month return +24.1%",2020-02-03,696.36,"rank 81, outside the top 40",106,2136,2.99,33
+NAUKRI,Consumer Services,2019-12-02,508.58,"rank 23, 6-1 month return +23.7%",2020-02-03,520.84,"rank 74, outside the top 40",139,1382,1.95,63
+TATACONSUM,Fast Moving Consumer Goods,2019-10-01,261.4,"rank 3, 6-1 month return +44.6%",2020-02-03,353.97,"rank 46, outside the top 40",269,24530,34.81,125
+ADANIENT,Metals & Mining,2019-12-02,209.9,"rank 19, 6-1 month return +25.5%",2020-03-02,220.79,"Nifty 11,202 is below its 200-day average 11,684",338,3355,4.72,91
+BALKRISIND,Automobile and Auto Components,2020-02-03,981.65,"rank 17, 6-1 month return +36.5%",2020-03-02,1043.42,"Nifty 11,202 is below its 200-day average 11,684",75,4291,5.82,28
+BERGEPAINT,Consumer Durables,2019-10-01,349.85,"rank 15, 6-1 month return +17.2%",2020-03-02,463.36,"Nifty 11,202 is below its 200-day average 11,684",201,22448,31.85,153
+BHARTIARTL,Telecommunication,2020-01-01,430.53,"rank 22, 6-1 month return +26.9%",2020-03-02,504.11,"Nifty 11,202 is below its 200-day average 11,684",165,11794,16.57,61
+BPCL,Oil Gas & Consumable Fuels,2019-11-01,166.76,"rank 5, 6-1 month return +37.8%",2020-03-02,138.52,"Nifty 11,202 is below its 200-day average 11,684",432,-12495,-17.31,122
+DLF,Realty,2020-01-01,218.37,"rank 24, 6-1 month return +26.1%",2020-03-02,195.4,"Nifty 11,202 is below its 200-day average 11,684",326,-7790,-10.92,61
+DMART,Consumer Services,2019-11-01,1999.65,"rank 3, 6-1 month return +42.3%",2020-03-02,2335.0,"Nifty 11,202 is below its 200-day average 11,684",36,11721,16.25,122
+GMRAIRPORT,Services,2020-01-01,18.96,"rank 9, 6-1 month return +45.0%",2020-03-02,18.65,"Nifty 11,202 is below its 200-day average 11,684",3765,-1489,-2.08,61
+GODFRYPHLP,Fast Moving Consumer Goods,2020-02-03,327.56,"rank 1, 6-1 month return +93.2%",2020-03-02,341.27,"Nifty 11,202 is below its 200-day average 11,684",226,2758,3.72,28
+HDFCAMC,Financial Services,2019-10-01,1241.34,"rank 1, 6-1 month return +62.3%",2020-03-02,1413.51,"Nifty 11,202 is below its 200-day average 11,684",56,9307,13.36,153
+HDFCLIFE,Financial Services,2019-10-01,592.98,"rank 2, 6-1 month return +50.9%",2020-03-02,544.69,"Nifty 11,202 is below its 200-day average 11,684",118,-6000,-8.56,153
+IGL,Oil Gas & Consumable Fuels,2020-01-01,189.28,"rank 16, 6-1 month return +33.3%",2020-03-02,200.36,"Nifty 11,202 is below its 200-day average 11,684",377,3847,5.38,61
+JUBLFOOD,Consumer Services,2020-02-03,369.09,"rank 13, 6-1 month return +39.1%",2020-03-02,351.58,"Nifty 11,202 is below its 200-day average 11,684",200,-3827,-5.17,28
+LALPATHLAB,Healthcare,2020-01-01,709.29,"rank 14, 6-1 month return +36.2%",2020-03-02,783.77,"Nifty 11,202 is below its 200-day average 11,684",100,7112,10.0,61
+MOTHERSON,Automobile and Auto Components,2020-02-03,32.73,"rank 18, 6-1 month return +36.0%",2020-03-02,27.05,"Nifty 11,202 is below its 200-day average 11,684",2265,-13166,-17.72,28
+NESTLEIND,Fast Moving Consumer Goods,2019-10-01,643.39,"rank 11, 6-1 month return +20.7%",2020-03-02,741.73,"Nifty 11,202 is below its 200-day average 11,684",109,10379,14.77,153
+PIIND,Chemicals,2019-11-01,1400.96,"rank 9, 6-1 month return +31.3%",2020-03-02,1513.54,"Nifty 11,202 is below its 200-day average 11,684",51,5407,7.55,122
+POLYCAB,Capital Goods,2019-12-02,888.49,"rank 7, 6-1 month return +44.3%",2020-03-02,1047.82,"Nifty 11,202 is below its 200-day average 11,684",79,12243,17.4,91
+TATACOMM,Telecommunication,2020-01-01,365.46,"rank 7, 6-1 month return +49.8%",2020-03-02,339.33,"Nifty 11,202 is below its 200-day average 11,684",195,-5404,-7.57,61
+WHIRLPOOL,Consumer Durables,2020-01-01,2330.88,"rank 12, 6-1 month return +39.6%",2020-03-02,2149.17,"Nifty 11,202 is below its 200-day average 11,684",30,-5754,-8.21,61
+BALKRISIND,Automobile and Auto Components,2020-08-03,1261.13,"rank 21, 6-1 month return +20.5%",2020-09-01,1260.01,"rank 45, outside the top 40",59,-401,-0.54,29
+BHARTIARTL,Telecommunication,2020-08-03,523.47,"rank 29, 6-1 month return +8.6%",2020-09-01,490.29,"rank 57, outside the top 40",142,-5035,-6.76,29
+DMART,Consumer Services,2020-08-03,2068.7,"rank 25, 6-1 month return +17.6%",2020-09-01,2244.0,"rank 116, outside the top 40",36,5961,7.99,29
+INDIACEM,Construction Materials,2020-08-03,109.82,"rank 6, 6-1 month return +44.3%",2020-09-01,113.41,"rank 53, outside the top 40",678,2096,2.81,29
+IRCTC,Consumer Services,2020-08-03,254.69,"rank 8, 6-1 month return +40.9%",2020-09-01,254.5,"rank 167, outside the top 40",292,-389,-0.52,29
+MFSL,Financial Services,2020-08-03,559.0,"rank 35, 6-1 month return +6.1%",2020-09-01,587.1,"rank 81, outside the top 40",133,3394,4.56,29
+NAVINFLUOR,Chemicals,2020-08-03,1747.7,"rank 4, 6-1 month return +52.4%",2020-09-01,1917.25,"rank 42, outside the top 40",42,6775,9.21,29
+NESTLEIND,Fast Moving Consumer Goods,2020-08-03,771.46,"rank 31, 6-1 month return +7.6%",2020-09-01,746.58,"rank 65, outside the top 40",96,-2717,-3.66,29
+TORNTPOWER,Power,2020-08-03,286.95,"rank 39, 6-1 month return +3.2%",2020-09-01,290.35,"rank 52, outside the top 40",259,544,0.73,29
+BEL,Capital Goods,2020-09-01,32.22,"rank 34, 6-1 month return +19.4%",2020-10-01,29.37,"rank 89, outside the top 40",2352,-7026,-9.25,30
+BRITANNIA,Fast Moving Consumer Goods,2020-08-03,3400.29,"rank 27, 6-1 month return +12.6%",2020-10-01,3467.94,"rank 64, outside the top 40",21,1096,1.53,59
+CIPLA,Healthcare,2020-08-03,690.88,"rank 9, 6-1 month return +40.6%",2020-10-01,744.12,"rank 47, outside the top 40",107,5351,7.22,59
+COROMANDEL,Chemicals,2020-08-03,736.92,"rank 16, 6-1 month return +24.7%",2020-10-01,740.61,"rank 111, outside the top 40",101,37,0.05,59
+EICHERMOT,Automobile and Auto Components,2020-09-01,1990.83,"rank 30, 6-1 month return +21.2%",2020-10-01,2066.31,"rank 63, outside the top 40",38,2521,3.33,30
+INFY,Information Technology,2020-09-01,771.96,"rank 24, 6-1 month return +25.1%",2020-10-01,850.59,"rank 92, outside the top 40",98,7348,9.69,30
+MARICO,Fast Moving Consumer Goods,2020-09-01,339.05,"rank 35, 6-1 month return +19.1%",2020-10-01,333.63,"rank 104, outside the top 40",223,-1547,-2.04,30
+MCX,Financial Services,2020-09-01,304.17,"rank 25, 6-1 month return +24.2%",2020-10-01,331.89,"rank 77, outside the top 40",249,6545,8.62,30
+NAUKRI,Consumer Services,2020-09-01,642.09,"rank 27, 6-1 month return +22.4%",2020-10-01,713.22,"rank 73, outside the top 40",118,8034,10.58,30
+AUROPHARMA,Healthcare,2020-08-03,842.1,"rank 3, 6-1 month return +53.1%",2020-11-02,746.24,"rank 104, outside the top 40",88,-8750,-11.78,91
+HINDALCO,Metals & Mining,2020-10-01,170.12,"rank 15, 6-1 month return +118.5%",2020-11-02,164.65,"rank 54, outside the top 40",467,-2906,-3.65,32
+MUTHOOTFIN,Financial Services,2020-08-03,1169.2,"rank 5, 6-1 month return +51.3%",2020-11-02,1133.21,"rank 61, outside the top 40",63,-2594,-3.51,91
+RELIANCE,Oil Gas & Consumable Fuels,2020-08-03,925.84,"rank 23, 6-1 month return +18.4%",2020-11-02,914.88,"rank 45, outside the top 40",80,-1209,-1.63,91
+SAMMAANCAP,Financial Services,2020-10-01,133.48,"rank 12, 6-1 month return +125.3%",2020-11-02,118.79,"rank 89, outside the top 40",595,-9078,-11.4,32
+ADANIGREEN,Power,2020-08-03,342.0,"rank 1, 6-1 month return +87.7%",2021-01-01,1079.9,held 105 trading days; would pass 6 months before the next check,217,159430,214.34,151
+AFFLE,Information Technology,2020-10-01,582.0,"rank 5, 6-1 month return +176.9%",2021-01-01,761.39,"rank not in pool, outside the top 40",136,23986,30.24,92
+COHANCE,Healthcare,2020-10-01,374.12,"rank 1, 6-1 month return +254.5%",2021-01-01,444.66,"rank not in pool, outside the top 40",212,14563,18.32,92
+DIXON,Consumer Durables,2020-08-03,1554.41,"rank 10, 6-1 month return +38.1%",2021-01-01,2694.86,held 105 trading days; would pass 6 months before the next check,47,53152,72.59,151
+ESCORTS,Capital Goods,2020-08-03,1071.67,"rank 7, 6-1 month return +41.7%",2021-01-01,1234.51,"rank 91, outside the top 40",69,10878,14.68,151
+HEROMOTOCO,Automobile and Auto Components,2020-08-03,2196.06,"rank 28, 6-1 month return +11.9%",2021-01-01,2533.61,"rank 133, outside the top 40",33,10788,14.85,151
+IDEA,Telecommunication,2020-08-03,8.4,"rank 2, 6-1 month return +73.3%",2021-01-01,10.75,"rank 174, outside the top 40",8874,20472,27.4,151
+IRB,Construction,2020-09-01,5.67,"rank 18, 6-1 month return +34.2%",2021-01-01,5.73,"rank not in pool, outside the top 40",13366,450,0.59,122
+M&M,Automobile and Auto Components,2020-10-01,580.33,"rank 14, 6-1 month return +122.4%",2021-01-01,684.46,"rank 64, outside the top 40",136,13775,17.41,92
+MPHASIS,Information Technology,2020-09-01,951.48,"rank 12, 6-1 month return +41.5%",2021-01-01,1350.85,"rank 45, outside the top 40",79,31141,41.34,122
+STLTECH,Telecommunication,2020-10-01,148.83,"rank 8, 6-1 month return +150.7%",2021-01-01,180.4,"rank 95, outside the top 40",533,16431,20.67,92
+CDSL,Financial Services,2020-11-02,229.19,"rank 6, 6-1 month return +127.7%",2021-02-01,228.24,"rank 47, outside the top 40",344,-679,-0.86,91
+DEEPAKNTR,Chemicals,2020-09-01,675.4,"rank 19, 6-1 month return +29.5%",2021-02-01,950.71,"rank 67, outside the top 40",112,30425,40.13,153
+GRANULES,Healthcare,2021-01-01,347.67,"rank 7, 6-1 month return +105.3%",2021-02-01,331.3,"rank 92, outside the top 40",258,-4618,-5.14,31
+JINDALSTEL,Metals & Mining,2020-10-01,183.92,"rank 6, 6-1 month return +172.5%",2021-02-01,257.89,"rank 69, outside the top 40",432,31524,39.59,123
+NAVINFLUOR,Chemicals,2021-01-01,2569.74,"rank 32, 6-1 month return +60.3%",2021-02-01,2260.19,"rank 56, outside the top 40",35,-11215,-12.44,31
+EMAMILTD,Fast Moving Consumer Goods,2020-10-01,313.62,"rank 13, 6-1 month return +123.6%",2021-03-01,411.8,"rank 48, outside the top 40",253,24425,30.71,151
+INDIGO,Services,2021-01-01,1716.1,"rank 36, 6-1 month return +54.1%",2021-03-01,1618.27,"rank 47, outside the top 40",52,-5478,-6.12,59
+PNBHOUSING,Financial Services,2020-11-02,280.05,"rank 16, 6-1 month return +89.3%",2021-03-01,362.31,"rank not in pool, outside the top 40",281,22708,28.79,119
+AMBER,Consumer Durables,2021-01-01,2365.25,"rank 29, 6-1 month return +64.6%",2021-04-01,3319.0,"rank 56, outside the top 40",38,35756,39.69,90
+ASHOKLEY,Capital Goods,2021-01-01,42.75,"rank 12, 6-1 month return +88.7%",2021-04-01,51.49,"rank 41, outside the top 40",2106,17954,19.9,90
+ATGL,Oil Gas & Consumable Fuels,2020-10-01,192.63,"rank 18, 6-1 month return +111.7%",2021-04-01,983.37,held 123 trading days; would pass 6 months before the next check,412,324696,408.21,182
+BSOFT,Information Technology,2021-01-01,227.79,"rank 6, 6-1 month return +117.6%",2021-04-01,232.24,"rank 151, outside the top 40",395,1350,1.5,90
+GRASIM,Construction Materials,2021-03-01,1168.64,"rank 21, 6-1 month return +52.2%",2021-04-01,1413.65,"rank 48, outside the top 40",88,21050,20.42,31
+INDIAMART,Consumer Services,2020-11-02,2275.01,"rank 9, 6-1 month return +110.8%",2021-04-01,3643.49,"rank 53, outside the top 40",34,46076,59.43,150
+LAURUSLABS,Healthcare,2020-11-02,312.73,"rank 2, 6-1 month return +191.4%",2021-04-01,355.82,"rank 137, outside the top 40",252,10479,13.27,150
+ADANIENT,Metals & Mining,2020-11-02,338.13,"rank 7, 6-1 month return +123.9%",2021-05-03,1141.81,held 121 trading days; would pass 6 months before the next check,233,186483,236.17,182
+APOLLOTYRE,Automobile and Auto Components,2021-01-01,165.12,"rank 30, 6-1 month return +63.7%",2021-05-03,197.09,"rank 53, outside the top 40",545,16978,18.82,122
+KAJARIACER,Consumer Durables,2021-04-01,881.48,"rank 26, 6-1 month return +84.0%",2021-05-03,862.75,"rank 44, outside the top 40",123,-2787,-2.56,32
+TATAELXSI,Information Technology,2021-01-01,1728.04,"rank 15, 6-1 month return +82.2%",2021-05-03,3258.24,"rank 46, outside the top 40",52,78987,87.7,122
+WOCKPHARMA,Healthcare,2021-02-01,444.14,"rank 9, 6-1 month return +99.5%",2021-05-03,472.35,"rank 81, outside the top 40",209,5464,5.87,91
+ADANIGREEN,Power,2021-01-01,1079.9,"rank 2, 6-1 month return +201.9%",2021-06-01,1270.0,"rank 196, outside the top 40",83,15339,17.08,151
+DLF,Realty,2021-02-01,246.47,"rank 24, 6-1 month return +68.0%",2021-06-01,276.5,"rank 65, outside the top 40",378,10908,11.68,120
+MOTHERSON,Automobile and Auto Components,2021-05-03,56.25,"rank 28, 6-1 month return +85.5%",2021-06-01,63.57,"rank 44, outside the top 40",2037,14354,12.5,29
+SHRIRAMFIN,Financial Services,2021-03-01,235.1,"rank 29, 6-1 month return +44.8%",2021-06-01,259.58,"rank 49, outside the top 40",441,10303,9.92,92
+AFFLE,Information Technology,2021-05-03,1094.26,"rank 21, 6-1 month return +90.8%",2021-07-01,845.1,"rank 51, outside the top 40",104,-26366,-23.12,59
+CHOLAFIN,Financial Services,2021-02-01,396.57,"rank 12, 6-1 month return +90.1%",2021-07-01,508.5,"rank 42, outside the top 40",235,25825,27.65,150
+DIXON,Consumer Durables,2021-01-01,2694.86,"rank 9, 6-1 month return +92.8%",2021-07-01,4420.96,held 122 trading days; would pass 6 months before the next check,33,56433,63.31,181
+NCC,Construction,2021-02-01,54.85,"rank 8, 6-1 month return +104.3%",2021-07-01,80.17,"rank 54, outside the top 40",1700,42531,45.51,150
+TATACHEM,Chemicals,2021-03-01,688.66,"rank 24, 6-1 month return +49.4%",2021-07-01,674.72,"rank 41, outside the top 40",150,-2551,-2.46,122
+TMPV,Automobile and Auto Components,2021-01-01,180.18,"rank 21, 6-1 month return +73.8%",2021-07-01,332.7,held 122 trading days; would pass 6 months before the next check,499,75532,83.82,181
+ADANIPORTS,Services,2021-04-01,689.7,"rank 15, 6-1 month return +99.1%",2021-08-02,663.87,"rank 60, outside the top 40",158,-4562,-4.18,123
+GRASIM,Construction Materials,2021-05-03,1352.27,"rank 31, 6-1 month return +80.2%",2021-08-02,1515.32,"rank 54, outside the top 40",84,13154,11.55,91
+SAIL,Metals & Mining,2021-02-01,49.06,"rank 7, 6-1 month return +105.1%",2021-08-02,122.16,held 123 trading days; would pass 6 months before the next check,1900,138165,147.89,182
+TMPV,Automobile and Auto Components,2021-07-01,332.7,"rank 15, 6-1 month return +80.8%",2021-08-02,291.44,"rank 98, outside the top 40",361,-15401,-12.79,32
+UPL,Chemicals,2021-07-01,748.91,"rank 14, 6-1 month return +81.5%",2021-08-02,769.59,"rank 62, outside the top 40",160,2762,2.3,32
+ADANIENSOL,Power,2021-04-01,923.0,"rank 1, 6-1 month return +198.6%",2021-09-01,1659.6,"rank 86, outside the top 40",118,86233,79.0,153
+CONCOR,Services,2021-07-01,650.5,"rank 17, 6-1 month return +76.7%",2021-09-01,631.51,"rank 109, outside the top 40",185,-4046,-3.35,62
+DIXON,Consumer Durables,2021-08-02,4309.29,"rank 31, 6-1 month return +60.8%",2021-09-01,4148.16,"rank 118, outside the top 40",28,-5044,-4.17,30
+HINDCOPPER,Metals & Mining,2021-08-02,150.7,"rank 3, 6-1 month return +163.0%",2021-09-01,115.41,"rank 85, outside the top 40",804,-28857,-23.76,30
+MOTHERSON,Automobile and Auto Components,2021-07-01,63.72,"rank 36, 6-1 month return +54.0%",2021-09-01,57.74,"rank 121, outside the top 40",1889,-11804,-9.78,62
+NBCC,Construction,2021-04-01,29.59,"rank 33, 6-1 month return +77.3%",2021-09-01,27.81,"rank 58, outside the top 40",3683,-7046,-6.45,153
+ADANIENT,Metals & Mining,2021-05-03,1141.81,"rank 2, 6-1 month return +221.5%",2021-10-01,1461.74,held 105 trading days; would pass 6 months before the next check,100,31407,27.44,151
+ADANIPOWER,Power,2021-06-01,18.8,"rank 7, 6-1 month return +152.6%",2021-10-01,19.2,"rank 154, outside the top 40",6311,1985,1.67,122
+AMBUJACEM,Construction Materials,2021-09-01,407.04,"rank 29, 6-1 month return +53.7%",2021-10-01,384.81,"rank 46, outside the top 40",306,-7348,-5.89,30
+APLAPOLLO,Capital Goods,2021-04-01,699.11,"rank 19, 6-1 month return +92.2%",2021-10-01,806.71,"rank 86, outside the top 40",155,16153,14.87,183
+ATGL,Oil Gas & Consumable Fuels,2021-04-01,983.37,"rank 3, 6-1 month return +169.3%",2021-10-01,1422.91,held 124 trading days; would pass 6 months before the next check,110,47754,44.05,183
+DEEPAKNTR,Chemicals,2021-05-03,1825.59,"rank 13, 6-1 month return +118.7%",2021-10-01,2354.16,"rank 41, outside the top 40",62,32188,28.37,151
+HEGAM,Capital Goods,2021-04-01,274.38,"rank 18, 6-1 month return +93.2%",2021-10-01,415.93,held 124 trading days; would pass 6 months before the next check,397,55578,50.91,183
+BALRAMCHIN,Fast Moving Consumer Goods,2021-06-01,293.46,"rank 20, 6-1 month return +79.1%",2021-11-01,312.65,"rank 71, outside the top 40",404,7203,6.06,153
+GLAND,Healthcare,2021-09-01,3795.86,"rank 20, 6-1 month return +65.5%",2021-11-01,3601.2,"rank 45, outside the top 40",32,-6762,-5.55,61
+IEX,Financial Services,2021-06-01,110.22,"rank 19, 6-1 month return +83.7%",2021-11-01,218.82,held 105 trading days; would pass 6 months before the next check,1076,116053,97.64,153
+LAURUSLABS,Healthcare,2021-08-02,638.96,"rank 17, 6-1 month return +81.9%",2021-11-01,511.95,"rank 62, outside the top 40",189,-24494,-20.24,91
+TATAELXSI,Information Technology,2021-06-01,3440.13,"rank 10, 6-1 month return +116.8%",2021-11-01,5603.21,held 105 trading days; would pass 6 months before the next check,34,72853,62.15,153
+TATASTEEL,Metals & Mining,2021-09-01,125.15,"rank 7, 6-1 month return +101.5%",2021-11-01,115.56,"rank 77, outside the top 40",997,-10105,-8.08,61
+ADANIENSOL,Power,2021-10-01,1558.5,"rank 13, 6-1 month return +81.6%",2021-12-01,1709.55,"rank 61, outside the top 40",83,11927,9.2,61
+GODREJCP,Fast Moving Consumer Goods,2021-10-01,971.76,"rank 32, 6-1 month return +54.8%",2021-12-01,877.15,"rank 92, outside the top 40",133,-13136,-10.14,61
+BEL,Capital Goods,2021-10-01,62.71,"rank 35, 6-1 month return +52.5%",2022-01-03,65.77,"rank 69, outside the top 40",2062,5711,4.41,94
+CDSL,Financial Services,2021-07-01,463.73,"rank 12, 6-1 month return +86.4%",2022-01-03,713.17,held 126 trading days; would pass 6 months before the next check,259,63919,53.1,186
+FSL,Services,2021-08-02,176.3,"rank 11, 6-1 month return +109.9%",2022-01-03,165.46,"rank 158, outside the top 40",687,-7975,-6.57,154
+HFCL,Telecommunication,2021-08-02,75.49,"rank 6, 6-1 month return +130.0%",2022-01-03,78.71,"rank 105, outside the top 40",1606,4617,3.8,154
+JUBLINGREA,Chemicals,2021-10-01,716.36,"rank 2, 6-1 month return +193.7%",2022-01-03,551.53,"rank 103, outside the top 40",180,-30184,-23.36,94
+NATIONALUM,Metals & Mining,2021-10-01,72.44,"rank 19, 6-1 month return +68.8%",2022-01-03,80.81,"rank 55, outside the top 40",1785,14333,11.06,94
+PERSISTENT,Information Technology,2021-07-01,1427.13,"rank 19, 6-1 month return +73.4%",2022-01-03,2378.4,held 126 trading days; would pass 6 months before the next check,84,79188,65.91,186
+POLYCAB,Capital Goods,2021-10-01,2322.67,"rank 38, 6-1 month return +49.4%",2022-01-03,2403.43,"rank 57, outside the top 40",55,3857,3.01,94
+ABREL,Realty,2021-09-01,764.26,"rank 21, 6-1 month return +65.2%",2022-02-01,861.66,"rank 63, outside the top 40",163,15280,12.24,153
+APOLLOHOSP,Healthcare,2022-01-03,4970.67,"rank 15, 6-1 month return +54.6%",2022-02-01,4418.55,"rank 41, outside the top 40",27,-15478,-11.51,29
+COFORGE,Information Technology,2021-11-01,929.59,"rank 7, 6-1 month return +86.2%",2022-02-01,931.04,"rank 64, outside the top 40",138,-377,-0.29,92
+JSWENERGY,Power,2021-09-01,261.51,"rank 1, 6-1 month return +249.6%",2022-02-01,298.69,"rank 50, outside the top 40",477,17136,13.71,153
+MAXHEALTH,Healthcare,2022-01-03,446.57,"rank 20, 6-1 month return +47.4%",2022-02-01,367.67,"rank not in pool, outside the top 40",301,-24300,-18.04,29
+ADANIENSOL,Power,2022-02-01,1931.5,"rank 5, 6-1 month return +79.5%",2022-03-02,2111.0,"Nifty 16,794 is below its 200-day average 16,914",68,11587,8.8,29
+ATGL,Oil Gas & Consumable Fuels,2022-01-03,1682.58,"rank 12, 6-1 month return +62.5%",2022-03-02,1589.67,"Nifty 16,794 is below its 200-day average 16,914",79,-7921,-5.95,58
+BSE,Financial Services,2021-11-01,141.55,"rank 4, 6-1 month return +108.6%",2022-03-02,203.75,"Nifty 16,794 is below its 200-day average 16,914",910,55893,43.29,121
+CLEAN,Chemicals,2022-02-01,2211.65,"rank 20, 6-1 month return +49.9%",2022-03-02,1777.43,"Nifty 16,794 is below its 200-day average 16,914",60,-26592,-19.99,29
+ESCORTS,Capital Goods,2022-01-03,1829.47,"rank 17, 6-1 month return +52.5%",2022-03-02,1803.41,"Nifty 16,794 is below its 200-day average 16,914",73,-2499,-1.87,58
+GMRAIRPORT,Services,2021-11-01,36.67,"rank 20, 6-1 month return +66.3%",2022-03-02,37.8,"Nifty 16,794 is below its 200-day average 16,914",3513,3381,2.62,121
+IDEA,Telecommunication,2022-02-01,10.85,"rank 8, 6-1 month return +69.7%",2022-03-02,10.25,"Nifty 16,794 is below its 200-day average 16,914",12277,-7949,-5.95,29
+IEX,Financial Services,2022-01-03,234.22,"rank 6, 6-1 month return +95.2%",2022-03-02,189.27,"Nifty 16,794 is below its 200-day average 16,914",574,-26348,-19.55,58
+INDHOTEL,Consumer Services,2021-11-01,184.87,"rank 16, 6-1 month return +68.1%",2022-03-02,194.5,"Nifty 16,794 is below its 200-day average 16,914",696,6106,4.74,121
+IRCTC,Consumer Services,2021-10-01,721.83,"rank 30, 6-1 month return +57.5%",2022-03-02,761.52,"Nifty 16,794 is below its 200-day average 16,914",179,6507,5.02,152
+KPITTECH,Information Technology,2022-02-01,635.13,"rank 2, 6-1 month return +107.5%",2022-03-02,548.5,"Nifty 16,794 is below its 200-day average 16,914",209,-18661,-14.03,29
+LODHA,Realty,2021-11-01,519.73,"rank 10, 6-1 month return +77.8%",2022-03-02,551.51,"Nifty 16,794 is below its 200-day average 16,914",247,7255,5.64,121
+LTTS,Information Technology,2022-01-03,5262.64,"rank 7, 6-1 month return +91.5%",2022-03-02,4176.52,"Nifty 16,794 is below its 200-day average 16,914",25,-27684,-20.99,58
+SONACOMS,Automobile and Auto Components,2022-01-03,724.56,"rank 2, 6-1 month return +121.7%",2022-03-02,605.87,"Nifty 16,794 is below its 200-day average 16,914",185,-22512,-16.76,58
+SRF,Chemicals,2021-09-01,2027.33,"rank 24, 6-1 month return +58.0%",2022-03-02,2345.82,"Nifty 16,794 is below its 200-day average 16,914",61,18827,15.19,182
+TATAPOWER,Power,2021-12-01,212.67,"rank 3, 6-1 month return +109.5%",2022-03-02,212.67,"Nifty 16,794 is below its 200-day average 16,914",607,-584,-0.45,91
+TITAN,Consumer Durables,2021-12-01,2370.81,"rank 20, 6-1 month return +51.0%",2022-03-02,2508.74,"Nifty 16,794 is below its 200-day average 16,914",54,6855,5.34,91
+TMPV,Automobile and Auto Components,2022-02-01,494.91,"rank 14, 6-1 month return +60.6%",2022-03-02,441.28,"Nifty 16,794 is below its 200-day average 16,914",269,-14994,-11.24,29
+TRIDENT,Textiles,2022-01-03,50.74,"rank 1, 6-1 month return +189.8%",2022-03-02,46.62,"Nifty 16,794 is below its 200-day average 16,914",2650,-11492,-8.53,58
+ZEEL,Media Entertainment & Publication,2021-11-01,285.27,"rank 15, 6-1 month return +68.5%",2022-03-02,215.2,"Nifty 16,794 is below its 200-day average 16,914",451,-32110,-24.9,121
+ADANIGREEN,Power,2022-04-01,1935.55,"rank 3, 6-1 month return +61.1%",2022-05-02,2860.0,"Nifty 17,103 is below its 200-day average 17,226",66,60302,47.1,31
+BALRAMCHIN,Fast Moving Consumer Goods,2022-04-01,472.14,"rank 30, 6-1 month return +13.2%",2022-05-02,421.06,"Nifty 17,103 is below its 200-day average 17,226",272,-14442,-11.22,31
+BSE,Financial Services,2022-04-01,298.48,"rank 5, 6-1 month return +54.4%",2022-05-02,282.63,"Nifty 17,103 is below its 200-day average 17,226",430,-7377,-5.73,31
+CANBK,Financial Services,2022-04-01,38.58,"rank 10, 6-1 month return +34.1%",2022-05-02,38.49,"Nifty 17,103 is below its 200-day average 17,226",3332,-868,-0.67,31
+CHAMBLFERT,Chemicals,2022-04-01,378.5,"rank 26, 6-1 month return +15.1%",2022-05-02,407.11,"Nifty 17,103 is below its 200-day average 17,226",339,9100,7.08,31
+DEVYANI,Consumer Services,2022-04-01,174.55,"rank 12, 6-1 month return +32.6%",2022-05-02,170.85,"Nifty 17,103 is below its 200-day average 17,226",736,-3295,-2.56,31
+ESCORTS,Capital Goods,2022-04-01,1608.77,"rank 16, 6-1 month return +24.2%",2022-05-02,1571.44,"Nifty 17,103 is below its 200-day average 17,226",79,-3515,-2.76,31
+GMRAIRPORT,Services,2022-04-01,36.9,"rank 24, 6-1 month return +17.3%",2022-05-02,37.45,"Nifty 17,103 is below its 200-day average 17,226",3483,1333,1.03,31
+IRB,Construction,2022-04-01,12.3,"rank 17, 6-1 month return +22.8%",2022-05-02,11.29,"Nifty 17,103 is below its 200-day average 17,226",10449,-11068,-8.59,31
+KPITTECH,Information Technology,2022-04-01,586.69,"rank 2, 6-1 month return +67.0%",2022-05-02,524.94,"Nifty 17,103 is below its 200-day average 17,226",219,-14071,-10.93,31
+NATIONALUM,Metals & Mining,2022-04-01,99.63,"rank 6, 6-1 month return +42.6%",2022-05-02,84.18,"Nifty 17,103 is below its 200-day average 17,226",1290,-20468,-15.89,31
+ONGC,Oil Gas & Consumable Fuels,2022-04-01,122.8,"rank 22, 6-1 month return +18.4%",2022-05-02,118.49,"Nifty 17,103 is below its 200-day average 17,226",1046,-5072,-3.94,31
+PAGEIND,Textiles,2022-04-01,40582.53,"rank 13, 6-1 month return +29.9%",2022-05-02,42706.73,"Nifty 17,103 is below its 200-day average 17,226",3,5810,4.76,31
+SONACOMS,Automobile and Auto Components,2022-04-01,658.4,"rank 28, 6-1 month return +14.5%",2022-05-02,611.72,"Nifty 17,103 is below its 200-day average 17,226",195,-9660,-7.51,31
+TATAELXSI,Information Technology,2022-04-01,8437.1,"rank 29, 6-1 month return +13.5%",2022-05-02,7303.16,"Nifty 17,103 is below its 200-day average 17,226",15,-17540,-13.83,31
+TATAPOWER,Power,2022-04-01,229.73,"rank 4, 6-1 month return +59.3%",2022-05-02,232.0,"Nifty 17,103 is below its 200-day average 17,226",559,687,0.53,31
+TITAN,Consumer Durables,2022-04-01,2496.93,"rank 21, 6-1 month return +19.6%",2022-05-02,2395.6,"Nifty 17,103 is below its 200-day average 17,226",51,-5729,-4.49,31
+TMPV,Automobile and Auto Components,2022-04-01,422.82,"rank 7, 6-1 month return +37.9%",2022-05-02,426.66,"Nifty 17,103 is below its 200-day average 17,226",304,588,0.46,31
+TRIDENT,Textiles,2022-04-01,50.37,"rank 1, 6-1 month return +98.9%",2022-05-02,47.89,"Nifty 17,103 is below its 200-day average 17,226",2552,-6903,-5.36,31
+VEDL,Metals & Mining,2022-04-01,217.92,"rank 9, 6-1 month return +36.0%",2022-05-02,219.37,"Nifty 17,103 is below its 200-day average 17,226",589,275,0.21,31
+PIIND,Chemicals,2022-08-01,3061.42,"rank 24, 6-1 month return +8.0%",2022-10-03,2930.75,"rank 42, outside the top 40",42,-6055,-4.7,63
+PVRINOX,Media Entertainment & Publication,2022-08-01,2167.0,"rank 11, 6-1 month return +21.1%",2022-10-03,1793.0,"rank 119, outside the top 40",59,-22592,-17.63,63
+TATAELXSI,Information Technology,2022-08-01,8327.35,"rank 13, 6-1 month return +17.8%",2022-10-03,8094.44,"rank 113, outside the top 40",15,-4048,-3.23,63
+TORNTPHARM,Healthcare,2022-08-01,1494.33,"rank 22, 6-1 month return +8.5%",2022-10-03,1495.15,"rank 75, outside the top 40",86,-508,-0.39,63
+TRENT,Consumer Services,2022-08-01,1263.58,"rank 28, 6-1 month return +5.1%",2022-10-03,1414.06,"rank 60, outside the top 40",102,14734,11.41,63
+COROMANDEL,Chemicals,2022-08-01,1009.35,"rank 9, 6-1 month return +26.5%",2022-11-01,935.35,"rank 50, outside the top 40",128,-10032,-7.75,92
+HAVELLS,Consumer Durables,2022-10-03,1314.62,"rank 38, 6-1 month return +20.8%",2022-11-01,1188.86,"rank 85, outside the top 40",103,-13533,-9.97,29
+M&MFIN,Financial Services,2022-08-01,171.39,"rank 18, 6-1 month return +12.0%",2022-11-01,186.4,"rank 90, outside the top 40",756,10739,8.27,92
+PAGEIND,Textiles,2022-10-03,47741.44,"rank 36, 6-1 month return +21.0%",2022-11-01,47124.87,"rank 51, outside the top 40",2,-1660,-1.73,29
+PAYTM,Financial Services,2022-10-03,644.75,"rank 18, 6-1 month return +35.3%",2022-11-01,640.0,"rank 46, outside the top 40",211,-1612,-1.18,29
+ADANIPOWER,Power,2022-08-01,62.93,"rank 1, 6-1 month return +148.8%",2022-12-01,67.3,"rank 145, outside the top 40",2060,8399,6.46,122
+JUBLFOOD,Consumer Services,2022-10-03,617.82,"rank 47, 6-1 month return +18.5%",2022-12-01,544.0,"rank 107, outside the top 40",220,-16815,-12.34,59
+PIDILITIND,Chemicals,2022-11-01,1268.63,"rank 31, 6-1 month return +13.2%",2022-12-01,1344.61,"rank 69, outside the top 40",108,7571,5.51,30
+ADANIENSOL,Power,2022-08-01,3129.9,"rank 10, 6-1 month return +23.1%",2023-01-02,2609.6,"rank 100, outside the top 40",41,-21862,-17.0,154
+BEL,Capital Goods,2022-08-01,87.9,"rank 14, 6-1 month return +16.0%",2023-01-02,96.38,"rank 53, outside the top 40",1475,11890,9.15,154
+COALINDIA,Oil Gas & Consumable Fuels,2022-08-01,149.12,"rank 12, 6-1 month return +19.2%",2023-01-02,171.74,"rank 67, outside the top 40",869,19029,14.65,154
+GRANULES,Healthcare,2022-12-01,342.13,"rank 20, 6-1 month return +37.6%",2023-01-02,315.37,"rank 89, outside the top 40",406,-11464,-8.23,32
+ITC,Fast Moving Consumer Goods,2022-08-01,251.09,"rank 4, 6-1 month return +33.7%",2023-01-02,273.31,"rank 85, outside the top 40",516,10857,8.36,154
+KPITTECH,Information Technology,2022-11-01,694.94,"rank 32, 6-1 month return +12.9%",2023-01-02,690.06,"rank 41, outside the top 40",198,-1583,-1.15,62
+M&M,Automobile and Auto Components,2022-08-01,1147.15,"rank 7, 6-1 month return +27.4%",2023-01-02,1206.56,"rank 115, outside the top 40",113,6115,4.71,154
+TRENT,Consumer Services,2022-12-01,1468.42,"rank 21, 6-1 month return +36.6%",2023-01-02,1353.27,"rank 57, outside the top 40",94,-11421,-8.26,32
+TVSMOTOR,Automobile and Auto Components,2022-08-01,894.03,"rank 3, 6-1 month return +34.5%",2023-01-02,1067.25,"rank 74, outside the top 40",145,24477,18.84,154
+ADANIENT,Metals & Mining,2022-08-01,2571.17,"rank 6, 6-1 month return +29.9%",2023-02-01,2989.56,held 125 trading days; would pass 6 months before the next check,50,20294,15.75,184
+AMBUJACEM,Construction Materials,2022-08-01,370.49,"rank 26, 6-1 month return +5.4%",2023-02-01,402.13,held 125 trading days; would pass 6 months before the next check,350,10467,8.05,184
+ATGL,Oil Gas & Consumable Fuels,2022-08-01,3139.69,"rank 5, 6-1 month return +30.7%",2023-02-01,1948.33,held 125 trading days; would pass 6 months before the next check,41,-49315,-38.22,184
+HAL,Capital Goods,2022-08-01,961.98,"rank 8, 6-1 month return +26.8%",2023-02-01,1234.75,held 125 trading days; would pass 6 months before the next check,134,35889,27.78,184
+HFCL,Telecommunication,2022-12-01,79.4,"rank 28, 6-1 month return +31.7%",2023-02-01,69.56,"rank 76, outside the top 40",1751,-17818,-12.79,62
+INDHOTEL,Consumer Services,2022-08-01,261.03,"rank 17, 6-1 month return +12.4%",2023-02-01,313.89,held 125 trading days; would pass 6 months before the next check,496,25576,19.71,184
+INDIACEM,Construction Materials,2022-11-01,242.5,"rank 19, 6-1 month return +20.4%",2023-02-01,195.0,"rank 52, outside the top 40",569,-27588,-19.95,92
+LT,Construction,2023-01-02,2014.57,"rank 37, 6-1 month return +37.7%",2023-02-01,2053.16,"rank 53, outside the top 40",68,2002,1.46,30
+TITAN,Consumer Durables,2023-01-02,2573.89,"rank 40, 6-1 month return +36.8%",2023-02-01,2377.96,"rank 78, outside the top 40",53,-10975,-8.03,30
+VBL,Fast Moving Consumer Goods,2022-08-01,175.93,"rank 2, 6-1 month return +37.2%",2023-02-01,229.31,held 125 trading days; would pass 6 months before the next check,737,38666,29.75,184
+AMBUJACEM,Construction Materials,2023-02-01,402.13,"rank 18, 6-1 month return +41.3%",2023-03-01,338.26,"Nifty 17,304 is below its 200-day average 17,384",326,-21366,-16.26,28
+APOLLOTYRE,Automobile and Auto Components,2023-01-02,309.92,"rank 9, 6-1 month return +68.8%",2023-03-01,300.07,"Nifty 17,304 is below its 200-day average 17,384",442,-4958,-3.61,58
+BHARTIARTL,Telecommunication,2023-02-01,752.29,"rank 36, 6-1 month return +21.4%",2023-03-01,719.76,"Nifty 17,304 is below its 200-day average 17,384",174,-6237,-4.75,28
+BHEL,Capital Goods,2023-01-02,78.74,"rank 3, 6-1 month return +84.6%",2023-03-01,69.04,"Nifty 17,304 is below its 200-day average 17,384",1741,-17460,-12.71,58
+ETERNAL,Consumer Services,2023-02-01,50.0,"rank 23, 6-1 month return +29.8%",2023-03-01,53.5,"Nifty 17,304 is below its 200-day average 17,384",2629,8589,6.52,28
+FEDERALBNK,Financial Services,2022-11-01,129.21,"rank 24, 6-1 month return +16.6%",2023-03-01,126.92,"Nifty 17,304 is below its 200-day average 17,384",1067,-3061,-2.22,120
+HSCL,Chemicals,2022-10-03,98.9,"rank 17, 6-1 month return +36.2%",2023-03-01,83.3,"Nifty 17,304 is below its 200-day average 17,384",1376,-22032,-16.15,149
+IDFCFIRSTB,Financial Services,2022-11-01,56.05,"rank 21, 6-1 month return +17.6%",2023-03-01,54.91,"Nifty 17,304 is below its 200-day average 17,384",2462,-3425,-2.48,120
+IGL,Oil Gas & Consumable Fuels,2023-02-01,193.38,"rank 37, 6-1 month return +21.4%",2023-03-01,200.3,"Nifty 17,304 is below its 200-day average 17,384",679,4098,3.11,28
+JINDALSTEL,Metals & Mining,2023-01-02,579.78,"rank 11, 6-1 month return +66.5%",2023-03-01,547.47,"Nifty 17,304 is below its 200-day average 17,384",236,-8224,-6.0,58
+KPITTECH,Information Technology,2023-01-02,690.06,"rank 41, 6-1 month return +36.3%",2023-03-01,811.52,"Nifty 17,304 is below its 200-day average 17,384",198,23380,17.07,58
+MAXHEALTH,Healthcare,2023-02-01,460.68,"rank 41, 6-1 month return +21.1%",2023-03-01,425.55,"Nifty 17,304 is below its 200-day average 17,384",285,-10579,-8.04,28
+NMDC,Metals & Mining,2023-02-01,34.81,"rank 9, 6-1 month return +51.6%",2023-03-01,32.22,"Nifty 17,304 is below its 200-day average 17,384",3776,-10337,-7.85,28
+ONGC,Oil Gas & Consumable Fuels,2023-02-01,117.44,"rank 38, 6-1 month return +21.1%",2023-03-01,125.68,"Nifty 17,304 is below its 200-day average 17,384",1119,8608,6.54,28
+REDINGTON,Services,2023-01-02,162.13,"rank 21, 6-1 month return +47.9%",2023-03-01,152.63,"Nifty 17,304 is below its 200-day average 17,384",846,-8635,-6.28,58
+SUZLON,Capital Goods,2023-02-01,10.1,"rank 3, 6-1 month return +89.2%",2023-03-01,8.25,"Nifty 17,304 is below its 200-day average 17,384",13016,-24617,-18.68,28
+TATACOMM,Telecommunication,2023-01-02,1248.62,"rank 32, 6-1 month return +40.4%",2023-03-01,1153.16,"Nifty 17,304 is below its 200-day average 17,384",109,-10994,-8.06,58
+TIINDIA,Automobile and Auto Components,2023-01-02,2744.75,"rank 16, 6-1 month return +56.8%",2023-03-01,2776.89,"Nifty 17,304 is below its 200-day average 17,384",49,966,0.72,58
+VBL,Fast Moving Consumer Goods,2023-02-01,229.31,"rank 10, 6-1 month return +51.3%",2023-03-01,259.48,"Nifty 17,304 is below its 200-day average 17,384",573,16655,12.65,28
+ZYDUSLIFE,Healthcare,2023-02-01,423.78,"rank 45, 6-1 month return +20.1%",2023-03-01,457.8,"Nifty 17,304 is below its 200-day average 17,384",310,9932,7.54,28
+GODREJCP,Fast Moving Consumer Goods,2023-05-02,861.06,"rank 19, 6-1 month return +16.0%",2023-06-01,1008.68,"rank 57, outside the top 40",152,21799,16.62,30
+MAXHEALTH,Healthcare,2023-05-02,458.0,"rank 31, 6-1 month return +11.9%",2023-06-01,542.41,"rank 48, outside the top 40",287,23580,17.9,30
+SHREECEM,Construction Materials,2023-05-02,23984.89,"rank 12, 6-1 month return +21.4%",2023-06-01,24975.23,"rank 71, outside the top 40",5,4401,3.66,30
+BOSCHLTD,Automobile and Auto Components,2023-05-02,924.25,"rank 15, 6-1 month return +19.4%",2023-07-03,911.28,"rank 86, outside the top 40",142,-2428,-1.85,62
+DALBHARAT,Construction Materials,2023-05-02,1961.28,"rank 14, 6-1 month return +20.7%",2023-07-03,2147.47,"rank 49, outside the top 40",67,11856,9.0,62
+GAIL,Oil Gas & Consumable Fuels,2023-05-02,94.42,"rank 10, 6-1 month return +23.7%",2023-07-03,92.23,"rank 55, outside the top 40",1392,-3628,-2.75,62
+JINDALSTEL,Metals & Mining,2023-05-02,581.76,"rank 11, 6-1 month return +21.8%",2023-07-03,578.79,"rank 151, outside the top 40",225,-1256,-0.96,62
+LT,Construction,2023-05-02,2284.37,"rank 29, 6-1 month return +13.4%",2023-07-03,2385.44,"rank 105, outside the top 40",57,5162,3.96,62
+NATIONALUM,Metals & Mining,2023-05-02,72.18,"rank 23, 6-1 month return +14.9%",2023-07-03,71.4,"rank 45, outside the top 40",1821,-2006,-1.52,62
+ONGC,Oil Gas & Consumable Fuels,2023-05-02,131.88,"rank 13, 6-1 month return +21.3%",2023-07-03,132.54,"rank 68, outside the top 40",996,68,0.05,62
+ZYDUSLIFE,Healthcare,2023-05-02,507.54,"rank 18, 6-1 month return +17.2%",2023-07-03,573.0,"rank 41, outside the top 40",259,16323,12.39,62
+IGL,Oil Gas & Consumable Fuels,2023-07-03,221.79,"rank 38, 6-1 month return +20.2%",2023-08-01,217.26,"rank 82, outside the top 40",624,-3443,-2.48,29
+INDIAMART,Consumer Services,2023-05-02,2518.07,"rank 27, 6-1 month return +14.1%",2023-08-01,2956.35,"rank 59, outside the top 40",52,22150,16.88,91
+INDIGO,Services,2023-07-03,2621.57,"rank 36, 6-1 month return +21.2%",2023-08-01,2584.63,"rank 44, outside the top 40",52,-2530,-1.85,29
+IOC,Oil Gas & Consumable Fuels,2023-07-03,75.4,"rank 37, 6-1 month return +21.0%",2023-08-01,79.63,"rank 108, outside the top 40",1837,7136,5.14,29
+NATIONALUM,Metals & Mining,2023-07-03,71.4,"rank 45, 6-1 month return +18.2%",2023-08-01,83.29,"rank 146, outside the top 40",1940,22386,16.13,29
+PERSISTENT,Information Technology,2023-05-02,2323.06,"rank 17, 6-1 month return +17.4%",2023-08-01,2327.52,"rank 107, outside the top 40",56,-336,-0.26,91
+SIEMENS,Capital Goods,2023-05-02,2007.3,"rank 16, 6-1 month return +19.0%",2023-08-01,2322.0,"rank 45, outside the top 40",65,19822,15.16,91
+APOLLOTYRE,Automobile and Auto Components,2023-05-02,332.57,"rank 40, 6-1 month return +8.8%",2023-09-01,374.76,"rank 51, outside the top 40",395,16038,12.18,122
+CUMMINSIND,Capital Goods,2023-05-02,1502.88,"rank 4, 6-1 month return +35.8%",2023-09-01,1628.32,"rank 95, outside the top 40",87,10300,7.86,122
+INDHOTEL,Consumer Services,2023-07-03,390.82,"rank 28, 6-1 month return +24.0%",2023-09-01,417.54,"rank 77, outside the top 40",354,8816,6.36,60
+INDIGO,Services,2023-08-01,2584.63,"rank 44, 6-1 month return +25.0%",2023-09-01,2425.85,"rank 44, outside the top 40",55,-9353,-6.56,31
+ITC,Fast Moving Consumer Goods,2023-06-01,383.68,"rank 12, 6-1 month return +26.8%",2023-09-01,377.68,"rank 97, outside the top 40",350,-2701,-2.01,92
+KPITTECH,Information Technology,2023-05-02,899.86,"rank 9, 6-1 month return +24.5%",2023-09-01,1157.11,"rank 69, outside the top 40",146,36883,28.01,122
+PIIND,Chemicals,2023-08-01,3577.04,"rank 33, 6-1 month return +29.4%",2023-09-01,3601.95,"rank 122, outside the top 40",39,342,0.24,31
+POLICYBZR,Financial Services,2023-05-02,601.9,"rank 1, 6-1 month return +46.7%",2023-09-01,782.0,"rank 60, outside the top 40",218,38583,29.34,122
+TITAN,Consumer Durables,2023-08-01,2996.11,"rank 37, 6-1 month return +28.6%",2023-09-01,3082.38,"rank 87, outside the top 40",47,3412,2.42,31
+TRENT,Consumer Services,2023-08-01,1755.59,"rank 13, 6-1 month return +46.8%",2023-09-01,2054.53,"rank 70, outside the top 40",81,23520,16.5,31
+VBL,Fast Moving Consumer Goods,2023-05-02,288.95,"rank 6, 6-1 month return +31.3%",2023-09-01,357.55,"rank 91, outside the top 40",454,30486,23.19,122
+ADANIENT,Metals & Mining,2023-09-01,2377.83,"rank 6, 6-1 month return +88.7%",2023-10-03,2414.78,"rank 47, outside the top 40",60,1570,1.1,32
+ADANIGREEN,Power,2023-09-01,928.6,"rank 3, 6-1 month return +123.4%",2023-10-03,995.1,"rank 194, outside the top 40",155,9637,6.68,32
+DLF,Realty,2023-07-03,476.84,"rank 22, 6-1 month return +28.1%",2023-10-03,517.45,"rank 51, outside the top 40",290,11130,8.03,92
+PFC,Financial Services,2023-05-02,116.26,"rank 2, 6-1 month return +46.3%",2023-10-03,218.08,held 106 trading days; would pass 6 months before the next check,1130,114204,86.74,154
+TMPV,Automobile and Auto Components,2023-07-03,584.54,"rank 11, 6-1 month return +36.8%",2023-10-03,618.22,"rank 44, outside the top 40",237,7341,5.29,92
+BLS,Consumer Services,2023-09-01,285.3,"rank 21, 6-1 month return +51.9%",2023-11-01,256.25,"rank 41, outside the top 40",504,-15256,-10.59,61
+EXIDEIND,Automobile and Auto Components,2023-09-01,264.35,"rank 23, 6-1 month return +51.0%",2023-11-01,251.62,"rank 52, outside the top 40",544,-7554,-5.24,61
+GLENMARK,Healthcare,2023-07-03,670.75,"rank 7, 6-1 month return +40.6%",2023-11-01,746.35,"rank 45, outside the top 40",206,14917,10.77,121
+GMRAIRPORT,Services,2023-10-03,59.4,"rank 30, 6-1 month return +56.7%",2023-11-01,55.0,"rank not in pool, outside the top 40",2539,-11825,-7.82,29
+GODREJPROP,Realty,2023-08-01,1741.53,"rank 34, 6-1 month return +29.0%",2023-11-01,1652.01,"rank 117, outside the top 40",82,-7966,-5.57,92
+AUROPHARMA,Healthcare,2023-06-01,647.71,"rank 3, 6-1 month return +33.9%",2023-12-01,1039.63,held 124 trading days; would pass 6 months before the next check,207,80342,59.79,183
+HINDCOPPER,Metals & Mining,2023-11-01,141.29,"rank 24, 6-1 month return +55.1%",2023-12-01,172.97,"rank 42, outside the top 40",1061,32857,21.87,30
+RPOWER,Power,2023-11-01,16.9,"rank 23, 6-1 month return +57.0%",2023-12-01,21.2,"rank 55, outside the top 40",8871,37385,24.88,30
+RVNL,Construction,2023-06-01,120.81,"rank 1, 6-1 month return +65.3%",2023-12-01,162.34,"rank 52, outside the top 40",1114,45554,33.77,183
+TATACOMM,Telecommunication,2023-09-01,1736.2,"rank 26, 6-1 month return +48.6%",2023-12-01,1677.76,"rank 47, outside the top 40",82,-5422,-3.8,91
+DIXON,Consumer Durables,2023-08-01,4132.94,"rank 42, 6-1 month return +26.2%",2024-01-01,6549.7,"rank 80, outside the top 40",34,81353,57.76,153
+LODHA,Realty,2023-10-03,791.2,"rank 23, 6-1 month return +68.3%",2024-01-01,1006.36,"rank 60, outside the top 40",190,40111,26.62,90
+LT,Construction,2023-12-01,3047.08,"rank 41, 6-1 month return +33.0%",2024-01-01,3444.33,"rank 62, outside the top 40",53,20280,12.53,31
+OLECTRA,Automobile and Auto Components,2023-10-03,1199.67,"rank 13, 6-1 month return +89.5%",2024-01-01,1347.67,"rank 63, outside the top 40",125,17784,11.83,90
+GLAND,Healthcare,2023-12-01,1748.82,"rank 10, 6-1 month return +68.3%",2024-02-01,1904.11,"rank not in pool, outside the top 40",93,13678,8.39,62
+JSWENERGY,Power,2023-12-01,406.65,"rank 18, 6-1 month return +57.9%",2024-02-01,502.13,"rank 49, outside the top 40",400,37376,22.93,62
+LUPIN,Healthcare,2023-11-01,1116.99,"rank 22, 6-1 month return +60.4%",2024-02-01,1487.29,"rank 47, outside the top 40",134,48835,32.55,92
+MAZDOCK,Capital Goods,2023-08-01,925.23,"rank 4, 6-1 month return +64.3%",2024-02-01,1127.62,"rank 91, outside the top 40",154,30457,21.33,184
+NCC,Construction,2024-01-01,161.96,"rank 43, 6-1 month return +41.5%",2024-02-01,210.47,"rank 99, outside the top 40",1077,51347,29.37,31
+OBEROIRLTY,Realty,2024-01-01,1418.97,"rank 41, 6-1 month return +42.9%",2024-02-01,1304.44,"rank 66, outside the top 40",122,-14720,-8.48,31
+ADANIPOWER,Power,2023-09-01,63.0,"rank 8, 6-1 month return +86.3%",2024-03-01,110.48,held 122 trading days; would pass 6 months before the next check,2286,107647,74.58,182
+BSOFT,Information Technology,2023-09-01,484.61,"rank 18, 6-1 month return +53.6%",2024-03-01,743.02,held 122 trading days; would pass 6 months before the next check,297,75927,52.63,182
+DIXON,Consumer Durables,2024-02-01,6151.32,"rank 22, 6-1 month return +60.8%",2024-03-01,6708.45,"rank 107, outside the top 40",29,15318,8.57,29
+ETERNAL,Consumer Services,2023-09-01,98.3,"rank 15, 6-1 month return +55.6%",2024-03-01,168.0,"rank 44, outside the top 40",1465,101233,70.14,182
+IRCON,Construction,2023-09-01,108.69,"rank 7, 6-1 month return +88.6%",2024-03-01,222.12,held 122 trading days; would pass 6 months before the next check,1325,149307,103.44,182
+NTPC,Power,2024-02-01,296.09,"rank 24, 6-1 month return +58.0%",2024-03-01,313.51,"rank 58, outside the top 40",622,9983,5.41,29
+RECLTD,Financial Services,2023-09-01,206.19,"rank 10, 6-1 month return +81.8%",2024-03-01,390.98,held 122 trading days; would pass 6 months before the next check,698,128045,88.77,182
+SAMMAANCAP,Financial Services,2023-10-03,163.26,"rank 6, 6-1 month return +108.1%",2024-03-01,189.57,"rank 95, outside the top 40",924,23579,15.6,150
+SUZLON,Capital Goods,2023-09-01,24.55,"rank 2, 6-1 month return +129.8%",2024-03-01,45.6,held 122 trading days; would pass 6 months before the next check,5866,122553,84.91,182
+TRENT,Consumer Services,2023-11-01,2158.27,"rank 31, 6-1 month return +51.1%",2024-03-01,3914.16,"rank 45, outside the top 40",69,120214,80.54,121
+TVSMOTOR,Automobile and Auto Components,2024-01-01,2008.62,"rank 36, 6-1 month return +44.4%",2024-03-01,2115.33,"rank 51, outside the top 40",86,8379,4.84,60
+CHENNPETRO,Oil Gas & Consumable Fuels,2024-03-01,793.21,"rank 9, 6-1 month return +122.6%",2024-05-02,911.27,"rank not in pool, outside the top 40",235,26842,14.37,62
+COALINDIA,Oil Gas & Consumable Fuels,2024-01-01,311.97,"rank 24, 6-1 month return +62.4%",2024-05-02,382.17,"rank 52, outside the top 40",559,38369,21.95,122
+HEROMOTOCO,Automobile and Auto Components,2024-03-01,4112.85,"rank 38, 6-1 month return +58.8%",2024-05-02,4265.11,"rank 51, outside the top 40",45,6003,3.24,62
+IDEA,Telecommunication,2023-11-01,11.9,"rank 16, 6-1 month return +67.6%",2024-05-02,13.25,"rank 139, outside the top 40",12598,16294,10.84,183
+KALYANKJIL,Consumer Durables,2023-10-03,225.9,"rank 9, 6-1 month return +96.8%",2024-05-02,411.04,"rank 69, outside the top 40",667,122531,81.14,212
+LODHA,Realty,2024-03-01,1154.09,"rank 35, 6-1 month return +63.6%",2024-05-02,1227.56,"rank 60, outside the top 40",161,10965,5.89,62
+NMDC,Metals & Mining,2023-12-01,53.93,"rank 21, 6-1 month return +49.3%",2024-05-02,76.75,"rank 92, outside the top 40",3021,68047,41.67,153
+PERSISTENT,Information Technology,2024-02-01,4148.83,"rank 23, 6-1 month return +58.4%",2024-05-02,3348.61,"rank 73, outside the top 40",44,-35952,-19.65,91
+RVNL,Construction,2024-03-01,241.66,"rank 6, 6-1 month return +149.3%",2024-05-02,283.61,"rank 42, outside the top 40",772,31476,16.83,62
+BAJAJ-AUTO,Automobile and Auto Components,2024-03-01,7589.02,"rank 32, 6-1 month return +67.3%",2024-06-03,8757.67,"rank 42, outside the top 40",24,27165,14.88,94
+BSE,Financial Services,2024-03-01,781.14,"rank 4, 6-1 month return +157.2%",2024-06-03,922.54,"rank 97, outside the top 40",238,32740,17.57,94
+DLF,Realty,2024-03-01,879.32,"rank 30, 6-1 month return +68.9%",2024-06-03,834.38,"rank 81, outside the top 40",212,-10344,-5.54,94
+HINDCOPPER,Metals & Mining,2023-12-01,172.97,"rank 42, 6-1 month return +32.6%",2024-06-03,369.02,held 121 trading days; would pass 6 months before the next check,941,183334,112.38,185
+JPPOWER,Power,2024-03-01,18.6,"rank 7, 6-1 month return +144.1%",2024-06-03,20.2,"rank 53, outside the top 40",10035,15180,8.11,94
+OLECTRA,Automobile and Auto Components,2024-05-02,1727.5,"rank 16, 6-1 month return +72.2%",2024-06-03,1853.18,"rank 88, outside the top 40",114,13409,6.79,32
+RAILTEL,Telecommunication,2024-02-01,431.16,"rank 8, 6-1 month return +104.4%",2024-06-03,428.24,"rank 79, outside the top 40",427,-2071,-1.12,123
+ZYDUSLIFE,Healthcare,2024-05-02,945.82,"rank 15, 6-1 month return +72.7%",2024-06-03,1029.67,"rank 59, outside the top 40",208,16516,8.38,32
+ADANIGREEN,Power,2024-06-03,2125.0,"rank 9, 6-1 month return +96.6%",2024-07-01,1790.0,"rank 89, outside the top 40",94,-32318,-16.14,28
+ADANIPORTS,Services,2024-05-02,1316.27,"rank 20, 6-1 month return +66.7%",2024-07-01,1469.63,"rank 66, outside the top 40",149,21916,11.15,60
+BAJAJ-AUTO,Automobile and Auto Components,2024-06-03,8757.67,"rank 42, 6-1 month return +54.8%",2024-07-01,9141.41,"rank 53, outside the top 40",23,7900,3.91,28
+DIXON,Consumer Durables,2024-06-03,9624.76,"rank 44, 6-1 month return +54.1%",2024-07-01,12080.0,"rank 46, outside the top 40",20,48128,24.95,28
+ETERNAL,Consumer Services,2024-05-02,193.6,"rank 27, 6-1 month return +58.3%",2024-07-01,199.71,"rank 47, outside the top 40",1019,5324,2.69,60
+IOC,Oil Gas & Consumable Fuels,2024-05-02,153.48,"rank 4, 6-1 month return +93.4%",2024-07-01,148.12,"rank 69, outside the top 40",1286,-7762,-3.92,60
+VOLTAS,Consumer Durables,2024-06-03,1392.7,"rank 21, 6-1 month return +73.9%",2024-07-01,1459.44,"rank 44, outside the top 40",144,8687,4.32,28
+COCHINSHIP,Capital Goods,2024-02-01,903.7,"rank 10, 6-1 month return +100.8%",2024-08-01,2605.33,held 121 trading days; would pass 6 months before the next check,203,343829,187.0,182
+HINDCOPPER,Metals & Mining,2024-06-03,369.02,"rank 2, 6-1 month return +144.1%",2024-08-01,321.66,"rank 102, outside the top 40",546,-26708,-13.23,59
+HINDPETRO,Oil Gas & Consumable Fuels,2024-05-02,301.24,"rank 5, 6-1 month return +91.8%",2024-08-01,349.76,"rank 130, outside the top 40",655,30824,15.59,91
+IRB,Construction,2024-05-02,33.53,"rank 18, 6-1 month return +68.1%",2024-08-01,32.69,"rank 60, outside the top 40",5887,-5804,-2.93,91
+IRFC,Financial Services,2024-03-01,140.84,"rank 1, 6-1 month return +269.0%",2024-08-01,185.23,"rank 157, outside the top 40",1325,57843,30.93,153
+NBCC,Construction,2024-02-01,85.06,"rank 13, 6-1 month return +92.8%",2024-08-01,118.62,held 121 trading days; would pass 6 months before the next check,2165,71672,38.83,182
+NHPC,Power,2024-07-01,95.99,"rank 23, 6-1 month return +70.9%",2024-08-01,100.46,"rank 63, outside the top 40",2156,8684,4.19,31
+SJVN,Power,2024-03-01,117.93,"rank 8, 6-1 month return +133.6%",2024-08-01,143.55,"rank 83, outside the top 40",1582,39599,21.18,153
+VOLTAS,Consumer Durables,2024-07-01,1459.44,"rank 44, 6-1 month return +48.2%",2024-08-01,1526.66,"rank 45, outside the top 40",141,8530,4.14,31
+BHEL,Capital Goods,2024-03-01,228.59,"rank 13, 6-1 month return +116.9%",2024-09-02,289.46,"rank 43, outside the top 40",816,48716,26.06,185
+NATIONALUM,Metals & Mining,2024-05-02,165.76,"rank 23, 6-1 month return +63.9%",2024-09-02,164.1,"rank 87, outside the top 40",1190,-2861,-1.45,123
+ZYDUSLIFE,Healthcare,2024-07-01,1077.31,"rank 33, 6-1 month return +57.4%",2024-09-02,1113.24,"rank 42, outside the top 40",192,5951,2.87,63
+ETERNAL,Consumer Services,2024-08-01,231.0,"rank 27, 6-1 month return +56.8%",2024-10-01,272.55,"rank 47, outside the top 40",941,38032,17.46,61
+INDIGO,Services,2024-09-02,4886.44,"rank 33, 6-1 month return +43.0%",2024-10-01,4815.86,"rank 45, outside the top 40",45,-4158,-1.89,29
+JSWENERGY,Power,2024-08-01,723.17,"rank 28, 6-1 month return +55.2%",2024-10-01,727.69,"rank 44, outside the top 40",300,377,0.17,61
+JSWINFRA,Services,2024-08-01,338.51,"rank 18, 6-1 month return +71.4%",2024-10-01,343.28,"rank 50, outside the top 40",642,2079,0.95,61
+NCC,Construction,2024-08-01,348.22,"rank 20, 6-1 month return +66.6%",2024-10-01,294.23,"rank 61, outside the top 40",624,-34594,-15.88,61
+OFSS,Information Technology,2024-08-01,10370.44,"rank 22, 6-1 month return +62.0%",2024-10-01,10574.41,"rank 69, outside the top 40",20,3137,1.51,61
+COCHINSHIP,Capital Goods,2024-08-01,2605.33,"rank 1, 6-1 month return +168.1%",2024-11-01,1499.72,"rank 51, outside the top 40",83,-92532,-42.69,92
+EXIDEIND,Automobile and Auto Components,2024-06-03,505.72,"rank 31, 6-1 month return +66.9%",2024-11-01,454.28,"rank 134, outside the top 40",398,-21333,-10.57,151
+HUDCO,Financial Services,2024-06-03,277.68,"rank 1, 6-1 month return +171.9%",2024-11-01,204.6,"rank 142, outside the top 40",726,-53843,-26.65,151
+INDUSTOWER,Telecommunication,2024-06-03,347.42,"rank 10, 6-1 month return +89.9%",2024-11-01,329.93,"rank 137, outside the top 40",580,-11026,-5.46,151
+NBCC,Construction,2024-10-01,117.28,"rank 17, 6-1 month return +62.3%",2024-11-01,95.68,"rank 57, outside the top 40",1863,-41139,-18.79,31
+PHOENIXLTD,Realty,2024-10-01,1844.59,"rank 40, 6-1 month return +39.7%",2024-11-01,1554.44,"rank 125, outside the top 40",118,-35140,-16.11,31
+PRESTIGE,Realty,2024-08-01,1811.74,"rank 23, 6-1 month return +61.9%",2024-11-01,1632.51,"rank 49, outside the top 40",120,-22437,-10.3,92
+TRENT,Consumer Services,2024-05-02,4398.84,"rank 6, 6-1 month return +90.3%",2024-11-01,7139.27,held 126 trading days; would pass 6 months before the next check,44,119437,61.57,183
+VOLTAS,Consumer Durables,2024-10-01,1829.01,"rank 20, 6-1 month return +58.9%",2024-11-01,1648.59,"rank 68, outside the top 40",119,-22401,-10.27,31
+DIXON,Consumer Durables,2024-07-01,12080.0,"rank 46, 6-1 month return +47.4%",2024-12-02,16005.55,held 105 trading days; would pass 6 months before the next check,17,65660,31.9,154
+GLENMARK,Healthcare,2024-07-01,1227.0,"rank 40, 6-1 month return +49.4%",2024-12-02,1522.85,held 105 trading days; would pass 6 months before the next check,168,48663,23.55,154
+GRSE,Capital Goods,2024-09-02,1788.11,"rank 2, 6-1 month return +198.1%",2024-12-02,1642.91,"rank 79, outside the top 40",123,-18809,-8.53,91
+HFCL,Telecommunication,2024-10-01,148.38,"rank 15, 6-1 month return +65.2%",2024-12-02,128.7,"rank 63, outside the top 40",1472,-29894,-13.66,62
+HINDPETRO,Oil Gas & Consumable Fuels,2024-11-01,349.35,"rank 25, 6-1 month return +38.6%",2024-12-02,351.36,"rank 66, outside the top 40",598,261,0.12,31
+JSWINFRA,Services,2024-11-01,318.22,"rank 26, 6-1 month return +38.4%",2024-12-02,308.68,"rank not in pool, outside the top 40",657,-7197,-3.43,31
+M&M,Automobile and Auto Components,2024-11-01,2729.18,"rank 15, 6-1 month return +47.9%",2024-12-02,2929.45,"rank 73, outside the top 40",76,14253,6.86,31
+MOTHERSON,Automobile and Auto Components,2024-07-01,127.05,"rank 29, 6-1 month return +60.2%",2024-12-02,107.13,held 105 trading days; would pass 6 months before the next check,1629,-33315,-16.06,154
+OIL,Oil Gas & Consumable Fuels,2024-07-01,454.72,"rank 15, 6-1 month return +79.4%",2024-12-02,455.6,"rank 60, outside the top 40",455,-531,-0.26,154
+RVNL,Construction,2024-09-02,601.2,"rank 4, 6-1 month return +130.2%",2024-12-02,432.51,"rank 47, outside the top 40",366,-62590,-28.38,91
+VEDL,Metals & Mining,2024-08-01,390.42,"rank 8, 6-1 month return +88.8%",2024-12-02,407.79,"rank 71, outside the top 40",557,8673,3.98,123
+BHARTIARTL,Telecommunication,2024-12-02,1593.6,"rank 40, 6-1 month return +19.5%",2025-01-01,1560.16,"Nifty 23,645 is below its 200-day average 23,873",133,-5392,-2.54,30
+BOSCHLTD,Automobile and Auto Components,2024-12-02,1701.56,"rank 46, 6-1 month return +17.6%",2025-01-01,1672.2,"Nifty 23,645 is below its 200-day average 23,873",125,-4619,-2.17,30
+CHAMBLFERT,Chemicals,2024-12-02,492.48,"rank 54, 6-1 month return +14.7%",2025-01-01,471.52,"Nifty 23,645 is below its 200-day average 23,873",432,-9990,-4.69,30
+DIVISLAB,Healthcare,2024-10-01,5393.65,"rank 32, 6-1 month return +51.1%",2025-01-01,6037.5,"Nifty 23,645 is below its 200-day average 23,873",40,24725,11.43,92
+DIXON,Consumer Durables,2024-12-02,16005.55,"rank 5, 6-1 month return +61.8%",2025-01-01,17912.29,"Nifty 23,645 is below its 200-day average 23,873",13,23796,11.41,30
+GLENMARK,Healthcare,2024-12-02,1522.85,"rank 14, 6-1 month return +42.1%",2025-01-01,1603.57,"Nifty 23,645 is below its 200-day average 23,873",139,10242,4.83,30
+INOXWIND,Capital Goods,2024-12-02,188.93,"rank 10, 6-1 month return +47.8%",2025-01-01,180.6,"Nifty 23,645 is below its 200-day average 23,873",1127,-10325,-4.84,30
+ITC,Fast Moving Consumer Goods,2024-12-02,422.46,"rank 52, 6-1 month return +15.3%",2025-01-01,431.33,"Nifty 23,645 is below its 200-day average 23,873",504,3504,1.64,30
+KALYANKJIL,Consumer Durables,2024-11-01,665.33,"rank 4, 6-1 month return +81.6%",2025-01-01,754.7,"Nifty 23,645 is below its 200-day average 23,873",314,27060,12.92,61
+NATIONALUM,Metals & Mining,2024-12-02,223.18,"rank 44, 6-1 month return +18.5%",2025-01-01,194.62,"Nifty 23,645 is below its 200-day average 23,873",954,-28142,-13.19,30
+NAUKRI,Consumer Services,2024-10-01,1607.02,"rank 35, 6-1 month return +47.4%",2025-01-01,1716.9,"Nifty 23,645 is below its 200-day average 23,873",135,13825,6.36,92
+OFSS,Information Technology,2024-11-01,10098.01,"rank 12, 6-1 month return +55.3%",2025-01-01,11863.13,"Nifty 23,645 is below its 200-day average 23,873",20,34314,16.95,61
+PAYTM,Financial Services,2024-11-01,765.0,"rank 1, 6-1 month return +96.4%",2025-01-01,1009.0,"Nifty 23,645 is below its 200-day average 23,873",273,65522,31.3,61
+PERSISTENT,Information Technology,2024-11-01,5334.93,"rank 9, 6-1 month return +63.3%",2025-01-01,6373.94,"Nifty 23,645 is below its 200-day average 23,873",39,39494,18.94,61
+PIIND,Chemicals,2024-12-02,4051.18,"rank 33, 6-1 month return +23.5%",2025-01-01,3654.98,"Nifty 23,645 is below its 200-day average 23,873",52,-21504,-10.19,30
+POLICYBZR,Financial Services,2024-08-01,1458.65,"rank 16, 6-1 month return +76.4%",2025-01-01,2103.0,"Nifty 23,645 is below its 200-day average 23,873",149,94814,43.53,153
+RVNL,Construction,2024-12-02,432.51,"rank 47, 6-1 month return +17.3%",2025-01-01,420.8,"Nifty 23,645 is below its 200-day average 23,873",492,-6706,-3.14,30
+SUZLON,Capital Goods,2024-11-01,67.3,"rank 2, 6-1 month return +91.7%",2025-01-01,62.64,"Nifty 23,645 is below its 200-day average 23,873",3107,-15387,-7.34,61
+TRENT,Consumer Services,2024-11-01,7139.27,"rank 7, 6-1 month return +72.7%",2025-01-01,7106.39,"Nifty 23,645 is below its 200-day average 23,873",29,-1883,-0.91,61
+UNITDSPR,Fast Moving Consumer Goods,2024-12-02,1510.01,"rank 34, 6-1 month return +23.2%",2025-01-01,1595.35,"Nifty 23,645 is below its 200-day average 23,873",141,11048,5.18,30
+AMBER,Consumer Durables,2025-05-02,6150.0,"rank 22, 6-1 month return +9.6%",2025-06-02,6491.0,"rank 102, outside the top 40",35,10940,5.07,31
+COFORGE,Information Technology,2025-05-02,1450.77,"rank 31, 6-1 month return +4.5%",2025-06-02,1694.21,"rank 147, outside the top 40",151,35691,16.26,31
+INDHOTEL,Consumer Services,2025-05-02,783.74,"rank 12, 6-1 month return +21.2%",2025-06-02,766.32,"rank 85, outside the top 40",280,-5853,-2.66,31
+JSWSTEEL,Metals & Mining,2025-05-02,1012.64,"rank 19, 6-1 month return +10.3%",2025-06-02,978.73,"rank 50, outside the top 40",216,-8293,-3.78,31
+LODHA,Realty,2025-05-02,1310.96,"rank 15, 6-1 month return +12.4%",2025-06-02,1410.38,"rank 58, outside the top 40",167,15581,7.1,31
+PHOENIXLTD,Realty,2025-05-02,1610.28,"rank 27, 6-1 month return +7.7%",2025-06-02,1540.38,"rank 72, outside the top 40",136,-10470,-4.77,31
+TATASTEEL,Metals & Mining,2025-05-02,134.05,"rank 30, 6-1 month return +4.6%",2025-06-02,152.24,"rank 95, outside the top 40",1638,28735,13.06,31
+ULTRACEMCO,Construction Materials,2025-05-02,11336.28,"rank 35, 6-1 month return +3.2%",2025-06-02,10887.35,"rank 55, outside the top 40",19,-9480,-4.39,31
+ADANIENSOL,Power,2025-06-02,874.8,"rank 1, 6-1 month return +49.8%",2025-07-01,884.0,"rank 54, outside the top 40",254,1332,0.6,29
+ADANIPOWER,Power,2025-06-02,109.4,"rank 16, 6-1 month return +21.6%",2025-07-01,117.68,"rank 63, outside the top 40",2038,15833,7.09,29
+CHAMBLFERT,Chemicals,2025-05-02,661.54,"rank 3, 6-1 month return +32.4%",2025-07-01,540.11,"rank 49, outside the top 40",331,-41087,-18.72,60
+EICHERMOT,Automobile and Auto Components,2025-05-02,5431.95,"rank 14, 6-1 month return +15.7%",2025-07-01,5526.22,"rank 47, outside the top 40",40,2785,1.28,60
+IGL,Oil Gas & Consumable Fuels,2025-06-02,200.42,"rank 19, 6-1 month return +20.4%",2025-07-01,210.98,"rank 71, outside the top 40",1112,10714,4.8,29
+INDIGO,Services,2025-05-02,5221.18,"rank 17, 6-1 month return +11.2%",2025-07-01,5952.44,"rank 41, outside the top 40",42,29657,13.49,60
+JUBLFOOD,Consumer Services,2025-05-02,711.73,"rank 20, 6-1 month return +10.0%",2025-07-01,699.84,"rank 133, outside the top 40",308,-4642,-2.11,60
+LAURUSLABS,Healthcare,2025-05-02,603.77,"rank 2, 6-1 month return +37.6%",2025-07-01,728.36,"rank 65, outside the top 40",363,44139,20.09,60
+MAXHEALTH,Healthcare,2025-05-02,1083.12,"rank 8, 6-1 month return +23.9%",2025-07-01,1281.24,"rank 110, outside the top 40",202,38946,17.76,60
+PGEL,Consumer Durables,2025-06-02,770.4,"rank 12, 6-1 month return +24.8%",2025-07-01,753.96,"rank 183, outside the top 40",289,-5742,-2.57,29
+BAJFINANCE,Financial Services,2025-05-02,847.08,"rank 7, 6-1 month return +25.9%",2025-08-01,879.39,"rank 67, outside the top 40",259,7363,3.35,91
+BHARTIARTL,Telecommunication,2025-05-02,1813.82,"rank 32, 6-1 month return +3.6%",2025-08-01,1890.21,"rank 50, outside the top 40",121,8235,3.74,91
+INDUSTOWER,Telecommunication,2025-06-02,368.39,"rank 20, 6-1 month return +19.7%",2025-08-01,349.88,"rank 75, outside the top 40",605,-12175,-5.45,60
+MARICO,Fast Moving Consumer Goods,2025-06-02,704.78,"rank 29, 6-1 month return +13.7%",2025-08-01,703.88,"rank 130, outside the top 40",316,-1286,-0.58,60
+MARUTI,Automobile and Auto Components,2025-07-01,12194.22,"rank 40, 6-1 month return +13.1%",2025-08-01,12396.5,"rank 143, outside the top 40",18,2645,1.2,31
+NYKAA,Consumer Services,2025-06-02,199.0,"rank 25, 6-1 month return +15.7%",2025-08-01,210.69,"rank 47, outside the top 40",1120,12060,5.4,60
+RELIANCE,Oil Gas & Consumable Fuels,2025-07-01,1487.75,"rank 28, 6-1 month return +16.8%",2025-08-01,1375.03,"rank 65, outside the top 40",154,-18352,-7.99,31
+SRF,Chemicals,2025-05-02,2993.84,"rank 4, 6-1 month return +28.4%",2025-08-01,3024.66,"rank 51, outside the top 40",73,1261,0.58,91
+TATACONSUM,Fast Moving Consumer Goods,2025-06-02,1090.77,"rank 18, 6-1 month return +21.0%",2025-08-01,1058.15,"rank 95, outside the top 40",204,-7642,-3.43,60
+TVSMOTOR,Automobile and Auto Components,2025-07-01,2924.78,"rank 35, 6-1 month return +14.5%",2025-08-01,2815.16,"rank 57, outside the top 40",78,-9558,-4.18,31
+UPL,Chemicals,2025-07-01,652.65,"rank 20, 6-1 month return +25.7%",2025-08-01,697.2,"rank 55, outside the top 40",351,14571,6.35,31
+BHARTIARTL,Telecommunication,2025-08-01,1890.21,"rank 50, 6-1 month return +25.6%",2025-09-01,1865.52,"rank 72, outside the top 40",117,-3877,-1.75,31
+HYUNDAI,Automobile and Auto Components,2025-08-01,2112.18,"rank 38, 6-1 month return +30.7%",2025-09-01,2448.62,"rank 75, outside the top 40",105,34248,15.41,31
+KALYANKJIL,Consumer Durables,2025-08-01,589.86,"rank 29, 6-1 month return +33.7%",2025-09-01,499.49,"rank 45, outside the top 40",377,-34992,-15.7,31
+SAIL,Metals & Mining,2025-08-01,120.71,"rank 30, 6-1 month return +33.7%",2025-09-01,116.16,"rank 109, outside the top 40",1846,-9376,-4.2,31
+TATASTEEL,Metals & Mining,2025-07-01,156.78,"rank 34, 6-1 month return +14.7%",2025-09-01,151.36,"rank 73, outside the top 40",1463,-8946,-3.89,62
+ZEEL,Media Entertainment & Publication,2025-08-01,113.25,"rank 25, 6-1 month return +36.0%",2025-09-01,113.9,"rank 57, outside the top 40",1967,271,0.12,31
+ADANIPORTS,Services,2025-07-01,1444.21,"rank 33, 6-1 month return +15.2%",2025-10-01,1400.1,"rank 71, outside the top 40",158,-7981,-3.49,92
+AMBER,Consumer Durables,2025-09-01,7297.0,"rank 32, 6-1 month return +30.1%",2025-10-01,8145.0,"rank 98, outside the top 40",30,24398,11.12,30
+AMBUJACEM,Construction Materials,2025-09-01,562.42,"rank 40, 6-1 month return +27.0%",2025-10-01,569.18,"rank 111, outside the top 40",392,1653,0.75,30
+BDL,Capital Goods,2025-05-02,1512.3,"rank 5, 6-1 month return +26.8%",2025-10-01,1487.4,"rank 64, outside the top 40",145,-4588,-2.09,152
+BPCL,Oil Gas & Consumable Fuels,2025-08-01,313.45,"rank 34, 6-1 month return +31.1%",2025-10-01,324.88,"rank 57, outside the top 40",710,7099,3.18,61
+COROMANDEL,Chemicals,2025-09-01,2297.7,"rank 14, 6-1 month return +46.6%",2025-10-01,2231.62,"rank 46, outside the top 40",96,-7322,-3.31,30
+HINDPETRO,Oil Gas & Consumable Fuels,2025-09-01,354.83,"rank 30, 6-1 month return +31.8%",2025-10-01,417.42,"rank 86, outside the top 40",622,37851,17.11,30
+INDIGO,Services,2025-07-01,5952.44,"rank 41, 6-1 month return +12.8%",2025-10-01,5568.0,"rank 81, outside the top 40",38,-15594,-6.88,92
+KALYANKJIL,Consumer Durables,2025-09-01,499.49,"rank 45, 6-1 month return +24.6%",2025-10-01,455.84,"rank 92, outside the top 40",441,-20198,-9.15,30
+MANAPPURAM,Financial Services,2025-05-02,227.31,"rank 1, 6-1 month return +58.5%",2025-10-01,279.56,"rank 48, outside the top 40",965,49318,22.43,152
+MAZDOCK,Capital Goods,2025-05-02,3041.69,"rank 6, 6-1 month return +26.2%",2025-10-01,2742.49,"rank 148, outside the top 40",72,-22480,-10.24,152
+NBCC,Construction,2025-07-01,120.98,"rank 7, 6-1 month return +34.9%",2025-10-01,105.02,"rank 42, outside the top 40",1896,-31234,-13.59,92
+RPOWER,Power,2025-07-01,70.19,"rank 11, 6-1 month return +31.7%",2025-10-01,44.3,"rank 128, outside the top 40",3268,-85450,-37.17,92
+BRITANNIA,Fast Moving Consumer Goods,2025-10-01,5862.86,"rank 40, 6-1 month return +22.3%",2025-11-03,5738.43,"rank 62, outside the top 40",38,-5720,-2.56,33
+COROMANDEL,Chemicals,2025-10-01,2231.62,"rank 46, 6-1 month return +19.2%",2025-11-03,2105.14,"rank 133, outside the top 40",100,-13623,-6.09,33
+DIXON,Consumer Durables,2025-10-01,16391.39,"rank 28, 6-1 month return +30.1%",2025-11-03,15482.09,"rank 137, outside the top 40",13,-12753,-5.97,33
+HINDUNILVR,Fast Moving Consumer Goods,2025-10-01,2447.44,"rank 45, 6-1 month return +19.3%",2025-11-03,2389.74,"rank 86, outside the top 40",91,-6241,-2.8,33
+MPHASIS,Information Technology,2025-10-01,2585.68,"rank 50, 6-1 month return +17.9%",2025-11-03,2692.22,"rank 84, outside the top 40",86,8141,3.65,33
+NBCC,Construction,2025-10-01,105.02,"rank 42, 6-1 month return +21.6%",2025-11-03,115.28,"rank 61, outside the top 40",2139,20885,9.28,33
+NYKAA,Consumer Services,2025-08-01,210.69,"rank 47, 6-1 month return +26.1%",2025-11-03,249.0,"rank 48, outside the top 40",1057,39400,17.65,94
+PRESTIGE,Realty,2025-08-01,1622.59,"rank 48, 6-1 month return +26.0%",2025-11-03,1734.82,"rank 77, outside the top 40",137,14340,6.44,94
+SOLARINDS,Chemicals,2025-09-01,13871.8,"rank 5, 6-1 month return +63.6%",2025-11-03,13831.83,"rank 123, outside the top 40",15,-1535,-0.74,63
+TITAN,Consumer Durables,2025-10-01,3358.98,"rank 51, 6-1 month return +17.5%",2025-11-03,3717.8,"rank 129, outside the top 40",66,22631,10.19,33
+ANANTRAJ,Realty,2025-11-03,642.94,"rank 3, 6-1 month return +55.1%",2025-12-01,578.15,"rank 48, outside the top 40",357,-24111,-10.48,28
+BRITANNIA,Fast Moving Consumer Goods,2025-11-03,5738.43,"rank 62, 6-1 month return +14.5%",2025-12-01,5729.58,"rank 83, outside the top 40",40,-1386,-0.6,28
+GRSE,Capital Goods,2025-10-01,2510.38,"rank 6, 6-1 month return +46.5%",2025-12-01,2799.17,"rank 192, outside the top 40",89,24639,11.0,61
+HINDPETRO,Oil Gas & Consumable Fuels,2025-11-03,453.19,"rank 50, 6-1 month return +18.6%",2025-12-01,435.56,"rank 53, outside the top 40",507,-9952,-4.32,28
+NBCC,Construction,2025-11-03,115.28,"rank 61, 6-1 month return +14.8%",2025-12-01,115.24,"rank 139, outside the top 40",1996,-1108,-0.48,28
+POWERINDIA,Capital Goods,2025-10-01,18045.69,"rank 7, 6-1 month return +46.3%",2025-12-01,22154.71,"rank 170, outside the top 40",12,48223,22.22,61
+VMM,Consumer Services,2025-07-01,134.14,"rank 27, 6-1 month return +16.9%",2025-12-01,136.39,"rank 50, outside the top 40",1710,2807,1.22,153
+AMBER,Consumer Durables,2025-11-03,8036.5,"rank 29, 6-1 month return +30.7%",2026-01-01,6405.0,"rank 88, outside the top 40",28,-46592,-20.66,59
+ANANTRAJ,Realty,2025-12-01,578.15,"rank 48, 6-1 month return +16.8%",2026-01-01,547.05,"rank 108, outside the top 40",399,-13419,-5.8,31
+BLUESTARCO,Consumer Durables,2025-12-01,1757.38,"rank 31, 6-1 month return +27.3%",2026-01-01,1729.52,"rank 65, outside the top 40",131,-4678,-2.03,31
+DELHIVERY,Services,2025-11-03,466.8,"rank 8, 6-1 month return +46.7%",2026-01-01,403.05,"rank 62, outside the top 40",492,-32328,-14.04,59
+HINDPETRO,Oil Gas & Consumable Fuels,2025-12-01,435.56,"rank 53, 6-1 month return +16.0%",2026-01-01,475.26,"rank 75, outside the top 40",529,19920,8.63,31
+HYUNDAI,Automobile and Auto Components,2025-10-01,2564.51,"rank 13, 6-1 month return +41.0%",2026-01-01,2283.2,"rank 64, outside the top 40",87,-25423,-11.37,92
+PRESTIGE,Realty,2025-12-01,1677.99,"rank 47, 6-1 month return +16.9%",2026-01-01,1597.99,"rank 115, outside the top 40",137,-11970,-5.2,31
+SWIGGY,Consumer Services,2025-11-03,409.8,"rank 13, 6-1 month return +39.1%",2026-01-01,389.0,"rank 130, outside the top 40",561,-12677,-5.5,59
+ADANIPOWER,Power,2025-10-01,144.95,"rank 55, 6-1 month return +16.7%",2026-02-02,133.48,"rank 41, outside the top 40",1550,-18750,-8.33,124
+ASIANPAINT,Consumer Durables,2026-01-01,2745.53,"rank 24, 6-1 month return +22.7%",2026-02-02,2348.92,"rank 59, outside the top 40",85,-34686,-14.83,32
+ETERNAL,Consumer Services,2025-12-01,302.3,"rank 13, 6-1 month return +44.7%",2026-02-02,266.0,"rank 169, outside the top 40",763,-28673,-12.4,63
+FORTIS,Healthcare,2025-08-01,858.89,"rank 24, 6-1 month return +36.4%",2026-02-02,827.12,"rank 97, outside the top 40",259,-9210,-4.13,185
+GMRAIRPORT,Services,2026-01-01,104.38,"rank 19, 6-1 month return +26.4%",2026-02-02,89.87,"rank 58, outside the top 40",2254,-33691,-14.29,32
+IOC,Oil Gas & Consumable Fuels,2026-01-01,163.46,"rank 44, 6-1 month return +13.3%",2026-02-02,157.1,"rank 49, outside the top 40",1439,-10188,-4.32,32
+LAURUSLABS,Healthcare,2025-08-01,872.34,"rank 10, 6-1 month return +48.4%",2026-02-02,917.54,held 123 trading days; would pass 6 months before the next check,255,10500,4.71,185
+LTM,Information Technology,2026-01-01,5948.32,"rank 35, 6-1 month return +16.2%",2026-02-02,5953.22,"rank 42, outside the top 40",39,-853,-0.37,32
+MCX,Financial Services,2025-08-01,1529.2,"rank 6, 6-1 month return +61.5%",2026-02-02,2207.29,held 123 trading days; would pass 6 months before the next check,145,97104,43.69,185
+UPL,Chemicals,2026-01-01,789.66,"rank 38, 6-1 month return +14.6%",2026-02-02,662.83,"rank 81, outside the top 40",298,-38768,-16.44,32
+ADANIENSOL,Power,2026-01-01,1029.0,"rank 43, 6-1 month return +13.3%",2026-03-02,961.0,"Nifty 25,179 is below its 200-day average 25,348",228,-16525,-7.03,60
+ADANIPOWER,Power,2026-02-02,133.48,"rank 41, 6-1 month return +20.7%",2026-03-02,133.0,"Nifty 25,179 is below its 200-day average 25,348",1746,-1885,-0.81,28
+ATHERENERG,Automobile and Auto Components,2026-01-01,755.0,"rank 1, 6-1 month return +113.3%",2026-03-02,680.0,"Nifty 25,179 is below its 200-day average 25,348",311,-24329,-10.34,60
+BPCL,Oil Gas & Consumable Fuels,2026-02-02,353.0,"rank 48, 6-1 month return +18.8%",2026-03-02,368.0,"Nifty 25,179 is below its 200-day average 25,348",660,8829,3.78,28
+CUMMINSIND,Capital Goods,2025-12-01,4432.91,"rank 17, 6-1 month return +38.8%",2026-03-02,4713.9,"Nifty 25,179 is below its 200-day average 25,348",52,13541,5.86,91
+HBLENGINE,Capital Goods,2025-12-01,882.49,"rank 2, 6-1 month return +71.7%",2026-03-02,647.4,"Nifty 25,179 is below its 200-day average 25,348",261,-62257,-26.97,91
+HEROMOTOCO,Automobile and Auto Components,2025-10-01,5290.06,"rank 12, 6-1 month return +41.1%",2026-03-02,5484.33,"Nifty 25,179 is below its 200-day average 25,348",42,7141,3.21,152
+HINDCOPPER,Metals & Mining,2025-11-03,340.16,"rank 2, 6-1 month return +55.1%",2026-03-02,561.37,"Nifty 25,179 is below its 200-day average 25,348",676,148167,64.29,119
+HINDPETRO,Oil Gas & Consumable Fuels,2026-02-02,417.44,"rank 38, 6-1 month return +21.5%",2026-03-02,400.47,"Nifty 25,179 is below its 200-day average 25,348",558,-10497,-4.5,28
+IDEA,Telecommunication,2025-11-03,9.15,"rank 60, 6-1 month return +15.3%",2026-03-02,10.25,"Nifty 25,179 is below its 200-day average 25,348",25149,26566,11.52,119
+LT,Construction,2026-02-02,3793.65,"rank 53, 6-1 month return +16.8%",2026-03-02,4021.72,"Nifty 25,179 is below its 200-day average 25,348",61,12840,5.54,28
+NATIONALUM,Metals & Mining,2025-11-03,225.75,"rank 20, 6-1 month return +36.0%",2026-03-02,334.68,"Nifty 25,179 is below its 200-day average 25,348",1019,109715,47.59,119
+NESTLEIND,Fast Moving Consumer Goods,2026-02-02,1284.36,"rank 57, 6-1 month return +15.8%",2026-03-02,1255.86,"Nifty 25,179 is below its 200-day average 25,348",181,-6192,-2.66,28
+NETWEB,Information Technology,2026-02-02,3330.42,"rank 5, 6-1 month return +57.9%",2026-03-02,3713.69,"Nifty 25,179 is below its 200-day average 25,348",70,25719,11.01,28
+NYKAA,Consumer Services,2026-01-01,265.0,"rank 18, 6-1 month return +27.1%",2026-03-02,257.2,"Nifty 25,179 is below its 200-day average 25,348",888,-7970,-3.38,60
+PAYTM,Financial Services,2025-10-01,1123.7,"rank 2, 6-1 month return +52.5%",2026-03-02,1065.0,"Nifty 25,179 is below its 200-day average 25,348",199,-12661,-5.65,152
+PERSISTENT,Information Technology,2026-02-02,6098.32,"rank 39, 6-1 month return +21.2%",2026-03-02,4584.08,"Nifty 25,179 is below its 200-day average 25,348",38,-58455,-25.17,28
+PHOENIXLTD,Realty,2026-02-02,1619.85,"rank 32, 6-1 month return +22.9%",2026-03-02,1597.88,"Nifty 25,179 is below its 200-day average 25,348",143,-4177,-1.8,28
+SHRIRAMFIN,Financial Services,2026-02-02,976.94,"rank 6, 6-1 month return +57.0%",2026-03-02,1030.02,"Nifty 25,179 is below its 200-day average 25,348",238,11559,4.96,28
+TITAN,Consumer Durables,2026-02-02,3986.92,"rank 44, 6-1 month return +19.9%",2026-03-02,4274.77,"Nifty 25,179 is below its 200-day average 25,348",58,15617,6.74,28
+CUPID,Fast Moving Consumer Goods,2026-12-01,422.25,"rank 1, 6-1 month return +144.0%",,411.05,still held,564,-6317,-2.65,22
+ATHERENERG,Automobile and Auto Components,2026-12-01,1959.5,"rank 2, 6-1 month return +72.7%",,2147.1,still held,121,22700,9.57,22
+STLTECH,Telecommunication,2026-12-01,648.0,"rank 3, 6-1 month return +72.2%",,552.4,still held,367,-35085,-14.75,22
+LAURUSLABS,Healthcare,2026-12-01,2599.9,"rank 4, 6-1 month return +57.9%",,2857.7,still held,91,23460,9.92,22
+CHENNPETRO,Oil Gas & Consumable Fuels,2026-12-01,1318.0,"rank 5, 6-1 month return +50.8%",,1172.6,still held,180,-26172,-11.03,22
+SYRMA,Capital Goods,2026-12-01,1606.7,"rank 6, 6-1 month return +48.5%",,1701.0,still held,148,13956,5.87,22
+PAYTM,Financial Services,2026-12-01,1814.9,"rank 7, 6-1 month return +44.6%",,1661.0,still held,131,-20161,-8.48,22
+KALYANKJIL,Consumer Durables,2026-12-01,664.5,"rank 8, 6-1 month return +44.3%",,713.9,still held,358,17685,7.43,22
+SONACOMS,Automobile and Auto Components,2026-12-01,918.9,"rank 9, 6-1 month return +42.6%",,971.0,still held,259,13494,5.67,22
+COFORGE,Information Technology,2026-12-01,2070.1,"rank 10, 6-1 month return +41.6%",,2283.6,still held,115,24553,10.31,22
+DIVISLAB,Healthcare,2026-12-01,11901.0,"rank 11, 6-1 month return +41.2%",,12823.0,still held,20,18440,7.75,22
+HFCL,Telecommunication,2026-12-01,180.0,"rank 12, 6-1 month return +39.7%",,172.66,still held,1323,-9711,-4.08,22
+LENSKART,Consumer Services,2026-12-01,738.75,"rank 14, 6-1 month return +32.4%",,712.65,still held,322,-8404,-3.53,22
+NYKAA,Consumer Services,2026-12-01,361.1,"rank 15, 6-1 month return +30.2%",,373.85,still held,659,8402,3.53,22
+TECHM,Information Technology,2026-12-01,950.5,"rank 17, 6-1 month return +26.3%",,926.55,still held,250,-5988,-2.52,22
+RADICO,Fast Moving Consumer Goods,2026-12-01,4770.0,"rank 22, 6-1 month return +20.5%",,4280.7,still held,49,-23976,-10.26,22
+FEDERALBNK,Financial Services,2026-12-01,378.0,"rank 23, 6-1 month return +20.2%",,337.8,still held,630,-25326,-10.63,22
+NAVINFLUOR,Chemicals,2026-12-01,10449.0,"rank 25, 6-1 month return +17.5%",,11820.0,still held,22,30162,13.12,22
+MRPL,Oil Gas & Consumable Fuels,2026-12-01,165.0,"rank 26, 6-1 month return +17.0%",,150.08,still held,1443,-21530,-9.04,22
+APLAPOLLO,Capital Goods,2026-12-01,1605.0,"rank 27, 6-1 month return +16.4%",,1607.6,still held,148,385,0.16,22

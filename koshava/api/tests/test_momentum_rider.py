@@ -18,7 +18,8 @@ DAYS = 300
 
 
 def weekdays(end: dt.date, n: int) -> list[dt.date]:
-    out, d = [], end
+    out: list[dt.date] = []
+    d = end
     while len(out) < n:
         if d.weekday() < 5:
             out.append(d)
@@ -38,6 +39,8 @@ def write(path, days, start, step, volume=1000):
 def signal(tmp_path, monkeypatch):
     sys.path.insert(0, str(FOLDER))
     spec = importlib.util.spec_from_file_location("mr_signal_test", FOLDER / "signal.py")
+    assert spec is not None
+    assert spec.loader is not None
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     rider = module.rider

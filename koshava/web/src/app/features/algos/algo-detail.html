@@ -34,7 +34,9 @@
     <p-tabpanels class="panels">
       <p-tabpanel [value]="TABS.OVERVIEW"><k-overview-tab [algo]="a" /></p-tabpanel>
       <p-tabpanel [value]="TABS.TRADES" class="fill">
-        @if (a.results; as r) {
+        @if (stockResults(a); as r) {
+          <k-stock-trades-tab [results]="r" />
+        } @else if (optionResults(a); as r) {
           <k-trades-tab [results]="r" />
         }
       </p-tabpanel>

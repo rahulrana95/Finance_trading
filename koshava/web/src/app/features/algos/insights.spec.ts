@@ -1,4 +1,4 @@
-import { card, decision, detail, results, trade } from '../../../testing/fixtures';
+import { card, decision, detail, results, trade, stockDetail, stockResults } from '../../../testing/fixtures';
 import { Action, C, Freshness, Market, AlgoKind } from '../../core/contract';
 import { alerts, averageCredit, couldLose, kpis, listNote, newestFirst, unitsFor } from './insights';
 
@@ -31,6 +31,32 @@ describe('insights', () => {
     it('shows one clear message for an error, not a stale warning too', () => {
       const out = alerts(decision({ action: Action.ERROR, freshness: Freshness.STALE }), null);
       expect(out).toEqual([{ level: 'bad', text: expect.stringContaining('no entry') }]);
+    });
+  });
+
+  describe('stock kpis', () => {
+    it('shows the yearly return, worst fall, hit rate, worst trade and hold time', () => {
+      const k = kpis(stockDetail({ results: stockResults() }));
+      expect(k.map((x) => x.label)).toEqual(['Backtest', 'Worst fall', 'Trades won', 'Worst trade', 'Average hold']);
+      expect(k[0].value).toBe('+13.9%');
+      expect(k[0].note).toContain('1 losing year');
+      expect(k[1].value).toBe('−10.0%');
+      expect(k[2].value).toBe('2 of 3');
+      expect(k[3].note).toContain('COCHINSHIP');
+      expect(k[3].tone).toBe('neg');
+      expect(k[4].note).toBe('2 out of top 40 · 1 market below 200-day');
+    });
+
+    it('handles plural losing years, a losing backtest and a winning worst trade', () => {
+      const r = stockResults();
+      const k = kpis(
+        stockDetail({
+          results: { ...r, summary: { ...r.summary, cagrPct: -2, losingYears: 3, worstTrade: { ...r.summary.worstTrade, rupees: 10 } } },
+        }),
+      );
+      expect(k[0].tone).toBe('neg');
+      expect(k[0].note).toContain('3 losing years');
+      expect(k[3].tone).toBe('pos');
     });
   });
 

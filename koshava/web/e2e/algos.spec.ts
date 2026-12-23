@@ -28,7 +28,12 @@ test.describe('algos', () => {
     await expect(card.locator('tbody tr').first()).toContainText('ATHERENERG');
     await expect(card).toContainText('31 Dec 2026');
     await expect(page.locator('k-today-card')).toHaveCount(0);
-    await expect(page.getByText('Backtest 2015–2026')).toBeVisible();
+    await expect(page.locator('.kpi', { hasText: 'Worst fall' })).toBeVisible();
+    await page.getByRole('tab', { name: /Trades/ }).click();
+    const trades = page.locator('k-stock-trades-tab');
+    await expect(trades.getByRole('columnheader', { name: 'Entry signal' })).toBeVisible();
+    await expect(trades.getByRole('columnheader', { name: 'Exit signal' })).toBeVisible();
+    await expect(trades.locator('tbody tr')).toHaveCount(50);
   });
 
   test('an entry day shows both legs, hedge first, and timing', async ({ page }) => {

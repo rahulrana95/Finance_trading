@@ -3,7 +3,7 @@ import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 
-import { card, decision, detail, stockDetail } from '../../../testing/fixtures';
+import { card, decision, detail, stockDetail, stockResults } from '../../../testing/fixtures';
 import { fixedClock } from '../../../testing/clock';
 import { render, text } from '../../../testing/render';
 import { AlgoStore } from '../../core/algo.store';
@@ -43,13 +43,19 @@ describe('AlgoDetailPage', () => {
 
   it('shows the stock list instead of strikes for a stock algo', async () => {
     const { el, f, c, http } = await page('momentum-rider');
-    http.expectOne('/api/algos/momentum-rider').flush(stockDetail());
+    http.expectOne('/api/algos/momentum-rider').flush(stockDetail({ results: stockResults() }));
     await f.whenStable();
     f.detectChanges();
     expect(el.querySelector('k-stock-card')).not.toBeNull();
     expect(el.querySelector('k-today-card')).toBeNull();
     expect(el.querySelector('k-entry-ticket')).toBeNull();
     expect(text(el)).toContain('Alerts 1');
+    expect(text(el)).toContain('Trades 4');
+    c.setTab(TABS.TRADES);
+    f.detectChanges();
+    await f.whenStable();
+    expect(el.querySelector('k-stock-trades-tab')).not.toBeNull();
+    expect(el.querySelector('k-trades-tab')).toBeNull();
     c.setTab(TABS.RULES);
     f.detectChanges();
     await f.whenStable();

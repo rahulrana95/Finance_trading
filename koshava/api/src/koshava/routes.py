@@ -25,7 +25,7 @@ def _card(algo: Algo, service: DecisionService, res: dict[str, Any] | None) -> d
         "kind": algo.kind.value,
         "hasBacktest": res is not None,
         "walkForwardPct": algo.walk_forward_pct,
-        "summary": algo.summary_text or summary_line(res),
+        "summary": summary_line(res),
         "today": service.today(algo).to_json(),
     }
 

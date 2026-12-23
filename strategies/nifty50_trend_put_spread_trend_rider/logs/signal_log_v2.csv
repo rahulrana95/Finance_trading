@@ -1,0 +1,2 @@
+run_at,bar_day,close,close_20,ema_up_cross,macd_green_flip,trend_up,action,reasons,short,hedge,expiry,units,credit
+2026-12-23T11:16:51+05:30,2026-12-23,25365.05,25349.65,False,False,True,NO ENTRY,"no up signal today (no EMA 9/21 up cross, no MACD green flip)",,,2026-12-29,0,0.0

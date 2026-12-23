@@ -38,3 +38,39 @@ the owner changes that limit in their own commit.
   - It isn't allowed by the rules anyway.
 
 Past results; not a guarantee.
+
+# Follow-up: 4-week (monthly) expiry with trend signals (T4.39)
+
+**Research only:** the rules allow next-week expiry only. `month.py` (about 40 s) writes
+`month_results.md`.
+
+**Method:**
+- **Trade:** sell a put spread on bull signals or a call spread on bear signals, with the first
+  expiry at least 25 days away.
+- **Strikes:** ATM, or the strike nearest delta 0.12. The hedge is 200 points further out.
+- **Prices:** real NSE prices, all costs, held to expiry.
+- **Signals:** EMA 9 vs 21, price vs SMA 20 and SMA 200, SMA 20 vs SMA 200, MACD vs its signal
+  line, MACD vs 0. Tested alone and in pairs and threes (41 combos per side).
+- **Counting:** one trade per expiry, so overlapping 4-week trades aren't counted many times.
+
+## Answer: nothing sustains, and almost everything loses
+
+| Sell, 4 weeks | No signal, 2019–22 → 2023–26 | Best combo from 2019–22, in 2023–26 |
+|---|---|---|
+| ATM put spread | −₹1,048 → −₹2,154 a trade | MACD > signal: 49% won, −₹2,216 |
+| ATM call spread | −₹3,211 → −₹2,004 | Close < SMA 20 + MACD < signal: 42% won, −₹1,463 |
+| 0.12-delta put spread (5% away) | −₹61 → −₹401 | Close > SMA 20: 80% won, −₹343, worst −₹14,264 |
+| 0.12-delta call spread | −₹741 → −₹965 | Close < SMA 20 + MACD < 0: 78% won, −₹458 |
+
+- **Not one combo made money in 2023–26** for ATM spreads or 0.12-delta put spreads. For
+  0.12-delta call spreads, 12% did, which is luck.
+- **ATM:** in 4 weeks Nifty has time to move against you. A typical win of about ₹3,000 doesn't
+  cover a loss of up to about ₹10,000.
+- **0.12 delta:** the short strike is 5% away and wins about 80% of the time. But the credit is
+  only about 10 points (about ₹650 per lot) before costs, and one bad month (up to −₹14–28k)
+  wipes out the gains.
+- **Compare:** the next-week 0.12-delta put spread sold on a support break
+  (`nifty_index_breaks`) is still the only version that made money in both halves.
+
+There are only 12–45 trades per combo, so every win rate has about ±10–15 points of error.
+Past results; not a guarantee.

@@ -1,0 +1,760 @@
+rule,kind,exit,avg%_test,avg%_train,n_test,n_train,win%_test,win%_train,base_win%_train,base_win%_test
+20-day breakout,direction,up after 10d,-0.05,-0.60,95.00,119.00,50.53,45.38,49.65,53.48
+20-day breakout,direction,up after 1d,-0.39,-0.55,95.00,119.00,37.89,30.25,40.16,39.82
+20-day breakout,direction,up after 20d,1.21,-0.39,95.00,119.00,51.58,46.22,54.34,54.72
+20-day breakout,direction,up after 3d,-0.25,-0.73,95.00,119.00,38.95,37.82,45.66,47.76
+20-day breakout,direction,up after 5d,0.10,-0.92,95.00,119.00,46.32,39.50,48.21,48.34
+20-day breakout,trade,target 0.5 ATR / stop 3 ATR,-0.26,-0.11,95.00,119.00,84.21,84.03,84.03,87.17
+20-day breakout,trade,target 1 ATR / stop 1 ATR,-0.16,-0.52,95.00,119.00,51.58,45.38,49.19,51.41
+20-day breakout,trade,target 1 ATR / stop 2 ATR,-0.26,-0.47,95.00,119.00,65.26,63.03,64.99,68.46
+20-day breakout,trade,target 2 ATR / stop 1 ATR,-0.07,-0.71,95.00,119.00,37.89,30.25,34.14,36.92
+20-day breakout,trade,target 2 ATR / stop 2 ATR,-0.12,-0.10,95.00,119.00,50.53,52.10,49.83,53.39
+20-day breakout,trade,target 3 ATR / stop 1.5 ATR,0.23,-0.63,95.00,119.00,40.00,35.29,37.79,40.89
+20-day breakout | Nifty above 200 SMA,direction,up after 10d,-0.51,-0.66,66.00,104.00,45.45,46.15,49.65,53.48
+20-day breakout | Nifty above 200 SMA,direction,up after 1d,-0.44,-0.46,66.00,104.00,39.39,31.73,40.16,39.82
+20-day breakout | Nifty above 200 SMA,direction,up after 20d,-0.53,-0.37,66.00,104.00,37.88,47.12,54.34,54.72
+20-day breakout | Nifty above 200 SMA,direction,up after 3d,-0.26,-0.68,66.00,104.00,42.42,38.46,45.66,47.76
+20-day breakout | Nifty above 200 SMA,direction,up after 5d,-0.01,-0.68,66.00,104.00,45.45,42.31,48.21,48.34
+20-day breakout | Nifty above 200 SMA,trade,target 0.5 ATR / stop 3 ATR,-0.41,-0.22,66.00,104.00,81.82,83.65,84.03,87.17
+20-day breakout | Nifty above 200 SMA,trade,target 1 ATR / stop 1 ATR,-0.13,-0.43,66.00,104.00,51.52,47.12,49.19,51.41
+20-day breakout | Nifty above 200 SMA,trade,target 1 ATR / stop 2 ATR,-0.44,-0.25,66.00,104.00,60.61,65.38,64.99,68.46
+20-day breakout | Nifty above 200 SMA,trade,target 2 ATR / stop 1 ATR,-0.33,-0.49,66.00,104.00,33.33,32.69,34.14,36.92
+20-day breakout | Nifty above 200 SMA,trade,target 2 ATR / stop 2 ATR,-0.76,0.17,66.00,104.00,40.91,53.85,49.83,53.39
+20-day breakout | Nifty above 200 SMA,trade,target 3 ATR / stop 1.5 ATR,-0.44,-0.46,66.00,104.00,31.82,36.54,37.79,40.89
+20-day breakout | above 200 SMA,direction,up after 10d,-0.07,-0.56,92.00,100.00,50.00,46.00,49.65,53.48
+20-day breakout | above 200 SMA,direction,up after 1d,-0.37,-0.54,92.00,100.00,38.04,29.00,40.16,39.82
+20-day breakout | above 200 SMA,direction,up after 20d,1.25,-0.50,92.00,100.00,51.09,46.00,54.34,54.72
+20-day breakout | above 200 SMA,direction,up after 3d,-0.23,-0.67,92.00,100.00,39.13,38.00,45.66,47.76
+20-day breakout | above 200 SMA,direction,up after 5d,0.08,-0.53,92.00,100.00,45.65,42.00,48.21,48.34
+20-day breakout | above 200 SMA,trade,target 0.5 ATR / stop 3 ATR,-0.29,-0.12,92.00,100.00,83.70,84.00,84.03,87.17
+20-day breakout | above 200 SMA,trade,target 1 ATR / stop 1 ATR,-0.13,-0.45,92.00,100.00,52.17,46.00,49.19,51.41
+20-day breakout | above 200 SMA,trade,target 1 ATR / stop 2 ATR,-0.25,-0.31,92.00,100.00,65.22,64.00,64.99,68.46
+20-day breakout | above 200 SMA,trade,target 2 ATR / stop 1 ATR,-0.05,-0.71,92.00,100.00,38.04,30.00,34.14,36.92
+20-day breakout | above 200 SMA,trade,target 2 ATR / stop 2 ATR,-0.14,-0.09,92.00,100.00,50.00,51.00,49.83,53.39
+20-day breakout | above 200 SMA,trade,target 3 ATR / stop 1.5 ATR,0.18,-0.80,92.00,100.00,39.13,34.00,37.79,40.89
+3 down closes,direction,up after 10d,0.41,1.05,122.00,220.00,51.64,55.45,49.65,53.48
+3 down closes,direction,up after 1d,-0.13,-0.14,122.00,220.00,40.16,44.09,40.16,39.82
+3 down closes,direction,up after 20d,1.55,1.21,122.00,220.00,56.56,55.45,54.34,54.72
+3 down closes,direction,up after 3d,-0.10,0.31,122.00,220.00,45.90,51.36,45.66,47.76
+3 down closes,direction,up after 5d,-0.09,0.88,122.00,220.00,44.26,51.82,48.21,48.34
+3 down closes,trade,target 0.5 ATR / stop 3 ATR,0.17,0.02,122.00,220.00,90.16,86.36,84.03,87.17
+3 down closes,trade,target 1 ATR / stop 1 ATR,-0.25,0.38,122.00,220.00,48.36,59.09,49.19,51.41
+3 down closes,trade,target 1 ATR / stop 2 ATR,-0.04,0.60,122.00,220.00,69.67,74.55,64.99,68.46
+3 down closes,trade,target 2 ATR / stop 1 ATR,0.07,0.35,122.00,220.00,39.34,40.45,34.14,36.92
+3 down closes,trade,target 2 ATR / stop 2 ATR,0.36,0.23,122.00,220.00,56.56,53.64,49.83,53.39
+3 down closes,trade,target 3 ATR / stop 1.5 ATR,0.29,0.50,122.00,220.00,40.98,40.45,37.79,40.89
+3 down closes | Nifty above 200 SMA,direction,up after 10d,0.49,1.83,83.00,139.00,54.22,55.40,49.65,53.48
+3 down closes | Nifty above 200 SMA,direction,up after 1d,-0.17,-0.17,83.00,139.00,36.14,44.60,40.16,39.82
+3 down closes | Nifty above 200 SMA,direction,up after 20d,0.58,1.54,83.00,139.00,54.22,56.83,54.34,54.72
+3 down closes | Nifty above 200 SMA,direction,up after 3d,-0.06,0.36,83.00,139.00,45.78,49.64,45.66,47.76
+3 down closes | Nifty above 200 SMA,direction,up after 5d,-0.14,0.85,83.00,139.00,43.37,47.48,48.21,48.34
+3 down closes | Nifty above 200 SMA,trade,target 0.5 ATR / stop 3 ATR,0.22,-0.03,83.00,139.00,92.77,86.33,84.03,87.17
+3 down closes | Nifty above 200 SMA,trade,target 1 ATR / stop 1 ATR,-0.25,0.20,83.00,139.00,48.19,58.27,49.19,51.41
+3 down closes | Nifty above 200 SMA,trade,target 1 ATR / stop 2 ATR,0.17,0.28,83.00,139.00,73.49,72.66,64.99,68.46
+3 down closes | Nifty above 200 SMA,trade,target 2 ATR / stop 1 ATR,0.11,0.28,83.00,139.00,40.96,40.29,34.14,36.92
+3 down closes | Nifty above 200 SMA,trade,target 2 ATR / stop 2 ATR,0.53,0.08,83.00,139.00,60.24,52.52,49.83,53.39
+3 down closes | Nifty above 200 SMA,trade,target 3 ATR / stop 1.5 ATR,0.05,0.60,83.00,139.00,40.96,42.45,37.79,40.89
+3 down closes | above 200 SMA,direction,up after 10d,-0.05,1.17,83.00,135.00,45.78,54.81,49.65,53.48
+3 down closes | above 200 SMA,direction,up after 1d,-0.15,-0.08,83.00,135.00,42.17,45.93,40.16,39.82
+3 down closes | above 200 SMA,direction,up after 20d,0.76,1.44,83.00,135.00,49.40,60.74,54.34,54.72
+3 down closes | above 200 SMA,direction,up after 3d,-0.16,0.60,83.00,135.00,44.58,53.33,45.66,47.76
+3 down closes | above 200 SMA,direction,up after 5d,-0.28,0.95,83.00,135.00,38.55,51.11,48.21,48.34
+3 down closes | above 200 SMA,trade,target 0.5 ATR / stop 3 ATR,0.17,-0.10,83.00,135.00,90.36,86.67,84.03,87.17
+3 down closes | above 200 SMA,trade,target 1 ATR / stop 1 ATR,-0.35,0.18,83.00,135.00,44.58,58.52,49.19,51.41
+3 down closes | above 200 SMA,trade,target 1 ATR / stop 2 ATR,-0.20,0.62,83.00,135.00,65.06,77.04,64.99,68.46
+3 down closes | above 200 SMA,trade,target 2 ATR / stop 1 ATR,-0.07,0.60,83.00,135.00,36.14,44.44,34.14,36.92
+3 down closes | above 200 SMA,trade,target 2 ATR / stop 2 ATR,0.04,0.75,83.00,135.00,50.60,59.26,49.83,53.39
+3 down closes | above 200 SMA,trade,target 3 ATR / stop 1.5 ATR,-0.20,1.14,83.00,135.00,34.94,46.67,37.79,40.89
+52-week high,direction,up after 10d,-0.49,-1.20,90.00,103.00,47.78,43.69,49.65,53.48
+52-week high,direction,up after 1d,-0.32,-0.41,90.00,103.00,33.33,32.04,40.16,39.82
+52-week high,direction,up after 20d,-0.77,-1.27,90.00,103.00,42.22,41.75,54.34,54.72
+52-week high,direction,up after 3d,-0.38,-0.64,90.00,103.00,43.33,39.81,45.66,47.76
+52-week high,direction,up after 5d,-0.38,-0.70,90.00,103.00,41.11,39.81,48.21,48.34
+52-week high,trade,target 0.5 ATR / stop 3 ATR,-0.31,-0.46,90.00,103.00,82.22,80.58,84.03,87.17
+52-week high,trade,target 1 ATR / stop 1 ATR,-0.44,-0.16,90.00,103.00,43.33,51.46,49.19,51.41
+52-week high,trade,target 1 ATR / stop 2 ATR,-0.30,-0.22,90.00,103.00,62.22,66.02,64.99,68.46
+52-week high,trade,target 2 ATR / stop 1 ATR,-0.49,-0.06,90.00,103.00,28.89,36.89,34.14,36.92
+52-week high,trade,target 2 ATR / stop 2 ATR,-0.59,-0.12,90.00,103.00,43.33,51.46,49.83,53.39
+52-week high,trade,target 3 ATR / stop 1.5 ATR,-0.68,-0.70,90.00,103.00,31.11,35.92,37.79,40.89
+52-week high | Nifty above 200 SMA,direction,up after 10d,-0.45,-1.16,88.00,100.00,48.86,45.00,49.65,53.48
+52-week high | Nifty above 200 SMA,direction,up after 1d,-0.29,-0.42,88.00,100.00,34.09,31.00,40.16,39.82
+52-week high | Nifty above 200 SMA,direction,up after 20d,-0.83,-1.17,88.00,100.00,40.91,43.00,54.34,54.72
+52-week high | Nifty above 200 SMA,direction,up after 3d,-0.35,-0.62,88.00,100.00,44.32,40.00,45.66,47.76
+52-week high | Nifty above 200 SMA,direction,up after 5d,-0.33,-0.61,88.00,100.00,42.05,41.00,48.21,48.34
+52-week high | Nifty above 200 SMA,trade,target 0.5 ATR / stop 3 ATR,-0.27,-0.41,88.00,100.00,82.95,81.00,84.03,87.17
+52-week high | Nifty above 200 SMA,trade,target 1 ATR / stop 1 ATR,-0.40,-0.06,88.00,100.00,44.32,53.00,49.19,51.41
+52-week high | Nifty above 200 SMA,trade,target 1 ATR / stop 2 ATR,-0.27,-0.03,88.00,100.00,62.50,68.00,64.99,68.46
+52-week high | Nifty above 200 SMA,trade,target 2 ATR / stop 1 ATR,-0.45,0.04,88.00,100.00,29.55,38.00,34.14,36.92
+52-week high | Nifty above 200 SMA,trade,target 2 ATR / stop 2 ATR,-0.57,0.06,88.00,100.00,43.18,53.00,49.83,53.39
+52-week high | Nifty above 200 SMA,trade,target 3 ATR / stop 1.5 ATR,-0.63,-0.57,88.00,100.00,31.82,37.00,37.79,40.89
+52-week high | above 200 SMA,direction,up after 10d,-0.49,-1.20,90.00,103.00,47.78,43.69,49.65,53.48
+52-week high | above 200 SMA,direction,up after 1d,-0.32,-0.41,90.00,103.00,33.33,32.04,40.16,39.82
+52-week high | above 200 SMA,direction,up after 20d,-0.77,-1.27,90.00,103.00,42.22,41.75,54.34,54.72
+52-week high | above 200 SMA,direction,up after 3d,-0.38,-0.64,90.00,103.00,43.33,39.81,45.66,47.76
+52-week high | above 200 SMA,direction,up after 5d,-0.38,-0.70,90.00,103.00,41.11,39.81,48.21,48.34
+52-week high | above 200 SMA,trade,target 0.5 ATR / stop 3 ATR,-0.31,-0.46,90.00,103.00,82.22,80.58,84.03,87.17
+52-week high | above 200 SMA,trade,target 1 ATR / stop 1 ATR,-0.44,-0.16,90.00,103.00,43.33,51.46,49.19,51.41
+52-week high | above 200 SMA,trade,target 1 ATR / stop 2 ATR,-0.30,-0.22,90.00,103.00,62.22,66.02,64.99,68.46
+52-week high | above 200 SMA,trade,target 2 ATR / stop 1 ATR,-0.49,-0.06,90.00,103.00,28.89,36.89,34.14,36.92
+52-week high | above 200 SMA,trade,target 2 ATR / stop 2 ATR,-0.59,-0.12,90.00,103.00,43.33,51.46,49.83,53.39
+52-week high | above 200 SMA,trade,target 3 ATR / stop 1.5 ATR,-0.68,-0.70,90.00,103.00,31.11,35.92,37.79,40.89
+55-day breakout,direction,up after 10d,0.39,-1.27,60.00,82.00,56.67,41.46,49.65,53.48
+55-day breakout,direction,up after 1d,-0.28,-0.72,60.00,82.00,35.00,24.39,40.16,39.82
+55-day breakout,direction,up after 20d,1.30,-1.45,60.00,82.00,53.33,42.68,54.34,54.72
+55-day breakout,direction,up after 3d,-0.13,-1.06,60.00,82.00,45.00,35.37,45.66,47.76
+55-day breakout,direction,up after 5d,0.15,-1.08,60.00,82.00,51.67,40.24,48.21,48.34
+55-day breakout,trade,target 0.5 ATR / stop 3 ATR,-0.05,-0.46,60.00,82.00,88.33,80.49,84.03,87.17
+55-day breakout,trade,target 1 ATR / stop 1 ATR,-0.05,-0.57,60.00,82.00,55.00,43.90,49.19,51.41
+55-day breakout,trade,target 1 ATR / stop 2 ATR,0.02,-0.76,60.00,82.00,70.00,58.54,64.99,68.46
+55-day breakout,trade,target 2 ATR / stop 1 ATR,0.02,-0.77,60.00,82.00,40.00,29.27,34.14,36.92
+55-day breakout,trade,target 2 ATR / stop 2 ATR,0.16,-0.48,60.00,82.00,53.33,47.56,49.83,53.39
+55-day breakout,trade,target 3 ATR / stop 1.5 ATR,0.31,-1.14,60.00,82.00,41.67,31.71,37.79,40.89
+55-day breakout | Nifty above 200 SMA,direction,up after 10d,0.12,-1.35,45.00,77.00,53.33,41.56,49.65,53.48
+55-day breakout | Nifty above 200 SMA,direction,up after 1d,-0.29,-0.74,45.00,77.00,37.78,23.38,40.16,39.82
+55-day breakout | Nifty above 200 SMA,direction,up after 20d,-0.11,-1.39,45.00,77.00,42.22,44.16,54.34,54.72
+55-day breakout | Nifty above 200 SMA,direction,up after 3d,0.04,-1.06,45.00,77.00,48.89,35.06,45.66,47.76
+55-day breakout | Nifty above 200 SMA,direction,up after 5d,0.22,-1.01,45.00,77.00,51.11,41.56,48.21,48.34
+55-day breakout | Nifty above 200 SMA,trade,target 0.5 ATR / stop 3 ATR,-0.07,-0.44,45.00,77.00,88.89,80.52,84.03,87.17
+55-day breakout | Nifty above 200 SMA,trade,target 1 ATR / stop 1 ATR,0.05,-0.57,45.00,77.00,57.78,44.16,49.19,51.41
+55-day breakout | Nifty above 200 SMA,trade,target 1 ATR / stop 2 ATR,-0.02,-0.66,45.00,77.00,68.89,59.74,64.99,68.46
+55-day breakout | Nifty above 200 SMA,trade,target 2 ATR / stop 1 ATR,-0.01,-0.72,45.00,77.00,40.00,29.87,34.14,36.92
+55-day breakout | Nifty above 200 SMA,trade,target 2 ATR / stop 2 ATR,-0.13,-0.29,45.00,77.00,48.89,49.35,49.83,53.39
+55-day breakout | Nifty above 200 SMA,trade,target 3 ATR / stop 1.5 ATR,0.11,-1.05,45.00,77.00,40.00,32.47,37.79,40.89
+55-day breakout | above 200 SMA,direction,up after 10d,0.39,-0.78,60.00,78.00,56.67,43.59,49.65,53.48
+55-day breakout | above 200 SMA,direction,up after 1d,-0.28,-0.67,60.00,78.00,35.00,24.36,40.16,39.82
+55-day breakout | above 200 SMA,direction,up after 20d,1.30,-1.06,60.00,78.00,53.33,44.87,54.34,54.72
+55-day breakout | above 200 SMA,direction,up after 3d,-0.13,-0.82,60.00,78.00,45.00,37.18,45.66,47.76
+55-day breakout | above 200 SMA,direction,up after 5d,0.15,-0.66,60.00,78.00,51.67,42.31,48.21,48.34
+55-day breakout | above 200 SMA,trade,target 0.5 ATR / stop 3 ATR,-0.05,-0.24,60.00,78.00,88.33,82.05,84.03,87.17
+55-day breakout | above 200 SMA,trade,target 1 ATR / stop 1 ATR,-0.05,-0.41,60.00,78.00,55.00,46.15,49.19,51.41
+55-day breakout | above 200 SMA,trade,target 1 ATR / stop 2 ATR,0.02,-0.45,60.00,78.00,70.00,61.54,64.99,68.46
+55-day breakout | above 200 SMA,trade,target 2 ATR / stop 1 ATR,0.02,-0.62,60.00,78.00,40.00,30.77,34.14,36.92
+55-day breakout | above 200 SMA,trade,target 2 ATR / stop 2 ATR,0.16,-0.14,60.00,78.00,53.33,50.00,49.83,53.39
+55-day breakout | above 200 SMA,trade,target 3 ATR / stop 1.5 ATR,0.31,-0.93,60.00,78.00,41.67,33.33,37.79,40.89
+9 EMA crosses above 21 EMA,direction,up after 10d,0.42,0.06,33.00,38.00,54.55,47.37,49.65,53.48
+9 EMA crosses above 21 EMA,direction,up after 1d,0.02,-0.28,33.00,38.00,42.42,47.37,40.16,39.82
+9 EMA crosses above 21 EMA,direction,up after 20d,1.82,0.36,33.00,38.00,54.55,55.26,54.34,54.72
+9 EMA crosses above 21 EMA,direction,up after 3d,-0.08,-0.08,33.00,38.00,48.48,52.63,45.66,47.76
+9 EMA crosses above 21 EMA,direction,up after 5d,0.72,-0.18,33.00,38.00,48.48,42.11,48.21,48.34
+9 EMA crosses above 21 EMA,trade,target 0.5 ATR / stop 3 ATR,0.14,-0.68,33.00,38.00,90.91,78.95,84.03,87.17
+9 EMA crosses above 21 EMA,trade,target 1 ATR / stop 1 ATR,-0.31,0.14,33.00,38.00,48.48,57.89,49.19,51.41
+9 EMA crosses above 21 EMA,trade,target 1 ATR / stop 2 ATR,-0.19,0.07,33.00,38.00,69.70,71.05,64.99,68.46
+9 EMA crosses above 21 EMA,trade,target 2 ATR / stop 1 ATR,0.01,0.36,33.00,38.00,36.36,42.11,34.14,36.92
+9 EMA crosses above 21 EMA,trade,target 2 ATR / stop 2 ATR,-0.05,0.03,33.00,38.00,51.52,55.26,49.83,53.39
+9 EMA crosses above 21 EMA,trade,target 3 ATR / stop 1.5 ATR,0.01,0.70,33.00,38.00,36.36,44.74,37.79,40.89
+9 EMA crosses above 21 EMA | Nifty above 200 SMA,direction,up after 10d,0.64,0.58,23.00,30.00,60.87,50.00,49.65,53.48
+9 EMA crosses above 21 EMA | Nifty above 200 SMA,direction,up after 1d,0.12,0.04,23.00,30.00,47.83,53.33,40.16,39.82
+9 EMA crosses above 21 EMA | Nifty above 200 SMA,direction,up after 20d,1.17,0.88,23.00,30.00,52.17,56.67,54.34,54.72
+9 EMA crosses above 21 EMA | Nifty above 200 SMA,direction,up after 3d,-0.50,0.40,23.00,30.00,43.48,60.00,45.66,47.76
+9 EMA crosses above 21 EMA | Nifty above 200 SMA,direction,up after 5d,0.46,0.08,23.00,30.00,43.48,43.33,48.21,48.34
+9 EMA crosses above 21 EMA | Nifty above 200 SMA,trade,target 0.5 ATR / stop 3 ATR,0.32,-0.75,23.00,30.00,95.65,80.00,84.03,87.17
+9 EMA crosses above 21 EMA | Nifty above 200 SMA,trade,target 1 ATR / stop 1 ATR,-0.15,0.82,23.00,30.00,52.17,66.67,49.19,51.41
+9 EMA crosses above 21 EMA | Nifty above 200 SMA,trade,target 1 ATR / stop 2 ATR,0.31,0.41,23.00,30.00,78.26,73.33,64.99,68.46
+9 EMA crosses above 21 EMA | Nifty above 200 SMA,trade,target 2 ATR / stop 1 ATR,-0.02,1.19,23.00,30.00,34.78,50.00,34.14,36.92
+9 EMA crosses above 21 EMA | Nifty above 200 SMA,trade,target 2 ATR / stop 2 ATR,0.11,0.42,23.00,30.00,52.17,56.67,49.83,53.39
+9 EMA crosses above 21 EMA | Nifty above 200 SMA,trade,target 3 ATR / stop 1.5 ATR,-0.09,1.64,23.00,30.00,34.78,50.00,37.79,40.89
+9 EMA crosses above 21 EMA | above 200 SMA,direction,up after 10d,0.21,0.58,29.00,24.00,55.17,50.00,49.65,53.48
+9 EMA crosses above 21 EMA | above 200 SMA,direction,up after 1d,-0.05,-0.09,29.00,24.00,37.93,41.67,40.16,39.82
+9 EMA crosses above 21 EMA | above 200 SMA,direction,up after 20d,1.76,1.58,29.00,24.00,55.17,58.33,54.34,54.72
+9 EMA crosses above 21 EMA | above 200 SMA,direction,up after 3d,-0.32,0.10,29.00,24.00,44.83,62.50,45.66,47.76
+9 EMA crosses above 21 EMA | above 200 SMA,direction,up after 5d,0.44,0.82,29.00,24.00,41.38,41.67,48.21,48.34
+9 EMA crosses above 21 EMA | above 200 SMA,trade,target 0.5 ATR / stop 3 ATR,0.05,-0.37,29.00,24.00,89.66,83.33,84.03,87.17
+9 EMA crosses above 21 EMA | above 200 SMA,trade,target 1 ATR / stop 1 ATR,-0.42,0.81,29.00,24.00,44.83,66.67,49.19,51.41
+9 EMA crosses above 21 EMA | above 200 SMA,trade,target 1 ATR / stop 2 ATR,-0.19,0.55,29.00,24.00,68.97,75.00,64.99,68.46
+9 EMA crosses above 21 EMA | above 200 SMA,trade,target 2 ATR / stop 1 ATR,-0.11,1.23,29.00,24.00,34.48,50.00,34.14,36.92
+9 EMA crosses above 21 EMA | above 200 SMA,trade,target 2 ATR / stop 2 ATR,-0.03,0.65,29.00,24.00,51.72,58.33,49.83,53.39
+9 EMA crosses above 21 EMA | above 200 SMA,trade,target 3 ATR / stop 1.5 ATR,-0.18,1.90,29.00,24.00,34.48,50.00,37.79,40.89
+9 EMA crosses above 50 EMA,direction,up after 10d,-0.19,-0.17,15.00,27.00,60.00,48.15,49.65,53.48
+9 EMA crosses above 50 EMA,direction,up after 1d,-0.29,-0.22,15.00,27.00,46.67,44.44,40.16,39.82
+9 EMA crosses above 50 EMA,direction,up after 20d,0.96,1.94,15.00,27.00,46.67,55.56,54.34,54.72
+9 EMA crosses above 50 EMA,direction,up after 3d,-0.38,-0.40,15.00,27.00,33.33,40.74,45.66,47.76
+9 EMA crosses above 50 EMA,direction,up after 5d,-0.19,-1.01,15.00,27.00,46.67,33.33,48.21,48.34
+9 EMA crosses above 50 EMA,trade,target 0.5 ATR / stop 3 ATR,0.41,0.56,15.00,27.00,93.33,88.89,84.03,87.17
+9 EMA crosses above 50 EMA,trade,target 1 ATR / stop 1 ATR,-0.82,-0.80,15.00,27.00,33.33,40.74,49.19,51.41
+9 EMA crosses above 50 EMA,trade,target 1 ATR / stop 2 ATR,-0.49,0.33,15.00,27.00,60.00,66.67,64.99,68.46
+9 EMA crosses above 50 EMA,trade,target 2 ATR / stop 1 ATR,-0.66,-0.92,15.00,27.00,26.67,25.93,34.14,36.92
+9 EMA crosses above 50 EMA,trade,target 2 ATR / stop 2 ATR,0.02,0.06,15.00,27.00,53.33,48.15,49.83,53.39
+9 EMA crosses above 50 EMA,trade,target 3 ATR / stop 1.5 ATR,-0.20,0.44,15.00,27.00,33.33,40.74,37.79,40.89
+MACD crosses signal,direction,up after 10d,0.44,0.94,44.00,77.00,56.82,54.55,49.65,53.48
+MACD crosses signal,direction,up after 1d,-0.32,-0.22,44.00,77.00,27.27,40.26,40.16,39.82
+MACD crosses signal,direction,up after 20d,1.01,1.56,44.00,77.00,52.27,54.55,54.34,54.72
+MACD crosses signal,direction,up after 3d,-0.11,-0.08,44.00,77.00,43.18,53.25,45.66,47.76
+MACD crosses signal,direction,up after 5d,0.35,0.46,44.00,77.00,47.73,54.55,48.21,48.34
+MACD crosses signal,trade,target 0.5 ATR / stop 3 ATR,0.23,0.00,44.00,77.00,93.18,85.71,84.03,87.17
+MACD crosses signal,trade,target 1 ATR / stop 1 ATR,-0.06,0.03,44.00,77.00,54.55,51.95,49.19,51.41
+MACD crosses signal,trade,target 1 ATR / stop 2 ATR,0.40,0.01,44.00,77.00,77.27,67.53,64.99,68.46
+MACD crosses signal,trade,target 2 ATR / stop 1 ATR,-0.02,0.30,44.00,77.00,36.36,36.36,34.14,36.92
+MACD crosses signal,trade,target 2 ATR / stop 2 ATR,0.35,0.66,44.00,77.00,54.55,55.84,49.83,53.39
+MACD crosses signal,trade,target 3 ATR / stop 1.5 ATR,0.18,0.21,44.00,77.00,40.91,38.96,37.79,40.89
+MACD crosses signal | Nifty above 200 SMA,direction,up after 10d,-0.18,0.64,31.00,58.00,51.61,53.45,49.65,53.48
+MACD crosses signal | Nifty above 200 SMA,direction,up after 1d,-0.32,-0.23,31.00,58.00,25.81,37.93,40.16,39.82
+MACD crosses signal | Nifty above 200 SMA,direction,up after 20d,0.43,1.22,31.00,58.00,48.39,53.45,54.34,54.72
+MACD crosses signal | Nifty above 200 SMA,direction,up after 3d,-0.14,-0.01,31.00,58.00,45.16,55.17,45.66,47.76
+MACD crosses signal | Nifty above 200 SMA,direction,up after 5d,0.28,0.59,31.00,58.00,48.39,53.45,48.21,48.34
+MACD crosses signal | Nifty above 200 SMA,trade,target 0.5 ATR / stop 3 ATR,0.39,-0.19,31.00,58.00,96.77,84.48,84.03,87.17
+MACD crosses signal | Nifty above 200 SMA,trade,target 1 ATR / stop 1 ATR,-0.21,-0.10,31.00,58.00,51.61,51.72,49.19,51.41
+MACD crosses signal | Nifty above 200 SMA,trade,target 1 ATR / stop 2 ATR,0.16,-0.01,31.00,58.00,74.19,68.97,64.99,68.46
+MACD crosses signal | Nifty above 200 SMA,trade,target 2 ATR / stop 1 ATR,-0.33,0.14,31.00,58.00,32.26,37.93,34.14,36.92
+MACD crosses signal | Nifty above 200 SMA,trade,target 2 ATR / stop 2 ATR,-0.24,0.83,31.00,58.00,48.39,60.34,49.83,53.39
+MACD crosses signal | Nifty above 200 SMA,trade,target 3 ATR / stop 1.5 ATR,-0.13,0.25,31.00,58.00,38.71,39.66,37.79,40.89
+MACD crosses signal | above 200 SMA,direction,up after 10d,-0.16,1.65,36.00,53.00,50.00,60.38,49.65,53.48
+MACD crosses signal | above 200 SMA,direction,up after 1d,-0.44,-0.17,36.00,53.00,22.22,39.62,40.16,39.82
+MACD crosses signal | above 200 SMA,direction,up after 20d,0.26,2.17,36.00,53.00,47.22,58.49,54.34,54.72
+MACD crosses signal | above 200 SMA,direction,up after 3d,-0.31,-0.26,36.00,53.00,38.89,52.83,45.66,47.76
+MACD crosses signal | above 200 SMA,direction,up after 5d,0.14,0.59,36.00,53.00,41.67,54.72,48.21,48.34
+MACD crosses signal | above 200 SMA,trade,target 0.5 ATR / stop 3 ATR,0.29,0.21,36.00,53.00,94.44,88.68,84.03,87.17
+MACD crosses signal | above 200 SMA,trade,target 1 ATR / stop 1 ATR,-0.13,-0.15,36.00,53.00,52.78,50.94,49.19,51.41
+MACD crosses signal | above 200 SMA,trade,target 1 ATR / stop 2 ATR,0.22,0.22,36.00,53.00,75.00,71.70,64.99,68.46
+MACD crosses signal | above 200 SMA,trade,target 2 ATR / stop 1 ATR,-0.38,-0.18,36.00,53.00,30.56,33.96,34.14,36.92
+MACD crosses signal | above 200 SMA,trade,target 2 ATR / stop 2 ATR,-0.27,0.83,36.00,53.00,47.22,60.38,49.83,53.39
+MACD crosses signal | above 200 SMA,trade,target 3 ATR / stop 1.5 ATR,-0.20,0.29,36.00,53.00,36.11,39.62,37.79,40.89
+MACD crosses zero,direction,up after 10d,-0.27,0.57,28.00,29.00,53.57,55.17,49.65,53.48
+MACD crosses zero,direction,up after 1d,-0.25,-0.21,28.00,29.00,42.86,48.28,40.16,39.82
+MACD crosses zero,direction,up after 20d,1.52,-0.05,28.00,29.00,50.00,51.72,54.34,54.72
+MACD crosses zero,direction,up after 3d,-0.52,0.04,28.00,29.00,46.43,48.28,45.66,47.76
+MACD crosses zero,direction,up after 5d,-0.04,0.64,28.00,29.00,35.71,51.72,48.21,48.34
+MACD crosses zero,trade,target 0.5 ATR / stop 3 ATR,0.18,0.33,28.00,29.00,89.29,89.66,84.03,87.17
+MACD crosses zero,trade,target 1 ATR / stop 1 ATR,0.02,0.03,28.00,29.00,53.57,55.17,49.19,51.41
+MACD crosses zero,trade,target 1 ATR / stop 2 ATR,0.25,-0.10,28.00,29.00,71.43,65.52,64.99,68.46
+MACD crosses zero,trade,target 2 ATR / stop 1 ATR,-0.04,0.41,28.00,29.00,35.71,41.38,34.14,36.92
+MACD crosses zero,trade,target 2 ATR / stop 2 ATR,-0.14,0.15,28.00,29.00,46.43,51.72,49.83,53.39
+MACD crosses zero,trade,target 3 ATR / stop 1.5 ATR,0.11,1.29,28.00,29.00,35.71,48.28,37.79,40.89
+MACD crosses zero | Nifty above 200 SMA,direction,up after 10d,0.12,0.38,19.00,25.00,52.63,56.00,49.65,53.48
+MACD crosses zero | Nifty above 200 SMA,direction,up after 1d,-0.32,-0.10,19.00,25.00,36.84,52.00,40.16,39.82
+MACD crosses zero | Nifty above 200 SMA,direction,up after 20d,0.82,-0.13,19.00,25.00,42.11,52.00,54.34,54.72
+MACD crosses zero | Nifty above 200 SMA,direction,up after 3d,-0.96,0.32,19.00,25.00,42.11,52.00,45.66,47.76
+MACD crosses zero | Nifty above 200 SMA,direction,up after 5d,0.09,0.59,19.00,25.00,42.11,48.00,48.21,48.34
+MACD crosses zero | Nifty above 200 SMA,trade,target 0.5 ATR / stop 3 ATR,-0.08,0.10,19.00,25.00,84.21,88.00,84.03,87.17
+MACD crosses zero | Nifty above 200 SMA,trade,target 1 ATR / stop 1 ATR,0.02,0.42,19.00,25.00,52.63,60.00,49.19,51.41
+MACD crosses zero | Nifty above 200 SMA,trade,target 1 ATR / stop 2 ATR,0.47,0.29,19.00,25.00,73.68,68.00,64.99,68.46
+MACD crosses zero | Nifty above 200 SMA,trade,target 2 ATR / stop 1 ATR,-0.18,0.70,19.00,25.00,31.58,44.00,34.14,36.92
+MACD crosses zero | Nifty above 200 SMA,trade,target 2 ATR / stop 2 ATR,-0.17,0.27,19.00,25.00,42.11,52.00,49.83,53.39
+MACD crosses zero | Nifty above 200 SMA,trade,target 3 ATR / stop 1.5 ATR,-0.03,1.40,19.00,25.00,31.58,48.00,37.79,40.89
+MACD crosses zero | above 200 SMA,direction,up after 10d,-0.17,0.96,25.00,20.00,56.00,60.00,49.65,53.48
+MACD crosses zero | above 200 SMA,direction,up after 1d,-0.31,-0.28,25.00,20.00,40.00,40.00,40.16,39.82
+MACD crosses zero | above 200 SMA,direction,up after 20d,2.06,1.01,25.00,20.00,52.00,55.00,54.34,54.72
+MACD crosses zero | above 200 SMA,direction,up after 3d,-0.72,0.45,25.00,20.00,40.00,55.00,45.66,47.76
+MACD crosses zero | above 200 SMA,direction,up after 5d,-0.15,1.33,25.00,20.00,32.00,50.00,48.21,48.34
+MACD crosses zero | above 200 SMA,trade,target 0.5 ATR / stop 3 ATR,0.10,0.30,25.00,20.00,88.00,90.00,84.03,87.17
+MACD crosses zero | above 200 SMA,trade,target 1 ATR / stop 1 ATR,-0.21,0.27,25.00,20.00,48.00,60.00,49.19,51.41
+MACD crosses zero | above 200 SMA,trade,target 1 ATR / stop 2 ATR,0.04,0.67,25.00,20.00,68.00,75.00,64.99,68.46
+MACD crosses zero | above 200 SMA,trade,target 2 ATR / stop 1 ATR,0.00,0.13,25.00,20.00,36.00,40.00,34.14,36.92
+MACD crosses zero | above 200 SMA,trade,target 2 ATR / stop 2 ATR,0.08,0.34,25.00,20.00,48.00,55.00,49.83,53.39
+MACD crosses zero | above 200 SMA,trade,target 3 ATR / stop 1.5 ATR,0.18,1.81,25.00,20.00,36.00,50.00,37.79,40.89
+RSI(14) below 30,direction,up after 10d,2.17,-0.13,17.00,40.00,76.47,47.50,49.65,53.48
+RSI(14) below 30,direction,up after 1d,0.56,0.69,17.00,40.00,58.82,60.00,40.16,39.82
+RSI(14) below 30,direction,up after 20d,4.25,3.28,17.00,40.00,88.24,57.50,54.34,54.72
+RSI(14) below 30,direction,up after 3d,1.48,0.64,17.00,40.00,70.59,57.50,45.66,47.76
+RSI(14) below 30,direction,up after 5d,1.65,0.03,17.00,40.00,70.59,57.50,48.21,48.34
+RSI(14) below 30,trade,target 0.5 ATR / stop 3 ATR,0.78,0.97,17.00,40.00,100.00,95.00,84.03,87.17
+RSI(14) below 30,trade,target 1 ATR / stop 1 ATR,0.89,1.88,17.00,40.00,76.47,75.00,49.19,51.41
+RSI(14) below 30,trade,target 1 ATR / stop 2 ATR,0.91,2.40,17.00,40.00,88.24,82.50,64.99,68.46
+RSI(14) below 30,trade,target 2 ATR / stop 1 ATR,1.27,-0.17,17.00,40.00,58.82,32.50,34.14,36.92
+RSI(14) below 30,trade,target 2 ATR / stop 2 ATR,1.60,1.12,17.00,40.00,76.47,50.00,49.83,53.39
+RSI(14) below 30,trade,target 3 ATR / stop 1.5 ATR,2.37,0.59,17.00,40.00,70.59,37.50,37.79,40.89
+RSI(14) crosses above 50,direction,up after 10d,-0.02,1.01,71.00,101.00,47.89,55.45,49.65,53.48
+RSI(14) crosses above 50,direction,up after 1d,-0.35,-0.16,71.00,101.00,30.99,35.64,40.16,39.82
+RSI(14) crosses above 50,direction,up after 20d,1.56,1.48,71.00,101.00,60.56,57.43,54.34,54.72
+RSI(14) crosses above 50,direction,up after 3d,-0.13,0.05,71.00,101.00,43.66,43.56,45.66,47.76
+RSI(14) crosses above 50,direction,up after 5d,-0.21,0.57,71.00,101.00,43.66,50.50,48.21,48.34
+RSI(14) crosses above 50,trade,target 0.5 ATR / stop 3 ATR,-0.16,-0.25,71.00,101.00,85.92,81.19,84.03,87.17
+RSI(14) crosses above 50,trade,target 1 ATR / stop 1 ATR,-0.33,0.03,71.00,101.00,46.48,51.49,49.19,51.41
+RSI(14) crosses above 50,trade,target 1 ATR / stop 2 ATR,-0.07,-0.33,71.00,101.00,69.01,62.38,64.99,68.46
+RSI(14) crosses above 50,trade,target 2 ATR / stop 1 ATR,-0.18,0.53,71.00,101.00,33.80,40.59,34.14,36.92
+RSI(14) crosses above 50,trade,target 2 ATR / stop 2 ATR,0.23,-0.05,71.00,101.00,54.93,49.50,49.83,53.39
+RSI(14) crosses above 50,trade,target 3 ATR / stop 1.5 ATR,0.13,0.68,71.00,101.00,38.03,43.56,37.79,40.89
+RSI(14) crosses above 50 | Nifty above 200 SMA,direction,up after 10d,-0.44,1.41,50.00,74.00,46.00,54.05,49.65,53.48
+RSI(14) crosses above 50 | Nifty above 200 SMA,direction,up after 1d,-0.24,0.02,50.00,74.00,36.00,37.84,40.16,39.82
+RSI(14) crosses above 50 | Nifty above 200 SMA,direction,up after 20d,0.55,1.91,50.00,74.00,58.00,58.11,54.34,54.72
+RSI(14) crosses above 50 | Nifty above 200 SMA,direction,up after 3d,-0.20,0.35,50.00,74.00,40.00,44.59,45.66,47.76
+RSI(14) crosses above 50 | Nifty above 200 SMA,direction,up after 5d,-0.35,0.70,50.00,74.00,44.00,50.00,48.21,48.34
+RSI(14) crosses above 50 | Nifty above 200 SMA,trade,target 0.5 ATR / stop 3 ATR,-0.13,-0.45,50.00,74.00,86.00,79.73,84.03,87.17
+RSI(14) crosses above 50 | Nifty above 200 SMA,trade,target 1 ATR / stop 1 ATR,-0.50,-0.08,50.00,74.00,42.00,51.35,49.19,51.41
+RSI(14) crosses above 50 | Nifty above 200 SMA,trade,target 1 ATR / stop 2 ATR,-0.01,-0.33,50.00,74.00,70.00,63.51,64.99,68.46
+RSI(14) crosses above 50 | Nifty above 200 SMA,trade,target 2 ATR / stop 1 ATR,-0.41,0.42,50.00,74.00,30.00,40.54,34.14,36.92
+RSI(14) crosses above 50 | Nifty above 200 SMA,trade,target 2 ATR / stop 2 ATR,0.44,-0.05,50.00,74.00,58.00,50.00,49.83,53.39
+RSI(14) crosses above 50 | Nifty above 200 SMA,trade,target 3 ATR / stop 1.5 ATR,-0.02,0.82,50.00,74.00,36.00,43.24,37.79,40.89
+RSI(14) crosses above 50 | above 200 SMA,direction,up after 10d,0.00,2.02,58.00,65.00,46.55,61.54,49.65,53.48
+RSI(14) crosses above 50 | above 200 SMA,direction,up after 1d,-0.41,0.01,58.00,65.00,29.31,36.92,40.16,39.82
+RSI(14) crosses above 50 | above 200 SMA,direction,up after 20d,1.84,2.83,58.00,65.00,62.07,63.08,54.34,54.72
+RSI(14) crosses above 50 | above 200 SMA,direction,up after 3d,-0.26,0.37,58.00,65.00,39.66,43.08,45.66,47.76
+RSI(14) crosses above 50 | above 200 SMA,direction,up after 5d,-0.29,0.81,58.00,65.00,39.66,52.31,48.21,48.34
+RSI(14) crosses above 50 | above 200 SMA,trade,target 0.5 ATR / stop 3 ATR,0.09,-0.31,58.00,65.00,89.66,81.54,84.03,87.17
+RSI(14) crosses above 50 | above 200 SMA,trade,target 1 ATR / stop 1 ATR,-0.38,0.21,58.00,65.00,44.83,55.38,49.19,51.41
+RSI(14) crosses above 50 | above 200 SMA,trade,target 1 ATR / stop 2 ATR,0.03,-0.01,58.00,65.00,70.69,66.15,64.99,68.46
+RSI(14) crosses above 50 | above 200 SMA,trade,target 2 ATR / stop 1 ATR,-0.15,0.66,58.00,65.00,34.48,43.08,34.14,36.92
+RSI(14) crosses above 50 | above 200 SMA,trade,target 2 ATR / stop 2 ATR,0.53,0.44,58.00,65.00,58.62,53.85,49.83,53.39
+RSI(14) crosses above 50 | above 200 SMA,trade,target 3 ATR / stop 1.5 ATR,0.45,1.67,58.00,65.00,41.38,49.23,37.79,40.89
+RSI(2) below 10,direction,up after 10d,0.92,1.05,134.00,221.00,58.96,54.75,49.65,53.48
+RSI(2) below 10,direction,up after 1d,-0.07,-0.16,134.00,221.00,42.54,43.44,40.16,39.82
+RSI(2) below 10,direction,up after 20d,1.60,1.24,134.00,221.00,57.46,55.20,54.34,54.72
+RSI(2) below 10,direction,up after 3d,0.01,0.42,134.00,221.00,47.76,54.30,45.66,47.76
+RSI(2) below 10,direction,up after 5d,0.14,0.70,134.00,221.00,52.24,54.75,48.21,48.34
+RSI(2) below 10,trade,target 0.5 ATR / stop 3 ATR,0.24,-0.10,134.00,221.00,91.04,85.07,84.03,87.17
+RSI(2) below 10,trade,target 1 ATR / stop 1 ATR,-0.04,0.61,134.00,221.00,53.73,61.54,49.19,51.41
+RSI(2) below 10,trade,target 1 ATR / stop 2 ATR,0.17,0.61,134.00,221.00,72.39,73.30,64.99,68.46
+RSI(2) below 10,trade,target 2 ATR / stop 1 ATR,0.31,0.45,134.00,221.00,43.28,40.27,34.14,36.92
+RSI(2) below 10,trade,target 2 ATR / stop 2 ATR,0.62,0.37,134.00,221.00,59.70,52.49,49.83,53.39
+RSI(2) below 10,trade,target 3 ATR / stop 1.5 ATR,0.59,0.69,134.00,221.00,43.28,40.27,37.79,40.89
+RSI(2) below 10 | Nifty above 200 SMA,direction,up after 10d,1.04,2.32,89.00,129.00,59.55,56.59,49.65,53.48
+RSI(2) below 10 | Nifty above 200 SMA,direction,up after 1d,-0.09,-0.24,89.00,129.00,38.20,42.64,40.16,39.82
+RSI(2) below 10 | Nifty above 200 SMA,direction,up after 20d,0.77,2.08,89.00,129.00,55.06,55.81,54.34,54.72
+RSI(2) below 10 | Nifty above 200 SMA,direction,up after 3d,0.15,0.58,89.00,129.00,48.31,53.49,45.66,47.76
+RSI(2) below 10 | Nifty above 200 SMA,direction,up after 5d,0.26,0.72,89.00,129.00,55.06,51.94,48.21,48.34
+RSI(2) below 10 | Nifty above 200 SMA,trade,target 0.5 ATR / stop 3 ATR,0.31,-0.20,89.00,129.00,94.38,84.50,84.03,87.17
+RSI(2) below 10 | Nifty above 200 SMA,trade,target 1 ATR / stop 1 ATR,0.02,0.20,89.00,129.00,55.06,58.14,49.19,51.41
+RSI(2) below 10 | Nifty above 200 SMA,trade,target 1 ATR / stop 2 ATR,0.26,0.17,89.00,129.00,74.16,70.54,64.99,68.46
+RSI(2) below 10 | Nifty above 200 SMA,trade,target 2 ATR / stop 1 ATR,0.29,0.14,89.00,129.00,43.82,38.76,34.14,36.92
+RSI(2) below 10 | Nifty above 200 SMA,trade,target 2 ATR / stop 2 ATR,0.50,-0.11,89.00,129.00,59.55,50.39,49.83,53.39
+RSI(2) below 10 | Nifty above 200 SMA,trade,target 3 ATR / stop 1.5 ATR,0.30,0.39,89.00,129.00,41.57,40.31,37.79,40.89
+RSI(2) below 10 | above 200 SMA,direction,up after 10d,0.45,0.78,83.00,116.00,51.81,54.31,49.65,53.48
+RSI(2) below 10 | above 200 SMA,direction,up after 1d,-0.12,-0.24,83.00,116.00,38.55,43.97,40.16,39.82
+RSI(2) below 10 | above 200 SMA,direction,up after 20d,0.40,0.34,83.00,116.00,44.58,55.17,54.34,54.72
+RSI(2) below 10 | above 200 SMA,direction,up after 3d,-0.07,0.58,83.00,116.00,45.78,56.03,45.66,47.76
+RSI(2) below 10 | above 200 SMA,direction,up after 5d,-0.08,0.39,83.00,116.00,48.19,53.45,48.21,48.34
+RSI(2) below 10 | above 200 SMA,trade,target 0.5 ATR / stop 3 ATR,0.10,-0.55,83.00,116.00,89.16,81.90,84.03,87.17
+RSI(2) below 10 | above 200 SMA,trade,target 1 ATR / stop 1 ATR,-0.05,0.18,83.00,116.00,51.81,58.62,49.19,51.41
+RSI(2) below 10 | above 200 SMA,trade,target 1 ATR / stop 2 ATR,0.02,0.22,83.00,116.00,67.47,71.55,64.99,68.46
+RSI(2) below 10 | above 200 SMA,trade,target 2 ATR / stop 1 ATR,0.11,0.28,83.00,116.00,38.55,41.38,34.14,36.92
+RSI(2) below 10 | above 200 SMA,trade,target 2 ATR / stop 2 ATR,0.06,0.05,83.00,116.00,50.60,52.59,49.83,53.39
+RSI(2) below 10 | above 200 SMA,trade,target 3 ATR / stop 1.5 ATR,-0.14,0.56,83.00,116.00,33.73,42.24,37.79,40.89
+any day (base rate),direction,up after 10d,0.43,0.41,1208.00,1728.00,53.48,49.65,49.65,53.48
+any day (base rate),direction,up after 1d,-0.20,-0.30,1208.00,1728.00,39.82,40.16,40.16,39.82
+any day (base rate),direction,up after 20d,1.14,1.15,1208.00,1728.00,54.72,54.34,54.34,54.72
+any day (base rate),direction,up after 3d,-0.06,-0.15,1208.00,1728.00,47.76,45.66,45.66,47.76
+any day (base rate),direction,up after 5d,0.08,0.01,1208.00,1728.00,48.34,48.21,48.21,48.34
+any day (base rate),trade,target 0.5 ATR / stop 3 ATR,-0.06,-0.13,1208.00,1728.00,87.17,84.03,84.03,87.17
+any day (base rate),trade,target 1 ATR / stop 1 ATR,-0.15,-0.22,1208.00,1728.00,51.41,49.19,49.19,51.41
+any day (base rate),trade,target 1 ATR / stop 2 ATR,-0.06,-0.14,1208.00,1728.00,68.46,64.99,64.99,68.46
+any day (base rate),trade,target 2 ATR / stop 1 ATR,-0.01,-0.16,1208.00,1728.00,36.92,34.14,34.14,36.92
+any day (base rate),trade,target 2 ATR / stop 2 ATR,0.17,0.00,1208.00,1728.00,53.39,49.83,49.83,53.39
+any day (base rate),trade,target 3 ATR / stop 1.5 ATR,0.28,0.03,1208.00,1728.00,40.89,37.79,37.79,40.89
+any day (base rate) | Nifty above 200 SMA,direction,up after 10d,0.05,0.58,848.00,1281.00,50.24,48.95,49.65,53.48
+any day (base rate) | Nifty above 200 SMA,direction,up after 1d,-0.22,-0.29,848.00,1281.00,39.15,40.20,40.16,39.82
+any day (base rate) | Nifty above 200 SMA,direction,up after 20d,0.10,1.43,848.00,1281.00,49.53,55.19,54.34,54.72
+any day (base rate) | Nifty above 200 SMA,direction,up after 3d,-0.13,-0.12,848.00,1281.00,47.52,44.89,45.66,47.76
+any day (base rate) | Nifty above 200 SMA,direction,up after 5d,-0.05,0.04,848.00,1281.00,47.76,46.84,48.21,48.34
+any day (base rate) | Nifty above 200 SMA,trade,target 0.5 ATR / stop 3 ATR,-0.08,-0.29,848.00,1281.00,87.03,83.37,84.03,87.17
+any day (base rate) | Nifty above 200 SMA,trade,target 1 ATR / stop 1 ATR,-0.20,-0.31,848.00,1281.00,50.24,48.32,49.19,51.41
+any day (base rate) | Nifty above 200 SMA,trade,target 1 ATR / stop 2 ATR,-0.03,-0.33,848.00,1281.00,68.75,64.25,64.99,68.46
+any day (base rate) | Nifty above 200 SMA,trade,target 2 ATR / stop 1 ATR,-0.16,-0.21,848.00,1281.00,34.79,33.80,34.14,36.92
+any day (base rate) | Nifty above 200 SMA,trade,target 2 ATR / stop 2 ATR,0.07,-0.19,848.00,1281.00,52.48,49.41,49.83,53.39
+any day (base rate) | Nifty above 200 SMA,trade,target 3 ATR / stop 1.5 ATR,-0.02,0.01,848.00,1281.00,38.44,37.55,37.79,40.89
+any day (base rate) | above 200 SMA,direction,up after 10d,0.04,0.53,977.00,1174.00,49.13,50.09,49.65,53.48
+any day (base rate) | above 200 SMA,direction,up after 1d,-0.25,-0.30,977.00,1174.00,38.49,39.27,40.16,39.82
+any day (base rate) | above 200 SMA,direction,up after 20d,0.54,1.20,977.00,1174.00,49.64,55.79,54.34,54.72
+any day (base rate) | above 200 SMA,direction,up after 3d,-0.16,-0.13,977.00,1174.00,46.26,44.46,45.66,47.76
+any day (base rate) | above 200 SMA,direction,up after 5d,-0.10,0.08,977.00,1174.00,45.65,48.13,48.21,48.34
+any day (base rate) | above 200 SMA,trade,target 0.5 ATR / stop 3 ATR,-0.15,-0.24,977.00,1174.00,85.77,83.48,84.03,87.17
+any day (base rate) | above 200 SMA,trade,target 1 ATR / stop 1 ATR,-0.24,-0.24,977.00,1174.00,49.23,49.74,49.19,51.41
+any day (base rate) | above 200 SMA,trade,target 1 ATR / stop 2 ATR,-0.18,-0.18,977.00,1174.00,66.12,65.76,64.99,68.46
+any day (base rate) | above 200 SMA,trade,target 2 ATR / stop 1 ATR,-0.23,-0.13,977.00,1174.00,33.57,35.01,34.14,36.92
+any day (base rate) | above 200 SMA,trade,target 2 ATR / stop 2 ATR,-0.12,-0.03,977.00,1174.00,49.54,50.51,49.83,53.39
+any day (base rate) | above 200 SMA,trade,target 3 ATR / stop 1.5 ATR,-0.09,0.17,977.00,1174.00,36.85,39.01,37.79,40.89
+bullish engulfing,direction,up after 10d,0.43,-0.66,56.00,57.00,51.79,42.11,49.65,53.48
+bullish engulfing,direction,up after 1d,-0.25,-0.66,56.00,57.00,35.71,29.82,40.16,39.82
+bullish engulfing,direction,up after 20d,0.97,-0.18,56.00,57.00,42.86,45.61,54.34,54.72
+bullish engulfing,direction,up after 3d,-0.16,-0.80,56.00,57.00,41.07,43.86,45.66,47.76
+bullish engulfing,direction,up after 5d,0.37,-0.56,56.00,57.00,50.00,50.88,48.21,48.34
+bullish engulfing,trade,target 0.5 ATR / stop 3 ATR,-0.01,-0.13,56.00,57.00,87.50,85.96,84.03,87.17
+bullish engulfing,trade,target 1 ATR / stop 1 ATR,-0.19,-0.50,56.00,57.00,50.00,45.61,49.19,51.41
+bullish engulfing,trade,target 1 ATR / stop 2 ATR,0.05,-0.60,56.00,57.00,67.86,61.40,64.99,68.46
+bullish engulfing,trade,target 2 ATR / stop 1 ATR,-0.04,-0.92,56.00,57.00,35.71,26.32,34.14,36.92
+bullish engulfing,trade,target 2 ATR / stop 2 ATR,0.27,-0.78,56.00,57.00,53.57,42.11,49.83,53.39
+bullish engulfing,trade,target 3 ATR / stop 1.5 ATR,0.49,-0.64,56.00,57.00,41.07,31.58,37.79,40.89
+bullish engulfing | Nifty above 200 SMA,direction,up after 10d,0.01,-0.57,41.00,40.00,51.22,40.00,49.65,53.48
+bullish engulfing | Nifty above 200 SMA,direction,up after 1d,-0.34,-0.60,41.00,40.00,26.83,32.50,40.16,39.82
+bullish engulfing | Nifty above 200 SMA,direction,up after 20d,-0.66,0.59,41.00,40.00,34.15,47.50,54.34,54.72
+bullish engulfing | Nifty above 200 SMA,direction,up after 3d,-0.40,-0.62,41.00,40.00,39.02,40.00,45.66,47.76
+bullish engulfing | Nifty above 200 SMA,direction,up after 5d,-0.17,-0.37,41.00,40.00,41.46,47.50,48.21,48.34
+bullish engulfing | Nifty above 200 SMA,trade,target 0.5 ATR / stop 3 ATR,-0.16,-0.06,41.00,40.00,85.37,85.00,84.03,87.17
+bullish engulfing | Nifty above 200 SMA,trade,target 1 ATR / stop 1 ATR,-0.53,-0.84,41.00,40.00,41.46,37.50,49.19,51.41
+bullish engulfing | Nifty above 200 SMA,trade,target 1 ATR / stop 2 ATR,-0.18,-0.73,41.00,40.00,63.41,57.50,64.99,68.46
+bullish engulfing | Nifty above 200 SMA,trade,target 2 ATR / stop 1 ATR,-0.36,-0.86,41.00,40.00,31.71,25.00,34.14,36.92
+bullish engulfing | Nifty above 200 SMA,trade,target 2 ATR / stop 2 ATR,0.18,-0.52,41.00,40.00,53.66,42.50,49.83,53.39
+bullish engulfing | Nifty above 200 SMA,trade,target 3 ATR / stop 1.5 ATR,-0.05,-0.60,41.00,40.00,36.59,30.00,37.79,40.89
+bullish engulfing | above 200 SMA,direction,up after 10d,-0.22,-0.10,47.00,41.00,46.81,41.46,49.65,53.48
+bullish engulfing | above 200 SMA,direction,up after 1d,-0.37,-0.49,47.00,41.00,27.66,31.71,40.16,39.82
+bullish engulfing | above 200 SMA,direction,up after 20d,-0.29,1.20,47.00,41.00,34.04,46.34,54.34,54.72
+bullish engulfing | above 200 SMA,direction,up after 3d,-0.47,0.04,47.00,41.00,36.17,46.34,45.66,47.76
+bullish engulfing | above 200 SMA,direction,up after 5d,-0.14,0.45,47.00,41.00,42.55,53.66,48.21,48.34
+bullish engulfing | above 200 SMA,trade,target 0.5 ATR / stop 3 ATR,-0.16,0.37,47.00,41.00,85.11,90.24,84.03,87.17
+bullish engulfing | above 200 SMA,trade,target 1 ATR / stop 1 ATR,-0.48,-0.20,47.00,41.00,42.55,48.78,49.19,51.41
+bullish engulfing | above 200 SMA,trade,target 1 ATR / stop 2 ATR,-0.29,0.04,47.00,41.00,61.70,65.85,64.99,68.46
+bullish engulfing | above 200 SMA,trade,target 2 ATR / stop 1 ATR,-0.53,-0.34,47.00,41.00,27.66,31.71,34.14,36.92
+bullish engulfing | above 200 SMA,trade,target 2 ATR / stop 2 ATR,-0.25,0.09,47.00,41.00,46.81,46.34,49.83,53.39
+bullish engulfing | above 200 SMA,trade,target 3 ATR / stop 1.5 ATR,-0.35,-0.01,47.00,41.00,31.91,34.15,37.79,40.89
+close above rising 9 EMA after dip below it,direction,up after 10d,0.58,0.20,293.00,360.00,52.22,46.94,49.65,53.48
+close above rising 9 EMA after dip below it,direction,up after 1d,-0.21,-0.38,293.00,360.00,36.52,36.94,40.16,39.82
+close above rising 9 EMA after dip below it,direction,up after 20d,0.72,0.53,293.00,360.00,48.46,54.17,54.34,54.72
+close above rising 9 EMA after dip below it,direction,up after 3d,-0.10,-0.35,293.00,360.00,49.83,43.61,45.66,47.76
+close above rising 9 EMA after dip below it,direction,up after 5d,0.15,-0.17,293.00,360.00,47.10,45.28,48.21,48.34
+close above rising 9 EMA after dip below it,trade,target 0.5 ATR / stop 3 ATR,-0.13,-0.47,293.00,360.00,84.64,79.44,84.03,87.17
+close above rising 9 EMA after dip below it,trade,target 1 ATR / stop 1 ATR,-0.12,-0.26,293.00,360.00,51.88,48.06,49.19,51.41
+close above rising 9 EMA after dip below it,trade,target 1 ATR / stop 2 ATR,0.00,-0.45,293.00,360.00,67.92,60.83,64.99,68.46
+close above rising 9 EMA after dip below it,trade,target 2 ATR / stop 1 ATR,-0.04,-0.22,293.00,360.00,36.18,33.33,34.14,36.92
+close above rising 9 EMA after dip below it,trade,target 2 ATR / stop 2 ATR,0.25,-0.52,293.00,360.00,52.90,45.56,49.83,53.39
+close above rising 9 EMA after dip below it,trade,target 3 ATR / stop 1.5 ATR,0.02,-0.05,293.00,360.00,38.23,38.06,37.79,40.89
+close above rising 9 EMA after dip below it | Nifty above 200 SMA,direction,up after 10d,0.03,0.16,230.00,291.00,48.70,45.70,49.65,53.48
+close above rising 9 EMA after dip below it | Nifty above 200 SMA,direction,up after 1d,-0.25,-0.39,230.00,291.00,34.78,36.77,40.16,39.82
+close above rising 9 EMA after dip below it | Nifty above 200 SMA,direction,up after 20d,-0.27,0.56,230.00,291.00,45.22,54.98,54.34,54.72
+close above rising 9 EMA after dip below it | Nifty above 200 SMA,direction,up after 3d,-0.28,-0.40,230.00,291.00,46.96,42.96,45.66,47.76
+close above rising 9 EMA after dip below it | Nifty above 200 SMA,direction,up after 5d,-0.14,-0.26,230.00,291.00,43.91,44.67,48.21,48.34
+close above rising 9 EMA after dip below it | Nifty above 200 SMA,trade,target 0.5 ATR / stop 3 ATR,-0.25,-0.58,230.00,291.00,82.61,79.04,84.03,87.17
+close above rising 9 EMA after dip below it | Nifty above 200 SMA,trade,target 1 ATR / stop 1 ATR,-0.26,-0.37,230.00,291.00,48.26,47.77,49.19,51.41
+close above rising 9 EMA after dip below it | Nifty above 200 SMA,trade,target 1 ATR / stop 2 ATR,-0.10,-0.66,230.00,291.00,65.65,60.48,64.99,68.46
+close above rising 9 EMA after dip below it | Nifty above 200 SMA,trade,target 2 ATR / stop 1 ATR,-0.24,-0.26,230.00,291.00,33.48,33.68,34.14,36.92
+close above rising 9 EMA after dip below it | Nifty above 200 SMA,trade,target 2 ATR / stop 2 ATR,0.09,-0.67,230.00,291.00,51.30,45.36,49.83,53.39
+close above rising 9 EMA after dip below it | Nifty above 200 SMA,trade,target 3 ATR / stop 1.5 ATR,-0.29,-0.01,230.00,291.00,35.22,38.14,37.79,40.89
+close above rising 9 EMA after dip below it | above 200 SMA,direction,up after 10d,0.32,0.46,264.00,266.00,48.86,47.37,49.65,53.48
+close above rising 9 EMA after dip below it | above 200 SMA,direction,up after 1d,-0.25,-0.46,264.00,266.00,35.98,34.96,40.16,39.82
+close above rising 9 EMA after dip below it | above 200 SMA,direction,up after 20d,0.40,0.99,264.00,266.00,46.21,57.14,54.34,54.72
+close above rising 9 EMA after dip below it | above 200 SMA,direction,up after 3d,-0.24,-0.49,264.00,266.00,47.35,40.23,45.66,47.76
+close above rising 9 EMA after dip below it | above 200 SMA,direction,up after 5d,-0.02,-0.30,264.00,266.00,44.32,42.48,48.21,48.34
+close above rising 9 EMA after dip below it | above 200 SMA,trade,target 0.5 ATR / stop 3 ATR,-0.19,-0.52,264.00,266.00,83.71,79.70,84.03,87.17
+close above rising 9 EMA after dip below it | above 200 SMA,trade,target 1 ATR / stop 1 ATR,-0.23,-0.44,264.00,266.00,49.24,46.62,49.19,51.41
+close above rising 9 EMA after dip below it | above 200 SMA,trade,target 1 ATR / stop 2 ATR,-0.16,-0.73,264.00,266.00,65.15,59.40,64.99,68.46
+close above rising 9 EMA after dip below it | above 200 SMA,trade,target 2 ATR / stop 1 ATR,-0.27,-0.31,264.00,266.00,32.58,33.08,34.14,36.92
+close above rising 9 EMA after dip below it | above 200 SMA,trade,target 2 ATR / stop 2 ATR,-0.05,-0.60,264.00,266.00,49.24,45.49,49.83,53.39
+close above rising 9 EMA after dip below it | above 200 SMA,trade,target 3 ATR / stop 1.5 ATR,-0.24,0.14,264.00,266.00,35.23,38.72,37.79,40.89
+close above upper Bollinger band,direction,up after 10d,-1.06,-0.14,72.00,110.00,40.28,44.55,49.65,53.48
+close above upper Bollinger band,direction,up after 1d,-0.52,-0.47,72.00,110.00,31.94,33.64,40.16,39.82
+close above upper Bollinger band,direction,up after 20d,0.27,-0.82,72.00,110.00,45.83,44.55,54.34,54.72
+close above upper Bollinger band,direction,up after 3d,-0.60,-0.45,72.00,110.00,37.50,42.73,45.66,47.76
+close above upper Bollinger band,direction,up after 5d,-0.60,-0.27,72.00,110.00,36.11,45.45,48.21,48.34
+close above upper Bollinger band,trade,target 0.5 ATR / stop 3 ATR,-0.45,-0.07,72.00,110.00,79.17,84.55,84.03,87.17
+close above upper Bollinger band,trade,target 1 ATR / stop 1 ATR,-0.51,-0.23,72.00,110.00,41.67,48.18,49.19,51.41
+close above upper Bollinger band,trade,target 1 ATR / stop 2 ATR,-0.53,-0.02,72.00,110.00,59.72,66.36,64.99,68.46
+close above upper Bollinger band,trade,target 2 ATR / stop 1 ATR,-0.51,-0.26,72.00,110.00,29.17,33.64,34.14,36.92
+close above upper Bollinger band,trade,target 2 ATR / stop 2 ATR,-0.72,0.39,72.00,110.00,43.06,54.55,49.83,53.39
+close above upper Bollinger band,trade,target 3 ATR / stop 1.5 ATR,-0.60,-0.16,72.00,110.00,29.17,38.18,37.79,40.89
+close above upper Bollinger band | Nifty above 200 SMA,direction,up after 10d,-1.54,-0.37,57.00,102.00,36.84,42.16,49.65,53.48
+close above upper Bollinger band | Nifty above 200 SMA,direction,up after 1d,-0.59,-0.42,57.00,102.00,31.58,35.29,40.16,39.82
+close above upper Bollinger band | Nifty above 200 SMA,direction,up after 20d,-1.10,-1.09,57.00,102.00,35.09,43.14,54.34,54.72
+close above upper Bollinger band | Nifty above 200 SMA,direction,up after 3d,-0.66,-0.38,57.00,102.00,38.60,44.12,45.66,47.76
+close above upper Bollinger band | Nifty above 200 SMA,direction,up after 5d,-0.73,-0.22,57.00,102.00,35.09,45.10,48.21,48.34
+close above upper Bollinger band | Nifty above 200 SMA,trade,target 0.5 ATR / stop 3 ATR,-0.59,-0.18,57.00,102.00,77.19,84.31,84.03,87.17
+close above upper Bollinger band | Nifty above 200 SMA,trade,target 1 ATR / stop 1 ATR,-0.47,-0.39,57.00,102.00,42.11,46.08,49.19,51.41
+close above upper Bollinger band | Nifty above 200 SMA,trade,target 1 ATR / stop 2 ATR,-0.67,-0.09,57.00,102.00,56.14,65.69,64.99,68.46
+close above upper Bollinger band | Nifty above 200 SMA,trade,target 2 ATR / stop 1 ATR,-0.67,-0.46,57.00,102.00,26.32,31.37,34.14,36.92
+close above upper Bollinger band | Nifty above 200 SMA,trade,target 2 ATR / stop 2 ATR,-1.25,0.31,57.00,102.00,35.09,53.92,49.83,53.39
+close above upper Bollinger band | Nifty above 200 SMA,trade,target 3 ATR / stop 1.5 ATR,-1.02,-0.32,57.00,102.00,24.56,36.27,37.79,40.89
+close above upper Bollinger band | above 200 SMA,direction,up after 10d,-1.23,-0.06,68.00,97.00,38.24,44.33,49.65,53.48
+close above upper Bollinger band | above 200 SMA,direction,up after 1d,-0.55,-0.36,68.00,97.00,30.88,32.99,40.16,39.82
+close above upper Bollinger band | above 200 SMA,direction,up after 20d,0.19,-0.83,68.00,97.00,44.12,45.36,54.34,54.72
+close above upper Bollinger band | above 200 SMA,direction,up after 3d,-0.64,-0.26,68.00,97.00,36.76,44.33,45.66,47.76
+close above upper Bollinger band | above 200 SMA,direction,up after 5d,-0.71,0.14,68.00,97.00,33.82,47.42,48.21,48.34
+close above upper Bollinger band | above 200 SMA,trade,target 0.5 ATR / stop 3 ATR,-0.53,0.12,68.00,97.00,77.94,86.60,84.03,87.17
+close above upper Bollinger band | above 200 SMA,trade,target 1 ATR / stop 1 ATR,-0.51,-0.18,68.00,97.00,41.18,48.45,49.19,51.41
+close above upper Bollinger band | above 200 SMA,trade,target 1 ATR / stop 2 ATR,-0.55,0.10,68.00,97.00,58.82,67.01,64.99,68.46
+close above upper Bollinger band | above 200 SMA,trade,target 2 ATR / stop 1 ATR,-0.57,-0.41,68.00,97.00,27.94,31.96,34.14,36.92
+close above upper Bollinger band | above 200 SMA,trade,target 2 ATR / stop 2 ATR,-0.85,0.44,68.00,97.00,41.18,54.64,49.83,53.39
+close above upper Bollinger band | above 200 SMA,trade,target 3 ATR / stop 1.5 ATR,-0.80,-0.25,68.00,97.00,26.47,37.11,37.79,40.89
+close crosses above 9 EMA,direction,up after 10d,0.55,0.87,109.00,178.00,53.21,52.81,49.65,53.48
+close crosses above 9 EMA,direction,up after 1d,-0.16,-0.31,109.00,178.00,35.78,36.52,40.16,39.82
+close crosses above 9 EMA,direction,up after 20d,1.08,1.56,109.00,178.00,52.29,55.62,54.34,54.72
+close crosses above 9 EMA,direction,up after 3d,0.03,-0.25,109.00,178.00,51.38,43.82,45.66,47.76
+close crosses above 9 EMA,direction,up after 5d,0.25,0.09,109.00,178.00,48.62,47.19,48.21,48.34
+close crosses above 9 EMA,trade,target 0.5 ATR / stop 3 ATR,-0.10,-0.29,109.00,178.00,86.24,81.46,84.03,87.17
+close crosses above 9 EMA,trade,target 1 ATR / stop 1 ATR,-0.05,-0.14,109.00,178.00,53.21,48.88,49.19,51.41
+close crosses above 9 EMA,trade,target 1 ATR / stop 2 ATR,0.08,-0.28,109.00,178.00,69.72,61.24,64.99,68.46
+close crosses above 9 EMA,trade,target 2 ATR / stop 1 ATR,0.19,0.01,109.00,178.00,38.53,35.96,34.14,36.92
+close crosses above 9 EMA,trade,target 2 ATR / stop 2 ATR,0.48,-0.17,109.00,178.00,55.96,47.75,49.83,53.39
+close crosses above 9 EMA,trade,target 3 ATR / stop 1.5 ATR,0.38,0.22,109.00,178.00,41.28,39.89,37.79,40.89
+close crosses above 9 EMA | Nifty above 200 SMA,direction,up after 10d,0.00,0.76,80.00,137.00,48.75,51.09,49.65,53.48
+close crosses above 9 EMA | Nifty above 200 SMA,direction,up after 1d,-0.18,-0.42,80.00,137.00,35.00,33.58,40.16,39.82
+close crosses above 9 EMA | Nifty above 200 SMA,direction,up after 20d,-0.08,1.57,80.00,137.00,47.50,56.20,54.34,54.72
+close crosses above 9 EMA | Nifty above 200 SMA,direction,up after 3d,-0.18,-0.41,80.00,137.00,47.50,41.61,45.66,47.76
+close crosses above 9 EMA | Nifty above 200 SMA,direction,up after 5d,-0.13,0.02,80.00,137.00,46.25,45.26,48.21,48.34
+close crosses above 9 EMA | Nifty above 200 SMA,trade,target 0.5 ATR / stop 3 ATR,-0.33,-0.49,80.00,137.00,82.50,80.29,84.03,87.17
+close crosses above 9 EMA | Nifty above 200 SMA,trade,target 1 ATR / stop 1 ATR,-0.22,-0.46,80.00,137.00,48.75,46.72,49.19,51.41
+close crosses above 9 EMA | Nifty above 200 SMA,trade,target 1 ATR / stop 2 ATR,-0.07,-0.72,80.00,137.00,67.50,59.12,64.99,68.46
+close crosses above 9 EMA | Nifty above 200 SMA,trade,target 2 ATR / stop 1 ATR,-0.07,-0.10,80.00,137.00,35.00,35.77,34.14,36.92
+close crosses above 9 EMA | Nifty above 200 SMA,trade,target 2 ATR / stop 2 ATR,0.25,-0.44,80.00,137.00,53.75,46.72,49.83,53.39
+close crosses above 9 EMA | Nifty above 200 SMA,trade,target 3 ATR / stop 1.5 ATR,0.00,0.09,80.00,137.00,37.50,38.69,37.79,40.89
+close crosses above 9 EMA | above 200 SMA,direction,up after 10d,0.08,1.12,90.00,127.00,47.78,53.54,49.65,53.48
+close crosses above 9 EMA | above 200 SMA,direction,up after 1d,-0.21,-0.38,90.00,127.00,34.44,34.65,40.16,39.82
+close crosses above 9 EMA | above 200 SMA,direction,up after 20d,0.63,2.45,90.00,127.00,50.00,59.84,54.34,54.72
+close crosses above 9 EMA | above 200 SMA,direction,up after 3d,-0.19,-0.44,90.00,127.00,47.78,39.37,45.66,47.76
+close crosses above 9 EMA | above 200 SMA,direction,up after 5d,-0.05,-0.16,90.00,127.00,44.44,44.09,48.21,48.34
+close crosses above 9 EMA | above 200 SMA,trade,target 0.5 ATR / stop 3 ATR,-0.22,-0.45,90.00,127.00,84.44,81.10,84.03,87.17
+close crosses above 9 EMA | above 200 SMA,trade,target 1 ATR / stop 1 ATR,-0.23,-0.34,90.00,127.00,48.89,48.82,49.19,51.41
+close crosses above 9 EMA | above 200 SMA,trade,target 1 ATR / stop 2 ATR,-0.23,-0.56,90.00,127.00,64.44,60.63,64.99,68.46
+close crosses above 9 EMA | above 200 SMA,trade,target 2 ATR / stop 1 ATR,-0.06,0.01,90.00,127.00,34.44,37.01,34.14,36.92
+close crosses above 9 EMA | above 200 SMA,trade,target 2 ATR / stop 2 ATR,0.10,-0.17,90.00,127.00,51.11,48.82,49.83,53.39
+close crosses above 9 EMA | above 200 SMA,trade,target 3 ATR / stop 1.5 ATR,0.15,0.57,90.00,127.00,38.89,41.73,37.79,40.89
+doji after 3 down days,direction,up after 10d,0.55,-1.10,31.00,36.00,54.84,47.22,49.65,53.48
+doji after 3 down days,direction,up after 1d,-0.46,0.12,31.00,36.00,38.71,58.33,40.16,39.82
+doji after 3 down days,direction,up after 20d,0.89,1.06,31.00,36.00,64.52,63.89,54.34,54.72
+doji after 3 down days,direction,up after 3d,-0.32,-0.19,31.00,36.00,38.71,44.44,45.66,47.76
+doji after 3 down days,direction,up after 5d,-0.25,0.19,31.00,36.00,38.71,50.00,48.21,48.34
+doji after 3 down days,trade,target 0.5 ATR / stop 3 ATR,-0.13,-0.19,31.00,36.00,87.10,83.33,84.03,87.17
+doji after 3 down days,trade,target 1 ATR / stop 1 ATR,-0.56,0.67,31.00,36.00,41.94,63.89,49.19,51.41
+doji after 3 down days,trade,target 1 ATR / stop 2 ATR,-0.19,0.04,31.00,36.00,67.74,66.67,64.99,68.46
+doji after 3 down days,trade,target 2 ATR / stop 1 ATR,-0.41,0.26,31.00,36.00,32.26,38.89,34.14,36.92
+doji after 3 down days,trade,target 2 ATR / stop 2 ATR,0.24,-0.66,31.00,36.00,58.06,47.22,49.83,53.39
+doji after 3 down days,trade,target 3 ATR / stop 1.5 ATR,-0.60,0.29,31.00,36.00,32.26,41.67,37.79,40.89
+doji after 3 down days | Nifty above 200 SMA,direction,up after 10d,0.88,1.04,23.00,26.00,56.52,50.00,49.65,53.48
+doji after 3 down days | Nifty above 200 SMA,direction,up after 1d,-0.47,-0.02,23.00,26.00,34.78,57.69,40.16,39.82
+doji after 3 down days | Nifty above 200 SMA,direction,up after 20d,0.74,2.89,23.00,26.00,65.22,69.23,54.34,54.72
+doji after 3 down days | Nifty above 200 SMA,direction,up after 3d,-0.48,-0.22,23.00,26.00,39.13,46.15,45.66,47.76
+doji after 3 down days | Nifty above 200 SMA,direction,up after 5d,-0.11,0.19,23.00,26.00,39.13,46.15,48.21,48.34
+doji after 3 down days | Nifty above 200 SMA,trade,target 0.5 ATR / stop 3 ATR,-0.17,0.06,23.00,26.00,86.96,88.46,84.03,87.17
+doji after 3 down days | Nifty above 200 SMA,trade,target 1 ATR / stop 1 ATR,-0.50,0.72,23.00,26.00,43.48,69.23,49.19,51.41
+doji after 3 down days | Nifty above 200 SMA,trade,target 1 ATR / stop 2 ATR,0.13,0.23,23.00,26.00,73.91,73.08,64.99,68.46
+doji after 3 down days | Nifty above 200 SMA,trade,target 2 ATR / stop 1 ATR,-0.54,0.23,23.00,26.00,30.43,38.46,34.14,36.92
+doji after 3 down days | Nifty above 200 SMA,trade,target 2 ATR / stop 2 ATR,0.36,-0.33,23.00,26.00,60.87,50.00,49.83,53.39
+doji after 3 down days | Nifty above 200 SMA,trade,target 3 ATR / stop 1.5 ATR,-0.84,0.71,23.00,26.00,30.43,46.15,37.79,40.89
+doji after 3 down days | above 200 SMA,direction,up after 10d,0.36,-1.91,26.00,23.00,50.00,47.83,49.65,53.48
+doji after 3 down days | above 200 SMA,direction,up after 1d,-0.29,-0.08,26.00,23.00,46.15,56.52,40.16,39.82
+doji after 3 down days | above 200 SMA,direction,up after 20d,0.84,0.08,26.00,23.00,61.54,60.87,54.34,54.72
+doji after 3 down days | above 200 SMA,direction,up after 3d,-0.31,-0.29,26.00,23.00,38.46,43.48,45.66,47.76
+doji after 3 down days | above 200 SMA,direction,up after 5d,-0.50,-0.69,26.00,23.00,38.46,47.83,48.21,48.34
+doji after 3 down days | above 200 SMA,trade,target 0.5 ATR / stop 3 ATR,-0.28,-0.38,26.00,23.00,84.62,82.61,84.03,87.17
+doji after 3 down days | above 200 SMA,trade,target 1 ATR / stop 1 ATR,-0.46,0.37,26.00,23.00,42.31,65.22,49.19,51.41
+doji after 3 down days | above 200 SMA,trade,target 1 ATR / stop 2 ATR,-0.22,-0.00,26.00,23.00,65.38,69.57,64.99,68.46
+doji after 3 down days | above 200 SMA,trade,target 2 ATR / stop 1 ATR,-0.36,0.06,26.00,23.00,30.77,39.13,34.14,36.92
+doji after 3 down days | above 200 SMA,trade,target 2 ATR / stop 2 ATR,0.06,-0.49,26.00,23.00,53.85,47.83,49.83,53.39
+doji after 3 down days | above 200 SMA,trade,target 3 ATR / stop 1.5 ATR,-0.55,-0.09,26.00,23.00,30.77,39.13,37.79,40.89
+down 3% in a day,direction,up after 10d,2.21,0.46,14.00,98.00,57.14,53.06,49.65,53.48
+down 3% in a day,direction,up after 1d,0.87,-0.38,14.00,98.00,71.43,39.80,40.16,39.82
+down 3% in a day,direction,up after 20d,4.62,2.29,14.00,98.00,71.43,56.12,54.34,54.72
+down 3% in a day,direction,up after 3d,0.31,0.06,14.00,98.00,50.00,52.04,45.66,47.76
+down 3% in a day,direction,up after 5d,0.83,0.04,14.00,98.00,57.14,52.04,48.21,48.34
+down 3% in a day,trade,target 0.5 ATR / stop 3 ATR,-0.20,0.41,14.00,98.00,85.71,85.71,84.03,87.17
+down 3% in a day,trade,target 1 ATR / stop 1 ATR,0.38,0.82,14.00,98.00,64.29,58.16,49.19,51.41
+down 3% in a day,trade,target 1 ATR / stop 2 ATR,0.06,1.49,14.00,98.00,71.43,76.53,64.99,68.46
+down 3% in a day,trade,target 2 ATR / stop 1 ATR,0.94,0.49,14.00,98.00,50.00,37.76,34.14,36.92
+down 3% in a day,trade,target 2 ATR / stop 2 ATR,0.48,1.40,14.00,98.00,57.14,57.14,49.83,53.39
+down 3% in a day,trade,target 3 ATR / stop 1.5 ATR,1.82,0.99,14.00,98.00,50.00,44.90,37.79,40.89
+gap down then green,direction,up after 10d,-0.45,-0.20,93.00,84.00,45.16,52.38,49.65,53.48
+gap down then green,direction,up after 1d,-0.24,-0.23,93.00,84.00,38.71,40.48,40.16,39.82
+gap down then green,direction,up after 20d,0.20,0.64,93.00,84.00,44.09,52.38,54.34,54.72
+gap down then green,direction,up after 3d,-0.64,-0.10,93.00,84.00,31.18,52.38,45.66,47.76
+gap down then green,direction,up after 5d,-0.32,0.20,93.00,84.00,41.94,54.76,48.21,48.34
+gap down then green,trade,target 0.5 ATR / stop 3 ATR,-0.28,-0.31,93.00,84.00,83.87,82.14,84.03,87.17
+gap down then green,trade,target 1 ATR / stop 1 ATR,-0.41,0.22,93.00,84.00,44.09,55.95,49.19,51.41
+gap down then green,trade,target 1 ATR / stop 2 ATR,-0.09,-0.11,93.00,84.00,66.67,66.67,64.99,68.46
+gap down then green,trade,target 2 ATR / stop 1 ATR,-0.65,0.30,93.00,84.00,23.66,41.67,34.14,36.92
+gap down then green,trade,target 2 ATR / stop 2 ATR,-0.45,-0.03,93.00,84.00,41.94,52.38,49.83,53.39
+gap down then green,trade,target 3 ATR / stop 1.5 ATR,-0.88,0.16,93.00,84.00,25.81,39.29,37.79,40.89
+gap down then green | Nifty above 200 SMA,direction,up after 10d,-0.48,1.09,64.00,54.00,45.31,50.00,49.65,53.48
+gap down then green | Nifty above 200 SMA,direction,up after 1d,-0.25,-0.08,64.00,54.00,35.94,42.59,40.16,39.82
+gap down then green | Nifty above 200 SMA,direction,up after 20d,-0.60,1.35,64.00,54.00,39.06,48.15,54.34,54.72
+gap down then green | Nifty above 200 SMA,direction,up after 3d,-0.55,0.56,64.00,54.00,34.38,53.70,45.66,47.76
+gap down then green | Nifty above 200 SMA,direction,up after 5d,-0.14,0.51,64.00,54.00,46.88,51.85,48.21,48.34
+gap down then green | Nifty above 200 SMA,trade,target 0.5 ATR / stop 3 ATR,-0.21,-0.59,64.00,54.00,84.38,77.78,84.03,87.17
+gap down then green | Nifty above 200 SMA,trade,target 1 ATR / stop 1 ATR,-0.19,-0.03,64.00,54.00,48.44,53.70,49.19,51.41
+gap down then green | Nifty above 200 SMA,trade,target 1 ATR / stop 2 ATR,0.05,-0.50,64.00,54.00,68.75,62.96,64.99,68.46
+gap down then green | Nifty above 200 SMA,trade,target 2 ATR / stop 1 ATR,-0.47,0.56,64.00,54.00,26.56,42.59,34.14,36.92
+gap down then green | Nifty above 200 SMA,trade,target 2 ATR / stop 2 ATR,-0.31,-0.21,64.00,54.00,43.75,48.15,49.83,53.39
+gap down then green | Nifty above 200 SMA,trade,target 3 ATR / stop 1.5 ATR,-0.82,0.75,64.00,54.00,28.12,38.89,37.79,40.89
+gap down then green | above 200 SMA,direction,up after 10d,-0.91,-0.14,71.00,51.00,40.85,45.10,49.65,53.48
+gap down then green | above 200 SMA,direction,up after 1d,-0.33,-0.21,71.00,51.00,36.62,37.25,40.16,39.82
+gap down then green | above 200 SMA,direction,up after 20d,-0.70,0.72,71.00,51.00,33.80,52.94,54.34,54.72
+gap down then green | above 200 SMA,direction,up after 3d,-0.86,0.36,71.00,51.00,26.76,52.94,45.66,47.76
+gap down then green | above 200 SMA,direction,up after 5d,-0.54,0.35,71.00,51.00,39.44,52.94,48.21,48.34
+gap down then green | above 200 SMA,trade,target 0.5 ATR / stop 3 ATR,-0.41,-0.41,71.00,51.00,81.69,80.39,84.03,87.17
+gap down then green | above 200 SMA,trade,target 1 ATR / stop 1 ATR,-0.38,0.11,71.00,51.00,45.07,56.86,49.19,51.41
+gap down then green | above 200 SMA,trade,target 1 ATR / stop 2 ATR,-0.29,-0.24,71.00,51.00,63.38,66.67,64.99,68.46
+gap down then green | above 200 SMA,trade,target 2 ATR / stop 1 ATR,-0.89,0.84,71.00,51.00,19.72,47.06,34.14,36.92
+gap down then green | above 200 SMA,trade,target 2 ATR / stop 2 ATR,-1.00,0.14,71.00,51.00,33.80,52.94,49.83,53.39
+gap down then green | above 200 SMA,trade,target 3 ATR / stop 1.5 ATR,-1.30,0.61,71.00,51.00,21.13,39.22,37.79,40.89
+gap up,direction,up after 10d,0.57,0.44,198.00,263.00,55.56,53.23,49.65,53.48
+gap up,direction,up after 1d,-0.22,-0.25,198.00,263.00,41.41,42.21,40.16,39.82
+gap up,direction,up after 20d,1.58,0.75,198.00,263.00,57.07,52.85,54.34,54.72
+gap up,direction,up after 3d,-0.01,-0.04,198.00,263.00,51.01,47.91,45.66,47.76
+gap up,direction,up after 5d,0.16,-0.09,198.00,263.00,51.52,47.53,48.21,48.34
+gap up,trade,target 0.5 ATR / stop 3 ATR,-0.06,-0.14,198.00,263.00,86.87,84.41,84.03,87.17
+gap up,trade,target 1 ATR / stop 1 ATR,-0.05,-0.31,198.00,263.00,54.04,49.05,49.19,51.41
+gap up,trade,target 1 ATR / stop 2 ATR,0.03,-0.23,198.00,263.00,70.20,65.78,64.99,68.46
+gap up,trade,target 2 ATR / stop 1 ATR,0.11,-0.15,198.00,263.00,38.89,35.74,34.14,36.92
+gap up,trade,target 2 ATR / stop 2 ATR,0.31,0.06,198.00,263.00,56.06,53.99,49.83,53.39
+gap up,trade,target 3 ATR / stop 1.5 ATR,0.46,0.03,198.00,263.00,43.43,40.30,37.79,40.89
+gap up | Nifty above 200 SMA,direction,up after 10d,-0.16,0.85,131.00,208.00,48.85,55.77,49.65,53.48
+gap up | Nifty above 200 SMA,direction,up after 1d,-0.20,-0.22,131.00,208.00,45.04,42.31,40.16,39.82
+gap up | Nifty above 200 SMA,direction,up after 20d,0.26,1.36,131.00,208.00,49.62,54.33,54.34,54.72
+gap up | Nifty above 200 SMA,direction,up after 3d,-0.19,0.05,131.00,208.00,51.15,48.08,45.66,47.76
+gap up | Nifty above 200 SMA,direction,up after 5d,-0.10,0.11,131.00,208.00,50.38,48.08,48.21,48.34
+gap up | Nifty above 200 SMA,trade,target 0.5 ATR / stop 3 ATR,-0.11,-0.33,131.00,208.00,87.02,83.65,84.03,87.17
+gap up | Nifty above 200 SMA,trade,target 1 ATR / stop 1 ATR,-0.11,-0.21,131.00,208.00,52.67,50.96,49.19,51.41
+gap up | Nifty above 200 SMA,trade,target 1 ATR / stop 2 ATR,0.05,-0.18,131.00,208.00,69.47,67.31,64.99,68.46
+gap up | Nifty above 200 SMA,trade,target 2 ATR / stop 1 ATR,-0.18,0.02,131.00,208.00,34.35,37.02,34.14,36.92
+gap up | Nifty above 200 SMA,trade,target 2 ATR / stop 2 ATR,0.10,0.30,131.00,208.00,52.67,55.77,49.83,53.39
+gap up | Nifty above 200 SMA,trade,target 3 ATR / stop 1.5 ATR,-0.03,0.57,131.00,208.00,38.93,42.79,37.79,40.89
+gap up | above 200 SMA,direction,up after 10d,0.16,0.85,162.00,183.00,52.47,55.74,49.65,53.48
+gap up | above 200 SMA,direction,up after 1d,-0.25,-0.22,162.00,183.00,40.74,41.53,40.16,39.82
+gap up | above 200 SMA,direction,up after 20d,1.08,1.36,162.00,183.00,53.09,55.74,54.34,54.72
+gap up | above 200 SMA,direction,up after 3d,-0.11,-0.06,162.00,183.00,48.15,45.90,45.66,47.76
+gap up | above 200 SMA,direction,up after 5d,0.01,0.13,162.00,183.00,48.15,47.54,48.21,48.34
+gap up | above 200 SMA,trade,target 0.5 ATR / stop 3 ATR,-0.09,-0.42,162.00,183.00,86.42,81.97,84.03,87.17
+gap up | above 200 SMA,trade,target 1 ATR / stop 1 ATR,-0.11,-0.29,162.00,183.00,53.09,49.18,49.19,51.41
+gap up | above 200 SMA,trade,target 1 ATR / stop 2 ATR,0.01,-0.42,162.00,183.00,69.75,63.93,64.99,68.46
+gap up | above 200 SMA,trade,target 2 ATR / stop 1 ATR,-0.05,-0.10,162.00,183.00,37.04,36.07,34.14,36.92
+gap up | above 200 SMA,trade,target 2 ATR / stop 2 ATR,0.20,0.15,162.00,183.00,54.94,54.64,49.83,53.39
+gap up | above 200 SMA,trade,target 3 ATR / stop 1.5 ATR,0.12,0.38,162.00,183.00,40.12,42.08,37.79,40.89
+hammer,direction,up after 10d,1.09,0.45,17.00,31.00,58.82,41.94,49.65,53.48
+hammer,direction,up after 1d,-0.16,0.18,17.00,31.00,52.94,54.84,40.16,39.82
+hammer,direction,up after 20d,1.42,2.76,17.00,31.00,58.82,58.06,54.34,54.72
+hammer,direction,up after 3d,-0.06,0.52,17.00,31.00,41.18,51.61,45.66,47.76
+hammer,direction,up after 5d,0.66,0.98,17.00,31.00,47.06,58.06,48.21,48.34
+hammer,trade,target 0.5 ATR / stop 3 ATR,0.27,0.80,17.00,31.00,94.12,96.77,84.03,87.17
+hammer,trade,target 1 ATR / stop 1 ATR,-0.34,-0.15,17.00,31.00,47.06,51.61,49.19,51.41
+hammer,trade,target 1 ATR / stop 2 ATR,0.21,0.28,17.00,31.00,70.59,74.19,64.99,68.46
+hammer,trade,target 2 ATR / stop 1 ATR,-0.18,-0.33,17.00,31.00,35.29,32.26,34.14,36.92
+hammer,trade,target 2 ATR / stop 2 ATR,0.01,-0.02,17.00,31.00,47.06,51.61,49.83,53.39
+hammer,trade,target 3 ATR / stop 1.5 ATR,-0.03,-0.21,17.00,31.00,35.29,38.71,37.79,40.89
+hammer | Nifty above 200 SMA,direction,up after 10d,0.85,0.48,10.00,23.00,60.00,39.13,49.65,53.48
+hammer | Nifty above 200 SMA,direction,up after 1d,-0.17,0.30,10.00,23.00,60.00,52.17,40.16,39.82
+hammer | Nifty above 200 SMA,direction,up after 20d,-0.16,3.24,10.00,23.00,50.00,60.87,54.34,54.72
+hammer | Nifty above 200 SMA,direction,up after 3d,-0.26,0.69,10.00,23.00,40.00,56.52,45.66,47.76
+hammer | Nifty above 200 SMA,direction,up after 5d,0.40,1.15,10.00,23.00,50.00,56.52,48.21,48.34
+hammer | Nifty above 200 SMA,trade,target 0.5 ATR / stop 3 ATR,0.58,0.61,10.00,23.00,100.00,95.65,84.03,87.17
+hammer | Nifty above 200 SMA,trade,target 1 ATR / stop 1 ATR,-0.25,-0.16,10.00,23.00,50.00,52.17,49.19,51.41
+hammer | Nifty above 200 SMA,trade,target 1 ATR / stop 2 ATR,0.74,0.09,10.00,23.00,80.00,73.91,64.99,68.46
+hammer | Nifty above 200 SMA,trade,target 2 ATR / stop 1 ATR,-0.60,-0.27,10.00,23.00,30.00,34.78,34.14,36.92
+hammer | Nifty above 200 SMA,trade,target 2 ATR / stop 2 ATR,-0.41,-0.45,10.00,23.00,40.00,52.17,49.83,53.39
+hammer | Nifty above 200 SMA,trade,target 3 ATR / stop 1.5 ATR,-0.57,0.43,10.00,23.00,30.00,43.48,37.79,40.89
+hammer | above 200 SMA,direction,up after 10d,0.94,-1.19,13.00,20.00,53.85,25.00,49.65,53.48
+hammer | above 200 SMA,direction,up after 1d,-0.19,0.09,13.00,20.00,53.85,55.00,40.16,39.82
+hammer | above 200 SMA,direction,up after 20d,0.45,0.02,13.00,20.00,53.85,40.00,54.34,54.72
+hammer | above 200 SMA,direction,up after 3d,-0.14,0.32,13.00,20.00,38.46,50.00,45.66,47.76
+hammer | above 200 SMA,direction,up after 5d,0.71,0.58,13.00,20.00,46.15,55.00,48.21,48.34
+hammer | above 200 SMA,trade,target 0.5 ATR / stop 3 ATR,0.11,1.07,13.00,20.00,92.31,100.00,84.03,87.17
+hammer | above 200 SMA,trade,target 1 ATR / stop 1 ATR,-0.37,-0.09,13.00,20.00,46.15,55.00,49.19,51.41
+hammer | above 200 SMA,trade,target 1 ATR / stop 2 ATR,0.22,0.13,13.00,20.00,69.23,75.00,64.99,68.46
+hammer | above 200 SMA,trade,target 2 ATR / stop 1 ATR,-0.49,-1.23,13.00,20.00,30.77,25.00,34.14,36.92
+hammer | above 200 SMA,trade,target 2 ATR / stop 2 ATR,-0.52,-1.64,13.00,20.00,38.46,40.00,49.83,53.39
+hammer | above 200 SMA,trade,target 3 ATR / stop 1.5 ATR,-0.46,-1.41,13.00,20.00,30.77,30.00,37.79,40.89
+inside bar breakout,direction,up after 10d,0.31,0.33,40.00,74.00,60.00,52.70,49.65,53.48
+inside bar breakout,direction,up after 1d,-0.18,-0.12,40.00,74.00,35.00,43.24,40.16,39.82
+inside bar breakout,direction,up after 20d,0.81,2.11,40.00,74.00,55.00,60.81,54.34,54.72
+inside bar breakout,direction,up after 3d,0.16,-0.46,40.00,74.00,47.50,40.54,45.66,47.76
+inside bar breakout,direction,up after 5d,-0.06,-0.25,40.00,74.00,40.00,39.19,48.21,48.34
+inside bar breakout,trade,target 0.5 ATR / stop 3 ATR,-0.21,-0.26,40.00,74.00,80.00,82.43,84.03,87.17
+inside bar breakout,trade,target 1 ATR / stop 1 ATR,-0.23,-0.49,40.00,74.00,50.00,43.24,49.19,51.41
+inside bar breakout,trade,target 1 ATR / stop 2 ATR,0.22,-0.54,40.00,74.00,75.00,59.46,64.99,68.46
+inside bar breakout,trade,target 2 ATR / stop 1 ATR,0.27,-0.06,40.00,74.00,42.50,33.78,34.14,36.92
+inside bar breakout,trade,target 2 ATR / stop 2 ATR,0.91,0.32,40.00,74.00,65.00,51.35,49.83,53.39
+inside bar breakout,trade,target 3 ATR / stop 1.5 ATR,0.76,0.64,40.00,74.00,50.00,43.24,37.79,40.89
+inside bar breakout | Nifty above 200 SMA,direction,up after 10d,0.00,-0.03,26.00,57.00,57.69,50.88,49.65,53.48
+inside bar breakout | Nifty above 200 SMA,direction,up after 1d,-0.05,-0.14,26.00,57.00,42.31,42.11,40.16,39.82
+inside bar breakout | Nifty above 200 SMA,direction,up after 20d,-0.65,1.74,26.00,57.00,46.15,57.89,54.34,54.72
+inside bar breakout | Nifty above 200 SMA,direction,up after 3d,0.28,-0.54,26.00,57.00,46.15,40.35,45.66,47.76
+inside bar breakout | Nifty above 200 SMA,direction,up after 5d,0.28,-0.71,26.00,57.00,46.15,36.84,48.21,48.34
+inside bar breakout | Nifty above 200 SMA,trade,target 0.5 ATR / stop 3 ATR,-0.47,-0.26,26.00,57.00,76.92,82.46,84.03,87.17
+inside bar breakout | Nifty above 200 SMA,trade,target 1 ATR / stop 1 ATR,-0.20,-0.63,26.00,57.00,50.00,42.11,49.19,51.41
+inside bar breakout | Nifty above 200 SMA,trade,target 1 ATR / stop 2 ATR,0.27,-0.80,26.00,57.00,76.92,57.89,64.99,68.46
+inside bar breakout | Nifty above 200 SMA,trade,target 2 ATR / stop 1 ATR,0.22,-0.43,26.00,57.00,42.31,31.58,34.14,36.92
+inside bar breakout | Nifty above 200 SMA,trade,target 2 ATR / stop 2 ATR,0.82,-0.40,26.00,57.00,65.38,47.37,49.83,53.39
+inside bar breakout | Nifty above 200 SMA,trade,target 3 ATR / stop 1.5 ATR,0.76,0.32,26.00,57.00,50.00,40.35,37.79,40.89
+inside bar breakout | above 200 SMA,direction,up after 10d,-0.09,0.32,36.00,53.00,55.56,54.72,49.65,53.48
+inside bar breakout | above 200 SMA,direction,up after 1d,-0.15,-0.21,36.00,53.00,36.11,39.62,40.16,39.82
+inside bar breakout | above 200 SMA,direction,up after 20d,0.46,2.81,36.00,53.00,52.78,62.26,54.34,54.72
+inside bar breakout | above 200 SMA,direction,up after 3d,0.13,-0.77,36.00,53.00,47.22,35.85,45.66,47.76
+inside bar breakout | above 200 SMA,direction,up after 5d,-0.07,-0.82,36.00,53.00,38.89,32.08,48.21,48.34
+inside bar breakout | above 200 SMA,trade,target 0.5 ATR / stop 3 ATR,-0.32,-0.56,36.00,53.00,77.78,79.25,84.03,87.17
+inside bar breakout | above 200 SMA,trade,target 1 ATR / stop 1 ATR,-0.24,-0.65,36.00,53.00,50.00,41.51,49.19,51.41
+inside bar breakout | above 200 SMA,trade,target 1 ATR / stop 2 ATR,0.05,-0.87,36.00,53.00,72.22,56.60,64.99,68.46
+inside bar breakout | above 200 SMA,trade,target 2 ATR / stop 1 ATR,0.20,-0.54,36.00,53.00,41.67,30.19,34.14,36.92
+inside bar breakout | above 200 SMA,trade,target 2 ATR / stop 2 ATR,0.60,-0.38,36.00,53.00,61.11,47.17,49.83,53.39
+inside bar breakout | above 200 SMA,trade,target 3 ATR / stop 1.5 ATR,0.68,0.25,36.00,53.00,50.00,39.62,37.79,40.89
+supertrend-style flip up,direction,up after 10d,1.02,-0.12,27.00,42.00,66.67,52.38,49.65,53.48
+supertrend-style flip up,direction,up after 1d,-0.21,-0.79,27.00,42.00,40.74,33.33,40.16,39.82
+supertrend-style flip up,direction,up after 20d,2.27,1.66,27.00,42.00,62.96,57.14,54.34,54.72
+supertrend-style flip up,direction,up after 3d,-0.10,-0.23,27.00,42.00,48.15,47.62,45.66,47.76
+supertrend-style flip up,direction,up after 5d,0.18,0.15,27.00,42.00,59.26,45.24,48.21,48.34
+supertrend-style flip up,trade,target 0.5 ATR / stop 3 ATR,-0.22,-0.32,27.00,42.00,85.19,83.33,84.03,87.17
+supertrend-style flip up,trade,target 1 ATR / stop 1 ATR,0.12,-1.13,27.00,42.00,59.26,38.10,49.19,51.41
+supertrend-style flip up,trade,target 1 ATR / stop 2 ATR,0.22,-1.15,27.00,42.00,74.07,54.76,64.99,68.46
+supertrend-style flip up,trade,target 2 ATR / stop 1 ATR,0.22,-0.59,27.00,42.00,40.74,30.95,34.14,36.92
+supertrend-style flip up,trade,target 2 ATR / stop 2 ATR,0.70,-0.29,27.00,42.00,62.96,47.62,49.83,53.39
+supertrend-style flip up,trade,target 3 ATR / stop 1.5 ATR,1.64,0.46,27.00,42.00,59.26,40.48,37.79,40.89
+supertrend-style flip up | Nifty above 200 SMA,direction,up after 10d,0.20,1.35,16.00,28.00,62.50,53.57,49.65,53.48
+supertrend-style flip up | Nifty above 200 SMA,direction,up after 1d,-0.25,-0.28,16.00,28.00,43.75,42.86,40.16,39.82
+supertrend-style flip up | Nifty above 200 SMA,direction,up after 20d,0.34,3.90,16.00,28.00,56.25,64.29,54.34,54.72
+supertrend-style flip up | Nifty above 200 SMA,direction,up after 3d,-0.42,0.67,16.00,28.00,43.75,50.00,45.66,47.76
+supertrend-style flip up | Nifty above 200 SMA,direction,up after 5d,0.23,1.36,16.00,28.00,68.75,50.00,48.21,48.34
+supertrend-style flip up | Nifty above 200 SMA,trade,target 0.5 ATR / stop 3 ATR,-0.54,0.20,16.00,28.00,81.25,89.29,84.03,87.17
+supertrend-style flip up | Nifty above 200 SMA,trade,target 1 ATR / stop 1 ATR,0.17,-0.31,16.00,28.00,62.50,46.43,49.19,51.41
+supertrend-style flip up | Nifty above 200 SMA,trade,target 1 ATR / stop 2 ATR,0.58,-1.00,16.00,28.00,81.25,57.14,64.99,68.46
+supertrend-style flip up | Nifty above 200 SMA,trade,target 2 ATR / stop 1 ATR,-0.11,0.49,16.00,28.00,37.50,39.29,34.14,36.92
+supertrend-style flip up | Nifty above 200 SMA,trade,target 2 ATR / stop 2 ATR,0.31,-0.14,16.00,28.00,62.50,50.00,49.83,53.39
+supertrend-style flip up | Nifty above 200 SMA,trade,target 3 ATR / stop 1.5 ATR,1.27,0.65,16.00,28.00,62.50,42.86,37.79,40.89
+supertrend-style flip up | above 200 SMA,direction,up after 10d,-0.11,-0.69,15.00,20.00,53.33,50.00,49.65,53.48
+supertrend-style flip up | above 200 SMA,direction,up after 1d,-0.06,-0.66,15.00,20.00,46.67,35.00,40.16,39.82
+supertrend-style flip up | above 200 SMA,direction,up after 20d,0.44,-0.95,15.00,20.00,46.67,50.00,54.34,54.72
+supertrend-style flip up | above 200 SMA,direction,up after 3d,-0.67,-0.76,15.00,20.00,40.00,35.00,45.66,47.76
+supertrend-style flip up | above 200 SMA,direction,up after 5d,-0.25,0.26,15.00,20.00,60.00,45.00,48.21,48.34
+supertrend-style flip up | above 200 SMA,trade,target 0.5 ATR / stop 3 ATR,-0.54,-0.60,15.00,20.00,80.00,80.00,84.03,87.17
+supertrend-style flip up | above 200 SMA,trade,target 1 ATR / stop 1 ATR,-0.18,-0.78,15.00,20.00,53.33,40.00,49.19,51.41
+supertrend-style flip up | above 200 SMA,trade,target 1 ATR / stop 2 ATR,0.06,-1.62,15.00,20.00,73.33,50.00,64.99,68.46
+supertrend-style flip up | above 200 SMA,trade,target 2 ATR / stop 1 ATR,-0.31,-0.17,15.00,20.00,33.33,35.00,34.14,36.92
+supertrend-style flip up | above 200 SMA,trade,target 2 ATR / stop 2 ATR,-0.41,-0.91,15.00,20.00,53.33,45.00,49.83,53.39
+supertrend-style flip up | above 200 SMA,trade,target 3 ATR / stop 1.5 ATR,0.89,-0.76,15.00,20.00,53.33,35.00,37.79,40.89
+three white soldiers,direction,up after 10d,-0.32,-0.53,82.00,119.00,46.34,43.70,49.65,53.48
+three white soldiers,direction,up after 1d,-0.29,-0.40,82.00,119.00,34.15,34.45,40.16,39.82
+three white soldiers,direction,up after 20d,0.06,-0.24,82.00,119.00,45.12,45.38,54.34,54.72
+three white soldiers,direction,up after 3d,-0.27,-0.39,82.00,119.00,50.00,47.90,45.66,47.76
+three white soldiers,direction,up after 5d,0.06,-0.42,82.00,119.00,43.90,50.42,48.21,48.34
+three white soldiers,trade,target 0.5 ATR / stop 3 ATR,-0.39,-0.26,82.00,119.00,81.71,83.19,84.03,87.17
+three white soldiers,trade,target 1 ATR / stop 1 ATR,-0.20,-0.34,82.00,119.00,50.00,48.74,49.19,51.41
+three white soldiers,trade,target 1 ATR / stop 2 ATR,-0.20,-0.49,82.00,119.00,64.63,63.03,64.99,68.46
+three white soldiers,trade,target 2 ATR / stop 1 ATR,-0.36,0.26,82.00,119.00,32.93,38.66,34.14,36.92
+three white soldiers,trade,target 2 ATR / stop 2 ATR,-0.58,0.32,82.00,119.00,43.90,54.62,49.83,53.39
+three white soldiers,trade,target 3 ATR / stop 1.5 ATR,-0.44,0.15,82.00,119.00,32.93,42.02,37.79,40.89
+three white soldiers | Nifty above 200 SMA,direction,up after 10d,-0.64,-0.08,64.00,97.00,43.75,46.39,49.65,53.48
+three white soldiers | Nifty above 200 SMA,direction,up after 1d,-0.29,-0.31,64.00,97.00,35.94,37.11,40.16,39.82
+three white soldiers | Nifty above 200 SMA,direction,up after 20d,-0.88,-0.28,64.00,97.00,39.06,45.36,54.34,54.72
+three white soldiers | Nifty above 200 SMA,direction,up after 3d,-0.24,0.02,64.00,97.00,50.00,51.55,45.66,47.76
+three white soldiers | Nifty above 200 SMA,direction,up after 5d,0.02,0.04,64.00,97.00,45.31,54.64,48.21,48.34
+three white soldiers | Nifty above 200 SMA,trade,target 0.5 ATR / stop 3 ATR,-0.35,-0.16,64.00,97.00,82.81,84.54,84.03,87.17
+three white soldiers | Nifty above 200 SMA,trade,target 1 ATR / stop 1 ATR,-0.12,-0.09,64.00,97.00,51.56,51.55,49.19,51.41
+three white soldiers | Nifty above 200 SMA,trade,target 1 ATR / stop 2 ATR,-0.10,-0.17,64.00,97.00,65.62,65.98,64.99,68.46
+three white soldiers | Nifty above 200 SMA,trade,target 2 ATR / stop 1 ATR,-0.39,0.45,64.00,97.00,32.81,40.21,34.14,36.92
+three white soldiers | Nifty above 200 SMA,trade,target 2 ATR / stop 2 ATR,-0.74,0.70,64.00,97.00,42.19,57.73,49.83,53.39
+three white soldiers | Nifty above 200 SMA,trade,target 3 ATR / stop 1.5 ATR,-0.77,0.61,64.00,97.00,29.69,43.30,37.79,40.89
+three white soldiers | above 200 SMA,direction,up after 10d,-0.62,-0.29,71.00,73.00,43.66,47.95,49.65,53.48
+three white soldiers | above 200 SMA,direction,up after 1d,-0.30,-0.58,71.00,73.00,32.39,26.03,40.16,39.82
+three white soldiers | above 200 SMA,direction,up after 20d,-0.52,-0.67,71.00,73.00,39.44,45.21,54.34,54.72
+three white soldiers | above 200 SMA,direction,up after 3d,-0.31,-0.45,71.00,73.00,49.30,45.21,45.66,47.76
+three white soldiers | above 200 SMA,direction,up after 5d,-0.13,0.03,71.00,73.00,42.25,52.05,48.21,48.34
+three white soldiers | above 200 SMA,trade,target 0.5 ATR / stop 3 ATR,-0.34,-0.63,71.00,73.00,81.69,80.82,84.03,87.17
+three white soldiers | above 200 SMA,trade,target 1 ATR / stop 1 ATR,-0.14,-0.55,71.00,73.00,50.70,43.84,49.19,51.41
+three white soldiers | above 200 SMA,trade,target 1 ATR / stop 2 ATR,-0.21,-0.70,71.00,73.00,63.38,60.27,64.99,68.46
+three white soldiers | above 200 SMA,trade,target 2 ATR / stop 1 ATR,-0.35,-0.34,71.00,73.00,32.39,31.51,34.14,36.92
+three white soldiers | above 200 SMA,trade,target 2 ATR / stop 2 ATR,-0.84,0.10,71.00,73.00,39.44,53.42,49.83,53.39
+three white soldiers | above 200 SMA,trade,target 3 ATR / stop 1.5 ATR,-0.64,-0.13,71.00,73.00,29.58,38.36,37.79,40.89
+touch lower Bollinger band,direction,up after 10d,0.28,0.66,144.00,178.00,58.33,56.74,49.65,53.48
+touch lower Bollinger band,direction,up after 1d,-0.11,-0.02,144.00,178.00,47.92,50.00,40.16,39.82
+touch lower Bollinger band,direction,up after 20d,1.73,2.06,144.00,178.00,63.89,62.36,54.34,54.72
+touch lower Bollinger band,direction,up after 3d,-0.16,0.44,144.00,178.00,44.44,54.49,45.66,47.76
+touch lower Bollinger band,direction,up after 5d,0.01,0.58,144.00,178.00,47.92,61.24,48.21,48.34
+touch lower Bollinger band,trade,target 0.5 ATR / stop 3 ATR,0.05,0.49,144.00,178.00,90.28,92.13,84.03,87.17
+touch lower Bollinger band,trade,target 1 ATR / stop 1 ATR,-0.06,0.47,144.00,178.00,54.86,61.24,49.19,51.41
+touch lower Bollinger band,trade,target 1 ATR / stop 2 ATR,0.15,0.59,144.00,178.00,75.00,75.28,64.99,68.46
+touch lower Bollinger band,trade,target 2 ATR / stop 1 ATR,0.28,0.60,144.00,178.00,43.06,43.82,34.14,36.92
+touch lower Bollinger band,trade,target 2 ATR / stop 2 ATR,0.44,0.67,144.00,178.00,60.42,57.87,49.83,53.39
+touch lower Bollinger band,trade,target 3 ATR / stop 1.5 ATR,0.60,0.89,144.00,178.00,46.53,44.38,37.79,40.89
+touch lower Bollinger band | Nifty above 200 SMA,direction,up after 10d,0.12,2.99,91.00,100.00,59.34,58.00,49.65,53.48
+touch lower Bollinger band | Nifty above 200 SMA,direction,up after 1d,-0.08,0.02,91.00,100.00,47.25,51.00,40.16,39.82
+touch lower Bollinger band | Nifty above 200 SMA,direction,up after 20d,0.61,4.90,91.00,100.00,57.14,72.00,54.34,54.72
+touch lower Bollinger band | Nifty above 200 SMA,direction,up after 3d,0.05,1.03,91.00,100.00,47.25,55.00,45.66,47.76
+touch lower Bollinger band | Nifty above 200 SMA,direction,up after 5d,0.15,1.78,91.00,100.00,53.85,64.00,48.21,48.34
+touch lower Bollinger band | Nifty above 200 SMA,trade,target 0.5 ATR / stop 3 ATR,0.06,0.62,91.00,100.00,92.31,93.00,84.03,87.17
+touch lower Bollinger band | Nifty above 200 SMA,trade,target 1 ATR / stop 1 ATR,0.16,0.36,91.00,100.00,61.54,61.00,49.19,51.41
+touch lower Bollinger band | Nifty above 200 SMA,trade,target 1 ATR / stop 2 ATR,0.42,0.53,91.00,100.00,81.32,76.00,64.99,68.46
+touch lower Bollinger band | Nifty above 200 SMA,trade,target 2 ATR / stop 1 ATR,0.41,0.41,91.00,100.00,47.25,43.00,34.14,36.92
+touch lower Bollinger band | Nifty above 200 SMA,trade,target 2 ATR / stop 2 ATR,0.51,0.56,91.00,100.00,63.74,58.00,49.83,53.39
+touch lower Bollinger band | Nifty above 200 SMA,trade,target 3 ATR / stop 1.5 ATR,0.52,0.82,91.00,100.00,49.45,46.00,37.79,40.89
+touch lower Bollinger band | above 200 SMA,direction,up after 10d,-0.38,0.50,97.00,105.00,54.64,57.14,49.65,53.48
+touch lower Bollinger band | above 200 SMA,direction,up after 1d,-0.24,-0.06,97.00,105.00,45.36,46.67,40.16,39.82
+touch lower Bollinger band | above 200 SMA,direction,up after 20d,0.31,2.34,97.00,105.00,51.55,71.43,54.34,54.72
+touch lower Bollinger band | above 200 SMA,direction,up after 3d,-0.32,0.54,97.00,105.00,39.18,53.33,45.66,47.76
+touch lower Bollinger band | above 200 SMA,direction,up after 5d,-0.23,0.57,97.00,105.00,45.36,60.00,48.21,48.34
+touch lower Bollinger band | above 200 SMA,trade,target 0.5 ATR / stop 3 ATR,-0.17,0.41,97.00,105.00,87.63,91.43,84.03,87.17
+touch lower Bollinger band | above 200 SMA,trade,target 1 ATR / stop 1 ATR,-0.19,0.39,97.00,105.00,51.55,62.86,49.19,51.41
+touch lower Bollinger band | above 200 SMA,trade,target 1 ATR / stop 2 ATR,-0.02,0.62,97.00,105.00,72.16,77.14,64.99,68.46
+touch lower Bollinger band | above 200 SMA,trade,target 2 ATR / stop 1 ATR,-0.05,0.71,97.00,105.00,38.14,46.67,34.14,36.92
+touch lower Bollinger band | above 200 SMA,trade,target 2 ATR / stop 2 ATR,-0.11,0.75,97.00,105.00,53.61,59.05,49.83,53.39
+touch lower Bollinger band | above 200 SMA,trade,target 3 ATR / stop 1.5 ATR,-0.04,1.18,97.00,105.00,40.21,48.57,37.79,40.89

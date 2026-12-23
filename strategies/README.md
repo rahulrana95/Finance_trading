@@ -17,5 +17,6 @@ full tests (ENGINEERING.md, TESTING.md). Nothing here sends orders.
 
 Cross-strategy check on real option prices: [portfolio_2026/](portfolio_2026/).
 
+- `large_cap_combos/`: research, 352 rule combos on large caps. Momentum top 5 on the reliable 20 made about 22%/yr in 2021–26 (hindsight); the walk-forward rule made 6.4%.
 - `intraday_search/`: research, 130,815 intraday option-selling combos on 1-min prices. Walk-forward picks earn about +1%/yr; expiry-day momentum spreads (+4%/yr at 1% risk, found with hindsight) need a forward test.
 - `index_search/`: research, 252 simple signal combos on 5 indices. Only Nifty holds up (walk-forward +8.3%/yr).

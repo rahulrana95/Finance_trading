@@ -102,6 +102,28 @@ then trade the next year) gave about +7.6% a year, 0 of 6 years at 20%. Not a gu
 4. **Slippage:** each extra point per leg costs about 1.4% a year (+22.7% → +20.0% at 1 point).
 5. **Thin margins:** 5 of 71 expiries closed below the short strike, and 3 more within 25 points above it.
 
+## Nearby settings: plateau or lucky peak? (`neighbours.py`, output in `neighbours_output.md`, T4.40)
+
+`neighbours.py` re-runs the backtest with nearby settings (36 combinations):
+- sell 0.75, 1, 1.25 or 1.5% below
+- 150, 200 or 250 points wide
+- trend check of 15, 20 or 25 days
+
+| Trend check | Settings with a losing year | Worst year | Worst trade |
+|---|---|---|---|
+| 15 days | 8 of 12 | −12% to −33% | −₹10–18 L |
+| **20 days (chosen)** | **0 of 12** | **−0.7% to +6.8%** | **−₹6.1 L at worst** |
+| 25 days | 11 of 12 | −10% to −33% | −₹10–18 L |
+
+- **Distance and width are a plateau.** All 36 settings averaged +9.6% to +28.7% a year (median
+  +15.9%), so they all make money over 8 years.
+- **"No losing year" is a lucky peak** that hangs on the exact 20-day trend check. At 1% and 200
+  wide, the 15- and 25-day versions took trades on **16 Feb 2023** (−₹13.6 L) and
+  **21 Aug 2025** (−₹14.0 L). Both were full losses that the 20-day version happened to skip.
+  With either loss, that year would have been about −20%.
+- **Expect** a positive average over many years, but losing years of −15% to −30% at 7,500 units.
+  The walk-forward estimate stays about +7.6% a year.
+
 ## Rule conflicts (AGENTS.md §1, as written today)
 
 - New entries need an expiry at least 6 days away. This setup uses 1 to 6.

@@ -15,12 +15,12 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "data" / "stocks" / "ohlc"
 SEED = ROOT / "v2" / "backend" / "src" / "steady" / "seeds" / "nifty500.json"
 IST = timezone(timedelta(hours=5, minutes=30))
-P1, P2 = int(datetime(2013, 1, 1, tzinfo=UTC).timestamp()), int(datetime(2026, 12, 24, tzinfo=UTC).timestamp())
+P1, P2 = int(datetime(2013, 1, 1, tzinfo=UTC).timestamp()), int(datetime.now(UTC).timestamp())
 
 
-def get(symbol: str) -> tuple[str, object]:
+def get(symbol: str, force: bool = False) -> tuple[str, object]:
     out = OUT / f"{symbol.replace('^', '_')}.csv"
-    if out.exists():
+    if out.exists() and not force:
         return symbol, "cached"
     ticker = symbol if symbol.startswith("^") else symbol + ".NS"
     url = (f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(ticker)}"

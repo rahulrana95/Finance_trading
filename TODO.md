@@ -124,6 +124,7 @@
 | T4.34 | Momentum Rider backtest of every entry and exit signal (`backtest.py`, `trades.csv`, `results.json`), shown in Koshava's Overview and Trades tabs | 3h | Claude | review |
 | T4.35 | Nifty 50 breakout study: 17 conditions, train 2015–20 / test 2021–26, 24 definition checks (`strategies/nifty50_breakout_study`) | 3h | Claude | review |
 | T4.36 | Nifty index breakout / support-break study 2008–2026: hold, follow-through and 20-day outcome, 10 conditions, train 2008–16 / test 2017–26 (`strategies/nifty_index_breaks`) | 2h | Claude | review |
+| T4.37 | Hedged option selling after Nifty breaks: bull put / bear call spreads at delta 0.12/0.08/0.05, next week / 2 / 3 week expiry, real NSE prices 2019–26, exit day before expiry; fall table 2008–26; VIX estimate 2008–18 (`strategies/nifty_index_breaks/spreads.py`) | 4h | Claude | review |
 | T4.7 | Baseline results vs go / no-go bar (`ARCHITECTURE.md` §12); approve parameter set | 2h | You | todo |
 
 ## M5. Live data (Dhan) and storage

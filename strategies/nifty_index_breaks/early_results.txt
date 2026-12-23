@@ -1,0 +1,7 @@
+2008–2018: 51 support breaks, short strike crossed at exit in 4
+2019–2026: 33 support breaks, short strike crossed at exit in 0
+       day  close   vix  strike_dist%  exit_vs_strike%  crossed
+2009-10-27   4847 28.18           4.9             -1.0     True
+2014-12-11   8293 12.77           2.2             -1.0     True
+2015-03-20   8571 14.26           2.5             -0.2     True
+2015-08-21   8300 17.11           3.0             -1.3     True

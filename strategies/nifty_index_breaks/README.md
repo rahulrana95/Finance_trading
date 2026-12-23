@@ -49,3 +49,61 @@
 
 There are few events (20–60 per period), so every percentage here has an error of roughly
 ±7–10 points. Not a guarantee.
+
+# Follow-up: sell a hedged put after a break? (T4.37)
+
+Scripts:
+- `spreads.py`: needs `uv run --project backend`, takes about 70 s, writes `spreads_results.md`.
+- `falls.py`: writes `falls_results.md`.
+- `early.py`: writes `early_results.txt`.
+
+The test sold credit spreads on real NSE closing prices (2019–2026) with all costs:
+- **Short strike:** the one nearest delta 0.12, 0.08 or 0.05, never above.
+- **Hedge:** 200 points further out.
+- **Exit:** at the close the day before expiry.
+- **Signals:** after each 20-day breakout and each 20-day support break, compared with the same
+  spread opened on every day.
+
+Expiry choices:
+- **Next week (6+ days):** the only one AGENTS.md allows.
+- **2 weeks and 3 weeks:** research only; the rules don't allow them.
+
+## Results, per lot (65 units)
+
+| Trade | 2019–22 | 2023–26 |
+|---|---|---|
+| Put spread, any day (baseline), next week, 0.12 delta | 86% won, +₹13 avg, worst −₹15,543 | 81% won, −₹141 avg, worst −₹13,238 |
+| Put spread after a breakout, next week, 0.12 | 87% won, +₹224 avg | 86% won, −₹91 avg, worst −₹5,976 |
+| **Put spread after a support break, next week, 0.12** | **13 of 13 won, +₹482 avg** | **14 of 14 won, +₹469 avg** |
+| Put spread after a support break, next week, 0.08 | 83% won, +₹220 avg | 13 of 13 won, +₹228 avg |
+| Call spread after a support break (follow the break) | loses in every version | loses in every version |
+| 2- and 3-week expiries | mixed; 3 weeks lost after support breaks in 2023–26 | |
+
+- **Selling a hedged far-out put on a random day roughly breaks even after costs.** About 85%
+  of trades win, but one bad week costs about ₹13–17k per lot, which wipes out about 25 wins.
+- **Breakouts add nothing** over a random day.
+- **Support breaks:** the only combination that made money in both halves is a bull put spread
+  sold the day Nifty closes below its 20-day low, next-week expiry, short strike at delta 0.12.
+  It won all 27 trades in 2019–2026, averaging +₹470 per lot.
+  - That is about 3.8% of the ₹12k risked per trade.
+  - The short strike was 1.6–6.3% below Nifty (it's further away when VIX is high).
+  - It fits AGENTS.md: delta ≤ 0.12, hedged, next-week expiry, closed the day before expiry.
+- **Longer expiries are not safer.** In the worst 1% of cases after a support break, Nifty fell
+  6.6% within 1 week, 15% within 2 weeks and 30% within 3 weeks (2008, 2020). Next week is the
+  safest choice.
+
+## Is it safe? Not proven
+
+- **Few trades:** 27 is a small sample. With zero losses in 27, the true loss rate could still be
+  up to about 11% (95% bound).
+- **Losses before 2019:** on 2008–2018, using VIX to estimate the strike, 4 of 51 support breaks
+  closed below the short strike by the exit day (2009, 2014, and twice in 2015). Each would have
+  lost about ₹0–6.5k per lot. Across 2008–2026 that's 4 of 84 (about 5%). The estimate stays
+  positive, but thin: about +₹170 per trade.
+- **Few trades a year:** only 3–4. Per lot that's about +₹1,600 a year in a good stretch.
+- **Crash luck:** the 28 Feb 2020 trade was entered just before the crash and survived because
+  it expired before the big fall. After that the 10-day gap rule blocked new entries while
+  Nifty kept breaking lower every day.
+
+**Verdict:** this is a paper-trade candidate, not a proven edge. It must run on paper for 8
+weeks first (AGENTS.md §3). Past results; not a guarantee.

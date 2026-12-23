@@ -13,7 +13,9 @@ from steady.ports import (
     LogoSourceError,
     OptionDataError,
     PriceSourceError,
+    QuoteError,
 )
+from steady.signals.model import Quote
 
 
 def closes(prices: list[float], end: date = date(2026, 11, 17)) -> list[Close]:
@@ -157,3 +159,33 @@ class FakeCandles:
         if found is None:
             raise CandleError(f"Could not fetch chart prices for {symbol}")
         return found
+
+
+def trend_bars(
+    n: int = 300, up: float = 1.2, down: float = 0.5, end: datetime | None = None
+) -> list[Candle]:
+    """Daily bars rising `up` then falling `down` in turn, ending the day before `end`."""
+    last = end or datetime(2026, 11, 16, tzinfo=UTC)
+    out, close = [], 100.0
+    for i in range(n):
+        close += up if i % 2 == 0 else -down
+        at = last - timedelta(days=n - 1 - i)
+        out.append(Candle(at, close, close + 0.5, close - 0.5, close, 1000))
+    return out
+
+
+class FakeQuotes:
+    """Live prices from a dict; `error` makes the next call fail; `age` makes them old."""
+
+    name = "Fake quotes"
+
+    def __init__(self, clock: Callable[[], datetime], prices: dict[str, float]) -> None:
+        self.clock, self.prices = clock, prices
+        self.error: str | None = None
+        self.age = timedelta(0)
+
+    def quotes(self, symbols: list[str]) -> dict[str, Quote]:
+        if self.error:
+            raise QuoteError(self.error)
+        at = self.clock() - self.age
+        return {s: Quote(s, p, at) for s, p in self.prices.items()}

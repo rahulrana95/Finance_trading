@@ -13,6 +13,7 @@ from steady.constants import (
     DEFAULT_VERSION,
     ENV_PREFIX,
     INDEX_FILE,
+    SIGNALS_CAPITAL_RUPEES,
 )
 
 
@@ -28,6 +29,10 @@ class Settings(BaseSettings):
     agent_capital: Decimal = Decimal(AGENT_CAPITAL_RUPEES)  # the options agent's paper capital
     agent_start: date = date.fromisoformat(AGENT_START_DAY)
     admin_token: SecretStr | None = None  # needed to turn the agent's kill switch off
+    # live prices for the signal engine; both are needed, and are only ever sent to Dhan
+    dhan_client_id: SecretStr | None = None
+    dhan_access_token: SecretStr | None = None
+    signals_capital: Decimal = Decimal(SIGNALS_CAPITAL_RUPEES)  # paper capital, AGENTS.md 10
 
     @field_validator("static_dir")
     @classmethod

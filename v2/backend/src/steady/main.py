@@ -6,6 +6,7 @@ from dataclasses import dataclass
 
 from fastapi import FastAPI
 
+from steady.adapters.dhan_quotes import DhanQuotes, new_dhan_client
 from steady.adapters.memory import MemoryStore
 from steady.adapters.nse_indices import NseIndices
 from steady.adapters.nse_options import NseOptionDays, new_nse_client
@@ -29,6 +30,7 @@ from steady.ports import (
     LogoSource,
     OptionDataSource,
     PriceSource,
+    QuoteSource,
     Store,
 )
 from steady.scheduler import build_scheduler
@@ -38,6 +40,7 @@ from steady.services.charts import ChartService
 from steady.services.indices import IndexService
 from steady.services.logos import LogoService
 from steady.services.screener import ScreenerService, ScreenInputs
+from steady.signals.engine import EngineConfig, SignalEngine
 from steady.web.spa import mount_interface
 
 
@@ -59,6 +62,18 @@ class Sources:
     logos: LogoSource | None = None
     options: OptionDataSource | None = None
     candles: CandleSource | None = None
+    quotes: QuoteSource | None = None  # None: Dhan when its keys are set, else no live feed
+
+
+def live_quotes(settings: Settings, clock: Clock) -> QuoteSource | None:
+    if settings.dhan_client_id is None or settings.dhan_access_token is None:
+        return None
+    return DhanQuotes(
+        new_dhan_client(),
+        settings.dhan_client_id.get_secret_value(),
+        settings.dhan_access_token.get_secret_value(),
+        clock,
+    )
 
 
 def create_app(settings: Settings, clock: Clock = utc_now, sources: Sources = Sources()) -> FastAPI:
@@ -82,11 +97,19 @@ def create_app(settings: Settings, clock: Clock = utc_now, sources: Sources = So
         settings.agent_start,
     )
 
-    charts = ChartService(sources.candles or YahooCandles(new_client()), store, clock, universe)
+    candles = sources.candles or YahooCandles(new_client())
+    charts = ChartService(candles, store, clock, universe)
+    signals = SignalEngine(
+        sources.quotes or live_quotes(settings, clock),
+        candles,
+        store,
+        clock,
+        EngineConfig(float(settings.signals_capital), tuple(universe), agent.kill_switch_on),
+    )
 
     @asynccontextmanager
     async def lifespan(_: FastAPI) -> AsyncIterator[None]:
-        scheduler = build_scheduler(screener, agent) if settings.scheduler else None
+        scheduler = build_scheduler(screener, agent, signals) if settings.scheduler else None
         if scheduler:
             scheduler.start()
         yield
@@ -103,9 +126,12 @@ def create_app(settings: Settings, clock: Clock = utc_now, sources: Sources = So
         lifespan=lifespan,
     )
     app.state.store, app.state.screener, app.state.agent = store, screener, agent
+    app.state.signals = signals
     add_middleware(app)
     app.include_router(
-        api_router(settings, clock, Services(screener, index_service, logo_service, agent, charts))
+        api_router(
+            settings, clock, Services(screener, index_service, logo_service, agent, charts, signals)
+        )
     )
     mount_interface(app, settings.static_dir)  # last: it answers every remaining address
     return app

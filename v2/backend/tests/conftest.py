@@ -17,6 +17,7 @@ from tests.support import (
     FakeLogos,
     FakeOptionDays,
     FakePrices,
+    FakeQuotes,
     closes,
     results,
 )
@@ -56,6 +57,7 @@ def make_client() -> Iterator[ClientFactory]:
         options: FakeOptionDays | None = None,
         candles: FakeCandles | None = None,
         admin_token: str | None = None,
+        quotes: FakeQuotes | None = None,
     ) -> TestClient:
         settings = Settings(
             static_dir=static,
@@ -77,6 +79,7 @@ def make_client() -> Iterator[ClientFactory]:
                         logos=logos or FakeLogos(),
                         options=options or FakeOptionDays(),
                         candles=candles or FakeCandles(),
+                        quotes=quotes,
                     ),
                 )
             )

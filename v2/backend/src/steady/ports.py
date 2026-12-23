@@ -16,6 +16,7 @@ from steady.domain import (
     Screen,
     StoredPrices,
 )
+from steady.signals.model import Quote
 
 
 class PriceSourceError(Exception):
@@ -115,3 +116,17 @@ class CandleSource(Protocol):
     live: bool  # True for a real-time feed; False for delayed prices
 
     def candles(self, symbol: str, interval: str) -> list[Candle]: ...
+
+
+class QuoteError(Exception):
+    """Live prices could not be fetched."""
+
+
+class QuoteSource(Protocol):
+    """Live last-traded prices for many stocks at once."""
+
+    name: str
+
+    def quotes(self, symbols: list[str]) -> dict[str, Quote]:
+        """Prices for the symbols it knows; unknown symbols are left out. Raises QuoteError."""
+        ...

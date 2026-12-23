@@ -114,6 +114,7 @@ def test_only_these_routes_are_published(make_client: ClientFactory):
         "/api/candles/{symbol}",
         "/api/snapshots",
         "/api/snapshots/{snapshot_id}",
+        "/api/signals",
     ]
 
 

@@ -242,3 +242,104 @@ SNAPSHOT_NAME_MAX = 80
 SNAPSHOT_NOTE_MAX = 1_000
 YAHOO_DELAYED_NAME = "Yahoo Finance (delayed, unofficial)"
 CHART_HISTORY_START = 946_684_800  # 2000-01-01 UTC, in seconds: the start of long charts
+
+# --- live signals: buy / exit recommendations on three horizons, paper trades (T4.28) ---
+# AGENTS.md section 10: Nifty 500 shares only, delivery (no intraday: a trade is held to at
+# least the next trading day), long only (a "sell" is an exit), Rs 20 L paper capital, at
+# most 5% per stock and 2 stocks per industry.
+SIGNALS_PATH = "/signals"
+SIGNALS_JOB_ID = "signals"
+SIGNALS_EVERY_MINUTES = 5
+SIGNALS_CRON_HOURS = "9-15"
+MARKET_OPEN = (9, 15)
+SIGNALS_CAPITAL_RUPEES = 2_000_000
+SIGNALS_MAX_STOCK_PCT = 5.0
+SIGNALS_MAX_PER_INDUSTRY = 2
+SIGNALS_RISK_PER_TRADE_PCT = 0.5  # rupees lost at the stop, as % of capital
+SIGNALS_MAX_QUOTE_AGE_SECONDS = 300  # older prices: no new trades (exits still allowed)
+SIGNALS_BAR_HISTORY = 260  # daily bars the rules need (one year)
+SIGNALS_DAILY_INTERVAL = "1d"
+SIGNALS_MARKET_SYMBOL = "^NSEI"
+SIGNALS_RECENT_CLOSED = 100
+SIGNAL_BUY_EVENT = "signal_buy"
+SIGNAL_EXIT_EVENT = "signal_exit"
+SIGNAL_CHECK_EVENT = "signal_check"
+
+# horizon: (label, max trading days held)
+HORIZON_SHORT = "short"
+HORIZON_MEDIUM = "medium"
+HORIZON_LONG = "long"
+HORIZON_MAX_DAYS = {HORIZON_SHORT: 7, HORIZON_MEDIUM: 63, HORIZON_LONG: 168}
+HORIZON_LABELS = {
+    HORIZON_SHORT: "Short term (1 to 7 trading days)",
+    HORIZON_MEDIUM: "Medium term (1 day to 3 months)",
+    HORIZON_LONG: "Long term (3 to 8 months)",
+}
+
+# short: breakout in an uptrend
+SHORT_BREAKOUT_DAYS = 10
+SHORT_RSI_BAND = (55.0, 75.0)
+SHORT_STOP_ATR = 1.5
+SHORT_TARGET_R = 2.0
+# medium: pullback to the 20-day average inside a strong 3-month trend
+MEDIUM_MIN_RISE_PCT = 10.0
+MEDIUM_RISE_DAYS = 63
+MEDIUM_PULLBACK_PCT = 3.0
+MEDIUM_RSI_BAND = (40.0, 60.0)
+MEDIUM_STOP_ATR = 2.5
+MEDIUM_TARGET_R = 3.0
+# long: 6-month momentum near the 1-year high, market in an uptrend
+LONG_MOMENTUM_DAYS = 126
+LONG_SKIP_DAYS = 21
+LONG_MIN_MOMENTUM_PCT = 20.0
+LONG_NEAR_HIGH_PCT = 15.0
+LONG_STOP_PCT = 15.0
+LONG_TARGET_PCT = 40.0
+# indicator lengths
+EMA_FAST, EMA_MID, EMA_SLOW = 20, 50, 200
+RSI_DAYS = 14
+ATR_DAYS = 14
+YEAR_DAYS = 252
+
+EXIT_STOP = "stop"
+EXIT_TARGET = "target"
+EXIT_TIME = "time"
+EXIT_SIGNAL = "signal"
+
+# delivery charges (conservative; rates as of 2026)
+EQ_BROKERAGE_RUPEES = 20.0
+EQ_STT_PCT = 0.1  # buy and sell
+EQ_EXCHANGE_PCT = 0.00297
+EQ_SEBI_PCT = 0.0001
+EQ_STAMP_BUY_PCT = 0.015
+EQ_GST_PCT = 18.0
+EQ_DP_SELL_RUPEES = 15.34  # depository charge per sell, before GST
+
+# Dhan market feed (keys only from STEADY_DHAN_* environment variables, never logged)
+DHAN_NAME = "Dhan live price"
+DHAN_LTP_URL = "https://api.dhan.co/v2/marketfeed/ltp"
+DHAN_SCRIP_MASTER_URL = "https://images.dhan.co/api-data/api-scrip-master.csv"
+DHAN_SEGMENT = "NSE_EQ"
+DHAN_BATCH = 1000  # instruments per request
+DHAN_SECONDS_BETWEEN_CALLS = 1.0
+DHAN_TIMEOUT_SECONDS = 20.0
+DHAN_COL_EXCHANGE = "SEM_EXM_EXCH_ID"
+DHAN_COL_SEGMENT = "SEM_SEGMENT"
+DHAN_COL_ID = "SEM_SMST_SECURITY_ID"
+DHAN_COL_SYMBOL = "SEM_TRADING_SYMBOL"
+DHAN_COL_SERIES = "SEM_SERIES"
+DHAN_EXCHANGE = "NSE"
+DHAN_EQUITY_SEGMENT = "E"
+DHAN_EQUITY_SERIES = "EQ"
+
+MSG_FEED_OFF = "No live price feed: set STEADY_DHAN_CLIENT_ID and STEADY_DHAN_ACCESS_TOKEN"
+MSG_MARKET_CLOSED = "Market closed"
+MSG_KILL_SWITCH = "Kill switch on: no new trades"
+MSG_STALE = "Prices older than 5 minutes: no new trades"
+MSG_NOT_IN_UNIVERSE = "Not in the Nifty 500"
+MSG_ALREADY_HELD = "Already held on this horizon"
+MSG_STOCK_LIMIT = "Would exceed 5% of capital in one stock"
+MSG_INDUSTRY_LIMIT = "Already 2 stocks in this industry"
+MSG_CAPITAL_LIMIT = "Not enough paper capital left"
+MSG_TOO_SMALL = "Position would be under one share"
+MSG_BAD_LEVELS = "Stop is not below the price"

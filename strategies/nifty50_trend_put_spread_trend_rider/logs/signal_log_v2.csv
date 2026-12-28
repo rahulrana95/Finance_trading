@@ -1,2 +1,3 @@
 run_at,bar_day,close,close_20,ema_up_cross,macd_green_flip,trend_up,action,reasons,short,hedge,expiry,units,credit
 2026-12-23T11:16:51+05:30,2026-12-23,25365.05,25349.65,False,False,True,NO ENTRY,"no up signal today (no EMA 9/21 up cross, no MACD green flip)",,,2026-12-29,0,0.0
+2026-12-28T09:04:42+05:30,2026-12-24,25280.4,25884.5,False,False,False,NO ENTRY,"data is stale: last bar 2026-12-24, today 2026-12-28; no up signal today (no EMA 9/21 up cross, no MACD green flip); Nifty 25,280 is not above its close 20 days ago (25,884)",,,2026-12-29,0,0.0

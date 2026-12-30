@@ -131,6 +131,7 @@
 | T4.41 | Research only: Nifty 30-minute MACD histogram flips and zero crosses, 'stays within 20 points until the peak' vs random bars, 2026 and 2021–25 (`strategies/intraday_macd30`) | 1h | Claude | review |
 | T4.42 | Research only: 30-minute Nifty rule search (36 conditions, pairs, both directions, 5 holds), picked on 2021–23, checked on 2024–26 and Oct–Dec 2026, vs same-time-of-day random (`strategies/intraday_macd30/search.py`) | 2h | Claude | review |
 | T4.43 | Research only: 30-minute RSI(14) > 70 with real 1-minute option prices, slippage and charges (ATM/OTM bull put spreads, naked put for comparison, ATM call buy) vs every bar (`strategies/intraday_macd30/options_check.py`) | 1h | Claude | review |
+| T4.44 | Research only: 30-minute MACD flips sold as hedged spreads (bull put on green, bear call on red), 27 enter/skip filters and pairs, train 2021–23 / test 2024–26, real option prices and costs (`strategies/intraday_macd30/macd_filters.py`) | 2h | Claude | review |
 | T4.7 | Baseline results vs go / no-go bar (`ARCHITECTURE.md` §12); approve parameter set | 2h | You | todo |
 
 ## M5. Live data (Dhan) and storage

@@ -114,3 +114,37 @@ These are index points only, not option profit or costs. Not a guarantee.
   evidence is weaker than the counts suggest.
 - **Verdict:** RSI above 70 is not a tradable formula under the current rules. Research only;
   not a guarantee.
+
+## MACD flips sold with a hedge: when to enter, when not (T4.44)
+
+`uv run --project backend python strategies/intraday_macd30/macd_filters.py` writes
+`macd_filters_results.md`.
+
+**Setup**
+- **Trades:**
+  - Green flip → bull put spread.
+  - Red flip → bear call spread.
+- **Strikes:** ATM/200 wide or 100/300 out.
+- **Exits:** at the histogram peak, after 4 bars, or at 15:15.
+- **Prices:** real option prices, slippage and all charges.
+- **Filters:** 27 conditions, scored on 2021–23 and checked on 2024–26.
+
+**Results**
+- **No filter:** every green-flip put spread loses (−₹137 to −₹276 a trade in 2024–26). Red-flip
+  call spreads lost in 2021–23 and were about flat in 2024–26 (+₹62 at best).
+- **Luck check:** whether a filter helps or hurts repeated from train to test only **47%** of the
+  time, a coin flip. Most "enter when" rows are what luck alone produces.
+- **Pairs:** the best filter pairs picked on 2021–23 made money in 2024–26 in only 4 of 12 cases.
+- **Skip rules that make sense and held in both periods (green flip → put spread):**
+  - after a gap up of more than 0.3%
+  - before 11:15
+  - when the MACD line is already above 0, or EMA 9 is above 21
+  - when RSI is above 60
+
+  All of these mean entering late in a move that has already happened. Following them reduces
+  losses but doesn't turn the trade profitable.
+- **Best-looking entry:** a green flip between 11:15 and 13:15, held to 15:15. It made +₹127 a
+  trade on 48 trades in 2021–23 and +₹202 on 65 in 2024–26. That's a small sample and one of
+  hundreds tried, so it's likely luck until paper trading proves otherwise.
+- **Rules:** most entries are on the nearest weekly expiry and the trades are intraday, both
+  outside AGENTS.md. Research only; not a guarantee.

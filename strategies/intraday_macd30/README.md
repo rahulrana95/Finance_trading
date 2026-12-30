@@ -47,3 +47,36 @@ trading is not in the rules.
   moment of the flip, you don't know whether it's a big move or a quick reversal.
 
 These are index points only, not option profit or costs. Not a guarantee.
+
+## Search for a winning 30-minute rule (T4.42)
+
+`search.py` writes `search_results.md`; `rsi_check.py` writes `rsi_check.md`.
+
+- **What was searched:**
+  - 36 conditions known at a bar's close, alone and in pairs
+  - bet up or down
+  - hold 1, 2, 4 or 8 bars, or to the close
+  - 3,220 rules in total
+- **How rules were picked:** on 2021-05 to 2023.
+- **How they were checked:** on 2024 to 2026-07, and on fresh Yahoo bars from Oct to Dec 2026.
+- **Baseline:** random bars at the same time of day with the same hold.
+- **Seller score** (ends no more than 20 points against the bet):
+  - 11 of the top 15 beat random in the test years; across all rules the figure is 44%.
+  - Only 4 of 15 beat random in Oct to Dec 2026.
+  - Most top picks need a weekday filter, which is probably luck.
+- **Buyer score** (average points): 3 of the top 15 held in the test years; about half of all rules do. Nothing found.
+- **The one theme that held, without a weekday filter:** 30-minute RSI(14) above 70 → Nifty keeps
+  going up for the next 1 to 4 bars.
+
+  | Period | WIN %, 4 bars | Random |
+  |---|---|---|
+  | 2021–23 | 78% | 70% |
+  | 2024–26 | 70% | 66% |
+  | Oct–Dec 2026 | 74% | 63% |
+
+  - The average gain in 2024–26 was only about +1.4 points in 2 hours, too small to pay option
+    costs.
+  - The mirror rule (RSI below 30 → down) did worse than random.
+  - Nifty's upward drift probably explains most of this.
+- **Verdict:** no winning formula. RSI above 70 is a weak lead. It would need testing with real
+  option prices and costs, then 8 weeks of paper trading.

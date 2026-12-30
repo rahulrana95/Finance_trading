@@ -80,3 +80,37 @@ These are index points only, not option profit or costs. Not a guarantee.
   - Nifty's upward drift probably explains most of this.
 - **Verdict:** no winning formula. RSI above 70 is a weak lead. It would need testing with real
   option prices and costs, then 8 weeks of paper trading.
+
+## RSI above 70 with real option prices and costs (T4.43)
+
+`uv run --project backend python strategies/intraday_macd30/options_check.py` writes
+`options_results.md`.
+
+- **Data:** 1-minute nearest-weekly Nifty option prices from `data/intraday/cube.npz`,
+  2021-05 to 2026-07.
+- **Entry:** at the next minute after the 30-minute bar closes, with RSI(14) above 70.
+- **Exit:** after 1, 2 or 4 bars, or at 15:15.
+- **Fills and costs:** slippage of max(0.1 point, 0.5%) per leg per side, plus all charges, for
+  65 units.
+- **Baseline:** the same trade at every 30-minute bar.
+
+| 2024–2026-07, hold 4 bars (2 hours) | Signal avg ₹/trade | Every bar avg ₹ | Win % | Worst ₹ |
+|---|---|---|---|---|
+| Bull put spread, ATM / −200 | −167 | −218 | 44% | −11,346 |
+| OTM bull put spread, −100 / −300 | −120 | −159 | 47% | −7,291 |
+| Buy ATM call | −201 | −224 | 39% | −10,564 |
+| Sell ATM put, naked (never allowed) | +55 | −79 | 58% | −12,706 |
+
+- **Losses:** every defined-risk version loses money in 2024–26 at every hold.
+  - The signal loses less than random bars, so RSI does carry a small amount of information.
+  - But slippage and charges, about ₹150–250 per round trip, cost more than the edge earns.
+- **Only two versions made money:**
+  - **Naked ATM put:** about +₹55 a trade against a worst case of −₹12,700. Naked selling is
+    banned anyway.
+  - **Expiry day:** the ATM/−200 spread made +₹120 a trade, with mixed years (+16K, −4K, −6K,
+    +11K, +18K and +2K for 2021 to 2026). Trading on expiry day and in the nearest expiry is
+    banned by AGENTS.md.
+- **Overlap:** signals on back-to-back bars overlap, so the trades aren't independent. The real
+  evidence is weaker than the counts suggest.
+- **Verdict:** RSI above 70 is not a tradable formula under the current rules. Research only;
+  not a guarantee.

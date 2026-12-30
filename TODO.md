@@ -128,6 +128,7 @@
 | T4.38 | Research only (delta above the 🔒 limit): ATM put/call credit spreads, nearest and next-week expiry, 171 patterns, real NSE prices 2019–26, train/test (`strategies/nifty_atm_spreads`) | 2h | Claude | review |
 | T4.39 | Research only (4-week expiry not allowed): monthly credit spreads, ATM and delta 0.12, after EMA 9/21, SMA 20/200 and MACD combos, one trade per expiry, real NSE prices 2019–26 (`strategies/nifty_atm_spreads/month.py`) | 2h | Claude | review |
 | T4.40 | Trend Rider robustness: 36 nearby settings (distance, width, trend days) on real NSE prices; 'no losing year' depends on the exact 20-day trend check (`neighbours.py`) | 1h | Claude | review |
+| T4.41 | Research only: Nifty 30-minute MACD histogram flips and zero crosses, 'stays within 20 points until the peak' vs random bars, 2026 and 2021–25 (`strategies/intraday_macd30`) | 1h | Claude | review |
 | T4.7 | Baseline results vs go / no-go bar (`ARCHITECTURE.md` §12); approve parameter set | 2h | You | todo |
 
 ## M5. Live data (Dhan) and storage
